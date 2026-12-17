@@ -62,7 +62,16 @@ final class MinigameViewState {
 }
 
 /// Cue for SFX / haptics.
-enum MinigameCue { select, move, capture, found, miss, success, star, softReset }
+enum MinigameCue {
+  select,
+  move,
+  capture,
+  found,
+  miss,
+  success,
+  star,
+  softReset,
+}
 
 /// Result of applying a child action.
 final class MinigameStepResult {
@@ -353,7 +362,8 @@ final class HideLionSession extends MinigameSession with _SessionBase {
 
   Set<Square> _hintSquares() {
     if (_level.solutionMoves.isEmpty) return const {};
-    final next = _level.solutionMoves[min(_moveCount, _level.solutionMoves.length - 1)];
+    final next =
+        _level.solutionMoves[min(_moveCount, _level.solutionMoves.length - 1)];
     return {next.to};
   }
 
@@ -383,9 +393,7 @@ final class HideLionSession extends MinigameSession with _SessionBase {
     final safe = _kingSafe(after, child);
     // Keep the child's turn for further escapes when multiMove and still
     // unsafe; otherwise park on the post-move position (opponent to move).
-    _position = safe || !_level.multiMove
-        ? after
-        : after.withSideToMove(child);
+    _position = safe || !_level.multiMove ? after : after.withSideToMove(child);
     if (safe) {
       _spoken = level.voice.success ?? 'uhu.common.praise.1';
       return MinigameStepResult(
@@ -465,8 +473,8 @@ final class BunnyBattleSession extends MinigameSession with _SessionBase {
     }
     final before = _position;
     // Auto-promote to queen/fox for the child.
-    final promo = move.promotion ??
-        (_needsPromo(move) ? PieceType.queen : null);
+    final promo =
+        move.promotion ?? (_needsPromo(move) ? PieceType.queen : null);
     final played = Move(move.from, move.to, promotion: promo);
     if (!_position.isLegal(played)) {
       _miss();
@@ -492,9 +500,7 @@ final class BunnyBattleSession extends MinigameSession with _SessionBase {
   bool _needsPromo(Move move) {
     final piece = _position.pieceAt(move.from);
     if (piece?.type != PieceType.pawn) return false;
-    final lastRank = piece!.side == Side.white
-        ? _position.size.ranks - 1
-        : 0;
+    final lastRank = piece!.side == Side.white ? _position.size.ranks - 1 : 0;
     return move.to.rank == lastRank && move.promotion == null;
   }
 
@@ -512,8 +518,7 @@ final class BunnyBattleSession extends MinigameSession with _SessionBase {
     final pick = pool[_random.nextInt(pool.length)];
     if (_needsPromo(pick) ||
         (_position.pieceAt(pick.from)?.type == PieceType.pawn &&
-            (pick.to.rank == 0 ||
-                pick.to.rank == _position.size.ranks - 1))) {
+            (pick.to.rank == 0 || pick.to.rank == _position.size.ranks - 1))) {
       return Move(pick.from, pick.to, promotion: PieceType.queen);
     }
     return pick;
@@ -648,8 +653,6 @@ final class CountThreatsSession extends MinigameSession with _SessionBase {
     glowSquares: {_level.target},
     decorations: {
       _level.target: const [DecorationKind.highlight],
-      for (final s in level.position.attackersOf(_level.target, _level.by))
-        s: const [DecorationKind.flag],
     },
     tapMode: false,
     moveMode: false,
@@ -690,7 +693,8 @@ final class MateInOneSession extends MinigameSession with _SessionBase {
   MinigameViewState get state => _view(
     position: _position,
     glowSquares: {
-      if (_glow && _level.solutionMoves.isNotEmpty) _level.solutionMoves.first.to,
+      if (_glow && _level.solutionMoves.isNotEmpty)
+        _level.solutionMoves.first.to,
     },
     moveMode: true,
   );

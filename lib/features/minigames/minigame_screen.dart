@@ -299,11 +299,25 @@ class _DecoPainter extends CustomPainter {
           );
         case DecorationKind.pawprint:
           canvas.drawCircle(c, size.shortestSide * 0.22, Paint()..color = paw);
-        case DecorationKind.flag || DecorationKind.highlight:
+        case DecorationKind.flag:
           canvas.drawCircle(
             c,
             size.shortestSide * 0.28,
             Paint()..color = ForestPalette.flowerYellow.withValues(alpha: 0.55),
+          );
+        // A frame, because the highlighted square usually holds a piece
+        // that would cover a centred mark.
+        case DecorationKind.highlight:
+          final stroke = size.shortestSide * 0.08;
+          canvas.drawRRect(
+            RRect.fromRectAndRadius(
+              (Offset.zero & size).deflate(stroke / 2),
+              Radius.circular(size.shortestSide * 0.12),
+            ),
+            Paint()
+              ..style = PaintingStyle.stroke
+              ..strokeWidth = stroke
+              ..color = ForestPalette.flowerYellow,
           );
       }
     }

@@ -38,9 +38,9 @@ class MinigamesHubScreen extends ConsumerWidget {
               ageMode: mode,
               onHome: () => context.go(AppRoutes.map),
               onRepeat: () {
-                ref
-                    .read(voiceServiceProvider)
-                    .say(['uhu.minigame.hub.welcome']);
+                ref.read(voiceServiceProvider).say([
+                  'uhu.minigame.hub.welcome',
+                ]);
               },
             ),
             Padding(
@@ -95,9 +95,9 @@ class MinigamesHubScreen extends ConsumerWidget {
                         mode: mode,
                         onLevel: (id) => context.go(AppRoutes.minigame(id)),
                         onLocked: () {
-                          ref
-                              .read(voiceServiceProvider)
-                              .say(['uhu.minigame.common.locked']);
+                          ref.read(voiceServiceProvider).say([
+                            'uhu.minigame.common.locked',
+                          ]);
                         },
                       );
                     },

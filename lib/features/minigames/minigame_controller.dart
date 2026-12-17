@@ -70,7 +70,8 @@ class MinigameController extends ChangeNotifier {
     final result = _session.onMove(move);
     await _handle(result);
     if (result.won || result.softLost) return;
-    if (level.type == MinigameType.bunnyBattle && _session.state.opponentThinking) {
+    if (level.type == MinigameType.bunnyBattle &&
+        _session.state.opponentThinking) {
       _scheduleOpponent();
     }
   }
