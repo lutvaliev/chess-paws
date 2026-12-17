@@ -1,0 +1,46 @@
+.env
+.env.*
+*.keystore
+*.jks
+key.properties
+.claude/settings.local.json
+
+# --- Flutter / Dart ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+lib/l10n/generated/
+*.iml
+.idea/
+.vscode/
+.DS_Store
+
+# --- iOS ---
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/ephemeral/
+ios/Flutter/flutter_export_environment.sh
+ios/Flutter/App.framework
+**/xcuserdata/
+**/DerivedData/
+ios/Runner/GeneratedPluginRegistrant.*
+
+# --- Android ---
+android/.gradle/
+android/captures/
+android/local.properties
+android/app/debug
+android/app/profile
+android/app/release
+android/gradlew
+android/gradlew.bat
+android/gradle/wrapper/gradle-wrapper.jar
+**/GeneratedPluginRegistrant.java

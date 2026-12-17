@@ -1,0 +1,16 @@
+# Strict lints, see docs/DECISIONS.md D-010.
+include: package:very_good_analysis/analysis_options.yaml
+
+analyzer:
+  exclude:
+    - lib/l10n/generated/**
+    - "**/*.g.dart"
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    # App code (not a published package): docs are required only where non-obvious (CLAUDE.md §4).
+    public_member_api_docs: false

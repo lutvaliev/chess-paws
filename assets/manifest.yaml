@@ -1,0 +1,97 @@
+# Asset manifest: every image, animation and sound is referenced by a logical
+# key here. Code uses only keys, so placeholders can be swapped for final art
+# without code changes (CLAUDE.md §2). Paths are relative to assets/.
+#
+# kind: image | rive | lottie | audio | painted (drawn in code, no file)
+# status: placeholder | final
+version: 1
+assets:
+  # Board sound effects (docs/ux/board.md §6). Placeholders synthesized by
+  # tools/gen_placeholder_sfx.dart.
+  sfx.board.select:
+    kind: audio
+    path: audio/sfx/sfx.board.select.m4a
+    status: placeholder
+  sfx.board.move:
+    kind: audio
+    path: audio/sfx/sfx.board.move.m4a
+    status: placeholder
+  sfx.board.capture:
+    kind: audio
+    path: audio/sfx/sfx.board.capture.m4a
+    status: placeholder
+  sfx.board.castle:
+    kind: audio
+    path: audio/sfx/sfx.board.castle.m4a
+    status: placeholder
+  sfx.board.promote:
+    kind: audio
+    path: audio/sfx/sfx.board.promote.m4a
+    status: placeholder
+  sfx.board.check:
+    kind: audio
+    path: audio/sfx/sfx.board.check.m4a
+    status: placeholder
+  sfx.board.bounce:
+    kind: audio
+    path: audio/sfx/sfx.board.bounce.m4a
+    status: placeholder
+  sfx.board.return:
+    kind: audio
+    path: audio/sfx/sfx.board.return.m4a
+    status: placeholder
+  sfx.board.wiggle:
+    kind: audio
+    path: audio/sfx/sfx.board.wiggle.m4a
+    status: placeholder
+  sfx.board.hint:
+    kind: audio
+    path: audio/sfx/sfx.board.hint.m4a
+    status: placeholder
+  sfx.board.win:
+    kind: audio
+    path: audio/sfx/sfx.board.win.m4a
+    status: placeholder
+  sfx.board.draw:
+    kind: audio
+    path: audio/sfx/sfx.board.draw.m4a
+    status: placeholder
+
+  # Animal pieces (D-012): vector placeholders painted in code until final
+  # Rive/PNG art arrives; then add a path and switch kind.
+  piece.sun.lion:
+    kind: painted
+    status: placeholder
+  piece.sun.fox:
+    kind: painted
+    status: placeholder
+  piece.sun.beaver:
+    kind: painted
+    status: placeholder
+  piece.sun.elephant:
+    kind: painted
+    status: placeholder
+  piece.sun.pony:
+    kind: painted
+    status: placeholder
+  piece.sun.bunny:
+    kind: painted
+    status: placeholder
+  piece.moon.lion:
+    kind: painted
+    status: placeholder
+  piece.moon.fox:
+    kind: painted
+    status: placeholder
+  piece.moon.beaver:
+    kind: painted
+    status: placeholder
+  piece.moon.elephant:
+    kind: painted
+    status: placeholder
+  piece.moon.pony:
+    kind: painted
+    status: placeholder
+  piece.moon.bunny:
+    kind: painted
+    status: placeholder

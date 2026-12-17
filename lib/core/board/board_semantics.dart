@@ -1,0 +1,104 @@
+import 'package:chess_paws/chess/chess.dart';
+import 'package:chess_paws/core/board/board_types.dart';
+import 'package:chess_paws/l10n/generated/app_localizations.dart';
+import 'package:flutter/foundation.dart';
+
+/// Localized team name.
+String teamName(AppLocalizations l10n, Side side) =>
+    side == Side.white ? l10n.teamSun : l10n.teamMoon;
+
+/// Localized animal name.
+String animalName(AppLocalizations l10n, PieceType type) => switch (type) {
+  PieceType.king => l10n.pieceLion,
+  PieceType.queen => l10n.pieceFox,
+  PieceType.rook => l10n.pieceBeaver,
+  PieceType.bishop => l10n.pieceElephant,
+  PieceType.knight => l10n.piecePony,
+  PieceType.pawn => l10n.pieceBunny,
+};
+
+/// What a screen reader says about one square (§9).
+@immutable
+class SquareSemantics {
+  const SquareSemantics({
+    required this.label,
+    required this.hint,
+    this.tapHint,
+  });
+
+  /// Coordinate + content, e.g. "e4, Sun Fox". Coordinates are always
+  /// included, also in toddler mode.
+  final String label;
+
+  /// States joined with ", " (selected, can move here, ...); may be empty.
+  final String hint;
+
+  /// Name of the double-tap action, or `null` if a tap does nothing useful.
+  final String? tapHint;
+}
+
+/// Builds the semantics of [square]. Pure: unit-tested.
+SquareSemantics describeSquare({
+  required AppLocalizations l10n,
+  required Square square,
+  required Piece? piece,
+  required bool selected,
+  required bool isTarget,
+  required bool isCapture,
+  required bool glowing,
+  required bool inCheck,
+  required bool lastMove,
+  required bool movable,
+}) {
+  final label = piece == null
+      ? l10n.boardSquareEmpty(square.name)
+      : l10n.boardSquareOccupied(
+          square.name,
+          teamId(piece.side),
+          animalId(piece.type),
+        );
+  final hints = [
+    if (selected) l10n.boardHintSelected,
+    if (isTarget) isCapture ? l10n.boardHintCanCapture : l10n.boardHintCanMove,
+    if (glowing) l10n.boardHintTryHere,
+    if (inCheck) l10n.boardHintInCheck,
+    if (lastMove) l10n.boardHintLastMove,
+  ];
+  final tapHint = isTarget
+      ? l10n.boardActionMoveHere
+      : (movable && !selected ? l10n.boardActionSelect : null);
+  return SquareSemantics(
+    label: label,
+    hint: hints.join(', '),
+    tapHint: tapHint,
+  );
+}
+
+/// Live-region announcement after [info] was played, resulting in [after].
+String announceMove(AppLocalizations l10n, MoveInfo info, Position after) {
+  final team = teamId(info.piece.side);
+  final String main;
+  if (info.isCastling) {
+    main = l10n.boardAnnounceCastle(team);
+  } else if (info.isPromotion) {
+    main = l10n.boardAnnouncePromote(animalId(info.move.promotion!));
+  } else if (info.isCapture) {
+    main = l10n.boardAnnounceCapture(
+      team,
+      animalId(info.piece.type),
+      animalId(info.capturedPiece!.type),
+      info.move.to.name,
+    );
+  } else {
+    main = l10n.boardAnnounceMove(
+      team,
+      animalId(info.piece.type),
+      info.move.to.name,
+    );
+  }
+  if (info.givesCheck) {
+    final checked = teamId(info.piece.side.opposite);
+    return '$main. ${l10n.boardAnnounceCheck(checked)}';
+  }
+  return main;
+}
