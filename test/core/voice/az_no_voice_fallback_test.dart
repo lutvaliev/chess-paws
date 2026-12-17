@@ -46,10 +46,9 @@ void main() {
 
   // Every key a shipped lesson can say.
   final lessonKeys = <String>{};
-  for (final f in Directory('assets/content/lessons')
-      .listSync()
-      .whereType<File>()
-      .where((f) => f.path.endsWith('.json'))) {
+  for (final f in Directory(
+    'assets/content/lessons',
+  ).listSync().whereType<File>().where((f) => f.path.endsWith('.json'))) {
     final l = parseLesson(f.readAsStringSync(), source: f.path);
     lessonKeys
       ..addAll(l.intro)

@@ -63,9 +63,12 @@ void main() {
   group('star thresholds at their boundaries', () {
     test('StarThresholds.starsFor: every boundary, never 0', () {
       const t = StarThresholds(threeMaxHintPoints: 1, twoMaxHintPoints: 3);
-      expect([for (var p = 0; p <= 6; p++) t.starsFor(p)], [
-        3, 3, 2, 2, 1, 1, 1, //
-      ]);
+      expect(
+        [for (var p = 0; p <= 6; p++) t.starsFor(p)],
+        [
+          3, 3, 2, 2, 1, 1, 1, //
+        ],
+      );
       const strict = StarThresholds(threeMaxHintPoints: 0, twoMaxHintPoints: 0);
       expect(strict.starsFor(0), 3);
       expect(strict.starsFor(1), 1, reason: 'no 2-star band when equal');
@@ -286,27 +289,29 @@ void main() {
       });
     });
 
-    test('reward after Uhu spoke: resume replays the choice, not the stars',
-        () {
-      fakeAsync((async) {
-        final h = Harness(async, _fillers())..startTasks();
-        for (var i = 0; i < 3; i++) {
-          h.finishInstruction();
-          _solveFiller(h);
-          h.ms(1200);
-        }
-        h.ms(1600);
-        h.engine.pause();
-        h.engine.resume();
-        h.ms(501);
-        expect(h.voice.repeats, 1);
-        expect(
-          h.voice.keys.where((k) => k == LessonVoiceKeys.lessonStars),
-          hasLength(1),
-        );
-        expect(h.cuesOf<CueLessonCompleted>(), hasLength(1));
-      });
-    });
+    test(
+      'reward after Uhu spoke: resume replays the choice, not the stars',
+      () {
+        fakeAsync((async) {
+          final h = Harness(async, _fillers())..startTasks();
+          for (var i = 0; i < 3; i++) {
+            h.finishInstruction();
+            _solveFiller(h);
+            h.ms(1200);
+          }
+          h.ms(1600);
+          h.engine.pause();
+          h.engine.resume();
+          h.ms(501);
+          expect(h.voice.repeats, 1);
+          expect(
+            h.voice.keys.where((k) => k == LessonVoiceKeys.lessonStars),
+            hasLength(1),
+          );
+          expect(h.cuesOf<CueLessonCompleted>(), hasLength(1));
+        });
+      },
+    );
 
     test('watch demo: resume restarts the demo from its start position', () {
       fakeAsync((async) {
@@ -374,27 +379,29 @@ void main() {
       });
     });
 
-    test('taps during the celebration are ignored (no points, one success)',
-        () {
-      fakeAsync((async) {
-        final h = Harness(async, _fillers())
-          ..startTasks()
-          ..finishInstruction();
-        _solveFiller(h);
-        for (var i = 0; i < 20; i++) {
-          h.engine.onSquareTap(sq('a1'));
-          h.engine.onSquareTap(sq('e5'));
-          h.engine.onTouch();
-          h.engine.repeat();
-        }
-        expect(h.cuesOf<CueTaskSolved>(), hasLength(1));
-        expect(h.s.hintPoints, 0);
-        expect(h.s.completedTasks, 1);
-        expect(h.voice.repeats, 0, reason: 'repeat is off while celebrating');
-        h.ms(1200);
-        expect(h.s.taskIndex, 1);
-      });
-    });
+    test(
+      'taps during the celebration are ignored (no points, one success)',
+      () {
+        fakeAsync((async) {
+          final h = Harness(async, _fillers())
+            ..startTasks()
+            ..finishInstruction();
+          _solveFiller(h);
+          for (var i = 0; i < 20; i++) {
+            h.engine.onSquareTap(sq('a1'));
+            h.engine.onSquareTap(sq('e5'));
+            h.engine.onTouch();
+            h.engine.repeat();
+          }
+          expect(h.cuesOf<CueTaskSolved>(), hasLength(1));
+          expect(h.s.hintPoints, 0);
+          expect(h.s.completedTasks, 1);
+          expect(h.voice.repeats, 0, reason: 'repeat is off while celebrating');
+          h.ms(1200);
+          expect(h.s.taskIndex, 1);
+        });
+      },
+    );
 
     test('the solving move delivered twice counts once', () {
       fakeAsync((async) {
@@ -410,8 +417,7 @@ void main() {
       });
     });
 
-    test('a stray animation end or board event in the intro does nothing',
-        () {
+    test('a stray animation end or board event in the intro does nothing', () {
       fakeAsync((async) {
         final h = Harness(async, testLesson([_reach()]))..engine.start();
         h.engine.onMoveAnimationEnd(mv('a1a5'));
@@ -448,7 +454,12 @@ void main() {
   group('leaving mid-lesson saves nothing', () {
     for (final (label, steps) in <(String, void Function(Harness))>[
       ('intro', (h) => h.engine.start()),
-      ('task', (h) => h..startTasks()..finishInstruction()),
+      (
+        'task',
+        (h) => h
+          ..startTasks()
+          ..finishInstruction(),
+      ),
       (
         'celebrating the last task',
         (h) {

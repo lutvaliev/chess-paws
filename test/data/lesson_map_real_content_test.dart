@@ -28,7 +28,9 @@ Map<String, String> _realFiles() => {
   ContentRepository.chaptersKey: File(
     'assets/content/chapters.json',
   ).readAsStringSync(),
-  for (final f in Directory('assets/content/lessons').listSync().whereType<File>())
+  for (final f in Directory(
+    'assets/content/lessons',
+  ).listSync().whereType<File>())
     'assets/content/lessons/${f.uri.pathSegments.last}': f.readAsStringSync(),
 };
 
@@ -144,8 +146,11 @@ void main() {
           lessonId: first.first,
         );
         expect(after.nextLessonId, first[1]);
-        expect(after.completesChapter, isTrue,
-            reason: 'the chapter is already complete');
+        expect(
+          after.completesChapter,
+          isTrue,
+          reason: 'the chapter is already complete',
+        );
       });
     });
   }

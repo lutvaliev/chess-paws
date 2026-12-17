@@ -94,8 +94,10 @@ int _play(
         expect(h.s.boardEnabled, isTrue, reason: task.id);
         for (var m = 0; m < mistakes; m++) {
           // A drop off the board / onto its own square: always a mistake.
-          h.engine.onIllegalAttempt(solutionMoves.first.from,
-              solutionMoves.first.from);
+          h.engine.onIllegalAttempt(
+            solutionMoves.first.from,
+            solutionMoves.first.from,
+          );
         }
         expectedPoints += mistakes.clamp(0, 2);
         for (final m in solutionMoves) {

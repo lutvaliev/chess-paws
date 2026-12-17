@@ -221,8 +221,7 @@ void main() {
     });
   });
 
-  test('reward idle never fires in background; resume replays the choice',
-      () {
+  test('reward idle never fires in background; resume replays the choice', () {
     fakeAsync((async) {
       final r = _Rig(async);
       r.playThrough();
