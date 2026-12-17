@@ -73,6 +73,7 @@ flutter:
     - assets/manifest.yaml
     - assets/content/
     - assets/content/lessons/
+    - assets/content/minigames/
     - assets/audio/sfx/
     # Pre-recorded voice lines, assets/audio/{lang}/{key}.m4a (D-008).
     - assets/audio/az/

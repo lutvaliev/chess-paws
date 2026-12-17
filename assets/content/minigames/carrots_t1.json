@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "carrots_t1",
+  "gameId": "collect_carrots",
+  "type": "collectCarrots",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.minigame.carrots.t1.title",
+  "intro": [
+    "uhu.minigame.carrots.t1.intro"
+  ],
+  "voice": {
+    "instruction": "uhu.minigame.carrots.t1.instruction",
+    "hint": "uhu.minigame.carrots.t1.hint",
+    "success": "uhu.minigame.carrots.t1.success"
+  },
+  "stars": {
+    "threeMaxHintPoints": 0,
+    "twoMaxHintPoints": 2
+  },
+  "outro": "uhu.minigame.carrots.t1.outro",
+  "position": {
+    "placement": "4/4/4/R3",
+    "sideToMove": "white"
+  },
+  "carrots": [
+    "a4"
+  ],
+  "par": 1,
+  "board": {
+    "movable": [
+      "a1"
+    ]
+  },
+  "solution": [
+    "a1a4"
+  ]
+}

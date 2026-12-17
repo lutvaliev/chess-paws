@@ -77,5 +77,9 @@
   "lessonComplete": "Dərs bitdi!",
   "lessonStars": "{count, plural, other{{count} ulduz}}",
   "lessonUhuSays": "Uhu deyir: {text}",
-  "lessonBasket": "{total} yerkökündən {count} yığıldı"
+  "lessonBasket": "{total} yerkökündən {count} yığıldı",
+  "minigamesTitle": "Mini-oyunlar",
+  "minigamesOpen": "Mini-oyunlar",
+  "minigameLevel": "Səviyyə {number}",
+  "minigameCountOption": "Rəqəm {value}"
 }

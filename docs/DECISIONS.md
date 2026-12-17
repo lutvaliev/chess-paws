@@ -150,3 +150,19 @@ The project is versioned with git and hosted in a **private** GitHub repository 
   `requireFlags="clientSideEncryption"` (backup_rules.xml) only works on Android 9+ (API 28); on older devices the file may go to an unencrypted cloud backup. Acceptable for non-personal progress; must be revisited in Stage 7.
 - **Voice stops when the app is hidden/paused** (session back to ambient, focus released).
 - Debug-only switches (age mode, complete all, reset, simulate no voice) exist only when `kShowPlayground` (kDebugMode). A real "Delete all data" goes into the Parent Zone (Stage 7).
+
+## D-021 Stage 4: mini-games
+
+- **Engines** live in `lib/features/minigames/engine/` and judge goals on
+  `Position` (D-013). Levels are data (`assets/content/minigames.json` +
+  `assets/content/minigames/*.json`) against `docs/content/MINIGAME_SCHEMA.md`.
+- **Six engines** from PROJECT_BRIEF §3.2: collect carrots, hide the lion,
+  bunny battle, where-can-go, count threats (junior), mate in one (junior).
+  Each game ships ≥ 3 levels per age mode it supports.
+- **Progress** reuses `LessonResults` / `ProgressRepository` keyed by level id
+  (same `profileId` rule). Unlock is sequential within a game + age mode.
+- **Toddler bunny battle**: if the sleepy opponent promotes first → soft reset
+  + hint (no "you lost"). Junior sees the same soft retry UX for Stage 4.
+- **Access**: free games are `collect_carrots` and `hide_lion`; the rest are
+  `premium` labels evaluated by `EntitlementService` (still unlocked while
+  `kUnlockAll`).

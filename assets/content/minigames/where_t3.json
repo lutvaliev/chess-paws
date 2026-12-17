@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "where_t3",
+  "gameId": "where_can_go",
+  "type": "whereCanGo",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.minigame.where.t3.title",
+  "intro": [
+    "uhu.minigame.where.t3.intro"
+  ],
+  "voice": {
+    "instruction": "uhu.minigame.where.t3.instruction",
+    "hint": "uhu.minigame.where.t3.hint",
+    "success": "uhu.minigame.where.t3.success"
+  },
+  "stars": {
+    "threeMaxHintPoints": 0,
+    "twoMaxHintPoints": 2
+  },
+  "outro": "uhu.minigame.where.t3.outro",
+  "position": {
+    "placement": "5/5/5/5/2B2",
+    "sideToMove": "white"
+  },
+  "piece": "c1",
+  "solution": [
+    "a3",
+    "e3",
+    "b2",
+    "d2"
+  ]
+}

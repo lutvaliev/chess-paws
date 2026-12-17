@@ -19,4 +19,16 @@ abstract final class AppRoutes {
   static const playgroundFull = '/playground/full';
   static const playgroundBeaver = '/playground/beaver';
   static const playgroundPony = '/playground/pony';
+
+  /// Mini-games hub (Stage 4).
+  static const minigames = '/minigames';
+
+  /// Path parameter of [minigamePattern].
+  static const minigameIdParam = 'levelId';
+
+  /// One mini-game level, nested under the hub.
+  static const minigamePattern = 'play/:$minigameIdParam';
+
+  static String minigame(String levelId) =>
+      '/minigames/play/${Uri.encodeComponent(levelId)}';
 }

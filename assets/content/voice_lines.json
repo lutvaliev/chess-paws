@@ -1478,6 +1478,1140 @@
       "az": "Bax, yeni daş səni gözləyir!",
       "notes": "Map, back from a lesson and the next stone is available. Both age modes; toddler-safe (max 10 words)."
     },
+    "uhu.minigame.battle.j1.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j1.hint"
+    },
+    "uhu.minigame.battle.j1.instruction": {
+      "en": "Race your bunny to the edge first!",
+      "ru": "Доведи зайчика до края первым!",
+      "az": "Dovşanını ilk kənara çatdır!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j1.instruction"
+    },
+    "uhu.minigame.battle.j1.intro": {
+      "en": "Race your bunny to the edge first!",
+      "ru": "Доведи зайчика до края первым!",
+      "az": "Dovşanını ilk kənara çatdır!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j1.intro"
+    },
+    "uhu.minigame.battle.j1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j1.outro"
+    },
+    "uhu.minigame.battle.j1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j1.success"
+    },
+    "uhu.minigame.battle.j1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j1.title"
+    },
+    "uhu.minigame.battle.j2.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j2.hint"
+    },
+    "uhu.minigame.battle.j2.instruction": {
+      "en": "Race your bunny to the edge first!",
+      "ru": "Доведи зайчика до края первым!",
+      "az": "Dovşanını ilk kənara çatdır!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j2.instruction"
+    },
+    "uhu.minigame.battle.j2.intro": {
+      "en": "Race your bunny to the edge first!",
+      "ru": "Доведи зайчика до края первым!",
+      "az": "Dovşanını ilk kənara çatdır!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j2.intro"
+    },
+    "uhu.minigame.battle.j2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j2.outro"
+    },
+    "uhu.minigame.battle.j2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j2.success"
+    },
+    "uhu.minigame.battle.j2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j2.title"
+    },
+    "uhu.minigame.battle.j3.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j3.hint"
+    },
+    "uhu.minigame.battle.j3.instruction": {
+      "en": "Race your bunny to the edge first!",
+      "ru": "Доведи зайчика до края первым!",
+      "az": "Dovşanını ilk kənara çatdır!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j3.instruction"
+    },
+    "uhu.minigame.battle.j3.intro": {
+      "en": "Race your bunny to the edge first!",
+      "ru": "Доведи зайчика до края первым!",
+      "az": "Dovşanını ilk kənara çatdır!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j3.intro"
+    },
+    "uhu.minigame.battle.j3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j3.outro"
+    },
+    "uhu.minigame.battle.j3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j3.success"
+    },
+    "uhu.minigame.battle.j3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.j3.title"
+    },
+    "uhu.minigame.battle.t1.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t1.hint"
+    },
+    "uhu.minigame.battle.t1.instruction": {
+      "en": "Race your bunny to the edge first!",
+      "ru": "Доведи зайчика до края первым!",
+      "az": "Dovşanını ilk kənara çatdır!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t1.instruction"
+    },
+    "uhu.minigame.battle.t1.intro": {
+      "en": "Race your bunny to the edge first!",
+      "ru": "Доведи зайчика до края первым!",
+      "az": "Dovşanını ilk kənara çatdır!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t1.intro"
+    },
+    "uhu.minigame.battle.t1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t1.outro"
+    },
+    "uhu.minigame.battle.t1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t1.success"
+    },
+    "uhu.minigame.battle.t1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t1.title"
+    },
+    "uhu.minigame.battle.t2.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t2.hint"
+    },
+    "uhu.minigame.battle.t2.instruction": {
+      "en": "Race your bunny to the edge first!",
+      "ru": "Доведи зайчика до края первым!",
+      "az": "Dovşanını ilk kənara çatdır!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t2.instruction"
+    },
+    "uhu.minigame.battle.t2.intro": {
+      "en": "Race your bunny to the edge first!",
+      "ru": "Доведи зайчика до края первым!",
+      "az": "Dovşanını ilk kənara çatdır!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t2.intro"
+    },
+    "uhu.minigame.battle.t2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t2.outro"
+    },
+    "uhu.minigame.battle.t2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t2.success"
+    },
+    "uhu.minigame.battle.t2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t2.title"
+    },
+    "uhu.minigame.battle.t3.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t3.hint"
+    },
+    "uhu.minigame.battle.t3.instruction": {
+      "en": "Race your bunny to the edge first!",
+      "ru": "Доведи зайчика до края первым!",
+      "az": "Dovşanını ilk kənara çatdır!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t3.instruction"
+    },
+    "uhu.minigame.battle.t3.intro": {
+      "en": "Race your bunny to the edge first!",
+      "ru": "Доведи зайчика до края первым!",
+      "az": "Dovşanını ilk kənara çatdır!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t3.intro"
+    },
+    "uhu.minigame.battle.t3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t3.outro"
+    },
+    "uhu.minigame.battle.t3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t3.success"
+    },
+    "uhu.minigame.battle.t3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.battle.t3.title"
+    },
+    "uhu.minigame.bunny_battle.title": {
+      "en": "Bunny battle!",
+      "ru": "Битва зайчат!",
+      "az": "Dovşan döyüşü!",
+      "notes": "Hub title"
+    },
+    "uhu.minigame.carrots.j1.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j1.hint"
+    },
+    "uhu.minigame.carrots.j1.instruction": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerköküyə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j1.instruction"
+    },
+    "uhu.minigame.carrots.j1.intro": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerköküyə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j1.intro"
+    },
+    "uhu.minigame.carrots.j1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j1.outro"
+    },
+    "uhu.minigame.carrots.j1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j1.success"
+    },
+    "uhu.minigame.carrots.j1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j1.title"
+    },
+    "uhu.minigame.carrots.j2.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j2.hint"
+    },
+    "uhu.minigame.carrots.j2.instruction": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerköküyə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j2.instruction"
+    },
+    "uhu.minigame.carrots.j2.intro": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerköküyə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j2.intro"
+    },
+    "uhu.minigame.carrots.j2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j2.outro"
+    },
+    "uhu.minigame.carrots.j2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j2.success"
+    },
+    "uhu.minigame.carrots.j2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j2.title"
+    },
+    "uhu.minigame.carrots.j3.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j3.hint"
+    },
+    "uhu.minigame.carrots.j3.instruction": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerköküyə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j3.instruction"
+    },
+    "uhu.minigame.carrots.j3.intro": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerköküyə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j3.intro"
+    },
+    "uhu.minigame.carrots.j3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j3.outro"
+    },
+    "uhu.minigame.carrots.j3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j3.success"
+    },
+    "uhu.minigame.carrots.j3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.j3.title"
+    },
+    "uhu.minigame.carrots.t1.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t1.hint"
+    },
+    "uhu.minigame.carrots.t1.instruction": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerköküyə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t1.instruction"
+    },
+    "uhu.minigame.carrots.t1.intro": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerköküyə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t1.intro"
+    },
+    "uhu.minigame.carrots.t1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t1.outro"
+    },
+    "uhu.minigame.carrots.t1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t1.success"
+    },
+    "uhu.minigame.carrots.t1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t1.title"
+    },
+    "uhu.minigame.carrots.t2.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t2.hint"
+    },
+    "uhu.minigame.carrots.t2.instruction": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerköküyə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t2.instruction"
+    },
+    "uhu.minigame.carrots.t2.intro": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerköküyə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t2.intro"
+    },
+    "uhu.minigame.carrots.t2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t2.outro"
+    },
+    "uhu.minigame.carrots.t2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t2.success"
+    },
+    "uhu.minigame.carrots.t2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t2.title"
+    },
+    "uhu.minigame.carrots.t3.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t3.hint"
+    },
+    "uhu.minigame.carrots.t3.instruction": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerköküyə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t3.instruction"
+    },
+    "uhu.minigame.carrots.t3.intro": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerköküyə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t3.intro"
+    },
+    "uhu.minigame.carrots.t3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t3.outro"
+    },
+    "uhu.minigame.carrots.t3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t3.success"
+    },
+    "uhu.minigame.carrots.t3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.carrots.t3.title"
+    },
+    "uhu.minigame.collect_carrots.title": {
+      "en": "Collect the carrots!",
+      "ru": "Собери морковки!",
+      "az": "Yerköküleri yığ!",
+      "notes": "Hub title"
+    },
+    "uhu.minigame.common.almost": {
+      "en": "Almost! Let's try again.",
+      "ru": "Почти! Давай ещё раз.",
+      "az": "Demək olar! Yenə yoxlayaq.",
+      "notes": "Toddler soft retry after opponent promotes"
+    },
+    "uhu.minigame.common.locked": {
+      "en": "This game is still sleeping.",
+      "ru": "Эта игра ещё спит.",
+      "az": "Bu oyun hələ yatır.",
+      "notes": "Locked level"
+    },
+    "uhu.minigame.count_threats.title": {
+      "en": "Count the dangers!",
+      "ru": "Сосчитай угрозы!",
+      "az": "Təhlükələri say!",
+      "notes": "Hub title"
+    },
+    "uhu.minigame.hide.j1.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j1.hint"
+    },
+    "uhu.minigame.hide.j1.instruction": {
+      "en": "The Lion is in danger. Move him to safety!",
+      "ru": "Лев в опасности. Уведи его в безопасное место!",
+      "az": "Şir təhlükədədir. Onu təhlükəsiz yerə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j1.instruction"
+    },
+    "uhu.minigame.hide.j1.intro": {
+      "en": "The Lion is in danger. Move him to safety!",
+      "ru": "Лев в опасности. Уведи его в безопасное место!",
+      "az": "Şir təhlükədədir. Onu təhlükəsiz yerə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j1.intro"
+    },
+    "uhu.minigame.hide.j1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j1.outro"
+    },
+    "uhu.minigame.hide.j1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j1.success"
+    },
+    "uhu.minigame.hide.j1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j1.title"
+    },
+    "uhu.minigame.hide.j2.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j2.hint"
+    },
+    "uhu.minigame.hide.j2.instruction": {
+      "en": "The Lion is in danger. Move him to safety!",
+      "ru": "Лев в опасности. Уведи его в безопасное место!",
+      "az": "Şir təhlükədədir. Onu təhlükəsiz yerə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j2.instruction"
+    },
+    "uhu.minigame.hide.j2.intro": {
+      "en": "The Lion is in danger. Move him to safety!",
+      "ru": "Лев в опасности. Уведи его в безопасное место!",
+      "az": "Şir təhlükədədir. Onu təhlükəsiz yerə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j2.intro"
+    },
+    "uhu.minigame.hide.j2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j2.outro"
+    },
+    "uhu.minigame.hide.j2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j2.success"
+    },
+    "uhu.minigame.hide.j2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j2.title"
+    },
+    "uhu.minigame.hide.j3.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j3.hint"
+    },
+    "uhu.minigame.hide.j3.instruction": {
+      "en": "The Lion is in danger. Move him to safety!",
+      "ru": "Лев в опасности. Уведи его в безопасное место!",
+      "az": "Şir təhlükədədir. Onu təhlükəsiz yerə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j3.instruction"
+    },
+    "uhu.minigame.hide.j3.intro": {
+      "en": "The Lion is in danger. Move him to safety!",
+      "ru": "Лев в опасности. Уведи его в безопасное место!",
+      "az": "Şir təhlükədədir. Onu təhlükəsiz yerə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j3.intro"
+    },
+    "uhu.minigame.hide.j3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j3.outro"
+    },
+    "uhu.minigame.hide.j3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j3.success"
+    },
+    "uhu.minigame.hide.j3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.j3.title"
+    },
+    "uhu.minigame.hide.t1.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t1.hint"
+    },
+    "uhu.minigame.hide.t1.instruction": {
+      "en": "The Lion is in danger. Move him to safety!",
+      "ru": "Лев в опасности. Уведи его в безопасное место!",
+      "az": "Şir təhlükədədir. Onu təhlükəsiz yerə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t1.instruction"
+    },
+    "uhu.minigame.hide.t1.intro": {
+      "en": "The Lion is in danger. Move him to safety!",
+      "ru": "Лев в опасности. Уведи его в безопасное место!",
+      "az": "Şir təhlükədədir. Onu təhlükəsiz yerə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t1.intro"
+    },
+    "uhu.minigame.hide.t1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t1.outro"
+    },
+    "uhu.minigame.hide.t1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t1.success"
+    },
+    "uhu.minigame.hide.t1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t1.title"
+    },
+    "uhu.minigame.hide.t2.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t2.hint"
+    },
+    "uhu.minigame.hide.t2.instruction": {
+      "en": "The Lion is in danger. Move him to safety!",
+      "ru": "Лев в опасности. Уведи его в безопасное место!",
+      "az": "Şir təhlükədədir. Onu təhlükəsiz yerə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t2.instruction"
+    },
+    "uhu.minigame.hide.t2.intro": {
+      "en": "The Lion is in danger. Move him to safety!",
+      "ru": "Лев в опасности. Уведи его в безопасное место!",
+      "az": "Şir təhlükədədir. Onu təhlükəsiz yerə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t2.intro"
+    },
+    "uhu.minigame.hide.t2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t2.outro"
+    },
+    "uhu.minigame.hide.t2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t2.success"
+    },
+    "uhu.minigame.hide.t2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t2.title"
+    },
+    "uhu.minigame.hide.t3.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t3.hint"
+    },
+    "uhu.minigame.hide.t3.instruction": {
+      "en": "The Lion is in danger. Move him to safety!",
+      "ru": "Лев в опасности. Уведи его в безопасное место!",
+      "az": "Şir təhlükədədir. Onu təhlükəsiz yerə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t3.instruction"
+    },
+    "uhu.minigame.hide.t3.intro": {
+      "en": "The Lion is in danger. Move him to safety!",
+      "ru": "Лев в опасности. Уведи его в безопасное место!",
+      "az": "Şir təhlükədədir. Onu təhlükəsiz yerə apar!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t3.intro"
+    },
+    "uhu.minigame.hide.t3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t3.outro"
+    },
+    "uhu.minigame.hide.t3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t3.success"
+    },
+    "uhu.minigame.hide.t3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.hide.t3.title"
+    },
+    "uhu.minigame.hide_lion.title": {
+      "en": "Hide the Lion!",
+      "ru": "Спрячь Льва!",
+      "az": "Şiri gizlət!",
+      "notes": "Hub title"
+    },
+    "uhu.minigame.hub.welcome": {
+      "en": "Pick a mini-game!",
+      "ru": "Выбери мини-игру!",
+      "az": "Mini-oyun seç!",
+      "notes": "Hub welcome"
+    },
+    "uhu.minigame.mate.j1.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j1.hint"
+    },
+    "uhu.minigame.mate.j1.instruction": {
+      "en": "Find the move that wins right away!",
+      "ru": "Найди ход, который сразу побеждает!",
+      "az": "Dərhal qələbə gətirən gedişi tap!",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j1.instruction"
+    },
+    "uhu.minigame.mate.j1.intro": {
+      "en": "Find the move that wins right away!",
+      "ru": "Найди ход, который сразу побеждает!",
+      "az": "Dərhal qələbə gətirən gedişi tap!",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j1.intro"
+    },
+    "uhu.minigame.mate.j1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j1.outro"
+    },
+    "uhu.minigame.mate.j1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j1.success"
+    },
+    "uhu.minigame.mate.j1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j1.title"
+    },
+    "uhu.minigame.mate.j2.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j2.hint"
+    },
+    "uhu.minigame.mate.j2.instruction": {
+      "en": "Find the move that wins right away!",
+      "ru": "Найди ход, который сразу побеждает!",
+      "az": "Dərhal qələbə gətirən gedişi tap!",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j2.instruction"
+    },
+    "uhu.minigame.mate.j2.intro": {
+      "en": "Find the move that wins right away!",
+      "ru": "Найди ход, который сразу побеждает!",
+      "az": "Dərhal qələbə gətirən gedişi tap!",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j2.intro"
+    },
+    "uhu.minigame.mate.j2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j2.outro"
+    },
+    "uhu.minigame.mate.j2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j2.success"
+    },
+    "uhu.minigame.mate.j2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j2.title"
+    },
+    "uhu.minigame.mate.j3.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j3.hint"
+    },
+    "uhu.minigame.mate.j3.instruction": {
+      "en": "Find the move that wins right away!",
+      "ru": "Найди ход, который сразу побеждает!",
+      "az": "Dərhal qələbə gətirən gedişi tap!",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j3.instruction"
+    },
+    "uhu.minigame.mate.j3.intro": {
+      "en": "Find the move that wins right away!",
+      "ru": "Найди ход, который сразу побеждает!",
+      "az": "Dərhal qələbə gətirən gedişi tap!",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j3.intro"
+    },
+    "uhu.minigame.mate.j3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j3.outro"
+    },
+    "uhu.minigame.mate.j3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j3.success"
+    },
+    "uhu.minigame.mate.j3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.mate.j3.title"
+    },
+    "uhu.minigame.mate_in_one.title": {
+      "en": "Mate in one move!",
+      "ru": "Мат в один ход!",
+      "az": "Bir gedişdə mat!",
+      "notes": "Hub title for mate-in-one (junior). No digits."
+    },
+    "uhu.minigame.threats.j1.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j1.hint"
+    },
+    "uhu.minigame.threats.j1.instruction": {
+      "en": "How many friends attack this square?",
+      "ru": "Сколько друзей бьют эту клетку?",
+      "az": "Bu xanaya neçə dost hücum edir?",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j1.instruction"
+    },
+    "uhu.minigame.threats.j1.intro": {
+      "en": "How many friends attack this square?",
+      "ru": "Сколько друзей бьют эту клетку?",
+      "az": "Bu xanaya neçə dost hücum edir?",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j1.intro"
+    },
+    "uhu.minigame.threats.j1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j1.outro"
+    },
+    "uhu.minigame.threats.j1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j1.success"
+    },
+    "uhu.minigame.threats.j1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j1.title"
+    },
+    "uhu.minigame.threats.j2.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j2.hint"
+    },
+    "uhu.minigame.threats.j2.instruction": {
+      "en": "How many friends attack this square?",
+      "ru": "Сколько друзей бьют эту клетку?",
+      "az": "Bu xanaya neçə dost hücum edir?",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j2.instruction"
+    },
+    "uhu.minigame.threats.j2.intro": {
+      "en": "How many friends attack this square?",
+      "ru": "Сколько друзей бьют эту клетку?",
+      "az": "Bu xanaya neçə dost hücum edir?",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j2.intro"
+    },
+    "uhu.minigame.threats.j2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j2.outro"
+    },
+    "uhu.minigame.threats.j2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j2.success"
+    },
+    "uhu.minigame.threats.j2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j2.title"
+    },
+    "uhu.minigame.threats.j3.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j3.hint"
+    },
+    "uhu.minigame.threats.j3.instruction": {
+      "en": "How many friends attack this square?",
+      "ru": "Сколько друзей бьют эту клетку?",
+      "az": "Bu xanaya neçə dost hücum edir?",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j3.instruction"
+    },
+    "uhu.minigame.threats.j3.intro": {
+      "en": "How many friends attack this square?",
+      "ru": "Сколько друзей бьют эту клетку?",
+      "az": "Bu xanaya neçə dost hücum edir?",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j3.intro"
+    },
+    "uhu.minigame.threats.j3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j3.outro"
+    },
+    "uhu.minigame.threats.j3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j3.success"
+    },
+    "uhu.minigame.threats.j3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.threats.j3.title"
+    },
+    "uhu.minigame.where.j1.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j1.hint"
+    },
+    "uhu.minigame.where.j1.instruction": {
+      "en": "Tap every square this friend can visit!",
+      "ru": "Ткни во все клетки, куда может пройти друг!",
+      "az": "Dostun gedə biləcəyi hər xananı bas!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j1.instruction"
+    },
+    "uhu.minigame.where.j1.intro": {
+      "en": "Tap every square this friend can visit!",
+      "ru": "Ткни во все клетки, куда может пройти друг!",
+      "az": "Dostun gedə biləcəyi hər xananı bas!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j1.intro"
+    },
+    "uhu.minigame.where.j1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j1.outro"
+    },
+    "uhu.minigame.where.j1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j1.success"
+    },
+    "uhu.minigame.where.j1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j1.title"
+    },
+    "uhu.minigame.where.j2.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j2.hint"
+    },
+    "uhu.minigame.where.j2.instruction": {
+      "en": "Tap every square this friend can visit!",
+      "ru": "Ткни во все клетки, куда может пройти друг!",
+      "az": "Dostun gedə biləcəyi hər xananı bas!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j2.instruction"
+    },
+    "uhu.minigame.where.j2.intro": {
+      "en": "Tap every square this friend can visit!",
+      "ru": "Ткни во все клетки, куда может пройти друг!",
+      "az": "Dostun gedə biləcəyi hər xananı bas!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j2.intro"
+    },
+    "uhu.minigame.where.j2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j2.outro"
+    },
+    "uhu.minigame.where.j2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j2.success"
+    },
+    "uhu.minigame.where.j2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j2.title"
+    },
+    "uhu.minigame.where.j3.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j3.hint"
+    },
+    "uhu.minigame.where.j3.instruction": {
+      "en": "Tap every square this friend can visit!",
+      "ru": "Ткни во все клетки, куда может пройти друг!",
+      "az": "Dostun gedə biləcəyi hər xananı bas!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j3.instruction"
+    },
+    "uhu.minigame.where.j3.intro": {
+      "en": "Tap every square this friend can visit!",
+      "ru": "Ткни во все клетки, куда может пройти друг!",
+      "az": "Dostun gedə biləcəyi hər xananı bas!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j3.intro"
+    },
+    "uhu.minigame.where.j3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j3.outro"
+    },
+    "uhu.minigame.where.j3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j3.success"
+    },
+    "uhu.minigame.where.j3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.j3.title"
+    },
+    "uhu.minigame.where.t1.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t1.hint"
+    },
+    "uhu.minigame.where.t1.instruction": {
+      "en": "Tap every square this friend can visit!",
+      "ru": "Ткни во все клетки, куда может пройти друг!",
+      "az": "Dostun gedə biləcəyi hər xananı bas!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t1.instruction"
+    },
+    "uhu.minigame.where.t1.intro": {
+      "en": "Tap every square this friend can visit!",
+      "ru": "Ткни во все клетки, куда может пройти друг!",
+      "az": "Dostun gedə biləcəyi hər xananı bas!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t1.intro"
+    },
+    "uhu.minigame.where.t1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t1.outro"
+    },
+    "uhu.minigame.where.t1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t1.success"
+    },
+    "uhu.minigame.where.t1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t1.title"
+    },
+    "uhu.minigame.where.t2.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t2.hint"
+    },
+    "uhu.minigame.where.t2.instruction": {
+      "en": "Tap every square this friend can visit!",
+      "ru": "Ткни во все клетки, куда может пройти друг!",
+      "az": "Dostun gedə biləcəyi hər xananı bas!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t2.instruction"
+    },
+    "uhu.minigame.where.t2.intro": {
+      "en": "Tap every square this friend can visit!",
+      "ru": "Ткни во все клетки, куда может пройти друг!",
+      "az": "Dostun gedə biləcəyi hər xananı bas!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t2.intro"
+    },
+    "uhu.minigame.where.t2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t2.outro"
+    },
+    "uhu.minigame.where.t2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t2.success"
+    },
+    "uhu.minigame.where.t2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t2.title"
+    },
+    "uhu.minigame.where.t3.hint": {
+      "en": "Try another way.",
+      "ru": "Попробуй иначе.",
+      "az": "Başqa cür yoxla.",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t3.hint"
+    },
+    "uhu.minigame.where.t3.instruction": {
+      "en": "Tap every square this friend can visit!",
+      "ru": "Ткни во все клетки, куда может пройти друг!",
+      "az": "Dostun gedə biləcəyi hər xananı bas!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t3.instruction"
+    },
+    "uhu.minigame.where.t3.intro": {
+      "en": "Tap every square this friend can visit!",
+      "ru": "Ткни во все клетки, куда может пройти друг!",
+      "az": "Dostun gedə biləcəyi hər xananı bas!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t3.intro"
+    },
+    "uhu.minigame.where.t3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t3.outro"
+    },
+    "uhu.minigame.where.t3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t3.success"
+    },
+    "uhu.minigame.where.t3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Auto Stage 4 line for uhu.minigame.where.t3.title"
+    },
+    "uhu.minigame.where_can_go.title": {
+      "en": "Where can it go?",
+      "ru": "Где может пройти?",
+      "az": "Hara gedə bilər?",
+      "notes": "Hub title"
+    },
     "uhu.playground.intro": {
       "en": "Welcome to the playground! Pick a board and play!",
       "ru": "Добро пожаловать на игровую площадку! Выбери доску и играй!",

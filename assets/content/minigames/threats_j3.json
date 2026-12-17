@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "threats_j3",
+  "gameId": "count_threats",
+  "type": "countThreats",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.minigame.threats.j3.title",
+  "intro": [
+    "uhu.minigame.threats.j3.intro"
+  ],
+  "voice": {
+    "instruction": "uhu.minigame.threats.j3.instruction",
+    "hint": "uhu.minigame.threats.j3.hint",
+    "success": "uhu.minigame.threats.j3.success"
+  },
+  "stars": {
+    "threeMaxHintPoints": 1,
+    "twoMaxHintPoints": 3
+  },
+  "outro": "uhu.minigame.threats.j3.outro",
+  "position": {
+    "placement": "8/8/8/8/8/2N5/1p6/R1B5",
+    "sideToMove": "white"
+  },
+  "target": "b2",
+  "by": "white",
+  "answer": 1,
+  "solution": [
+    "1"
+  ]
+}

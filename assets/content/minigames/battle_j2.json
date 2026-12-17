@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "battle_j2",
+  "gameId": "bunny_battle",
+  "type": "bunnyBattle",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.minigame.battle.j2.title",
+  "intro": [
+    "uhu.minigame.battle.j2.intro"
+  ],
+  "voice": {
+    "instruction": "uhu.minigame.battle.j2.instruction",
+    "hint": "uhu.minigame.battle.j2.hint",
+    "success": "uhu.minigame.battle.j2.success"
+  },
+  "stars": {
+    "threeMaxHintPoints": 1,
+    "twoMaxHintPoints": 3
+  },
+  "outro": "uhu.minigame.battle.j2.outro",
+  "position": {
+    "placement": "4/3p/1P2/4",
+    "sideToMove": "white",
+    "rules": {
+      "pawnDoubleStep": false
+    }
+  },
+  "childSide": "white",
+  "solution": [
+    "b2b3",
+    "b3b4q"
+  ],
+  "opponentScript": [
+    "d3d2"
+  ]
+}

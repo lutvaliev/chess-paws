@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "hide_j2",
+  "gameId": "hide_lion",
+  "type": "hideLion",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.minigame.hide.j2.title",
+  "intro": [
+    "uhu.minigame.hide.j2.intro"
+  ],
+  "voice": {
+    "instruction": "uhu.minigame.hide.j2.instruction",
+    "hint": "uhu.minigame.hide.j2.hint",
+    "success": "uhu.minigame.hide.j2.success"
+  },
+  "stars": {
+    "threeMaxHintPoints": 1,
+    "twoMaxHintPoints": 3
+  },
+  "outro": "uhu.minigame.hide.j2.outro",
+  "position": {
+    "placement": "1r6/8/8/8/8/8/8/1K6",
+    "sideToMove": "white"
+  },
+  "piece": "b1",
+  "par": 1,
+  "solution": [
+    "b1a1"
+  ]
+}
