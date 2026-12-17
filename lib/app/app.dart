@@ -1,6 +1,7 @@
 import 'package:chess_paws/app/locale.dart';
 import 'package:chess_paws/app/router.dart';
 import 'package:chess_paws/app/theme.dart';
+import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -23,6 +24,9 @@ class ChessPawsApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       localeListResolutionCallback: (preferred, _) =>
           resolveAppLocale(preferred),
+      // Uhu speaks the app's language (never another one, D-017).
+      builder: (context, child) =>
+          VoiceLanguageSync(child: child ?? const SizedBox.shrink()),
     );
   }
 }

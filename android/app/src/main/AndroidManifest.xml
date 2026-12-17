@@ -5,7 +5,13 @@
     <application
         android:label="Chess Paws"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        tools:targetApi="31">
+        <!-- Backups (D-020): only chess_paws.sqlite (lesson progress, no
+             personal data), encrypted backups only. See res/xml/. -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -44,6 +50,10 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <!-- Uhu's text-to-speech fallback (D-008) must see the system TTS engine. -->
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE"/>
         </intent>
     </queries>
 </manifest>

@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "id": "board_t3",
+  "chapterId": "board",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.board.t3.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.board.t3.intro"
+  ],
+  "tasks": [
+    {
+      "id": "street_path",
+      "type": "watch",
+      "position": {
+        "placement": "4/4/4/4",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.board.t3.street_path_1",
+          "highlight": [
+            "b1",
+            "b2",
+            "b3",
+            "b4"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.board.t3.street_path_2",
+          "highlight": [
+            "a2",
+            "b2",
+            "c2",
+            "d2"
+          ]
+        }
+      ],
+      "solution": []
+    },
+    {
+      "id": "bunny_street",
+      "type": "tapSquares",
+      "position": {
+        "placement": "4/4/4/1P2",
+        "sideToMove": "white"
+      },
+      "decorations": [
+        {
+          "kind": "highlight",
+          "squares": [
+            "b2",
+            "b3",
+            "b4"
+          ]
+        }
+      ],
+      "voice": {
+        "instruction": "uhu.lesson.board.t3.bunny_street",
+        "hint": "uhu.lesson.board.t3.bunny_street_hint"
+      },
+      "mode": "all",
+      "targets": [
+        "b2",
+        "b3",
+        "b4"
+      ],
+      "neutral": [
+        "b1"
+      ],
+      "solution": [
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    {
+      "id": "bunny_path",
+      "type": "tapSquares",
+      "position": {
+        "placement": "4/4/P3/4",
+        "sideToMove": "white"
+      },
+      "voice": {
+        "instruction": "uhu.lesson.board.t3.bunny_path",
+        "hint": "uhu.lesson.board.t3.bunny_path_hint"
+      },
+      "mode": "all",
+      "targets": [
+        "b2",
+        "c2",
+        "d2"
+      ],
+      "neutral": [
+        "a2"
+      ],
+      "solution": [
+        "b2",
+        "c2",
+        "d2"
+      ]
+    },
+    {
+      "id": "street_carrot",
+      "type": "tapSquares",
+      "position": {
+        "placement": "4/4/4/2P1",
+        "sideToMove": "white"
+      },
+      "decorations": [
+        {
+          "kind": "carrot",
+          "squares": [
+            "c4",
+            "a3",
+            "d2"
+          ]
+        }
+      ],
+      "voice": {
+        "instruction": "uhu.lesson.board.t3.street_carrot",
+        "hint": "uhu.lesson.board.t3.street_carrot_hint"
+      },
+      "mode": "any",
+      "targets": [
+        "c4"
+      ],
+      "neutral": [
+        "c1"
+      ],
+      "solution": [
+        "c4"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.board.t3.outro"
+}

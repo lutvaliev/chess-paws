@@ -5,6 +5,7 @@ import 'package:chess_paws/core/board/board_feedback.dart';
 import 'package:chess_paws/core/board/board_geometry.dart';
 import 'package:chess_paws/core/board/board_input_gate.dart';
 import 'package:chess_paws/core/board/board_semantics.dart';
+import 'package:chess_paws/core/board/board_signals.dart';
 import 'package:chess_paws/core/board/board_types.dart';
 import 'package:chess_paws/core/board/painters/animal_piece_painter.dart';
 import 'package:chess_paws/core/board/painters/board_squares_painter.dart';
@@ -13,17 +14,22 @@ import 'package:chess_paws/core/board/widgets/board_overlays.dart';
 import 'package:chess_paws/core/board/widgets/piece_sprite.dart';
 import 'package:chess_paws/core/board/widgets/piece_visual.dart';
 import 'package:chess_paws/core/board/widgets/promotion_chooser.dart';
+import 'package:chess_paws/core/board/widgets/square_signal_effect.dart';
 import 'package:chess_paws/core/haptics/haptics_service.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/theme/chess_paws_colors.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+export 'package:chess_paws/core/board/board_decoration_kind.dart';
 export 'package:chess_paws/core/board/board_input_gate.dart';
+export 'package:chess_paws/core/board/board_signals.dart';
 export 'package:chess_paws/core/board/board_types.dart';
+export 'package:chess_paws/core/board/widgets/board_decoration.dart';
 
 /// The shared chess board (D-014, spec: docs/ux/board.md).
 ///
@@ -57,6 +63,12 @@ class ChessBoard extends ConsumerStatefulWidget {
     this.onPieceHasNoMoves,
     this.acceptMove,
     this.movableSquares,
+    this.tapMode = false,
+    this.onSquareTap,
+    this.showMoveMarkers = true,
+    this.onMoveAnimationEnd,
+    this.signals,
+    this.decorationLabels = const {},
     super.key,
   });
 
@@ -106,6 +118,34 @@ class ChessBoard extends ConsumerStatefulWidget {
   /// interactive side are frozen and wiggle). `null` = all.
   final Set<Square>? movableSquares;
 
+  /// Tap mode (lesson tap tasks, LESSON_SCHEMA §10): no piece can be picked
+  /// up and every tap on a square — empty or occupied, any side — calls
+  /// [onSquareTap] with neutral feedback (select tick; a piece does a small
+  /// hop, never the "not your turn" wiggle). While [enabled] is false,
+  /// touches behave as on any disabled board (wiggle, no events).
+  final bool tapMode;
+
+  /// A square was tapped in [tapMode].
+  final ValueChanged<Square>? onSquareTap;
+
+  /// Legal-move dots / capture rings for the selected piece. `false` hides
+  /// them (puzzles where the dots would give the answer away).
+  final bool showMoveMarkers;
+
+  /// The animation of a host-applied move (a new [position] with
+  /// [lastMove]) finished. Fires once per such position change, also when
+  /// the change could not be animated; with reduced motion it fires right
+  /// after the frame. A newer move ends the previous one early (it fires
+  /// for both). Used to sequence demo playback.
+  final ValueChanged<Move>? onMoveAnimationEnd;
+
+  /// Host-triggered square effects (miss, found, …). See [BoardSignals].
+  final BoardSignals? signals;
+
+  /// Extra words for a square's screen-reader hint, e.g. "carrot", "found"
+  /// (decorations are drawn without semantics of their own).
+  final Map<Square, String> decorationLabels;
+
   /// Drag starts after the finger moved this far (pt).
   static const double dragThreshold = 8;
 
@@ -141,6 +181,7 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
   final Map<int, PieceMotion> _motions = {};
   final Map<int, EffectRequest> _effects = {};
   final Map<int, (Piece, int)> _morphs = {};
+  final List<BoardSignal> _signalEffects = [];
   final List<_Ghost> _ghosts = [];
   var _token = 0;
   var _markerPulse = 0;
@@ -183,7 +224,11 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
       enabled: widget.enabled,
       acceptMove: widget.acceptMove,
       movableSquares: widget.movableSquares,
+      tapMode: widget.tapMode,
     )..addListener(_onControllerChanged);
+    // Signals sent before this board existed are stale.
+    widget.signals?.takePending();
+    widget.signals?.addListener(_onSignals);
     _moveClock = AnimationController(vsync: this);
     _fastForward.addListener(_finishMoveClock);
     _warnIfTooBigForToddlers();
@@ -228,7 +273,13 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
         enabled: widget.enabled,
         acceptMove: widget.acceptMove,
         movableSquares: widget.movableSquares,
+        tapMode: widget.tapMode,
       );
+      if (old.signals != widget.signals) {
+        old.signals?.removeListener(_onSignals);
+        widget.signals?.takePending();
+        widget.signals?.addListener(_onSignals);
+      }
       if (!widget.glowSquares.every(old.glowSquares.contains)) {
         _cue(BoardFeedback.glowAppeared);
       }
@@ -243,6 +294,7 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
 
   @override
   void dispose() {
+    widget.signals?.removeListener(_onSignals);
     _controller
       ..removeListener(_onControllerChanged)
       ..dispose();
@@ -330,6 +382,36 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
   }
 
   // ---------------------------------------------------------------------
+  // Host signals
+
+  void _onSignals() {
+    final signals = widget.signals;
+    if (!mounted || signals == null) return;
+    final pending = signals.takePending();
+    if (pending.isEmpty) return;
+    for (final signal in pending) {
+      if (!widget.position.size.contains(signal.square)) continue;
+      _cue(BoardFeedback.forSignal(signal.kind));
+      if (signal.kind == BoardSignalKind.invite &&
+          widget.position.pieceAt(signal.square) != null) {
+        _effect(signal.square, PieceEffect.hop);
+        continue;
+      }
+      _signalEffects.add(signal);
+    }
+    // Signals may arrive while the tree is building (host reacting to an
+    // event): defer the rebuild to after this frame.
+    if (SchedulerBinding.instance.schedulerPhase ==
+        SchedulerPhase.persistentCallbacks) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(() {});
+      });
+    } else {
+      setState(() {});
+    }
+  }
+
+  // ---------------------------------------------------------------------
   // Events from the controller
 
   void _onEvent(BoardEvent event) {
@@ -396,6 +478,11 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
             landing: _reduceMotion ? Landing.none : Landing.wobble,
           );
         }
+      case SquareTapped(:final square):
+        // Neutral feedback: a piece does a small hop, never the wiggle.
+        visual = widget.position.pieceAt(square) != null;
+        if (visual) _effect(square, PieceEffect.hop);
+        _host(() => widget.onSquareTap?.call(square));
       case EmptySquareTouched() || HoverEnteredLegal():
         visual = false;
     }
@@ -454,8 +541,17 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
     _effects.removeWhere((id, _) => !live.contains(id));
     _morphs.removeWhere((id, _) => !live.contains(id));
     if (_kingsInCheck(widget.position).isNotEmpty) _checkSerial++;
+    final animatedMove = move;
+    void signalEnd() {
+      if (animatedMove == null) return;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) widget.onMoveAnimationEnd?.call(animatedMove);
+      });
+    }
+
     if (info == null) {
       _ghosts.clear();
+      signalEnd();
       return;
     }
 
@@ -505,11 +601,13 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
       )
       ..forward(from: 0).whenCompleteOrCancel(() {
         if (!mounted) return;
+        if (!reduce) signalEnd();
         after.forEach(_cue);
         if (checkedKing != null && !_reduceMotion) {
           setState(() => _effect(checkedKing, PieceEffect.checkHop));
         }
       });
+    if (reduce) signalEnd();
     _announce(
       announceMove(AppLocalizations.of(context), info, widget.position),
     );
@@ -739,7 +837,6 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
                   geometry: geometry,
                   colors: colors,
                   lastMove: widget.lastMove,
-                  coordinateFontSize: _coordinateFontSize(s),
                 ),
               ),
             ),
@@ -778,14 +875,42 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
               IgnorePointer(child: decoration),
               key: ValueKey('deco-${square.name}'),
             ),
+        for (final signal in _signalEffects)
+          at(
+            signal.square,
+            SquareSignalEffect(
+              kind: signal.kind,
+              reduceMotion: reduce,
+              onDone: () => setState(() => _signalEffects.remove(signal)),
+            ),
+            key: ValueKey('signal-${signal.id}'),
+          ),
         if (dragFrom != null && hovered != null)
           at(hovered, const HoverOutline(), key: ValueKey('hover-$hovered')),
+        // Coordinates above glows / highlights / effects, below pieces.
+        if (_coordinateFontSize(s) case final fontSize?)
+          Positioned.fill(
+            key: const ValueKey('coordinates'),
+            child: IgnorePointer(
+              child: ExcludeSemantics(
+                child: CustomPaint(
+                  painter: BoardCoordinatesPainter(
+                    geometry: geometry,
+                    colors: colors,
+                    fontSize: fontSize,
+                  ),
+                ),
+              ),
+            ),
+          ),
         Positioned.fill(
           key: const ValueKey('markers'),
           child: MoveMarkers(
             geometry: geometry,
-            targets: _controller.targets,
-            captures: _controller.captureTargets,
+            targets: widget.showMoveMarkers ? _controller.targets : const {},
+            captures: widget.showMoveMarkers
+                ? _controller.captureTargets
+                : const {},
             reduceMotion: reduce,
             pulseToken: _markerPulse,
           ),
@@ -914,6 +1039,8 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
             lastMove:
                 last != null && (last.from == square || last.to == square),
             movable: _controller.isMovable(square),
+            tapMode: widget.tapMode && widget.enabled,
+            extras: [?widget.decorationLabels[square]],
           );
           final r = geometry.rectOf(square);
           return Positioned(

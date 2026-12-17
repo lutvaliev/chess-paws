@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "bunny_j3",
+  "chapterId": "bunny",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.bunny.j3.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.bunny.j3.intro"
+  ],
+  "tasks": [
+    {
+      "id": "take_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/3pr3/3P4/8/8/8",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.bunny.j3.take_demo_1",
+          "highlight": [
+            "d5"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.bunny.j3.take_demo_2",
+          "highlight": [
+            "c5",
+            "e5"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.bunny.j3.take_demo_3",
+          "move": "d4e5"
+        }
+      ],
+      "solution": [
+        "d4e5"
+      ]
+    },
+    {
+      "id": "take_pony",
+      "type": "capture",
+      "position": {
+        "placement": "8/8/8/8/1n6/2P5/8/8",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "b4"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.j3.take_pony",
+        "hint": "uhu.lesson.bunny.j3.take_pony_hint"
+      },
+      "solution": [
+        "c3b4"
+      ]
+    },
+    {
+      "id": "which_one",
+      "type": "capture",
+      "position": {
+        "placement": "8/8/8/3np3/4P3/5r2/8/8",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "d5"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.j3.which_one",
+        "hint": "uhu.lesson.bunny.j3.which_one_hint"
+      },
+      "solution": [
+        "e4d5"
+      ]
+    },
+    {
+      "id": "two_in_a_row",
+      "type": "capture",
+      "position": {
+        "placement": "8/8/8/4p3/3p4/2P5/8/8",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "d4",
+        "e5"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.j3.two_in_a_row",
+        "hint": "uhu.lesson.bunny.j3.two_in_a_row_hint"
+      },
+      "solution": [
+        "c3d4",
+        "d4e5"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.bunny.j3.outro"
+}

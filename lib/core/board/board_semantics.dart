@@ -49,6 +49,8 @@ SquareSemantics describeSquare({
   required bool inCheck,
   required bool lastMove,
   required bool movable,
+  bool tapMode = false,
+  List<String> extras = const [],
 }) {
   final label = piece == null
       ? l10n.boardSquareEmpty(square.name)
@@ -63,8 +65,11 @@ SquareSemantics describeSquare({
     if (glowing) l10n.boardHintTryHere,
     if (inCheck) l10n.boardHintInCheck,
     if (lastMove) l10n.boardHintLastMove,
+    ...extras,
   ];
-  final tapHint = isTarget
+  final tapHint = tapMode
+      ? l10n.boardActionSelect
+      : isTarget
       ? l10n.boardActionMoveHere
       : (movable && !selected ? l10n.boardActionSelect : null);
   return SquareSemantics(

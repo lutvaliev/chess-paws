@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Auto Backup rules for Android 6–11 (D-020). Only the progress database is
+  backed up, and only when the backup is end-to-end encrypted. Everything
+  else (caches, TTS, shared preferences of plugins) stays on the device.
+  Revisit in Stage 7 when the child's name is stored.
+-->
+<full-backup-content>
+    <include domain="file" path="chess_paws.sqlite" requireFlags="clientSideEncryption" />
+</full-backup-content>

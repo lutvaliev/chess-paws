@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "id": "beaver_t2",
+  "chapterId": "beaver",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.beaver.t2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.beaver.t2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "stop_on_carrot",
+      "type": "watch",
+      "position": {
+        "placement": "5/5/5/5/2R2",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.beaver.t2.stop_on_carrot_1",
+          "move": "c1c4"
+        },
+        {
+          "voice": "uhu.lesson.beaver.t2.stop_on_carrot_2",
+          "move": "c4a4"
+        }
+      ],
+      "solution": [
+        "c1c4",
+        "c4a4"
+      ],
+      "decorations": [
+        {
+          "kind": "carrot",
+          "squares": [
+            "c4",
+            "a4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "two_carrots",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "5/5/2R2/5/5",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "c5",
+        "a5"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.t2.two_carrots",
+        "hint": "uhu.lesson.beaver.t2.two_carrots_hint"
+      },
+      "solution": [
+        "c3c5",
+        "c5a5"
+      ]
+    },
+    {
+      "id": "three_carrots",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "5/5/5/5/R4",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "a5",
+        "e5",
+        "e1"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.t2.three_carrots",
+        "hint": "uhu.lesson.beaver.t2.three_carrots_hint"
+      },
+      "solution": [
+        "a1a5",
+        "a5e5",
+        "e5e1"
+      ]
+    },
+    {
+      "id": "four_carrots",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "5/5/2R2/5/5",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "c1",
+        "a1",
+        "a5",
+        "e5"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.t2.four_carrots",
+        "hint": "uhu.lesson.beaver.t2.four_carrots_hint"
+      },
+      "solution": [
+        "c3c1",
+        "c1a1",
+        "a1a5",
+        "a5e5"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.beaver.t2.outro"
+}

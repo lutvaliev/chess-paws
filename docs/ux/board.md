@@ -358,6 +358,10 @@ string concatenation where grammar requires it.
 | `uhu.board.game_end.draw` | Nobody won — both teams played so well! |
 | `uhu.playground.intro` | Welcome to the playground! Pick a board and try it out. |
 
+Scripts (en/ru/az) live in `assets/content/voice_lines.json`. `uhu.board.try_again` and
+`uhu.board.hint_glow` are not separate lines: use `uhu.common.try_again.1–3` and `uhu.common.hint.glow`
+(see lesson.md §14). `game_end.draw` and `playground.intro` were lightly edited for TTS and length.
+
 ## 10. Acceptance checklist (QA)
 
 - Tap-tap and drag both complete every move type (normal, capture, castling both ways incl. king→rook,

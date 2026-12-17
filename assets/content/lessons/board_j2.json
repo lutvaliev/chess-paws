@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 1,
+  "id": "board_j2",
+  "chapterId": "board",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.board.j2.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.board.j2.intro",
+    "uhu.lesson.board.j2.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "show_lines",
+      "type": "watch",
+      "position": {
+        "placement": "6/6/6/6/6/6",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.board.j2.show_lines_1",
+          "highlight": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.board.j2.show_lines_2",
+          "highlight": [
+            "c1",
+            "c2",
+            "c3",
+            "c4",
+            "c5",
+            "c6"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.board.j2.show_lines_3",
+          "highlight": [
+            "a3",
+            "b3",
+            "c3",
+            "d3",
+            "e3",
+            "f3"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.board.j2.show_lines_4",
+          "highlight": [
+            "a3",
+            "b3",
+            "c3",
+            "d3",
+            "e3",
+            "f3"
+          ]
+        }
+      ],
+      "solution": [],
+      "board": {
+        "showCoordinates": "on"
+      }
+    },
+    {
+      "id": "bunny_street",
+      "type": "tapSquares",
+      "position": {
+        "placement": "6/6/6/6/3P2/6",
+        "sideToMove": "white"
+      },
+      "board": {
+        "showCoordinates": "on"
+      },
+      "voice": {
+        "instruction": "uhu.lesson.board.j2.bunny_street",
+        "hint": "uhu.lesson.board.j2.bunny_street_hint"
+      },
+      "mode": "all",
+      "targets": [
+        "d1",
+        "d3",
+        "d4",
+        "d5",
+        "d6"
+      ],
+      "neutral": [
+        "d2"
+      ],
+      "solution": [
+        "d1",
+        "d3",
+        "d4",
+        "d5",
+        "d6"
+      ]
+    },
+    {
+      "id": "path_four",
+      "type": "tapSquares",
+      "position": {
+        "placement": "6/6/6/6/6/6",
+        "sideToMove": "white"
+      },
+      "board": {
+        "showCoordinates": "on"
+      },
+      "voice": {
+        "instruction": "uhu.lesson.board.j2.path_four",
+        "hint": "uhu.lesson.board.j2.path_four_hint"
+      },
+      "mode": "all",
+      "targets": [
+        "a4",
+        "b4",
+        "c4",
+        "d4",
+        "e4",
+        "f4"
+      ],
+      "solution": [
+        "a4",
+        "b4",
+        "c4",
+        "d4",
+        "e4",
+        "f4"
+      ]
+    },
+    {
+      "id": "path_carrot",
+      "type": "tapSquares",
+      "position": {
+        "placement": "6/1P4/6/6/6/6",
+        "sideToMove": "white"
+      },
+      "board": {
+        "showCoordinates": "on"
+      },
+      "decorations": [
+        {
+          "kind": "carrot",
+          "squares": [
+            "e5",
+            "b2",
+            "d3"
+          ]
+        }
+      ],
+      "voice": {
+        "instruction": "uhu.lesson.board.j2.path_carrot",
+        "hint": "uhu.lesson.board.j2.path_carrot_hint"
+      },
+      "mode": "any",
+      "targets": [
+        "e5"
+      ],
+      "neutral": [
+        "b5"
+      ],
+      "solution": [
+        "e5"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.board.j2.outro"
+}

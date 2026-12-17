@@ -1,6 +1,7 @@
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/audio/sfx.dart';
 import 'package:chess_paws/core/board/board_controller.dart';
+import 'package:chess_paws/core/board/board_signals.dart';
 import 'package:chess_paws/core/haptics/haptics_service.dart';
 import 'package:flutter/foundation.dart';
 
@@ -36,6 +37,10 @@ abstract final class BoardFeedback {
       haptic: Haptic.selection,
     ),
     EmptySquareTouched() => const BoardCue(sound: Sfx.select),
+    SquareTapped() => const BoardCue(
+      sound: Sfx.select,
+      haptic: Haptic.selection,
+    ),
     IllegalAttempt() => const BoardCue(
       sound: Sfx.bounce,
       haptic: Haptic.light,
@@ -71,6 +76,21 @@ abstract final class BoardFeedback {
     if (info.isPromotion) const BoardCue(haptic: Haptic.light),
     if (info.givesCheck) const BoardCue(sound: Sfx.check, haptic: Haptic.light),
   ];
+
+  /// Feedback for a host signal (docs/ux/lesson.md §5.1).
+  static BoardCue forSignal(BoardSignalKind kind) => switch (kind) {
+    BoardSignalKind.miss => const BoardCue(
+      sound: Sfx.bounce,
+      haptic: Haptic.light,
+    ),
+    BoardSignalKind.found => const BoardCue(
+      sound: Sfx.lessonFound,
+      haptic: Haptic.light,
+    ),
+    BoardSignalKind.twinkle ||
+    BoardSignalKind.celebrate ||
+    BoardSignalKind.invite => BoardCue.none,
+  };
 
   /// The "try here" glow appeared.
   static const glowAppeared = BoardCue(sound: Sfx.hint);

@@ -14,7 +14,8 @@ import 'package:flutter_test/flutter_test.dart';
 class _Backend implements SfxBackend {
   final played = <String>[];
   @override
-  Future<void> playAsset(String bundlePath) async => played.add(bundlePath);
+  Future<void> playAsset(String bundlePath, {double volume = 1}) async =>
+      played.add(bundlePath);
 }
 
 void main() {
@@ -167,7 +168,10 @@ assets:
     test('sound ids are unique manifest keys', () {
       final keys = Sfx.values.map((s) => s.key).toSet();
       expect(keys, hasLength(Sfx.values.length));
-      expect(keys, everyElement(startsWith('sfx.board.')));
+      expect(
+        keys,
+        everyElement(matches(RegExp(r'^sfx\.(board|lesson|ui|map)\.'))),
+      );
     });
   });
 

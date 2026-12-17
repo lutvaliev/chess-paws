@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "bunny_t2",
+  "chapterId": "bunny",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.bunny.t2.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.bunny.t2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "side_hop_demo",
+      "type": "watch",
+      "position": {
+        "placement": "4/4/2p1/1P2",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.bunny.t2.side_hop_demo_1",
+          "highlight": [
+            "c2"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.bunny.t2.side_hop_demo_2",
+          "move": "b1c2"
+        }
+      ],
+      "solution": [
+        "b1c2"
+      ]
+    },
+    {
+      "id": "take_left",
+      "type": "capture",
+      "position": {
+        "placement": "4/4/p3/1P2",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "a2"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.t2.take_left",
+        "hint": "uhu.lesson.bunny.t2.take_left_hint"
+      },
+      "solution": [
+        "b1a2"
+      ]
+    },
+    {
+      "id": "take_right",
+      "type": "capture",
+      "position": {
+        "placement": "4/4/3p/2P1",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "d2"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.t2.take_right",
+        "hint": "uhu.lesson.bunny.t2.take_right_hint"
+      },
+      "solution": [
+        "c1d2"
+      ]
+    },
+    {
+      "id": "hop_and_take",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "4/4/1p2/P3",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "b3"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.t2.hop_and_take",
+        "hint": "uhu.lesson.bunny.t2.hop_and_take_hint"
+      },
+      "solution": [
+        "a1b2",
+        "b2b3"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.bunny.t2.outro"
+}

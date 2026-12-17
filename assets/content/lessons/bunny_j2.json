@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 1,
+  "id": "bunny_j2",
+  "chapterId": "bunny",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.bunny.j2.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.bunny.j2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "jump_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/8/8/3P4/8",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.bunny.j2.jump_demo_1",
+          "move": "d2d4"
+        },
+        {
+          "voice": "uhu.lesson.bunny.j2.jump_demo_2",
+          "move": "d4d5"
+        }
+      ],
+      "solution": [
+        "d2d4",
+        "d4d5"
+      ]
+    },
+    {
+      "id": "big_jump",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/8/8/4P3/8",
+        "sideToMove": "white"
+      },
+      "piece": "e2",
+      "target": "e4",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.j2.big_jump",
+        "hint": "uhu.lesson.bunny.j2.big_jump_hint"
+      },
+      "solution": [
+        "e2e4"
+      ]
+    },
+    {
+      "id": "where_start",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "8/8/8/8/8/8/1P6/8",
+        "sideToMove": "white"
+      },
+      "piece": "b2",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.j2.where_start",
+        "hint": "uhu.lesson.bunny.j2.where_start_hint"
+      },
+      "solution": [
+        "b3",
+        "b4"
+      ]
+    },
+    {
+      "id": "where_later",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "8/8/8/8/8/6P1/8/8",
+        "sideToMove": "white"
+      },
+      "piece": "g3",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.j2.where_later",
+        "hint": "uhu.lesson.bunny.j2.where_later_hint"
+      },
+      "solution": [
+        "g4"
+      ]
+    },
+    {
+      "id": "jump_carrots",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "8/8/8/8/8/8/P7/8",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "a4",
+        "a5"
+      ],
+      "par": 2,
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.j2.jump_carrots",
+        "hint": "uhu.lesson.bunny.j2.jump_carrots_hint"
+      },
+      "solution": [
+        "a2a4",
+        "a4a5"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.bunny.j2.outro"
+}

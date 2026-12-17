@@ -9,6 +9,7 @@ import 'package:chess_paws/core/audio/sfx.dart';
 import 'package:chess_paws/core/board/chess_board.dart';
 import 'package:chess_paws/core/board/widgets/turn_badge.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
+import 'package:chess_paws/features/map/map_screen.dart';
 import 'package:chess_paws/features/playground/playground_controllers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -329,7 +330,7 @@ void main() {
       expect(find.byTooltip('Home'), findsNWidgets(2));
       await tester.tap(find.byTooltip('Home').last);
       await tester.pumpAndSettle();
-      expect(find.textContaining('Uhu the owl'), findsOneWidget);
+      expect(find.byType(MapScreen), findsOneWidget);
     });
 
     testWidgets('mate: top-bar Home still works under the card', (
@@ -342,7 +343,7 @@ void main() {
       }
       await tester.tap(find.byTooltip('Home').first);
       await tester.pumpAndSettle();
-      expect(find.textContaining('Uhu the owl'), findsOneWidget);
+      expect(find.byType(MapScreen), findsOneWidget);
     });
 
     testWidgets('mate with normal motion: confetti ends, card stays', (
@@ -449,7 +450,7 @@ void main() {
         final drag = await startDrag(tester, 'g1', 'f3');
         await tester.tap(find.byTooltip('Home'));
         await tester.pumpAndSettle();
-        expect(find.textContaining('Uhu the owl'), findsOneWidget);
+        expect(find.byType(MapScreen), findsOneWidget);
         await drag.moveBy(const Offset(10, 10));
         await drag.up();
         await tester.pumpAndSettle();

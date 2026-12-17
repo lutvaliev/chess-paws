@@ -74,6 +74,13 @@ final class EmptySquareTouched extends BoardEvent {
   final Square square;
 }
 
+/// Tap mode only: a square (empty or occupied, any side) was tapped.
+/// Neutral feedback; the host judges the tap (lesson tap tasks).
+final class SquareTapped extends BoardEvent {
+  const SquareTapped(this.square);
+  final Square square;
+}
+
 /// A drag ended off the board or was cancelled: the piece goes home.
 /// Never a mistake.
 final class DragReturned extends BoardEvent {
@@ -122,7 +129,9 @@ class BoardController extends ChangeNotifier {
     bool enabled = true,
     bool Function(Move move)? acceptMove,
     Set<Square>? movableSquares,
+    bool tapMode = false,
   }) : _position = position,
+       _tapMode = tapMode,
        _interactiveSides = interactiveSides,
        _promotionPolicy = promotionPolicy,
        _enabled = enabled,
@@ -138,6 +147,7 @@ class BoardController extends ChangeNotifier {
   bool _enabled;
   bool Function(Move move)? _acceptMove;
   Set<Square>? _movableSquares;
+  bool _tapMode;
 
   Square? _selected;
   List<Move> _selectedMoves = const [];
@@ -150,6 +160,10 @@ class BoardController extends ChangeNotifier {
   InteractiveSides get interactiveSides => _interactiveSides;
   PromotionPolicy get promotionPolicy => _promotionPolicy;
   bool get enabled => _enabled;
+
+  /// Tap mode: no piece can be picked up; every on-board tap is reported
+  /// as [SquareTapped] (docs/content/LESSON_SCHEMA.md §10).
+  bool get tapMode => _tapMode;
 
   /// The selected square, or `null`.
   Square? get selected => _selected;
@@ -179,7 +193,9 @@ class BoardController extends ChangeNotifier {
   /// interactive and to move, and (if the host froze pieces) it is listed
   /// in `movableSquares`.
   bool isMovable(Square square) {
-    if (!_enabled || !_position.size.contains(square)) return false;
+    if (!_enabled || _tapMode || !_position.size.contains(square)) {
+      return false;
+    }
     final piece = _position.pieceAt(square);
     final allowed = _movableSquares;
     return piece != null &&
@@ -201,7 +217,9 @@ class BoardController extends ChangeNotifier {
     required bool enabled,
     bool Function(Move move)? acceptMove,
     Set<Square>? movableSquares,
+    bool tapMode = false,
   }) {
+    _tapMode = tapMode;
     final positionChanged = position != _position;
     final policyChanged = promotionPolicy != _promotionPolicy;
     _position = position;
@@ -252,6 +270,10 @@ class BoardController extends ChangeNotifier {
             ? EmptySquareTouched(square)
             : NotYourTurn(square, reported: false),
       );
+      return;
+    }
+    if (_tapMode) {
+      onEvent(SquareTapped(square));
       return;
     }
     if (selected != null) {

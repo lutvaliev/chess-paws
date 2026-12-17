@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "id": "beaver_t3",
+  "chapterId": "beaver",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.beaver.t3.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.beaver.t3.intro",
+    "uhu.lesson.beaver.t3.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "no_jump_demo",
+      "type": "watch",
+      "position": {
+        "placement": "4/P3/4/R2n",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.beaver.t3.no_jump_demo_1",
+          "highlight": [
+            "a3"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.beaver.t3.no_jump_demo_2",
+          "move": "a1d1"
+        }
+      ],
+      "solution": [
+        "a1d1"
+      ]
+    },
+    {
+      "id": "take_bunny",
+      "type": "capture",
+      "position": {
+        "placement": "1p2/4/4/1R2",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "b4"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.t3.take_bunny",
+        "hint": "uhu.lesson.beaver.t3.take_bunny_hint"
+      },
+      "solution": [
+        "b1b4"
+      ]
+    },
+    {
+      "id": "go_around",
+      "type": "reachSquare",
+      "position": {
+        "placement": "4/4/4/RP2",
+        "sideToMove": "white"
+      },
+      "board": {
+        "movable": [
+          "a1"
+        ]
+      },
+      "piece": "a1",
+      "target": "d1",
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.t3.go_around",
+        "hint": "uhu.lesson.beaver.t3.go_around_hint"
+      },
+      "solution": [
+        "a1a2",
+        "a2d2",
+        "d2d1"
+      ]
+    },
+    {
+      "id": "take_two",
+      "type": "capture",
+      "position": {
+        "placement": "p2p/4/4/R3",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "a4",
+        "d4"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.t3.take_two",
+        "hint": "uhu.lesson.beaver.t3.take_two_hint"
+      },
+      "solution": [
+        "a1a4",
+        "a4d4"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.beaver.t3.outro"
+}

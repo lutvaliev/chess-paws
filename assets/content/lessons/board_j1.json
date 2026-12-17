@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "id": "board_j1",
+  "chapterId": "board",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.board.j1.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.board.j1.intro",
+    "uhu.lesson.board.j1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "board_tour",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/8",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.board.j1.board_tour_1"
+        },
+        {
+          "voice": "uhu.lesson.board.j1.board_tour_2",
+          "highlight": [
+            "a1",
+            "b1",
+            "c1",
+            "d1",
+            "e1",
+            "f1",
+            "g1",
+            "h1"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.board.j1.board_tour_3",
+          "highlight": [
+            "h1"
+          ]
+        }
+      ],
+      "solution": []
+    },
+    {
+      "id": "right_corner",
+      "type": "tapSquares",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/8",
+        "sideToMove": "white"
+      },
+      "voice": {
+        "instruction": "uhu.lesson.board.j1.right_corner",
+        "hint": "uhu.lesson.board.j1.right_corner_hint"
+      },
+      "mode": "any",
+      "targets": [
+        "h1"
+      ],
+      "solution": [
+        "h1"
+      ]
+    },
+    {
+      "id": "four_corners",
+      "type": "tapSquares",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/8",
+        "sideToMove": "white"
+      },
+      "voice": {
+        "instruction": "uhu.lesson.board.j1.four_corners",
+        "hint": "uhu.lesson.board.j1.four_corners_hint"
+      },
+      "mode": "all",
+      "targets": [
+        "a1",
+        "h1",
+        "a8",
+        "h8"
+      ],
+      "solution": [
+        "a1",
+        "h1",
+        "a8",
+        "h8"
+      ]
+    },
+    {
+      "id": "dark_carrots",
+      "type": "tapSquares",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/8",
+        "sideToMove": "white"
+      },
+      "decorations": [
+        {
+          "kind": "carrot",
+          "squares": [
+            "c3",
+            "d3",
+            "e5",
+            "f5",
+            "b6",
+            "g6"
+          ]
+        }
+      ],
+      "voice": {
+        "instruction": "uhu.lesson.board.j1.dark_carrots",
+        "hint": "uhu.lesson.board.j1.dark_carrots_hint"
+      },
+      "mode": "all",
+      "targets": [
+        "c3",
+        "e5",
+        "b6"
+      ],
+      "solution": [
+        "c3",
+        "e5",
+        "b6"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.board.j1.outro"
+}

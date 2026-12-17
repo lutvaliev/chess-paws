@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "id": "bunny_t1",
+  "chapterId": "bunny",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.bunny.t1.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.bunny.t1.intro"
+  ],
+  "tasks": [
+    {
+      "id": "hop_demo",
+      "type": "watch",
+      "position": {
+        "placement": "3/3/3/1P1",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.bunny.t1.hop_demo_1",
+          "move": "b1b2"
+        },
+        {
+          "voice": "uhu.lesson.bunny.t1.hop_demo_2",
+          "move": "b2b3"
+        }
+      ],
+      "solution": [
+        "b1b2",
+        "b2b3"
+      ]
+    },
+    {
+      "id": "hop_carrot",
+      "type": "reachSquare",
+      "position": {
+        "placement": "3/3/3/1P1",
+        "sideToMove": "white"
+      },
+      "piece": "b1",
+      "target": "b2",
+      "targetDecoration": "carrot",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.t1.hop_carrot",
+        "hint": "uhu.lesson.bunny.t1.hop_carrot_hint"
+      },
+      "solution": [
+        "b1b2"
+      ]
+    },
+    {
+      "id": "two_carrots",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "3/3/3/1P1",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "b2",
+        "b3"
+      ],
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.t1.two_carrots",
+        "hint": "uhu.lesson.bunny.t1.two_carrots_hint"
+      },
+      "solution": [
+        "b1b2",
+        "b2b3"
+      ]
+    },
+    {
+      "id": "which_bunny",
+      "type": "reachSquare",
+      "position": {
+        "placement": "4/4/4/P1P1",
+        "sideToMove": "white"
+      },
+      "piece": "c1",
+      "target": "c2",
+      "targetDecoration": "carrot",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.t1.which_bunny",
+        "hint": "uhu.lesson.bunny.t1.which_bunny_hint"
+      },
+      "solution": [
+        "c1c2"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.bunny.t1.outro"
+}

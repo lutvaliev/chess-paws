@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "chapters": [
+    {
+      "id": "board",
+      "order": 1,
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "titleVoiceKey": "uhu.map.chapter.board",
+      "icon": "chapter.board",
+      "tier": "free",
+      "unlock": "previousLesson",
+      "lessons": {
+        "toddler": [
+          "board_t1",
+          "board_t2",
+          "board_t3"
+        ],
+        "junior": [
+          "board_j1",
+          "board_j2",
+          "board_j3"
+        ]
+      }
+    },
+    {
+      "id": "bunny",
+      "order": 2,
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "titleVoiceKey": "uhu.map.chapter.bunny",
+      "icon": "chapter.bunny",
+      "tier": "free",
+      "unlock": "previousLesson",
+      "lessons": {
+        "toddler": [
+          "bunny_t1",
+          "bunny_t2"
+        ],
+        "junior": [
+          "bunny_j1",
+          "bunny_j2",
+          "bunny_j3"
+        ]
+      }
+    },
+    {
+      "id": "beaver",
+      "order": 3,
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "titleVoiceKey": "uhu.map.chapter.beaver",
+      "icon": "chapter.beaver",
+      "tier": "free",
+      "unlock": "previousLesson",
+      "lessons": {
+        "toddler": [
+          "beaver_t1",
+          "beaver_t2",
+          "beaver_t3"
+        ],
+        "junior": [
+          "beaver_j1",
+          "beaver_j2",
+          "beaver_j3"
+        ]
+      }
+    }
+  ]
+}

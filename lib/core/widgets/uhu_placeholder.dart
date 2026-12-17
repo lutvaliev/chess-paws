@@ -5,23 +5,28 @@ import 'package:flutter/material.dart';
 /// Drawn with plain shapes (no emoji font dependency: emoji glyphs are not
 /// reliably available to Flutter's text renderer on every device).
 class UhuPlaceholder extends StatelessWidget {
-  const UhuPlaceholder({this.size = 160, super.key});
+  const UhuPlaceholder({this.size = 160, this.dozing = false, super.key});
 
   final double size;
+
+  /// Eyes half closed (idle help is over, map.md §6 / lesson.md §6).
+  final bool dozing;
 
   @override
   Widget build(BuildContext context) {
     return ExcludeSemantics(
       child: SizedBox.square(
         dimension: size,
-        child: const CustomPaint(painter: _OwlPainter()),
+        child: CustomPaint(painter: _OwlPainter(dozing: dozing)),
       ),
     );
   }
 }
 
 class _OwlPainter extends CustomPainter {
-  const _OwlPainter();
+  const _OwlPainter({required this.dozing});
+
+  final bool dozing;
 
   static const _feathers = Color(0xFF9C6B3E);
   static const _belly = Color(0xFFF3D9A4);
@@ -69,6 +74,15 @@ class _OwlPainter extends CustomPainter {
         );
     }
 
+    // Sleepy eyelids cover the upper half of each eye.
+    if (dozing) {
+      for (final dir in [-1.0, 1.0]) {
+        final centre = Offset(w * (0.5 + dir * 0.15), h * 0.36);
+        final lid = Rect.fromCircle(center: centre, radius: w * 0.145);
+        canvas.drawArc(lid, 3.14159, 3.14159, true, fill(_feathers));
+      }
+    }
+
     // Beak.
     final beak = Path()
       ..moveTo(w * 0.45, h * 0.45)
@@ -79,5 +93,6 @@ class _OwlPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _OwlPainter oldDelegate) => false;
+  bool shouldRepaint(covariant _OwlPainter oldDelegate) =>
+      oldDelegate.dozing != dozing;
 }

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "board_t1",
+  "chapterId": "board",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.board.t1.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.board.t1.intro",
+    "uhu.lesson.board.t1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "look",
+      "type": "watch",
+      "position": {
+        "placement": "3/3/3",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.board.t1.look_1",
+          "highlight": [
+            "b2"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.board.t1.look_2",
+          "highlight": [
+            "a1",
+            "b1",
+            "c1",
+            "a2",
+            "b2",
+            "c2",
+            "a3",
+            "b3",
+            "c3"
+          ]
+        }
+      ],
+      "solution": []
+    },
+    {
+      "id": "find_carrot",
+      "type": "tapSquares",
+      "position": {
+        "placement": "3/3/3",
+        "sideToMove": "white"
+      },
+      "decorations": [
+        {
+          "kind": "carrot",
+          "squares": [
+            "c3"
+          ]
+        }
+      ],
+      "voice": {
+        "instruction": "uhu.lesson.board.t1.find_carrot",
+        "hint": "uhu.lesson.board.t1.find_carrot_hint"
+      },
+      "mode": "any",
+      "targets": [
+        "c3"
+      ],
+      "solution": [
+        "c3"
+      ]
+    },
+    {
+      "id": "find_bunny",
+      "type": "tapSquares",
+      "position": {
+        "placement": "3/3/P2",
+        "sideToMove": "white"
+      },
+      "voice": {
+        "instruction": "uhu.lesson.board.t1.find_bunny",
+        "hint": "uhu.lesson.board.t1.find_bunny_hint"
+      },
+      "mode": "any",
+      "targets": [
+        "a1"
+      ],
+      "solution": [
+        "a1"
+      ]
+    },
+    {
+      "id": "all_carrots",
+      "type": "tapSquares",
+      "position": {
+        "placement": "3/3/3",
+        "sideToMove": "white"
+      },
+      "decorations": [
+        {
+          "kind": "carrot",
+          "squares": [
+            "a3",
+            "b1",
+            "c2"
+          ]
+        }
+      ],
+      "voice": {
+        "instruction": "uhu.lesson.board.t1.all_carrots",
+        "hint": "uhu.lesson.board.t1.all_carrots_hint"
+      },
+      "mode": "all",
+      "targets": [
+        "a3",
+        "b1",
+        "c2"
+      ],
+      "solution": [
+        "a3",
+        "b1",
+        "c2"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.board.t1.outro"
+}

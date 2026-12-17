@@ -1,6 +1,7 @@
 import 'package:chess_paws/core/config/flags.dart';
 import 'package:chess_paws/core/routing/app_routes.dart';
 import 'package:chess_paws/core/widgets/not_found_screen.dart';
+import 'package:chess_paws/features/lessons/lesson_screen.dart';
 import 'package:chess_paws/features/map/map_screen.dart';
 import 'package:chess_paws/features/playground/full_game_screen.dart';
 import 'package:chess_paws/features/playground/playground_controllers.dart';
@@ -21,6 +22,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const MapScreen(),
         // Nested under the map so "back" (also Android back) returns there.
         routes: [
+          GoRoute(
+            path: AppRoutes.lessonPattern,
+            builder: (context, state) => LessonScreen(
+              lessonId: state.pathParameters[AppRoutes.lessonIdParam] ?? '',
+            ),
+          ),
           if (kShowPlayground)
             GoRoute(
               path: 'playground',

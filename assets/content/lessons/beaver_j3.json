@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "id": "beaver_j3",
+  "chapterId": "beaver",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.beaver.j3.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.beaver.j3.intro"
+  ],
+  "tasks": [
+    {
+      "id": "block_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/P7/8/8/R3n3",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.beaver.j3.block_demo_1",
+          "highlight": [
+            "a4"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.beaver.j3.block_demo_2",
+          "move": "a1e1"
+        }
+      ],
+      "solution": [
+        "a1e1"
+      ]
+    },
+    {
+      "id": "blocked_where",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "5/2P2/2R1p/5/5",
+        "sideToMove": "white"
+      },
+      "piece": "c3",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.j3.blocked_where",
+        "hint": "uhu.lesson.beaver.j3.blocked_where_hint"
+      },
+      "solution": [
+        "c2",
+        "c1",
+        "b3",
+        "a3",
+        "d3",
+        "e3"
+      ]
+    },
+    {
+      "id": "which_one",
+      "type": "capture",
+      "position": {
+        "placement": "8/8/3n4/8/8/3P1p2/8/3R3r",
+        "sideToMove": "white"
+      },
+      "board": {
+        "movable": [
+          "d1"
+        ]
+      },
+      "targets": [
+        "h1"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.j3.which_one",
+        "hint": "uhu.lesson.beaver.j3.which_one_hint"
+      },
+      "solution": [
+        "d1h1"
+      ]
+    },
+    {
+      "id": "capture_chain",
+      "type": "capture",
+      "position": {
+        "placement": "4r3/8/8/p3n3/8/8/8/R7",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "a5",
+        "e5",
+        "e8"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.j3.capture_chain",
+        "hint": "uhu.lesson.beaver.j3.capture_chain_hint"
+      },
+      "solution": [
+        "a1a5",
+        "a5e5",
+        "e5e8"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.beaver.j3.outro"
+}

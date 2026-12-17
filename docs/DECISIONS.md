@@ -118,3 +118,35 @@ CocoaPods is not installed on the dev machine; Flutter's SPM integration is enab
 ## D-016 Git + GitHub (supersedes D-011)
 
 The project is versioned with git and hosted in a **private** GitHub repository so a second developer can collaborate (invited as a collaborator). Default branch `main`. Generated files (build/, .dart_tool/, lib/l10n/generated/, coverage/) are not committed. Local CI stays `tools/ci.sh`; GitHub Actions can be added later.
+
+## D-017 Stage 3: lessons, map, voice, progress
+
+- **Lessons are data** in `assets/content/lessons/*.json` against a versioned schema (`docs/content/LESSON_SCHEMA.md`), loaded by a generic lesson engine (`lib/features/lessons/`). Each task is judged on `Position` (D-013) with the board's `acceptMove` / `glowSquares` / `decorations`.
+- **Chapters and the map** are data too (`assets/content/chapters.json`): order, age modes, lesson ids, unlock rules.
+- **Voice lines**: `assets/content/voice_lines.json` maps `uhu.*` keys → text in az/ru/en. `VoiceService` (core) plays `assets/audio/{lang}/{key}.m4a` if present, else falls back to `flutter_tts` (D-008). For Azerbaijani with no az TTS voice: stay silent and show the visual hint — never another language's voice.
+- **Voice audio session**: voice must be audible even with the iOS silent switch on (3–5 mode has no text): use `playback` with `mixWithOthers` + `duckOthers` for voice only; SFX stay `ambient`.
+- **Progress** is stored locally with Drift now (D-001): lesson results (stars, completedAt) keyed by `profileId`. Until profiles exist (Stage 7) a single default profile id is used. Age mode is a stored setting (default 6–10) with a debug-only switch.
+
+## D-018 Lesson pedagogy decisions (Stage 3)
+
+- Toddler (3–5) lessons always award 3 stars on completion — no comparison, no "fewer stars" at that age. Mistakes still drive hints. Junior (6–10) keeps the schema's thresholds.
+- Over-par moves in junior tasks: Uhu stays silent (no "you could do better" line); the star thresholds alone reflect it.
+- Idle help: toddlers — instruction replays after ~12 s, glow after another ~20 s, then silence. Juniors — one instruction replay after ~20 s, no glow.
+- beaver_t3 "go around" (3-move detour) stays, with `keepsSolvable` and the glow hint; revisit after real-child testing.
+- When the lesson schema (docs/content/LESSON_SCHEMA.md) and UX specs (docs/ux/lesson.md, map.md) disagree, the schema wins on names/data, the UX spec on behaviour.
+
+## D-019 TTS via a small in-app platform channel; SQLite via native assets
+
+- `flutter_tts` ships only a CocoaPods podspec, which conflicts with D-015 (SPM only). The app uses its own channel `chess_paws/tts`: iOS `AVSpeechSynthesizer` (AppDelegate.swift, never touches the audio session — `AudioSessionCoordinator` owns it), Android `TextToSpeech` with transient may-duck focus (MainActivity.kt, `<queries>` for TTS_SERVICE). Supersedes the `flutter_tts` mention in D-008/D-017. Android code is not compiled yet (no Android SDK on the dev machine).
+- Drift uses `sqlite3` 3.x with native-assets hooks (`sqlite3_flutter_libs` is end-of-life). The SQLite binary is downloaded and hash-checked at **build time**; the app makes no network calls at runtime.
+- The content verifier is the test `test/content/lessons_test.dart` (the reference script was removed).
+
+## D-020 Stage 3 privacy hardening
+
+- **Android TTS: offline voices only.** Pick an installed voice with `isNetworkConnectionRequired == false` and not `KEY_FEATURE_NOT_INSTALLED`; pass `KEY_FEATURE_NETWORK_SYNTHESIS=false` / `EMBEDDED_SYNTHESIS=true`; prefer the `com.google.android.tts` engine when installed. No voice → silent + visual hint (D-017). Never trigger TTS data installs from the app. Becomes mandatory before any spoken line contains the child's name (Stage 7).
+- **iOS privacy manifest** `ios/Runner/PrivacyInfo.xcprivacy` in the Runner target resources: no tracking, no collected data; File Timestamp `C617.1` and Disk Space `E174.1` (both from the bundled SQLite). Re-check with `nm -u` when SQLite or plugins change.
+- **SQLite**: keep the hash-pinned prebuilt binary from `sqlite3` (pin the exact version in pubspec.yaml). Compiling from a vendored amalgamation is a later option (it would remove `statfs`).
+- **Backups allowed** (progress is non-personal; losing it on a new device hurts the child). iOS default backup; Android explicit `allowBackup` + allow-list rules for `chess_paws.sqlite`, encrypted backups only. Revisit in Stage 7 when the child's name is stored; mention in the privacy policy.
+  `requireFlags="clientSideEncryption"` (backup_rules.xml) only works on Android 9+ (API 28); on older devices the file may go to an unencrypted cloud backup. Acceptable for non-personal progress; must be revisited in Stage 7.
+- **Voice stops when the app is hidden/paused** (session back to ambient, focus released).
+- Debug-only switches (age mode, complete all, reset, simulate no voice) exist only when `kShowPlayground` (kDebugMode). A real "Delete all data" goes into the Parent Zone (Stage 7).

@@ -5,6 +5,15 @@
 abstract final class AppRoutes {
   static const map = '/';
 
+  /// Path parameter of [lessonPattern].
+  static const lessonIdParam = 'lessonId';
+
+  /// Lesson route pattern, nested under the map (relative).
+  static const lessonPattern = 'lesson/:$lessonIdParam';
+
+  /// A lesson by id (docs/ux/lesson.md). Unknown ids return to the map.
+  static String lesson(String id) => '/lesson/${Uri.encodeComponent(id)}';
+
   /// Temporary board playground (D-014, `kShowPlayground`).
   static const playground = '/playground';
   static const playgroundFull = '/playground/full';

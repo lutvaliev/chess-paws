@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "beaver_t1",
+  "chapterId": "beaver",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.beaver.t1.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.beaver.t1.intro",
+    "uhu.lesson.beaver.t1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "straight_demo",
+      "type": "watch",
+      "position": {
+        "placement": "4/4/1R2/4",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.beaver.t1.straight_demo_1",
+          "move": "b2b4"
+        },
+        {
+          "voice": "uhu.lesson.beaver.t1.straight_demo_2",
+          "move": "b4d4"
+        }
+      ],
+      "solution": [
+        "b2b4",
+        "b4d4"
+      ]
+    },
+    {
+      "id": "flag_up",
+      "type": "reachSquare",
+      "position": {
+        "placement": "4/4/4/R3",
+        "sideToMove": "white"
+      },
+      "piece": "a1",
+      "target": "a4",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.t1.flag_up",
+        "hint": "uhu.lesson.beaver.t1.flag_up_hint"
+      },
+      "solution": [
+        "a1a4"
+      ]
+    },
+    {
+      "id": "flag_side",
+      "type": "reachSquare",
+      "position": {
+        "placement": "4/4/3R/4",
+        "sideToMove": "white"
+      },
+      "piece": "d2",
+      "target": "a2",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.t1.flag_side",
+        "hint": "uhu.lesson.beaver.t1.flag_side_hint"
+      },
+      "solution": [
+        "d2a2"
+      ]
+    },
+    {
+      "id": "two_carrots",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "4/4/4/R3",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "a4",
+        "d4"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.t1.two_carrots",
+        "hint": "uhu.lesson.beaver.t1.two_carrots_hint"
+      },
+      "solution": [
+        "a1a4",
+        "a4d4"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.beaver.t1.outro"
+}

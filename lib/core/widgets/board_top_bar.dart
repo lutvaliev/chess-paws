@@ -10,12 +10,25 @@ class BoardTopBar extends StatelessWidget {
     required this.ageMode,
     required this.onHome,
     required this.onRepeat,
+    this.homeHint,
+    this.center,
+    this.showHome = true,
     super.key,
   });
 
   final AgeMode ageMode;
   final VoidCallback onHome;
   final VoidCallback onRepeat;
+
+  /// Extra screen-reader hint for Home (map: "Back to Uhu").
+  final String? homeHint;
+
+  /// Optional middle content (lesson progress paws).
+  final Widget? center;
+
+  /// `false` hides Home and keeps its space (lesson reward: it has its own
+  /// Map button).
+  final bool showHome;
 
   @override
   Widget build(BuildContext context) {
@@ -29,14 +42,20 @@ class BoardTopBar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
       child: Row(
         children: [
-          IconButton.filledTonal(
-            style: style,
-            iconSize: size * 0.55,
-            tooltip: l10n.homeButtonLabel,
-            onPressed: onHome,
-            icon: const Icon(Icons.home_rounded),
-          ),
-          const Spacer(),
+          if (showHome)
+            Semantics(
+              hint: homeHint,
+              child: IconButton.filledTonal(
+                style: style,
+                iconSize: size * 0.55,
+                tooltip: l10n.homeButtonLabel,
+                onPressed: onHome,
+                icon: const Icon(Icons.home_rounded),
+              ),
+            )
+          else
+            SizedBox.square(dimension: size),
+          Expanded(child: center ?? const SizedBox.shrink()),
           IconButton.filledTonal(
             style: style,
             iconSize: size * 0.55,

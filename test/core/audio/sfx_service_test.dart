@@ -8,11 +8,13 @@ class _RecordingBackend implements SfxBackend {
 
   final bool fail;
   final played = <String>[];
+  final volumes = <double>[];
 
   @override
-  Future<void> playAsset(String bundlePath) async {
+  Future<void> playAsset(String bundlePath, {double volume = 1}) async {
     if (fail) throw Exception('decoder exploded');
     played.add(bundlePath);
+    volumes.add(volume);
   }
 }
 
@@ -77,5 +79,18 @@ assets:
     m.service.play(Sfx.move);
     await pumpEventQueue();
     expect(m.backend.played, isEmpty);
+  });
+
+  test('ducked effects play at 40 % and are never skipped', () async {
+    final m = make();
+    m.service.play(Sfx.move);
+    await pumpEventQueue();
+    m.service.setDucked(ducked: true);
+    m.service.play(Sfx.move);
+    await pumpEventQueue();
+    m.service.setDucked(ducked: false);
+    m.service.play(Sfx.move);
+    await pumpEventQueue();
+    expect(m.backend.volumes, [1, duckedVolume, 1]);
   });
 }

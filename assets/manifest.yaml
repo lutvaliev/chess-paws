@@ -95,3 +95,87 @@ assets:
   piece.moon.bunny:
     kind: painted
     status: placeholder
+
+  # Lesson, map and UI sound effects (docs/ux/lesson.md §12, map.md §11).
+  # Placeholders synthesized by tools/gen_placeholder_sfx.dart.
+  sfx.lesson.play:
+    kind: audio
+    path: audio/sfx/sfx.lesson.play.m4a
+    status: placeholder
+  sfx.lesson.found:
+    kind: audio
+    path: audio/sfx/sfx.lesson.found.m4a
+    status: placeholder
+  sfx.lesson.carrot:
+    kind: audio
+    path: audio/sfx/sfx.lesson.carrot.m4a
+    status: placeholder
+  sfx.lesson.task_done:
+    kind: audio
+    path: audio/sfx/sfx.lesson.task_done.m4a
+    status: placeholder
+  sfx.lesson.demo_tap:
+    kind: audio
+    path: audio/sfx/sfx.lesson.demo_tap.m4a
+    status: placeholder
+  sfx.lesson.star.1:
+    kind: audio
+    path: audio/sfx/sfx.lesson.star.1.m4a
+    status: placeholder
+  sfx.lesson.star.2:
+    kind: audio
+    path: audio/sfx/sfx.lesson.star.2.m4a
+    status: placeholder
+  sfx.lesson.star.3:
+    kind: audio
+    path: audio/sfx/sfx.lesson.star.3.m4a
+    status: placeholder
+  sfx.lesson.complete:
+    kind: audio
+    path: audio/sfx/sfx.lesson.complete.m4a
+    status: placeholder
+  sfx.ui.tap:
+    kind: audio
+    path: audio/sfx/sfx.ui.tap.m4a
+    status: placeholder
+  sfx.map.sleeping:
+    kind: audio
+    path: audio/sfx/sfx.map.sleeping.m4a
+    status: placeholder
+  sfx.map.locked:
+    kind: audio
+    path: audio/sfx/sfx.map.locked.m4a
+    status: placeholder
+  sfx.map.hop:
+    kind: audio
+    path: audio/sfx/sfx.map.hop.m4a
+    status: placeholder
+  sfx.map.wake:
+    kind: audio
+    path: audio/sfx/sfx.map.wake.m4a
+    status: placeholder
+
+  # Board decorations (LESSON_SCHEMA §5.3), drawn in code (D-012).
+  deco.carrot:
+    kind: painted
+    status: placeholder
+  deco.flag:
+    kind: painted
+    status: placeholder
+  deco.highlight:
+    kind: painted
+    status: placeholder
+  deco.pawprint:
+    kind: painted
+    status: placeholder
+
+  # Chapter emblems on the map (LESSON_SCHEMA §3), drawn in code (D-012).
+  chapter.board:
+    kind: painted
+    status: placeholder
+  chapter.bunny:
+    kind: painted
+    status: placeholder
+  chapter.beaver:
+    kind: painted
+    status: placeholder

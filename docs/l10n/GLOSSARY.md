@@ -59,6 +59,40 @@ the possessive suffix, so it stays "Günəş Fil balası" (no double suffix).
 | Listen again | Listen again | Послушать ещё раз | Yenidən dinlə | Ear button |
 | Home | Home | Домой | Evə | |
 
+## 3a. Voice-line words (Uhu's scripts, `assets/content/voice_lines.json`)
+
+| Concept | en | ru | az | Notes |
+|---|---|---|---|---|
+| Piece (generic, cute) | animal(s) | зверёк / зверята; лунные зверята | heyvan; Ay heyvanları | "Moon animals" = лунные зверята / Ay heyvanları (lowercase in ru when not one named animal) |
+| Tap (instruction) | tap | нажми (на …) | toxun (…-a/ə) | One verb everywhere |
+| Pick up a carrot | collect / pick up | собрать / подобрать | yığmaq | Never the capture verb (брать / götürmək) for carrots |
+| Pawn step | hop | прыг! / прыгать | hop! / hoppanmaq | "Hop, hop!" = Прыг-прыг! / Hop, hop! |
+| Pawn double step | big jump | большой прыжок | böyük sıçrayış | Junior |
+| Pawn capture (toddler) | side hop | прыжок вбок | yana hoppanma; "Yana hop!" | Toddler wording for the diagonal capture |
+| Diagonally | diagonally | по диагонали | çəpinə | Junior only |
+| Jump over (blocked) | jump over | перепрыгнуть (через) | üstündən atlamaq | |
+| Hops off to rest (captured) | hops off to rest | уходит отдыхать | dincəlməyə gedir | |
+| Flag (goal marker) | flag | флажок | bayraq | |
+| Sparkling (hint glow) | sparkling square | сверкающая клетка | parlayan xana | |
+| Starting path (rank 2) | starting path | стартовая тропинка | başlanğıc cığırı | |
+| Light / dark square | light / dark | светлая / тёмная | açıq / tünd | "like sunshine / like grass" = как солнышко / как травка; günəş kimi / ot kimi |
+| Corner / edge | corner / edge | угол / край | künc / kənar | |
+| Map: lesson | stone (bouncing stone) | камешек (прыгающий камешек) | daş (hoppanan daş) | map.md: lesson = stepping stone |
+| Map: chapter | glade | полянка | tala | Sleeping glade: полянка спит / tala yatır |
+| Grown-up | grown-up | взрослый | böyüklər / böyük biri | Parental gate wording, never "parent pays" |
+| Owl call | Hoo-hoo! | Ух-ух! | Hu-hu! | A sound, not a word; Uhu's signature |
+| Oops | Oops! | Ой! | Ups! | Never "Ay!" in az (see §4) |
+| Reward buttons | arrow / little house | стрелка / домик | ox / evcik | Next lesson / back to map |
+
+Numbers in voice lines: **counts** are written as words ("eight rows", "sixty-four squares",
+"четыре морковки", "dörd yerkökü"). **Board labels** stay as symbols, like square names: "path 4" =
+"тропинка 4" = "4 nömrəli cığır", "street c" = "улица c" = "c küçəsi". Toddler lines never contain
+digits or square names (test: `test/l10n/voice_lines_test.dart`).
+
+Russian, gender-neutral child: Uhu never uses past-tense verbs or adjectives about the child
+("ты нашёл", "готов", "ты настоящий …"). Use present/future, impersonal forms or "Молодец!"
+("Получилось!", "Эта клетка уже найдена!", "Начинаем?").
+
 ## 4. Words to avoid
 
 - "Ay!" as an interjection in az — collides with the Moon team name (Ay). Use "Vay!" / "Ups!".
@@ -87,3 +121,28 @@ the possessive suffix, so it stays "Günəş Fil balası" (no double suffix).
 8. **sına** ("try") in "buranı sına" / "Başqa xananı sına".
 9. **Oyun meydançası** for Playground; **Evə** as the Home button label (vs "Ev" / "Ana səhifə").
 10. **yerkökü** plural behaviour with numbers ("9 yerkökü").
+11. **toxun** for "tap" in instructions ("Ona toxun!", "Hoppanan daşa toxun!") vs "bas".
+12. **hoppanmaq / Hop!** for the Bunny's hop, **sıçrayış** for the big jump, **yana hoppanma** for the
+    toddler "side hop" capture.
+13. **çəpinə** for "diagonally" (junior).
+14. **tala** for glade/clearing, **daş** for the map stone, **evcik** for the little-house button.
+15. **Hu-hu!** as the owl call and **Ups!** for "Oops".
+16. **N nömrəli cığır** for "path N" and **c küçəsi** for "street c" (how should TTS say the letter c?).
+17. **böyüklər** ("Bu talanı böyüklər açır") for "a grown-up".
+18. **usta** for the Beaver "builder" and the toddler metaphor "dümdüz gedir, sanki körpü üstündə"
+    (en: "like along a log").
+19. **Meşə cığırı dolaşıq düşdü** ("The forest path got tangled", content load error). Is
+    "dolaşıq düşmək" natural here, or is "qarışdı" better? ("dolaşdı" alone reads as "wandered".)
+20. **Tapşırıq {current}, cəmi {total}** for "Task 2 of 4" (screen reader). Chosen over "2 / 4"
+    because TTS may read the slash. Alternative: "{total} tapşırıqdan {current}-i" (needs a
+    number-dependent suffix, so it was avoided).
+21. **{total} yerkökündən {count} yığıldı** ("2 of 3 carrots collected") and **Dərs bitdi!**
+    ("Lesson complete!"; alternative "Dərs tamamlandı!").
+22. **Yenə cəhd et** for the retry button (vs "Yenidən cəhd et" / "Bir də sına").
+
+## 7. Screen reader / UI notes (Stage 3)
+
+- "Chapter" in en screen-reader labels is "Полянка" / "Tala" in ru/az (the glade metaphor from §3a).
+  The en copy keeps "Chapter" on purpose; consider "Glade" in en later for full consistency.
+- Developer-menu strings (`debug*`) are never shown to children and do not follow the child-copy
+  rules, but they stay translated because every key must exist in all three languages.

@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 1,
+  "id": "beaver_j2",
+  "chapterId": "beaver",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.beaver.j2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.beaver.j2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "collect_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/3R4/8/8/8",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.beaver.j2.collect_demo_1",
+          "move": "d4d7"
+        },
+        {
+          "voice": "uhu.lesson.beaver.j2.collect_demo_2"
+        }
+      ],
+      "solution": [
+        "d4d7"
+      ],
+      "decorations": [
+        {
+          "kind": "carrot",
+          "squares": [
+            "d7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corner_carrots",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "6/6/6/6/6/R5",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "a6",
+        "f6",
+        "f1"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.j2.corner_carrots",
+        "hint": "uhu.lesson.beaver.j2.corner_carrots_hint"
+      },
+      "solution": [
+        "a1a6",
+        "a6f6",
+        "f6f1"
+      ],
+      "alternativeSolutions": [
+        [
+          "a1f1",
+          "f1f6",
+          "f6a6"
+        ]
+      ]
+    },
+    {
+      "id": "square_route",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "8/8/8/8/3R4/8/8/8",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "d7",
+        "g7",
+        "g2",
+        "b2"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.j2.square_route",
+        "hint": "uhu.lesson.beaver.j2.square_route_hint"
+      },
+      "solution": [
+        "d4d7",
+        "d7g7",
+        "g7g2",
+        "g2b2"
+      ]
+    },
+    {
+      "id": "with_bunny",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "8/8/8/8/P7/8/8/R7",
+        "sideToMove": "white"
+      },
+      "board": {
+        "movable": [
+          "a1"
+        ]
+      },
+      "carrots": [
+        "a3",
+        "e3",
+        "e8"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.j2.with_bunny",
+        "hint": "uhu.lesson.beaver.j2.with_bunny_hint"
+      },
+      "solution": [
+        "a1a3",
+        "a3e3",
+        "e3e8"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.beaver.j2.outro"
+}

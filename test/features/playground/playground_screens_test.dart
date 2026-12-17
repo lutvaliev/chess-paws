@@ -5,6 +5,7 @@ import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/audio/sfx.dart';
 import 'package:chess_paws/core/board/chess_board.dart';
 import 'package:chess_paws/core/board/widgets/turn_badge.dart';
+import 'package:chess_paws/features/map/map_screen.dart';
 import 'package:chess_paws/features/playground/playground_controllers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -43,9 +44,12 @@ void main() {
     tester,
   ) async {
     final container = await pumpApp(tester);
-    await tester.tap(find.bySemanticsLabel('Playground'));
+    // The Playground lives in the debug menu (map.md §8).
+    await tester.tap(find.bySemanticsLabel('Developer menu'));
     await tester.pumpAndSettle();
-    expect(feedback.sfx.played, [Sfx.select]);
+    feedback.sfx.played.clear();
+    await tester.tap(find.text('Playground'));
+    await tester.pumpAndSettle();
     expect(find.bySemanticsLabel('Full game for two players'), findsOne);
     expect(find.bySemanticsLabel('Beaver on a small board'), findsOne);
     expect(find.bySemanticsLabel('Pony on a small board'), findsOne);
@@ -65,7 +69,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Uhu the owl'), findsOneWidget);
+    expect(find.byType(MapScreen), findsOneWidget);
   });
 
   testWidgets('flip and restart with ✓ / ✕', (tester) async {
@@ -165,7 +169,7 @@ void main() {
     expect(find.bySemanticsLabel('Beaver on a small board'), findsOne);
     expect(await navigator.maybePop(), isTrue);
     await tester.pumpAndSettle();
-    expect(find.textContaining('Uhu the owl'), findsOneWidget);
+    expect(find.byType(MapScreen), findsOneWidget);
   });
 
   testWidgets('Q1: during the flip crossfade the old board makes no move', (

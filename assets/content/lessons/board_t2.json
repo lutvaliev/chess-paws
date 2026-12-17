@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "id": "board_t2",
+  "chapterId": "board",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.board.t2.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.board.t2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "two_colors",
+      "type": "watch",
+      "position": {
+        "placement": "4/4/4/4",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.board.t2.two_colors_1",
+          "highlight": [
+            "b1"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.board.t2.two_colors_2",
+          "highlight": [
+            "a1"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.board.t2.two_colors_3",
+          "highlight": [
+            "a1",
+            "b1",
+            "c1",
+            "d1"
+          ]
+        }
+      ],
+      "solution": []
+    },
+    {
+      "id": "tap_light",
+      "type": "tapSquares",
+      "position": {
+        "placement": "4/4/4/4",
+        "sideToMove": "white"
+      },
+      "voice": {
+        "instruction": "uhu.lesson.board.t2.tap_light",
+        "hint": "uhu.lesson.board.t2.tap_light_hint"
+      },
+      "mode": "any",
+      "targets": [
+        "b1",
+        "d1",
+        "a2",
+        "c2",
+        "b3",
+        "d3",
+        "a4",
+        "c4"
+      ],
+      "solution": [
+        "b1"
+      ]
+    },
+    {
+      "id": "tap_dark",
+      "type": "tapSquares",
+      "position": {
+        "placement": "4/4/4/4",
+        "sideToMove": "white"
+      },
+      "voice": {
+        "instruction": "uhu.lesson.board.t2.tap_dark",
+        "hint": "uhu.lesson.board.t2.tap_dark_hint"
+      },
+      "mode": "any",
+      "targets": [
+        "a1",
+        "c1",
+        "b2",
+        "d2",
+        "a3",
+        "c3",
+        "b4",
+        "d4"
+      ],
+      "solution": [
+        "a1"
+      ]
+    },
+    {
+      "id": "all_light",
+      "type": "tapSquares",
+      "position": {
+        "placement": "3/3/3",
+        "sideToMove": "white"
+      },
+      "voice": {
+        "instruction": "uhu.lesson.board.t2.all_light",
+        "hint": "uhu.lesson.board.t2.all_light_hint"
+      },
+      "mode": "all",
+      "targets": [
+        "b1",
+        "a2",
+        "c2",
+        "b3"
+      ],
+      "solution": [
+        "b1",
+        "a2",
+        "c2",
+        "b3"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.board.t2.outro"
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "id": "beaver_j1",
+  "chapterId": "beaver",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.beaver.j1.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.beaver.j1.intro",
+    "uhu.lesson.beaver.j1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "lines_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/3R4/8/8/8",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.beaver.j1.lines_demo_1",
+          "move": "d4d8"
+        },
+        {
+          "voice": "uhu.lesson.beaver.j1.lines_demo_2",
+          "move": "d8a8"
+        }
+      ],
+      "solution": [
+        "d4d8",
+        "d8a8"
+      ]
+    },
+    {
+      "id": "where_beaver",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "5/5/2R2/5/5",
+        "sideToMove": "white"
+      },
+      "piece": "c3",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.j1.where_beaver",
+        "hint": "uhu.lesson.beaver.j1.where_beaver_hint"
+      },
+      "solution": [
+        "c1",
+        "c2",
+        "c4",
+        "c5",
+        "a3",
+        "b3",
+        "d3",
+        "e3"
+      ]
+    },
+    {
+      "id": "long_walk",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/R7",
+        "sideToMove": "white"
+      },
+      "piece": "a1",
+      "target": "h1",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.j1.long_walk",
+        "hint": "uhu.lesson.beaver.j1.long_walk_hint"
+      },
+      "solution": [
+        "a1h1"
+      ]
+    },
+    {
+      "id": "two_moves",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/8/8/1R6/8",
+        "sideToMove": "white"
+      },
+      "piece": "b2",
+      "target": "g7",
+      "par": 2,
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.beaver.j1.two_moves",
+        "hint": "uhu.lesson.beaver.j1.two_moves_hint"
+      },
+      "solution": [
+        "b2b7",
+        "b7g7"
+      ],
+      "alternativeSolutions": [
+        [
+          "b2g2",
+          "g2g7"
+        ]
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.beaver.j1.outro"
+}

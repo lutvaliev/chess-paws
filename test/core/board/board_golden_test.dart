@@ -43,13 +43,43 @@ void main() {
       ),
     );
     await tester.pump();
-    await tester.tap(find.byKey(const ValueKey('sem-c3')));
+    // Squares are hit-tested by the board's own Listener; the semantics
+    // overlay only locates the square.
+    await tester.tapAt(tester.getCenter(find.byKey(const ValueKey('sem-c3'))));
     // The glow loops forever: freeze at a fixed time instead of settling.
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     await expectLater(
       find.byType(ChessBoard),
       matchesGoldenFile('goldens/board_5x5_beaver_highlights.png'),
+    );
+  });
+
+  testWidgets('coordinates stay above glow and highlights (V1)', (
+    tester,
+  ) async {
+    // Rank 3 highlighted like board_j2 ("this is path 3"), a glow on c1
+    // under the file letter "c", and a rook on a1 above its labels.
+    await pumpBoard(
+      tester,
+      ChessBoard(
+        position: Position.fromPieces(
+          size: BoardSize(8, 8),
+          pieces: {sq('a1'): Piece.whiteRook, sq('e8'): Piece.blackKing},
+        ),
+        showCoordinates: true,
+        glowSquares: {sq('c1')},
+        decorations: {
+          for (final f in 'abcdefgh'.split(''))
+            sq('${f}3'): BoardDecoration.single(DecorationKind.highlight),
+        },
+      ),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    await expectLater(
+      find.byType(ChessBoard),
+      matchesGoldenFile('goldens/board_coordinates_over_overlays.png'),
     );
   });
 

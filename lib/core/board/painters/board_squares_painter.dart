@@ -3,21 +3,18 @@ import 'package:chess_paws/core/board/board_geometry.dart';
 import 'package:chess_paws/core/theme/chess_paws_colors.dart';
 import 'package:flutter/widgets.dart';
 
-/// Squares, last-move tint and (optional) coordinates.
+/// Squares and the last-move tint. Coordinates are a separate layer
+/// ([BoardCoordinatesPainter]) above glows and highlights.
 class BoardSquaresPainter extends CustomPainter {
   const BoardSquaresPainter({
     required this.geometry,
     required this.colors,
     this.lastMove,
-    this.coordinateFontSize,
   });
 
   final BoardGeometry geometry;
   final ChessPawsColors colors;
   final Move? lastMove;
-
-  /// Font size of coordinate labels, or `null` to hide them.
-  final double? coordinateFontSize;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -38,11 +35,31 @@ class BoardSquaresPainter extends CustomPainter {
         }
       }
     }
-    final fontSize = coordinateFontSize;
-    if (fontSize != null) _paintCoordinates(canvas, fontSize);
   }
 
-  void _paintCoordinates(Canvas canvas, double fontSize) {
+  @override
+  bool shouldRepaint(BoardSquaresPainter old) =>
+      old.geometry != geometry ||
+      old.colors != colors ||
+      old.lastMove != lastMove;
+}
+
+/// Rank digits and file letters on the board edge (junior). Painted above
+/// square overlays (glow, highlight, decorations) so a label is never
+/// faded exactly while Uhu talks about it, and below the pieces.
+class BoardCoordinatesPainter extends CustomPainter {
+  const BoardCoordinatesPainter({
+    required this.geometry,
+    required this.colors,
+    required this.fontSize,
+  });
+
+  final BoardGeometry geometry;
+  final ChessPawsColors colors;
+  final double fontSize;
+
+  @override
+  void paint(Canvas canvas, Size size) {
     final style = TextStyle(
       color: colors.coordinate,
       fontSize: fontSize,
@@ -89,11 +106,10 @@ class BoardSquaresPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(BoardSquaresPainter old) =>
+  bool shouldRepaint(BoardCoordinatesPainter old) =>
       old.geometry != geometry ||
       old.colors != colors ||
-      old.lastMove != lastMove ||
-      old.coordinateFontSize != coordinateFontSize;
+      old.fontSize != fontSize;
 }
 
 /// Legal-move dots and capture rings with a light rim (§3.1 `moveDot`).

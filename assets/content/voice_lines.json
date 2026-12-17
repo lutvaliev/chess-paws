@@ -1,0 +1,1488 @@
+{
+  "schemaVersion": 1,
+  "sourceLanguage": "en",
+  "lines": {
+    "uhu.board.check": {
+      "en": "Oh! The Lion is in danger. Let's help him!",
+      "ru": "Ой! Льву грозит опасность. Давай ему поможем!",
+      "az": "Vay! Şir təhlükədədir. Gəl ona kömək edək!",
+      "notes": "board.md: check. Soft 'in danger' wording (glossary), surprised not scary. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.board.game_end.draw": {
+      "en": "Nobody won. Both teams played so well!",
+      "ru": "Ничья! Обе команды сыграли здорово!",
+      "az": "Heç-heçə! Hər iki komanda əla oynadı!",
+      "notes": "board.md: draw/stalemate. Dash removed from board.md text for TTS. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.board.game_end.win": {
+      "en": "Hooray! What a game!",
+      "ru": "Ура! Вот это игра!",
+      "az": "Ura! Nə gözəl oyun!",
+      "notes": "board.md: a team won. Celebrates the game, never 'you lost'. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.board.promote.choose": {
+      "en": "The Bunny reached the edge! Who should it become?",
+      "ru": "Зайчонок добрался до края! Кем он станет?",
+      "az": "Dovşancıq kənara çatdı! O, kimə çevrilsin?",
+      "notes": "board.md: promotion chooser opened; magic transformation. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.board.turn.moon": {
+      "en": "Moon team, it's your turn!",
+      "ru": "Лунная команда, твой ход!",
+      "az": "Ay komandası, sənin növbəndir!",
+      "notes": "board.md §10: turn announcement. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.board.turn.sun": {
+      "en": "Sun team, it's your turn!",
+      "ru": "Солнечная команда, твой ход!",
+      "az": "Günəş komandası, sənin növbəndir!",
+      "notes": "board.md §10: turn announcement (hotseat/playground). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.carrot.all": {
+      "en": "All the carrots are collected!",
+      "ru": "Все морковки собраны!",
+      "az": "Bütün yerkökülər yığıldı!",
+      "notes": "Last carrot collected; precedes the praise line. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.carrot.got": {
+      "en": "Crunch! A carrot!",
+      "ru": "Хрум! Морковка!",
+      "az": "Xırt! Yerkökü!",
+      "notes": "A carrot was collected and more remain. Happy, short. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.encourage.1": {
+      "en": "You can do it!",
+      "ru": "У тебя получится!",
+      "az": "Sən bacararsan!",
+      "notes": "3rd+ mistake (every 2nd further miss), rotating with uhu.common.hint.glow_again and uhu.common.try_again.2. Calm, never louder. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.few_moves": {
+      "en": "And in so few moves. Amazing!",
+      "ru": "И так мало ходов. Здорово!",
+      "az": "Özü də az gedişlə. Möhtəşəm!",
+      "notes": "Junior: carrot/flag task solved within the par move count. Never say the opposite when over par. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.common.hint.cant_move": {
+      "en": "This animal can't move now. Try another one!",
+      "ru": "Этот зверёк сейчас не может пойти. Попробуй другого!",
+      "az": "Bu heyvan indi gedə bilmir. Başqasını sına!",
+      "notes": "Child picked a piece that has no legal moves (blocked). Not a mistake. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.hint.found_already": {
+      "en": "You found that one already! Find another.",
+      "ru": "Эта клетка уже найдена! Найди другую.",
+      "az": "Bu xananı artıq tapmısan! Başqasını tap.",
+      "notes": "Child tapped a square already found in a 'tap all' task. Not a mistake. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.hint.glow": {
+      "en": "Look, that square is sparkling! Try there.",
+      "ru": "Смотри, эта клетка сверкает! Попробуй туда.",
+      "az": "Bax, o xana parıldayır! Oranı sına.",
+      "notes": "Second-mistake hint: a square on the board starts to glow. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.hint.glow_again": {
+      "en": "The sparkling square is waiting for you!",
+      "ru": "Сверкающая клетка ждёт тебя!",
+      "az": "Parlayan xana səni gözləyir!",
+      "notes": "Played on further misses while the glow is on. Patient, playful. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.lesson.again": {
+      "en": "Want to play it again?",
+      "ru": "Хочешь сыграть ещё раз?",
+      "az": "Yenə oynamaq istəyirsən?",
+      "notes": "Optional replay prompt on the completion screen (icon buttons). No pressure. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.lesson.choose": {
+      "en": "Tap the arrow to go on, or the little house.",
+      "ru": "Нажми на стрелку, чтобы идти дальше, или на домик.",
+      "az": "İrəli getmək üçün oxa, ya da evciyə toxun.",
+      "notes": "Reward screen when BOTH buttons are shown: arrow = next lesson, little house = map (lesson.md §9 'uhu.lesson.reward.choose', renamed because uhu.lesson.* is reserved for lesson content). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.lesson.stars": {
+      "en": "Look at your stars! You learned something new.",
+      "ru": "Посмотри на свои звёздочки! Теперь ты знаешь больше.",
+      "az": "Ulduzlarına bax! Sən yeni bir şey öyrəndin.",
+      "notes": "Lesson complete screen, before the lesson's own goodbye line. Never mention missing stars. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.lesson.to_map": {
+      "en": "Tap the little house to go back to the map.",
+      "ru": "Нажми на домик, чтобы вернуться на карту.",
+      "az": "Xəritəyə qayıtmaq üçün evciyə toxun.",
+      "notes": "Reward screen when ONLY the Map button is shown (chapter finished or next lesson not available). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.oops": {
+      "en": "Oops! The path got tangled. Tap the round arrow!",
+      "ru": "Ой! Тропинка запуталась. Нажми на круглую стрелку!",
+      "az": "Ups! Cığır dolaşıq düşdü. Dairəvi oxa toxun!",
+      "notes": "Error state WITH a retry button (map: content failed to load). 'Path' is the playful 404/lost-path metaphor. Shortened from map.md §11. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.oops_map": {
+      "en": "Oops! The path got tangled. Back to the map!",
+      "ru": "Ой! Тропинка запуталась. Возвращаемся на карту!",
+      "az": "Ups! Cığır dolaşıq düşdü. Xəritəyə qayıdaq!",
+      "notes": "Error state WITHOUT retry (lesson.md §10: missing/invalid lesson, only the Map button). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.praise.1": {
+      "en": "Great job!",
+      "ru": "Молодец!",
+      "az": "Afərin!",
+      "notes": "Praise after a solved task. Rotated randomly. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.praise.2": {
+      "en": "Hooray! You did it!",
+      "ru": "Ура! Получилось!",
+      "az": "Ura! Bacardın!",
+      "notes": "Praise; joyful. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.praise.3": {
+      "en": "Wonderful!",
+      "ru": "Чудесно!",
+      "az": "Çox gözəl!",
+      "notes": "Praise; warm. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.praise.4": {
+      "en": "Yes! Just right!",
+      "ru": "Да! Именно так!",
+      "az": "Bəli! Tam düzgün!",
+      "notes": "Praise; confirms the answer was correct. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.praise.5": {
+      "en": "Hoo-hoo! Super!",
+      "ru": "Ух-ух! Супер!",
+      "az": "Hu-hu! Super!",
+      "notes": "Praise; 'Hoo-hoo' is Uhu's owl call, keep it as a sound, not a word. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.praise.6": {
+      "en": "You're a real forest explorer!",
+      "ru": "Ты знаешь лес всё лучше и лучше!",
+      "az": "Sən əsl meşə səyyahısan!",
+      "notes": "Praise; identity-building, not about speed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.tap_play": {
+      "en": "Ready? Tap the green button to start!",
+      "ru": "Начинаем? Нажми на зелёную кнопку!",
+      "az": "Hazırsan? Başlamaq üçün yaşıl düyməyə toxun!",
+      "notes": "Lesson intro, idle 10 s after the Play button appeared. The Play button is green. ru avoids gendered 'Готов/Готова'. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.task.next": {
+      "en": "Here comes the next one!",
+      "ru": "А вот и следующее задание!",
+      "az": "Budur, növbəti tapşırıq!",
+      "notes": "Transition between tasks. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.try_again.1": {
+      "en": "Hmm, let's try another square!",
+      "ru": "Хм, давай попробуем другую клетку!",
+      "az": "Hmm, gəl başqa xananı sınayaq!",
+      "notes": "First gentle nudge after a miss. Never 'wrong'/'mistake'. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.try_again.2": {
+      "en": "Almost! Let's try once more.",
+      "ru": "Почти! Давай ещё разок.",
+      "az": "Az qaldı! Gəl bir də sınayaq.",
+      "notes": "First gentle nudge; encouraging. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.try_again.3": {
+      "en": "Let's look together again.",
+      "ru": "Давай посмотрим вместе ещё раз.",
+      "az": "Gəl birlikdə bir də baxaq.",
+      "notes": "First gentle nudge; 'together' = Uhu helps, child is not alone. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.watch": {
+      "en": "Watch carefully!",
+      "ru": "Смотри внимательно!",
+      "az": "Diqqətlə bax!",
+      "notes": "Start of a 'watch' demonstration task without its own line. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.common.watch.your_turn": {
+      "en": "Now it's your turn!",
+      "ru": "Теперь твоя очередь!",
+      "az": "İndi sənin növbəndir!",
+      "notes": "End of a demonstration; hands the board to the child. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.lesson.beaver.j1.intro": {
+      "en": "Meet the Beaver, the builder. He moves in straight lines.",
+      "ru": "Знакомься: это Бобёр, строитель. Он ходит по прямым линиям.",
+      "az": "Tanış ol: bu, usta Qunduzdur. O, düz xətlərlə gedir.",
+      "notes": "Rook = Beaver. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j1.intro_2": {
+      "en": "Beaver moves along his street or his path, as far as he likes.",
+      "ru": "Бобёр ходит по своей улице или тропинке, как далеко захочет.",
+      "az": "Qunduz öz küçəsi və ya cığırı ilə istədiyi qədər uzağa gedir.",
+      "notes": "street = file, path = rank. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j1.lines_demo_1": {
+      "en": "Beaver walks up his street, as far as he likes.",
+      "ru": "Бобёр идёт вверх по своей улице, сколько захочет.",
+      "az": "Qunduz öz küçəsi ilə yuxarı gedir, istədiyi qədər.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j1.lines_demo_2": {
+      "en": "Then along his path. He never moves diagonally.",
+      "ru": "Потом по своей тропинке. По диагонали он никогда не ходит.",
+      "az": "Sonra öz cığırı ilə. O, heç vaxt çəpinə getmir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j1.long_walk": {
+      "en": "Walk the Beaver to the flag in one move.",
+      "ru": "Проведи Бобра к флажку за один ход.",
+      "az": "Qunduzu bir gedişdə bayrağa apar.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j1.long_walk_hint": {
+      "en": "Stay on the same path, all the way to the end.",
+      "ru": "Иди по той же тропинке до самого конца.",
+      "az": "Eyni cığırla lap sona qədər get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j1.outro": {
+      "en": "Streets and paths are Beaver's favorite roads!",
+      "ru": "Бобёр любит улицы и тропинки больше всех дорог!",
+      "az": "Küçələr və cığırlar Qunduzun sevimli yollarıdır!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j1.title": {
+      "en": "Beaver moves straight",
+      "ru": "Бобёр ходит прямо",
+      "az": "Qunduz düz gedir",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j1.two_moves": {
+      "en": "The flag is far away. Can you reach it in two moves?",
+      "ru": "Флажок далеко. Доберёшься до него за два хода?",
+      "az": "Bayraq uzaqdadır. İki gedişdə ora çata bilərsən?",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j1.two_moves_hint": {
+      "en": "Go along the street first, then along the path.",
+      "ru": "Сначала иди по улице, потом по тропинке.",
+      "az": "Əvvəl küçə ilə, sonra cığırla get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j1.where_beaver": {
+      "en": "Tap every square the Beaver can go to.",
+      "ru": "Нажми на все клетки, куда может пойти Бобёр.",
+      "az": "Qunduzun gedə biləcəyi bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j1.where_beaver_hint": {
+      "en": "Look along Beaver's street and path, all the way to the edges.",
+      "ru": "Посмотри вдоль улицы и тропинки Бобра, до самых краёв.",
+      "az": "Qunduzun küçəsinə və cığırına lap kənarlara qədər bax.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j2.collect_demo_1": {
+      "en": "Beaver picks up a carrot by stopping on its square.",
+      "ru": "Бобёр встаёт на клетку с морковкой и подбирает её.",
+      "az": "Qunduz yerkökünün xanasında dayanır və onu yığır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j2.collect_demo_2": {
+      "en": "Try to use as few moves as you can. That's how champions play!",
+      "ru": "Старайся сделать как можно меньше ходов. Так играют чемпионы!",
+      "az": "Mümkün qədər az gediş etməyə çalış. Çempionlar belə oynayır!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j2.corner_carrots": {
+      "en": "Collect the carrots in the corners.",
+      "ru": "Собери морковки в углах.",
+      "az": "Künclərdəki yerköküləri yığ.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j2.corner_carrots_hint": {
+      "en": "Walk along the edges of the board.",
+      "ru": "Иди вдоль краёв доски.",
+      "az": "Taxtanın kənarları ilə get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j2.intro": {
+      "en": "Beaver is collecting carrots for winter. Let's help!",
+      "ru": "Бобёр запасает морковку на зиму. Давай поможем!",
+      "az": "Qunduz qış üçün yerkökü yığır. Gəl kömək edək!",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j2.outro": {
+      "en": "What a carrot hunt! Beaver is ready for winter.",
+      "ru": "Вот это урожай! Бобёр готов к зиме.",
+      "az": "Nə gözəl məhsul! Qunduz qışa hazırdır.",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j2.square_route": {
+      "en": "Four carrots! Find a short route.",
+      "ru": "Четыре морковки! Найди короткий путь.",
+      "az": "Dörd yerkökü! Qısa yol tap.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j2.square_route_hint": {
+      "en": "Each move, stop on a carrot.",
+      "ru": "Каждым ходом останавливайся на морковке.",
+      "az": "Hər gedişdə bir yerkökünün üstündə dayan.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j2.title": {
+      "en": "Carrot hunt",
+      "ru": "Морковный урожай",
+      "az": "Yerkökü məhsulu",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j2.with_bunny": {
+      "en": "The Bunny is resting. Collect the carrots with Beaver!",
+      "ru": "Зайчонок отдыхает. Пусть Бобёр соберёт морковки!",
+      "az": "Dovşancıq dincəlir. Yerköküləri Qunduzla yığ!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j2.with_bunny_hint": {
+      "en": "Beaver can't jump over the Bunny. Find another way.",
+      "ru": "Бобёр не перепрыгивает через Зайчонка. Найди другой путь.",
+      "az": "Qunduz Dovşancığın üstündən atlaya bilməz. Başqa yol tap.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j3.block_demo_1": {
+      "en": "The Bunny blocks Beaver's street. Beaver can't jump over it.",
+      "ru": "Зайчонок загородил улицу Бобра. Бобёр не может его перепрыгнуть.",
+      "az": "Dovşancıq Qunduzun küçəsini kəsib. Qunduz onun üstündən atlaya bilməz.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j3.block_demo_2": {
+      "en": "A Moon animal on his path can be taken. Beaver stops on its square.",
+      "ru": "Лунного зверька на пути можно взять. Бобёр встаёт на его клетку.",
+      "az": "Yoldakı Ay heyvanını götürmək olar. Qunduz onun xanasında dayanır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j3.blocked_where": {
+      "en": "Tap every square the Beaver can go to now.",
+      "ru": "Нажми на все клетки, куда Бобёр может пойти сейчас.",
+      "az": "Qunduzun indi gedə biləcəyi bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j3.blocked_where_hint": {
+      "en": "He can't pass the Bunny, but he can take the Moon Bunny.",
+      "ru": "Через Зайчонка ему не пройти, но Лунного Зайчонка можно взять.",
+      "az": "O, Dovşancığın üstündən keçə bilməz, amma Ay Dovşancığını götürə bilər.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j3.capture_chain": {
+      "en": "Take all three Moon animals, one after another!",
+      "ru": "Возьми всех трёх лунных зверят, одного за другим!",
+      "az": "Hər üç Ay heyvanını bir-bir götür!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j3.capture_chain_hint": {
+      "en": "Take the one Beaver can reach right now.",
+      "ru": "Возьми того, до кого Бобёр может дойти прямо сейчас.",
+      "az": "Qunduzun indi çata biləcəyi heyvanı götür.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j3.intro": {
+      "en": "Beaver can't jump over animals. But he can take Moon animals in his way.",
+      "ru": "Бобёр не перепрыгивает через зверят. Но лунных зверят на пути он может взять.",
+      "az": "Qunduz heyvanların üstündən atlaya bilməz. Amma yolundakı Ay heyvanlarını götürə bilər.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j3.outro": {
+      "en": "Brilliant! You know all of Beaver's moves.",
+      "ru": "Блестяще! Ты знаешь все ходы Бобра.",
+      "az": "Möhtəşəm! Sən Qunduzun bütün gedişlərini bilirsən.",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j3.title": {
+      "en": "Blocked and taken",
+      "ru": "Преграда и взятие",
+      "az": "Maneə və götürmə",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j3.which_one": {
+      "en": "Only one Moon animal can be taken. Find it and take it!",
+      "ru": "Взять можно только одного лунного зверька. Найди и возьми его!",
+      "az": "Yalnız bir Ay heyvanını götürmək olar. Onu tap və götür!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.j3.which_one_hint": {
+      "en": "Look along Beaver's street and path. Is anything in the way?",
+      "ru": "Посмотри вдоль улицы и тропинки Бобра. Что-то мешает?",
+      "az": "Qunduzun küçəsinə və cığırına bax. Yolda nəsə var?",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.beaver.t1.flag_side": {
+      "en": "Now the flag is over there. Walk straight to it!",
+      "ru": "Теперь флажок вон там. Иди к нему прямо!",
+      "az": "İndi bayraq oradadır. Düz ona tərəf get!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t1.flag_side_hint": {
+      "en": "Walk straight sideways to the flag.",
+      "ru": "Иди прямо вбок, к флажку.",
+      "az": "Yana, düz bayrağa tərəf get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t1.flag_up": {
+      "en": "Help the Beaver walk to the flag!",
+      "ru": "Помоги Бобру дойти до флажка!",
+      "az": "Qunduza bayrağa çatmağa kömək et!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t1.flag_up_hint": {
+      "en": "Walk straight up to the flag.",
+      "ru": "Иди прямо вверх, к флажку.",
+      "az": "Düz yuxarı, bayrağa tərəf get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t1.intro": {
+      "en": "Meet the Beaver! He is a builder.",
+      "ru": "Знакомься, это Бобёр! Он строитель.",
+      "az": "Tanış ol, bu Qunduzdur! O, ustadır.",
+      "notes": "Rook = Beaver. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t1.intro_2": {
+      "en": "Beaver walks straight, like along a log.",
+      "ru": "Бобёр ходит прямо, как по брёвнышку.",
+      "az": "Qunduz dümdüz gedir, sanki körpü üstündə.",
+      "notes": "Brief metaphor: 'goes straight, like along a log'. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t1.outro": {
+      "en": "Straight, straight, straight. Beaver can do it!",
+      "ru": "Прямо, прямо, прямо. Бобёр умеет!",
+      "az": "Düz, düz, dümdüz. Qunduz bacarır!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t1.straight_demo_1": {
+      "en": "Beaver walks up, as far as he likes!",
+      "ru": "Бобёр идёт вверх, сколько захочет!",
+      "az": "Qunduz yuxarı gedir, istədiyi qədər!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t1.straight_demo_2": {
+      "en": "And sideways too! Always straight.",
+      "ru": "И вбок тоже! Всегда прямо.",
+      "az": "Yana da gedir! Həmişə düz.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t1.title": {
+      "en": "Beaver walks straight",
+      "ru": "Бобёр идёт прямо",
+      "az": "Qunduz dümdüz gedir",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t1.two_carrots": {
+      "en": "Collect both carrots with the Beaver!",
+      "ru": "Помоги Бобру собрать обе морковки!",
+      "az": "Qunduzla hər iki yerkökünü yığ!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t1.two_carrots_hint": {
+      "en": "Walk straight to a carrot, then to the next one.",
+      "ru": "Иди прямо к морковке, потом к следующей.",
+      "az": "Düz yerkökünə get, sonra o birinə.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t2.four_carrots": {
+      "en": "Four carrots! You can do it.",
+      "ru": "Четыре морковки! У тебя получится.",
+      "az": "Dörd yerkökü! Sən bacararsan.",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t2.four_carrots_hint": {
+      "en": "Go to one carrot at a time.",
+      "ru": "Иди к морковкам по одной.",
+      "az": "Hər dəfə bir yerkökünə get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t2.intro": {
+      "en": "Beaver is hungry! Let's collect carrots.",
+      "ru": "Бобёр проголодался! Давай соберём морковки.",
+      "az": "Qunduz acıb! Gəl yerkökü yığaq.",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t2.outro": {
+      "en": "Yum! Beaver's tummy is full. Thank you!",
+      "ru": "Ням! Бобёр наелся. Спасибо тебе!",
+      "az": "Nə dadlı! Qunduz doydu. Sağ ol!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t2.stop_on_carrot_1": {
+      "en": "To pick up a carrot, Beaver stops right on it.",
+      "ru": "Чтобы подобрать морковку, Бобёр встаёт прямо на неё.",
+      "az": "Yerkökünü yığmaq üçün Qunduz düz onun üstündə dayanır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t2.stop_on_carrot_2": {
+      "en": "Crunch! Then he walks to the next one.",
+      "ru": "Хрум! Потом он идёт к следующей.",
+      "az": "Xırt! Sonra o birinə gedir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t2.three_carrots": {
+      "en": "Three carrots this time!",
+      "ru": "Теперь три морковки!",
+      "az": "Bu dəfə üç yerkökü!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t2.three_carrots_hint": {
+      "en": "The carrots are on the edges. Walk along the edge!",
+      "ru": "Морковки на краях. Иди вдоль края!",
+      "az": "Yerkökülər kənarlardadır. Kənar boyunca get!",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t2.title": {
+      "en": "Carrot picnic",
+      "ru": "Морковный пикник",
+      "az": "Yerkökü pikniki",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t2.two_carrots": {
+      "en": "Two carrots! Help Beaver collect them.",
+      "ru": "Две морковки! Помоги Бобру их собрать.",
+      "az": "İki yerkökü! Qunduza onları yığmağa kömək et.",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t2.two_carrots_hint": {
+      "en": "Walk straight to a carrot and stop on it.",
+      "ru": "Иди прямо к морковке и остановись на ней.",
+      "az": "Düz yerkökünə get və üstündə dayan.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t3.go_around": {
+      "en": "The Bunny blocks the way. Go around to the flag!",
+      "ru": "Зайчонок загородил дорогу. Обойди его и иди к флажку!",
+      "az": "Dovşancıq yolu kəsib. Onu dolanıb bayrağa get!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t3.go_around_hint": {
+      "en": "Go up first, then sideways, then down.",
+      "ru": "Сначала вверх, потом вбок, потом вниз.",
+      "az": "Əvvəl yuxarı, sonra yana, sonra aşağı.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t3.intro": {
+      "en": "Beaver can't jump over animals.",
+      "ru": "Бобёр не умеет перепрыгивать через зверят.",
+      "az": "Qunduz heyvanların üstündən atlaya bilmir.",
+      "notes": "First of two ideas in this lesson. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t3.intro_2": {
+      "en": "But he can take Moon animals!",
+      "ru": "Зато он может брать лунных зверят!",
+      "az": "Amma Ay heyvanlarını götürə bilir!",
+      "notes": "Second idea: capture. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t3.no_jump_demo_1": {
+      "en": "Beaver can't jump over the Bunny. He has to stop.",
+      "ru": "Бобёр не перепрыгнет Зайчонка. Ему надо остановиться.",
+      "az": "Qunduz Dovşancığın üstündən atlaya bilmir. O, dayanmalıdır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t3.no_jump_demo_2": {
+      "en": "Beaver takes Moon animals. They hop off to rest!",
+      "ru": "Бобёр берёт лунных зверят. Они убегают отдыхать!",
+      "az": "Qunduz Ay heyvanlarını götürür. Onlar dincəlməyə gedir!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t3.outro": {
+      "en": "Bravo! Beaver knows all his tricks now.",
+      "ru": "Браво! Теперь Бобёр знает все свои фокусы.",
+      "az": "Bravo! Qunduz indi bütün fəndlərini bilir.",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t3.take_bunny": {
+      "en": "Take the Moon Bunny with the Beaver!",
+      "ru": "Возьми Бобром Лунного Зайчонка!",
+      "az": "Qunduzla Ay Dovşancığını götür!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t3.take_bunny_hint": {
+      "en": "Walk straight up to the Moon Bunny.",
+      "ru": "Иди прямо вверх к Лунному Зайчонку.",
+      "az": "Düz yuxarı, Ay Dovşancığına tərəf get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t3.take_two": {
+      "en": "Take both Moon Bunnies!",
+      "ru": "Возьми обоих Лунных Зайчат!",
+      "az": "Hər iki Ay Dovşancığını götür!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t3.take_two_hint": {
+      "en": "Walk straight to one, then to the other.",
+      "ru": "Иди прямо к одному, потом к другому.",
+      "az": "Düz birinə get, sonra o birinə.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.beaver.t3.title": {
+      "en": "Beaver stops and takes",
+      "ru": "Бобёр останавливается и берёт",
+      "az": "Qunduz dayanır və götürür",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.j1.board_tour_1": {
+      "en": "The board has eight rows of eight squares. That's sixty-four squares!",
+      "ru": "На доске восемь рядов по восемь клеток. Это шестьдесят четыре клетки!",
+      "az": "Taxtada səkkiz sıra var, hər sırada səkkiz xana. Cəmi altmış dörd xana!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. Numbers written as words for TTS. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j1.board_tour_2": {
+      "en": "Squares are light and dark, and they always take turns.",
+      "ru": "Клетки бывают светлые и тёмные, и они всегда чередуются.",
+      "az": "Xanalar açıq və tünd olur və həmişə növbə ilə düzülür.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j1.board_tour_3": {
+      "en": "Remember: the corner square on your right is always light.",
+      "ru": "Запомни: угловая клетка справа от тебя всегда светлая.",
+      "az": "Yadda saxla: sağ tərəfindəki künc xanası həmişə açıqdır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j1.dark_carrots": {
+      "en": "Some carrots sit on dark squares. Tap those carrots!",
+      "ru": "Некоторые морковки лежат на тёмных клетках. Нажми на них!",
+      "az": "Bəzi yerkökülər tünd xanalardadır. Onlara toxun!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j1.dark_carrots_hint": {
+      "en": "Look at the color under each carrot.",
+      "ru": "Посмотри, какого цвета клетка под каждой морковкой.",
+      "az": "Hər yerkökünün altındakı rəngə bax.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j1.four_corners": {
+      "en": "Tap all four corner squares of the board.",
+      "ru": "Нажми на все четыре угловые клетки доски.",
+      "az": "Taxtanın dörd künc xanasının hamısına toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j1.four_corners_hint": {
+      "en": "A corner is where two edges meet.",
+      "ru": "Угол там, где встречаются два края.",
+      "az": "Künc iki kənarın birləşdiyi yerdir.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j1.intro": {
+      "en": "Hello! I'm Uhu, your guide in the chess forest.",
+      "ru": "Привет! Я Уху, твой проводник по шахматному лесу.",
+      "az": "Salam! Mən Uhuyam, şahmat meşəsində sənin bələdçin.",
+      "notes": "First junior lesson line. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j1.intro_2": {
+      "en": "Let's get to know the chessboard.",
+      "ru": "Давай познакомимся с шахматной доской.",
+      "az": "Gəl şahmat taxtası ilə tanış olaq.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j1.outro": {
+      "en": "Now you know the chessboard. Great start!",
+      "ru": "Теперь ты знаешь шахматную доску. Отличное начало!",
+      "az": "İndi sən şahmat taxtasını tanıyırsan. Əla başlanğıc!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j1.right_corner": {
+      "en": "Tap the light corner square on your right.",
+      "ru": "Нажми на светлую угловую клетку справа от тебя.",
+      "az": "Sağ tərəfindəki açıq künc xanasına toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j1.right_corner_hint": {
+      "en": "Look at the bottom edge, at the very right end.",
+      "ru": "Посмотри на нижний край, в самый правый конец.",
+      "az": "Aşağı kənara, lap sağ ucuna bax.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j1.title": {
+      "en": "The chessboard",
+      "ru": "Шахматная доска",
+      "az": "Şahmat taxtası",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j2.bunny_street": {
+      "en": "Tap every square on the Bunny's street.",
+      "ru": "Нажми на все клетки улицы Зайчонка.",
+      "az": "Dovşancığın küçəsindəki bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j2.bunny_street_hint": {
+      "en": "A street goes up and down. Don't forget the square behind the Bunny!",
+      "ru": "Улица идёт вверх и вниз. Не забудь клетку за Зайчонком!",
+      "az": "Küçə yuxarı və aşağı gedir. Dovşancığın arxasındakı xananı unutma!",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j2.intro": {
+      "en": "Squares line up into streets and paths.",
+      "ru": "Клетки выстраиваются в улицы и тропинки.",
+      "az": "Xanalar küçələrə və cığırlara düzülür.",
+      "notes": "street = file, path = rank (glossary). junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j2.intro_2": {
+      "en": "Streets have letters. Paths have numbers.",
+      "ru": "Улицы называются буквами, а тропинки цифрами.",
+      "az": "Küçələrin hərfləri, cığırların isə rəqəmləri var.",
+      "notes": "Letters a-h / digits 1-8 are international, never translated. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j2.outro": {
+      "en": "Streets go up, paths go sideways. Great work!",
+      "ru": "Улицы идут вверх, а тропинки вбок. Отличная работа!",
+      "az": "Küçələr yuxarı, cığırlar yana gedir. Əla iş!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j2.path_carrot": {
+      "en": "Which carrot is on the same path as the Bunny? Tap it!",
+      "ru": "Какая морковка на одной тропинке с Зайчонком? Нажми на неё!",
+      "az": "Hansı yerkökü Dovşancıqla eyni cığırdadır? Ona toxun!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j2.path_carrot_hint": {
+      "en": "A path goes sideways from the Bunny.",
+      "ru": "Тропинка идёт от Зайчонка вбок.",
+      "az": "Cığır Dovşancıqdan yana gedir.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j2.path_four": {
+      "en": "Tap every square on path 4.",
+      "ru": "Нажми на все клетки тропинки 4.",
+      "az": "4 nömrəli cığırın bütün xanalarına toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j2.path_four_hint": {
+      "en": "Find the number 4 at the side of the board.",
+      "ru": "Найди цифру 4 сбоку от доски.",
+      "az": "Taxtanın yanında 4 rəqəmini tap.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j2.show_lines_1": {
+      "en": "This is a street. It goes from your side to the far side.",
+      "ru": "Это улица. Она идёт от тебя до дальнего края.",
+      "az": "Bu, küçədir. O, sənin tərəfindən o biri tərəfə gedir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j2.show_lines_2": {
+      "en": "Every street has a letter. This is street c.",
+      "ru": "У каждой улицы есть буква. Это улица c.",
+      "az": "Hər küçənin bir hərfi var. Bu, c küçəsidir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j2.show_lines_3": {
+      "en": "This is a path. It goes from left to right.",
+      "ru": "Это тропинка. Она идёт слева направо.",
+      "az": "Bu, cığırdır. O, soldan sağa gedir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j2.show_lines_4": {
+      "en": "Every path has a number. This is path 3.",
+      "ru": "У каждой тропинки есть номер. Это тропинка 3.",
+      "az": "Hər cığırın bir nömrəsi var. Bu, 3 nömrəli cığırdır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j2.title": {
+      "en": "Streets and paths",
+      "ru": "Улицы и тропинки",
+      "az": "Küçələr və cığırlar",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j3.carrot_f3": {
+      "en": "The carrot we need is on f3. Tap it!",
+      "ru": "Нужная морковка на клетке f3. Нажми на неё!",
+      "az": "Bizə lazım olan yerkökü f3 xanasındadır. Ona toxun!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j3.carrot_f3_hint": {
+      "en": "Street f, then path 3.",
+      "ru": "Улица f, потом тропинка 3.",
+      "az": "Əvvəl f küçəsi, sonra 3 nömrəli cığır.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j3.intro": {
+      "en": "Every square has its own name, like a house address.",
+      "ru": "У каждой клетки есть своё имя, как адрес у дома.",
+      "az": "Hər xananın öz adı var, evin ünvanı kimi.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j3.name_e4_1": {
+      "en": "Here is street e.",
+      "ru": "Вот улица e.",
+      "az": "Budur, e küçəsi.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j3.name_e4_2": {
+      "en": "Here is path 4.",
+      "ru": "Вот тропинка 4.",
+      "az": "Budur, 4 nömrəli cığır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j3.name_e4_3": {
+      "en": "Where they meet is square e4. First the letter, then the number.",
+      "ru": "Где они встречаются, там клетка e4. Сначала буква, потом цифра.",
+      "az": "Onların kəsişdiyi yer e4 xanasıdır. Əvvəl hərf, sonra rəqəm.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j3.outro": {
+      "en": "You can read the forest map now. Hoo-hoo!",
+      "ru": "Теперь ты умеешь читать лесную карту. Ух-ух!",
+      "az": "İndi meşə xəritəsini oxuya bilirsən. Hu-hu!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j3.tap_b7": {
+      "en": "Now tap square b7.",
+      "ru": "Теперь нажми на клетку b7.",
+      "az": "İndi b7 xanasına toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j3.tap_b7_hint": {
+      "en": "Street b, then path 7.",
+      "ru": "Улица b, потом тропинка 7.",
+      "az": "Əvvəl b küçəsi, sonra 7 nömrəli cığır.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j3.tap_d5": {
+      "en": "Tap square d5.",
+      "ru": "Нажми на клетку d5.",
+      "az": "d5 xanasına toxun.",
+      "notes": "Task instruction. Say the square name as letter + number. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j3.tap_d5_hint": {
+      "en": "First find street d, then go up to path 5.",
+      "ru": "Сначала найди улицу d, потом поднимись до тропинки 5.",
+      "az": "Əvvəl d küçəsini tap, sonra 5 nömrəli cığıra qədər yuxarı qalx.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.j3.title": {
+      "en": "Square names",
+      "ru": "Имена клеток",
+      "az": "Xanaların adları",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.board.t1.all_carrots": {
+      "en": "Three carrots! Tap every carrot square.",
+      "ru": "Три морковки! Нажми на каждую морковку.",
+      "az": "Üç yerkökü! Hər yerkökünə toxun.",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t1.all_carrots_hint": {
+      "en": "Look at every square. Find all the carrots!",
+      "ru": "Посмотри на все клетки. Найди все морковки!",
+      "az": "Bütün xanalara bax. Bütün yerköküləri tap!",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t1.find_bunny": {
+      "en": "Where is the Bunny? Tap the Bunny's square!",
+      "ru": "Где Зайчонок? Нажми на его клетку!",
+      "az": "Dovşancıq haradadır? Onun xanasına toxun!",
+      "notes": "Task instruction. Tapping the Bunny itself is the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t1.find_bunny_hint": {
+      "en": "Find the Bunny with long ears!",
+      "ru": "Найди Зайчонка с длинными ушками!",
+      "az": "Uzun qulaqlı Dovşancığı tap!",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t1.find_carrot": {
+      "en": "Where is the carrot? Tap its square!",
+      "ru": "Где морковка? Нажми на её клетку!",
+      "az": "Yerkökü haradadır? Onun xanasına toxun!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t1.find_carrot_hint": {
+      "en": "Look for the orange carrot. Tap it!",
+      "ru": "Ищи оранжевую морковку. Нажми на неё!",
+      "az": "Narıncı yerkökünü axtar. Ona toxun!",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t1.intro": {
+      "en": "Hoo-hoo! I'm Uhu the owl. Hello, friend!",
+      "ru": "Ух-ух! Я совёнок Уху. Привет, дружок!",
+      "az": "Hu-hu! Mən bayquş balası Uhuyam. Salam, dostum!",
+      "notes": "Very first line a child hears in lessons. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t1.intro_2": {
+      "en": "This is our forest board. Let's explore it!",
+      "ru": "Это наша лесная доска. Давай её рассмотрим!",
+      "az": "Bu, bizim meşə taxtamızdır. Gəl ona baxaq!",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t1.look_1": {
+      "en": "This is a square. The board is made of squares.",
+      "ru": "Это клетка. Доска состоит из клеток.",
+      "az": "Bu, xanadır. Taxta xanalardan qurulub.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t1.look_2": {
+      "en": "So many squares! Each one is a little home.",
+      "ru": "Сколько клеток! Каждая клетка как маленький домик.",
+      "az": "Nə qədər çox xana! Hər biri balaca evdir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t1.outro": {
+      "en": "You know squares now! Hoo-hoo!",
+      "ru": "Теперь ты знаешь клетки! Ух-ух!",
+      "az": "İndi xanaları tanıyırsan! Hu-hu!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t1.title": {
+      "en": "Little squares",
+      "ru": "Клеточки",
+      "az": "Balaca xanalar",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t2.all_light": {
+      "en": "Tap all the light squares!",
+      "ru": "Нажми на все светлые клетки!",
+      "az": "Bütün açıq xanalara toxun!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t2.all_light_hint": {
+      "en": "Light like sunshine. There are more!",
+      "ru": "Светлые, как солнышко. Есть ещё!",
+      "az": "Günəş kimi açıq. Hələ başqaları da var!",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t2.intro": {
+      "en": "Look closely! The squares have two colors.",
+      "ru": "Посмотри внимательно! Клетки бывают двух цветов.",
+      "az": "Diqqətlə bax! Xanalar iki rəngdədir.",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t2.outro": {
+      "en": "Light and dark. You know them both!",
+      "ru": "Светлые и тёмные. Теперь ты их знаешь!",
+      "az": "Açıq və tünd. Hər ikisini tanıyırsan!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t2.tap_dark": {
+      "en": "Now tap a dark square!",
+      "ru": "А теперь нажми на тёмную клетку!",
+      "az": "İndi tünd xanaya toxun!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t2.tap_dark_hint": {
+      "en": "Dark like the grass. Tap a dark one!",
+      "ru": "Тёмная, как травка. Нажми на тёмную!",
+      "az": "Ot kimi tünd. Tünd xanaya toxun!",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t2.tap_light": {
+      "en": "Tap a light square!",
+      "ru": "Нажми на светлую клетку!",
+      "az": "Açıq xanaya toxun!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t2.tap_light_hint": {
+      "en": "Light like sunshine. Tap a light one!",
+      "ru": "Светлая, как солнышко. Нажми на светлую!",
+      "az": "Günəş kimi açıq. Açıq xanaya toxun!",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t2.title": {
+      "en": "Light and dark",
+      "ru": "Светлые и тёмные",
+      "az": "Açıq və tünd",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t2.two_colors_1": {
+      "en": "This square is light, like sunshine.",
+      "ru": "Эта клетка светлая, как солнышко.",
+      "az": "Bu xana günəş kimi açıqdır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t2.two_colors_2": {
+      "en": "This square is dark, like forest grass.",
+      "ru": "Эта клетка тёмная, как лесная травка.",
+      "az": "Bu xana meşə otu kimi tünddür.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t2.two_colors_3": {
+      "en": "Light, dark, light, dark. They take turns!",
+      "ru": "Светлая, тёмная, светлая, тёмная. По очереди!",
+      "az": "Açıq, tünd, açıq, tünd. Növbə ilə!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t3.bunny_path": {
+      "en": "Now tap the squares on the Bunny's path!",
+      "ru": "Теперь нажми на клетки тропинки Зайчонка!",
+      "az": "İndi Dovşancığın cığırındakı xanalara toxun!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t3.bunny_path_hint": {
+      "en": "A path goes sideways from the Bunny.",
+      "ru": "Тропинка идёт от Зайчонка вбок.",
+      "az": "Cığır Dovşancıqdan yana gedir.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t3.bunny_street": {
+      "en": "The Bunny lives on this street. Tap its squares!",
+      "ru": "Зайчонок живёт на этой улице. Нажми на её клетки!",
+      "az": "Dovşancıq bu küçədə yaşayır. Onun xanalarına toxun!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t3.bunny_street_hint": {
+      "en": "Go straight up from the Bunny.",
+      "ru": "Иди от Зайчонка прямо вверх.",
+      "az": "Dovşancıqdan düz yuxarı get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t3.intro": {
+      "en": "Our board has streets and paths, like a forest town!",
+      "ru": "На доске улицы и тропинки, как в лесном городке!",
+      "az": "Taxtamızda küçələr və cığırlar var, meşə şəhərciyi kimi!",
+      "notes": "street = file (vertical), path = rank (horizontal); see glossary. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t3.outro": {
+      "en": "Streets go up, paths go sideways. Well done!",
+      "ru": "Улицы идут вверх, а тропинки вбок. Молодец!",
+      "az": "Küçələr yuxarı, cığırlar yana gedir. Afərin!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t3.street_carrot": {
+      "en": "Which carrot is on the Bunny's street? Tap it!",
+      "ru": "Какая морковка на улице Зайчонка? Нажми на неё!",
+      "az": "Hansı yerkökü Dovşancığın küçəsindədir? Ona toxun!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t3.street_carrot_hint": {
+      "en": "Look straight up from the Bunny.",
+      "ru": "Посмотри от Зайчонка прямо вверх.",
+      "az": "Dovşancıqdan düz yuxarı bax.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t3.street_path_1": {
+      "en": "A street goes straight up, away from you.",
+      "ru": "Улица идёт прямо вверх, от тебя.",
+      "az": "Küçə səndən düz yuxarı gedir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t3.street_path_2": {
+      "en": "A path goes sideways, from left to right.",
+      "ru": "Тропинка идёт вбок, слева направо.",
+      "az": "Cığır yana, soldan sağa gedir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.board.t3.title": {
+      "en": "Streets and paths",
+      "ru": "Улицы и тропинки",
+      "az": "Küçələr və cığırlar",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.j1.forward_demo_1": {
+      "en": "The Bunny hops straight forward, one square at a time.",
+      "ru": "Зайчонок прыгает прямо вперёд, на одну клетку.",
+      "az": "Dovşancıq düz irəli, bir xana hoppanır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j1.forward_demo_2": {
+      "en": "Hop! It never moves backward or sideways.",
+      "ru": "Прыг! Назад и вбок он никогда не ходит.",
+      "az": "Hop! O, heç vaxt geri və ya yana getmir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j1.intro": {
+      "en": "Meet the Bunny, the smallest animal on the board.",
+      "ru": "Знакомься: это Зайчонок, самый маленький зверёк на доске.",
+      "az": "Tanış ol: bu, Dovşancıqdır, taxtadakı ən balaca heyvan.",
+      "notes": "Pawn = Bunny. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j1.intro_2": {
+      "en": "The Bunnies hop forward, toward the other side.",
+      "ru": "Зайчата прыгают вперёд, к другому краю доски.",
+      "az": "Dovşancıqlar irəli, o biri tərəfə hoppanır.",
+      "notes": "'Forward' = away from the child. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j1.outro": {
+      "en": "Forward, one hop at a time. Just like a Bunny!",
+      "ru": "Вперёд, по одному прыжку. Прямо как Зайчонок!",
+      "az": "İrəli, hər dəfə bir xana. Eynən Dovşancıq kimi!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j1.stuck_bunny": {
+      "en": "One Bunny is stuck. Help the other one reach the flag!",
+      "ru": "Один Зайчонок застрял. Помоги другому добраться до флажка!",
+      "az": "Bir Dovşancıq ilişib qalıb. O birinə bayrağa çatmağa kömək et!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j1.stuck_bunny_hint": {
+      "en": "A Bunny can't hop onto an animal in front of it.",
+      "ru": "Зайчонок не может прыгнуть на зверька прямо перед собой.",
+      "az": "Dovşancıq qarşısındakı heyvanın üstünə hoppana bilməz.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j1.title": {
+      "en": "The Bunny moves",
+      "ru": "Как ходит Зайчонок",
+      "az": "Dovşancıq necə gedir",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j1.two_bunnies": {
+      "en": "Each Bunny wants its own carrot. Help them both!",
+      "ru": "Каждый Зайчонок хочет свою морковку. Помоги обоим!",
+      "az": "Hər Dovşancıq öz yerkökünü istəyir. Hər ikisinə kömək et!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j1.two_bunnies_hint": {
+      "en": "Hop each Bunny one square forward.",
+      "ru": "Передвинь каждого Зайчонка на одну клетку вперёд.",
+      "az": "Hər Dovşancığı bir xana irəli hoppandır.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j1.two_hops": {
+      "en": "Help the Bunny reach the flag.",
+      "ru": "Помоги Зайчонку добраться до флажка.",
+      "az": "Dovşancığa bayrağa çatmağa kömək et.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j1.two_hops_hint": {
+      "en": "The Bunny hops only one square forward each time.",
+      "ru": "Зайчонок прыгает вперёд только на одну клетку за раз.",
+      "az": "Dovşancıq hər dəfə yalnız bir xana irəli hoppanır.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j2.big_jump": {
+      "en": "Make a big jump to the flag in one move!",
+      "ru": "Сделай большой прыжок к флажку за один ход!",
+      "az": "Bir gedişdə böyük sıçrayışla bayrağa çat!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j2.big_jump_hint": {
+      "en": "From the starting path, the Bunny can jump two squares.",
+      "ru": "Со стартовой тропинки Зайчонок может прыгнуть на две клетки.",
+      "az": "Başlanğıc cığırından Dovşancıq iki xana sıçraya bilər.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j2.intro": {
+      "en": "Here's a Bunny secret: its very first hop can be a big jump!",
+      "ru": "Секрет Зайчонка: его самый первый прыжок может быть большим!",
+      "az": "Dovşancığın sirri: onun ilk hoppanması böyük sıçrayış ola bilər!",
+      "notes": "Pawn double step. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j2.jump_carrots": {
+      "en": "Collect both carrots in as few moves as you can.",
+      "ru": "Собери обе морковки, сделав как можно меньше ходов.",
+      "az": "Hər iki yerkökünü mümkün qədər az gedişlə yığ.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j2.jump_carrots_hint": {
+      "en": "Start with a big jump!",
+      "ru": "Начни с большого прыжка!",
+      "az": "Böyük sıçrayışla başla!",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j2.jump_demo_1": {
+      "en": "From its starting path, a Bunny may jump two squares at once.",
+      "ru": "Со своей стартовой тропинки Зайчонок может прыгнуть сразу на две клетки.",
+      "az": "Öz başlanğıc cığırından Dovşancıq birdən iki xana sıçraya bilər.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j2.jump_demo_2": {
+      "en": "After that, it's back to small hops, one square.",
+      "ru": "А потом снова маленькие прыжки, на одну клетку.",
+      "az": "Sonra yenə balaca hoppanmalar, bir xana.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j2.outro": {
+      "en": "Big jump first, then small hops. You've got it!",
+      "ru": "Сначала большой прыжок, потом маленькие. Теперь ты это знаешь!",
+      "az": "Əvvəl böyük sıçrayış, sonra balaca hoppanmalar. Sən bunu öyrəndin!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j2.title": {
+      "en": "The big jump",
+      "ru": "Большой прыжок",
+      "az": "Böyük sıçrayış",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j2.where_later": {
+      "en": "This Bunny has already hopped. Where can it go now?",
+      "ru": "Этот Зайчонок уже прыгал. Куда он может пойти теперь?",
+      "az": "Bu Dovşancıq artıq hoppanıb. İndi hara gedə bilər?",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j2.where_later_hint": {
+      "en": "After the first hop, only one square at a time.",
+      "ru": "После первого прыжка только на одну клетку за раз.",
+      "az": "İlk hoppanmadan sonra hər dəfə yalnız bir xana.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j2.where_start": {
+      "en": "Tap every square this Bunny can go to.",
+      "ru": "Нажми на все клетки, куда может пойти этот Зайчонок.",
+      "az": "Bu Dovşancığın gedə biləcəyi bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j2.where_start_hint": {
+      "en": "It's on its starting path: one square or two.",
+      "ru": "Он на стартовой тропинке: можно на одну клетку или на две.",
+      "az": "O, başlanğıc cığırındadır: bir xana və ya iki xana.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j3.intro": {
+      "en": "Bunnies move straight, but they take diagonally!",
+      "ru": "Зайчата ходят прямо, а берут по диагонали!",
+      "az": "Dovşancıqlar düz gedir, amma çəpinə götürür!",
+      "notes": "'take' = capture; never 'eat/kill' (glossary). junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j3.outro": {
+      "en": "Straight to move, diagonal to take. Super Bunny!",
+      "ru": "Ходит прямо, берёт по диагонали. Супер-Зайчонок!",
+      "az": "Düz gedir, çəpinə götürür. Super Dovşancıq!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j3.take_demo_1": {
+      "en": "The Moon Bunny in front blocks the way. Bunnies can't take straight ahead.",
+      "ru": "Лунный Зайчонок впереди загородил дорогу. Прямо вперёд Зайчата не берут.",
+      "az": "Qarşıdakı Ay Dovşancığı yolu kəsib. Dovşancıqlar düz irəli götürə bilməz.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j3.take_demo_2": {
+      "en": "A Bunny takes one square diagonally forward.",
+      "ru": "Зайчонок берёт на одну клетку вперёд по диагонали.",
+      "az": "Dovşancıq bir xana çəpinə irəli götürür.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j3.take_demo_3": {
+      "en": "Hop! The Moon Beaver hops off to rest.",
+      "ru": "Прыг! Лунный Бобёр уходит отдыхать.",
+      "az": "Hop! Ay Qunduzu dincəlməyə gedir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j3.take_pony": {
+      "en": "Take the Moon Pony!",
+      "ru": "Возьми Лунного Пони!",
+      "az": "Ay Ponisini götür!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j3.take_pony_hint": {
+      "en": "A Bunny takes one square diagonally forward.",
+      "ru": "Зайчонок берёт на одну клетку вперёд по диагонали.",
+      "az": "Dovşancıq bir xana çəpinə irəli götürür.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j3.title": {
+      "en": "The Bunny takes",
+      "ru": "Зайчонок берёт",
+      "az": "Dovşancıq götürür",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j3.two_in_a_row": {
+      "en": "Take both Moon Bunnies, one after another!",
+      "ru": "Возьми обоих Лунных Зайчат, одного за другим!",
+      "az": "Hər iki Ay Dovşancığını bir-bir götür!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j3.two_in_a_row_hint": {
+      "en": "Take the closest one first.",
+      "ru": "Сначала возьми ближнего.",
+      "az": "Əvvəl yaxındakını götür.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j3.which_one": {
+      "en": "Which Moon animal can the Bunny take? Take it!",
+      "ru": "Какого лунного зверька может взять Зайчонок? Возьми его!",
+      "az": "Dovşancıq hansı Ay heyvanını götürə bilər? Onu götür!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.j3.which_one_hint": {
+      "en": "Diagonally forward. Not straight, not backward.",
+      "ru": "Вперёд по диагонали. Не прямо и не назад.",
+      "az": "Çəpinə irəli. Düz yox, geri də yox.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.bunny.t1.hop_carrot": {
+      "en": "Help the Bunny hop to the carrot!",
+      "ru": "Помоги Зайчонку допрыгнуть до морковки!",
+      "az": "Dovşancığa yerkökünə hoppanmağa kömək et!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t1.hop_carrot_hint": {
+      "en": "Tap the Bunny, then tap the carrot.",
+      "ru": "Нажми на Зайчонка, потом на морковку.",
+      "az": "Dovşancığa toxun, sonra yerkökünə.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t1.hop_demo_1": {
+      "en": "Watch! Hop, one square forward.",
+      "ru": "Смотри! Прыг, на одну клетку вперёд.",
+      "az": "Bax! Hop, bir xana irəli.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t1.hop_demo_2": {
+      "en": "Hop again! The Bunny never hops back.",
+      "ru": "Ещё прыг! Назад Зайчонок не прыгает.",
+      "az": "Yenə hop! Dovşancıq heç vaxt geri hoppanmır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t1.intro": {
+      "en": "Meet the Bunny! It loves to hop.",
+      "ru": "Знакомься, это Зайчонок! Он любит прыгать.",
+      "az": "Tanış ol, bu Dovşancıqdır! O, hoppanmağı sevir.",
+      "notes": "Pawn = Bunny. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t1.outro": {
+      "en": "Hop, hop! The Bunny hops forward.",
+      "ru": "Прыг-прыг! Зайчонок прыгает вперёд.",
+      "az": "Hop, hop! Dovşancıq irəli hoppanır.",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t1.title": {
+      "en": "Hop, Bunny, hop!",
+      "ru": "Прыг, Зайчонок, прыг!",
+      "az": "Hoppan, Dovşancıq, hoppan!",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t1.two_carrots": {
+      "en": "Two carrots! Hop, hop!",
+      "ru": "Две морковки! Прыг-прыг!",
+      "az": "İki yerkökü! Hop, hop!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t1.two_carrots_hint": {
+      "en": "Hop forward, one square.",
+      "ru": "Прыгай вперёд, на одну клетку.",
+      "az": "İrəli, bir xana hoppan.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t1.which_bunny": {
+      "en": "Which Bunny can reach the carrot? Help it hop!",
+      "ru": "Какой Зайчонок достанет морковку? Помоги ему прыгнуть!",
+      "az": "Hansı Dovşancıq yerkökünə çata bilər? Ona kömək et!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t1.which_bunny_hint": {
+      "en": "Find the Bunny right under the carrot.",
+      "ru": "Найди Зайчонка прямо под морковкой.",
+      "az": "Yerkökünün düz altındakı Dovşancığı tap.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t2.hop_and_take": {
+      "en": "Get the carrot! Use your side hop.",
+      "ru": "Достань морковку! Используй прыжок вбок.",
+      "az": "Yerkökünə çat! Yana hoppanmanı işlət.",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t2.hop_and_take_hint": {
+      "en": "First side hop onto the Moon Bunny.",
+      "ru": "Сначала прыгни вбок на Лунного Зайчонка.",
+      "az": "Əvvəlcə Ay Dovşancığının üstünə yana hoppan.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t2.intro": {
+      "en": "The Bunny has a secret trick: a side hop!",
+      "ru": "У Зайчонка есть секретный приём: прыжок вбок!",
+      "az": "Dovşancığın gizli fəndi var: yana hoppanma!",
+      "notes": "Side hop = diagonal capture, toddler wording. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t2.outro": {
+      "en": "Straight hops, side hop takes. Clever Bunny!",
+      "ru": "Прыгает прямо, берёт прыжком вбок. Умный Зайчонок!",
+      "az": "Düz hoppanır, yana hoppanıb götürür. Ağıllı Dovşancıq!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t2.side_hop_demo_1": {
+      "en": "Look! A Moon Bunny, up and to the side.",
+      "ru": "Смотри! Лунный Зайчонок вверху сбоку.",
+      "az": "Bax! Ay Dovşancığı yuxarıda, yan tərəfdədir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t2.side_hop_demo_2": {
+      "en": "Side hop! The Moon Bunny hops off to rest.",
+      "ru": "Прыжок вбок! Лунный Зайчонок уходит отдыхать.",
+      "az": "Yana hop! Ay Dovşancığı dincəlməyə gedir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t2.take_left": {
+      "en": "Side hop onto the Moon Bunny!",
+      "ru": "Прыгни вбок на Лунного Зайчонка!",
+      "az": "Ay Dovşancığının üstünə yana hoppan!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t2.take_left_hint": {
+      "en": "Hop up and to the side, onto the Moon Bunny.",
+      "ru": "Прыгни вверх и вбок, на Лунного Зайчонка.",
+      "az": "Yuxarı və yana, Ay Dovşancığının üstünə hoppan.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t2.take_right": {
+      "en": "Another Moon Bunny! Side hop!",
+      "ru": "Ещё один Лунный Зайчонок! Прыжок вбок!",
+      "az": "Daha bir Ay Dovşancığı! Yana hop!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t2.take_right_hint": {
+      "en": "The Moon Bunny is up and to the side.",
+      "ru": "Лунный Зайчонок вверху сбоку.",
+      "az": "Ay Dovşancığı yuxarıda, yan tərəfdədir.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.bunny.t2.title": {
+      "en": "The side hop",
+      "ru": "Прыжок вбок",
+      "az": "Yana hoppanma",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.map.all_done": {
+      "en": "You walked the whole forest path! Play any stone again!",
+      "ru": "Весь лесной путь пройден! Играй на любом камешке снова!",
+      "az": "Bütün meşə yolunu keçdin! İstənilən daşda yenə oyna!",
+      "notes": "Map, everything completed. Shortened from map.md §11. ru avoids gendered past tense. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.map.ask_grown_up": {
+      "en": "This glade opens with a grown-up. You can ask later!",
+      "ru": "Эту полянку откроет взрослый. Можно спросить потом!",
+      "az": "Bu talanı böyüklər açır. Sonra onlardan soruşa bilərsən!",
+      "notes": "Map, tap on a premium stone/glade. No pressure, no price, no urgency. Shortened from map.md §11. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.map.chapter.beaver": {
+      "en": "The Beaver",
+      "ru": "Бобёр",
+      "az": "Qunduz",
+      "notes": "Chapter 3 title (rook = Beaver, see glossary)."
+    },
+    "uhu.map.chapter.board": {
+      "en": "Meet the board",
+      "ru": "Знакомство с доской",
+      "az": "Taxta ilə tanışlıq",
+      "notes": "Chapter 1 title; spoken on the map and shown as text in junior mode."
+    },
+    "uhu.map.chapter.bunny": {
+      "en": "The Bunny",
+      "ru": "Зайчонок",
+      "az": "Dovşancıq",
+      "notes": "Chapter 2 title (pawn = Bunny, see glossary)."
+    },
+    "uhu.map.chapter_open": {
+      "en": "Wow! A new glade just woke up!",
+      "ru": "Ух ты! Проснулась новая полянка!",
+      "az": "Vay! Yeni tala oyandı!",
+      "notes": "Map, a lesson completed a chapter; glade = chapter. Amazed, happy. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.map.greeting.back": {
+      "en": "Hooray, you're back! Tap the bouncing stone to play.",
+      "ru": "Ура, ты снова здесь! Нажми на прыгающий камешек.",
+      "az": "Ura, yenə gəldin! Oynamaq üçün hoppanan daşa toxun.",
+      "notes": "Map, later visits. Warm welcome back, never 'you were away'. ru avoids gendered past tense. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.map.greeting.first": {
+      "en": "Hi, I'm Uhu! Welcome! Tap the bouncing stone!",
+      "ru": "Привет, я Уху! Добро пожаловать! Нажми на прыгающий камешек!",
+      "az": "Salam, mən Uhuyam! Xoş gəldin! Hoppanan daşa toxun!",
+      "notes": "Map, very first visit ever. 'Bouncing stone' = the current lesson stone that bounces. Shortened from map.md §11 to stay toddler-safe. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.map.idle": {
+      "en": "Tap the bouncing stone to play with me!",
+      "ru": "Нажми на прыгающий камешек и поиграй со мной!",
+      "az": "Hoppanan daşa toxun, mənimlə oyna!",
+      "notes": "Map, idle reminder (15 s, then 30 s, then silence). Inviting, never impatient. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.map.lesson.locked": {
+      "en": "Shh, this stone is sleeping. Play the bouncing stone first!",
+      "ru": "Тсс, этот камешек ещё спит. Сначала поиграй на прыгающем!",
+      "az": "Şşş, bu daş hələ yatır. Əvvəlcə hoppanan daşda oyna!",
+      "notes": "Child tapped a sleeping stone or glade (lesson/chapter not unlocked yet). Also covers map.md `uhu.map.locked`. Gentle, no lock/fear wording. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.map.next": {
+      "en": "Look, a new stone is waiting for you!",
+      "ru": "Смотри, тебя ждёт новый камешек!",
+      "az": "Bax, yeni daş səni gözləyir!",
+      "notes": "Map, back from a lesson and the next stone is available. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.playground.intro": {
+      "en": "Welcome to the playground! Pick a board and play!",
+      "ru": "Добро пожаловать на игровую площадку! Выбери доску и играй!",
+      "az": "Oyun meydançasına xoş gəldin! Bir taxta seç və oyna!",
+      "notes": "board.md: Playground (temporary sandbox, debug builds for now). Both age modes; toddler-safe (max 10 words)."
+    }
+  }
+}

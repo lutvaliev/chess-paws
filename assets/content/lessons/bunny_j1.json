@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "bunny_j1",
+  "chapterId": "bunny",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.bunny.j1.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.bunny.j1.intro",
+    "uhu.lesson.bunny.j1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "forward_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/8/4P3/8/8",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.bunny.j1.forward_demo_1",
+          "move": "e3e4"
+        },
+        {
+          "voice": "uhu.lesson.bunny.j1.forward_demo_2",
+          "move": "e4e5"
+        }
+      ],
+      "solution": [
+        "e3e4",
+        "e4e5"
+      ]
+    },
+    {
+      "id": "two_hops",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/3P4/8/8/8",
+        "sideToMove": "white"
+      },
+      "piece": "d4",
+      "target": "d6",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.j1.two_hops",
+        "hint": "uhu.lesson.bunny.j1.two_hops_hint"
+      },
+      "solution": [
+        "d4d5",
+        "d5d6"
+      ]
+    },
+    {
+      "id": "stuck_bunny",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/1r6/1P4P1/8/8/8",
+        "sideToMove": "white"
+      },
+      "piece": "g4",
+      "target": "g5",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.j1.stuck_bunny",
+        "hint": "uhu.lesson.bunny.j1.stuck_bunny_hint"
+      },
+      "solution": [
+        "g4g5"
+      ]
+    },
+    {
+      "id": "two_bunnies",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "8/8/8/8/5P2/2P5/8/8",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "c4",
+        "f5"
+      ],
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.bunny.j1.two_bunnies",
+        "hint": "uhu.lesson.bunny.j1.two_bunnies_hint"
+      },
+      "solution": [
+        "c3c4",
+        "f4f5"
+      ],
+      "alternativeSolutions": [
+        [
+          "f4f5",
+          "c3c4"
+        ]
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.bunny.j1.outro"
+}
