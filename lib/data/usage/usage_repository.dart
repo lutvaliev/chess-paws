@@ -1,3 +1,4 @@
+import 'package:chess_paws/core/utils/calendar_day.dart';
 import 'package:chess_paws/data/db/app_database.dart';
 import 'package:chess_paws/data/db/database_provider.dart';
 import 'package:drift/drift.dart';
@@ -90,6 +91,21 @@ class UsageRepository {
         );
   }
 
+  /// Deletes days of [profileId] older than the [keepDays] days up to and
+  /// including [today].
+  Future<void> deleteBefore(
+    String profileId,
+    String today, {
+    required int keepDays,
+  }) {
+    final oldest = _dayBefore(today, keepDays - 1);
+    return (_db.delete(_db.appUsage)..where(
+          (u) =>
+              u.profileId.equals(profileId) & u.day.isSmallerThanValue(oldest),
+        ))
+        .go();
+  }
+
   /// [day]'s usage; an empty day until something was stored.
   Stream<DayUsage> watchDay(String profileId, String day) {
     final query = _db.select(_db.appUsage)
@@ -141,5 +157,8 @@ String _utcDay(DateTime time) {
 }
 
 final usageRepositoryProvider = Provider<UsageRepository>(
-  (ref) => UsageRepository(ref.watch(appDatabaseProvider)),
+  (ref) => UsageRepository(
+    ref.watch(appDatabaseProvider),
+    now: ref.watch(clockProvider),
+  ),
 );

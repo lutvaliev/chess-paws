@@ -95,10 +95,12 @@ class ScreenTimeTracker {
   String? _day;
   int? _limit;
   DayUsage? _today;
+  var _foreground = false;
+  var _held = false;
   var _stopped = false;
   Future<void> _writing = Future.value();
 
-  bool get running => _lifecycle != null;
+  bool get running => _lifecycle != null && !_stopped;
 
   /// Starts counting (if the app is in the foreground) and watching.
   void start() {
@@ -112,19 +114,36 @@ class ScreenTimeTracker {
     _settingsSub = _settings.watch(profileId).listen((s) {
       _limit = s.dailyLimitMinutes;
       _evaluate();
-    });
-    _watchDay(calendarDay(_clock()));
+    }, onError: _logError);
+    final today = calendarDay(_clock());
+    _watchDay(today);
+    _writing = _writing
+        .then((_) => _usage.deleteBefore(profileId, today, keepDays: keepDays))
+        .catchError(_logError);
     final state = WidgetsBinding.instance.lifecycleState;
     if (state == null || state == AppLifecycleState.resumed) _resume();
+  }
+
+  /// Days of usage kept on the device, today included (D-027).
+  static const keepDays = 14;
+
+  /// While [held], time is not counted: a grown-up is in the parent area
+  /// or setting the app up.
+  void hold({required bool held}) {
+    if (held == _held || _stopped) return;
+    _held = held;
+    if (held) {
+      _stopCounting();
+    } else if (_foreground) {
+      _startCounting();
+    }
   }
 
   /// Stores the time so far and stops for good (app restart, data erase).
   Future<void> stop() async {
     if (_stopped) return _writing;
+    _stopCounting();
     _stopped = true;
-    _flush();
-    _timer?.cancel();
-    _since = null;
     _lifecycle?.dispose();
     await _settingsSub?.cancel();
     await _daySub?.cancel();
@@ -132,12 +151,25 @@ class ScreenTimeTracker {
   }
 
   void _resume() {
+    _foreground = true;
+    if (!_held) _startCounting();
+  }
+
+  void _pause() {
+    _foreground = false;
+    _stopCounting();
+  }
+
+  void _startCounting() {
     if (_stopped || _since != null) return;
+    // After a night in the background, today's row decides at once.
+    final day = calendarDay(_clock());
+    if (day != _day) _watchDay(day);
     _since = _clock();
     _timer = Timer.periodic(tick, (_) => _flush());
   }
 
-  void _pause() {
+  void _stopCounting() {
     _flush();
     _timer?.cancel();
     _timer = null;
@@ -145,15 +177,20 @@ class ScreenTimeTracker {
   }
 
   void _flush() {
-    final since = _since;
-    if (since == null) return;
+    var since = _since;
+    if (since == null || _stopped) return;
     final now = _clock();
     _since = now;
+    if (!now.isAfter(since)) return;
+    // A longer gap means the device slept: count one step at most.
+    if (now.difference(since) > UsageRepository.maxStep) {
+      since = now.subtract(UsageRepository.maxStep);
+    }
     final day = calendarDay(now);
     final local = now.toLocal();
     final midnight = DateTime(local.year, local.month, local.day);
     // Time before midnight belongs to the day before.
-    final parts = calendarDay(since) == day || since.isAfter(midnight)
+    final parts = calendarDay(since) == day || !since.isBefore(midnight)
         ? [(day, now.difference(since))]
         : [
             (calendarDay(since), midnight.difference(since)),
@@ -162,11 +199,9 @@ class ScreenTimeTracker {
     for (final (d, time) in parts) {
       _writing = _writing
           .then((_) => _usage.addTime(profileId, d, time))
-          .catchError((Object e) {
-            debugPrint('Screen time: saving failed: ${e.runtimeType}');
-          });
+          .catchError(_logError);
     }
-    if (day != _day && !_stopped) _watchDay(day);
+    if (day != _day) _watchDay(day);
   }
 
   void _watchDay(String day) {
@@ -176,7 +211,7 @@ class ScreenTimeTracker {
     _daySub = _usage.watchDay(profileId, day).listen((usage) {
       _today = usage;
       _evaluate();
-    });
+    }, onError: _logError);
   }
 
   void _evaluate() {
@@ -184,6 +219,10 @@ class ScreenTimeTracker {
     if (today == null || _stopped) return;
     _onBedtime(evaluateBedtime(limitMinutes: _limit, today: today));
   }
+
+  /// Database errors can quote stored values: only the type is printed.
+  static void _logError(Object e) =>
+      debugPrint('Screen time: database error: ${e.runtimeType}');
 }
 
 /// The app's tracker. Started by the app shell in `main`, never in tests

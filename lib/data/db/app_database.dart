@@ -4,6 +4,7 @@ import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/settings/forest_animal.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 part 'app_database.g.dart';
@@ -231,15 +232,22 @@ class AppDatabase extends _$AppDatabase {
   );
 
   /// "Delete all data" (D-026, D-027): empties every table in one
-  /// transaction, then rebuilds the file so no deleted row stays readable
-  /// in free pages. Callers stop everything that writes first.
+  /// transaction, then rebuilds the file to shrink it. `secure_delete` has
+  /// already overwritten the deleted rows, so a failed `VACUUM` (it needs
+  /// free disk space) loses nothing. Callers stop everything that writes
+  /// first.
   Future<void> eraseEverything() async {
     await transaction(() async {
       for (final table in allTables) {
         await delete(table).go();
       }
     });
-    await customStatement('VACUUM');
+    try {
+      await customStatement('VACUUM');
+    } on Object catch (e) {
+      // Only the type: database errors can quote stored values (D-026).
+      debugPrint('Erase: VACUUM failed: ${e.runtimeType}');
+    }
   }
 
   Future<void> _addMissingSettingsColumns(

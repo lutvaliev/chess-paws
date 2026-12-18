@@ -69,61 +69,72 @@ class _BedtimeScreenState extends ConsumerState<BedtimeScreen> {
             ),
           ),
           child: SafeArea(
-            child: Column(
-              children: [
-                Align(
-                  alignment: Alignment.topRight,
-                  child: Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: IconButton.filledTonal(
-                      key: const ValueKey('bedtime-grown-ups'),
-                      style: IconButton.styleFrom(
-                        minimumSize: Size.square(tap),
-                        fixedSize: Size.square(tap),
-                      ),
-                      iconSize: tap * 0.55,
-                      tooltip: l10n.grownUpsTitle,
-                      onPressed: () {
-                        _voice.stop();
-                        context.go(AppRoutes.grownUps);
-                      },
-                      icon: const Icon(Icons.escalator_warning_rounded),
+            // Scrolls only when large text does not fit a small phone.
+            child: LayoutBuilder(
+              builder: (context, box) => SingleChildScrollView(
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: box.maxHeight),
+                  child: IntrinsicHeight(
+                    child: Column(
+                      children: [
+                        Align(
+                          alignment: Alignment.topRight,
+                          child: Padding(
+                            padding: const EdgeInsets.all(8),
+                            child: IconButton.filledTonal(
+                              key: const ValueKey('bedtime-grown-ups'),
+                              style: IconButton.styleFrom(
+                                minimumSize: Size.square(tap),
+                                fixedSize: Size.square(tap),
+                              ),
+                              iconSize: tap * 0.55,
+                              tooltip: l10n.grownUpsTitle,
+                              onPressed: () {
+                                _voice.stop();
+                                context.go(AppRoutes.grownUps);
+                              },
+                              icon: const Icon(Icons.escalator_warning_rounded),
+                            ),
+                          ),
+                        ),
+                        const Spacer(),
+                        UhuVoiceBuilder(
+                          builder:
+                              (context, {required speaking, required line}) =>
+                                  UhuView(
+                                    key: const ValueKey('bedtime-uhu'),
+                                    size: 150,
+                                    speaking: speaking,
+                                    dozing: !speaking,
+                                    label: l10n.repeatButtonLabel,
+                                    onTap: () => unawaited(_voice.repeatLast()),
+                                  ),
+                        ),
+                        const SizedBox(height: 24),
+                        _SleepingAnimals(first: settings.animal),
+                        const SizedBox(height: 24),
+                        if (mode == AgeMode.junior)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 32),
+                            child: Text(
+                              name == null
+                                  ? l10n.bedtimeText
+                                  : l10n.bedtimeTextNamed(name),
+                              key: const ValueKey('bedtime-text'),
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(
+                                fontSize: 22,
+                                fontWeight: FontWeight.w800,
+                                color: ForestPalette.ink,
+                              ),
+                            ),
+                          ),
+                        const Spacer(flex: 2),
+                      ],
                     ),
                   ),
                 ),
-                const Spacer(),
-                UhuVoiceBuilder(
-                  builder: (context, {required speaking, required line}) =>
-                      UhuView(
-                        key: const ValueKey('bedtime-uhu'),
-                        size: 150,
-                        speaking: speaking,
-                        dozing: !speaking,
-                        label: l10n.repeatButtonLabel,
-                        onTap: () => unawaited(_voice.repeatLast()),
-                      ),
-                ),
-                const SizedBox(height: 24),
-                _SleepingAnimals(first: settings.animal),
-                const SizedBox(height: 24),
-                if (mode == AgeMode.junior)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 32),
-                    child: Text(
-                      name == null
-                          ? l10n.bedtimeText
-                          : l10n.bedtimeTextNamed(name),
-                      key: const ValueKey('bedtime-text'),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w800,
-                        color: ForestPalette.ink,
-                      ),
-                    ),
-                  ),
-                const Spacer(flex: 2),
-              ],
+              ),
             ),
           ),
         ),

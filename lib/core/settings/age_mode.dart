@@ -9,6 +9,9 @@ enum AgeMode {
   junior
   ;
 
+  /// The mode made for a child of [age] years.
+  static AgeMode forAge(int age) => age <= 5 ? toddler : junior;
+
   /// Minimum tap target for this mode (CLAUDE.md §3.5).
   double get minTapTarget =>
       this == toddler ? TapTargets.toddler : TapTargets.standard;

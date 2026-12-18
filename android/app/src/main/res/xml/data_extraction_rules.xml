@@ -3,7 +3,7 @@
   Backup and device-transfer rules for Android 12+ (D-020, D-027). Only the
   progress database is allow-listed: results with stars, daily quest days,
   seen rewards, costume, board theme, language, age band, chosen animal,
-  sound/voice switches, the daily limit, time in the app per day, and the
+  sound/music/voice switches, the daily limit, time in the app per day, and the
   child's name or nickname and age (Stage 7, kept in backups by the owner's
   decision). Cloud backup is used only when it is end-to-end encrypted.
 -->

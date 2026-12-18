@@ -3,10 +3,10 @@
   "sourceLanguage": "en",
   "lines": {
     "uhu.bedtime.goodnight": {
-      "en": "The animals are sleepy. Time to rest. See you tomorrow!",
-      "ru": "Зверята хотят спать. Пора отдыхать. До завтра!",
-      "az": "Heyvanlar yatmaq istəyir. Dincəlmək vaxtıdır. Sabah görüşərik!",
-      "notes": "D-027 bedtime screen: the daily limit set by a grown-up is used up. Calm and warm, never 'time is up' or 'you must stop'; no time words. Both age modes; toddler-safe (max 10 words)."
+      "en": "The animals are sleepy. Sweet dreams! See you tomorrow!",
+      "ru": "Зверята хотят спать. Сладких снов! До завтра!",
+      "az": "Heyvanların yuxusu gəlir. Şirin yuxular! Sabah görüşərik!",
+      "notes": "D-027 bedtime screen: the daily limit set by a grown-up is used up. Calm and warm, never 'time is up' or 'you must stop'; no clock or countdown words. Both age modes; toddler-safe (max 10 words)."
     },
     "uhu.board.check": {
       "en": "Oh! The Lion is in danger. Let's help him!",

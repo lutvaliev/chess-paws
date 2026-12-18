@@ -28,6 +28,8 @@ Stage 7 leftovers:
 
 - The privacy policy has to list everything in D-026 and D-027 (name and age, time per day, the limit and switches, backups).
 - Music: the switch is stored, but there is no music player yet.
+- Azerbaijani for a native speaker: the bedtime line uses "Şirin yuxular" (alternative: "Xoş yuxular"), and the other new parent-area strings.
+- `lib/main.dart` only starts things; `AppRoot` (`lib/app/app_root.dart`) holds the providers and does the restart after "Delete all data".
 - Check on a real phone: the bedtime screen with VoiceOver / TalkBack, the limit across midnight, "Delete all data" followed by the first launch, and that the keyboard does not suggest the child's name elsewhere.
 
 ## Still open

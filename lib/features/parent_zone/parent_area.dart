@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/utils/calendar_day.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
@@ -20,14 +19,23 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// Minutes a grown-up adds with one tap when today's time is up.
 const int kExtendMinutes = 15;
 
+/// Saves without waiting. Database errors can quote stored values such as
+/// the child's name, so only their type is printed (D-026).
+void _save(Future<void> write) => unawaited(
+  write.catchError((Object e) {
+    debugPrint('Parent area: saving failed: ${e.runtimeType}');
+  }),
+);
+
 /// Everything behind the parental gate (PROJECT_BRIEF §3.6, §3.7; D-027):
 /// the child, progress, time, the daily limit, settings and "Delete all
 /// data". Grown-ups read here, so text is fine in both age modes.
 class ParentArea extends ConsumerWidget {
   const ParentArea({required this.onDeleteAll, super.key});
 
-  /// Runs after the grown-up confirmed "Delete all data".
-  final Future<void> Function() onDeleteAll;
+  /// Runs after the grown-up confirmed "Delete all data"; `false` if
+  /// nothing was deleted.
+  final Future<bool> Function() onDeleteAll;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -49,7 +57,7 @@ class ParentArea extends ConsumerWidget {
               selected: settings.animal,
               showNames: true,
               onSelected: (animal) =>
-                  unawaited(repo.setAnimal(kDefaultProfileId, animal)),
+                  _save(repo.setAnimal(kDefaultProfileId, animal)),
             ),
           ],
         ),
@@ -72,13 +80,13 @@ class ParentArea extends ConsumerWidget {
             LanguageChoice(
               selected: Localizations.localeOf(context).languageCode,
               onSelected: (code) =>
-                  unawaited(repo.setLanguage(kDefaultProfileId, code)),
+                  _save(repo.setLanguage(kDefaultProfileId, code)),
             ),
             ChoiceHeading(l10n.parentAgeMode),
             AgeChoice(
               selected: settings.ageMode,
               onSelected: (mode) =>
-                  unawaited(repo.setAgeMode(kDefaultProfileId, mode)),
+                  _save(repo.setAgeMode(kDefaultProfileId, mode)),
             ),
             const SizedBox(height: 8),
             _Toggle(
@@ -212,6 +220,9 @@ class _NameFieldState extends ConsumerState<_NameField> {
         autocorrect: false,
         enableSuggestions: false,
         enableIMEPersonalizedLearning: false,
+        // Keeps password managers and autofill services from offering to
+        // save the name.
+        autofillHints: null,
         inputFormatters: [
           LengthLimitingTextInputFormatter(ChildProfile.maxNameLength),
         ],
@@ -226,7 +237,7 @@ class _NameFieldState extends ConsumerState<_NameField> {
         ),
         onChanged: (text) {
           _loaded = true;
-          unawaited(
+          _save(
             ref
                 .read(profileRepositoryProvider)
                 .setName(kDefaultProfileId, text),
@@ -238,7 +249,7 @@ class _NameFieldState extends ConsumerState<_NameField> {
 }
 
 /// Age in years. Picking one also picks the matching age mode, which can
-/// still be changed below.
+/// still be changed below; tapping the picked age again removes it.
 class _AgeChoice extends ConsumerWidget {
   const _AgeChoice();
 
@@ -258,7 +269,14 @@ class _AgeChoice extends ConsumerWidget {
               selected: age == a,
               label: l10n.parentAgeYears(a),
               padding: EdgeInsets.zero,
-              onTap: () => unawaited(_pick(ref, a)),
+              onTap: () {
+                final repo = ref.read(profileRepositoryProvider);
+                _save(
+                  age == a
+                      ? repo.setAge(kDefaultProfileId, null)
+                      : repo.setAgeAndMode(kDefaultProfileId, a),
+                );
+              },
               child: Text(
                 '$a',
                 style: const TextStyle(
@@ -272,17 +290,7 @@ class _AgeChoice extends ConsumerWidget {
       ],
     );
   }
-
-  Future<void> _pick(WidgetRef ref, int age) async {
-    await ref.read(profileRepositoryProvider).setAge(kDefaultProfileId, age);
-    await ref
-        .read(settingsRepositoryProvider)
-        .setAgeMode(kDefaultProfileId, ageModeFor(age));
-  }
 }
-
-/// The age mode made for [age] years (PROJECT_BRIEF: 3–5 and 6–10).
-AgeMode ageModeFor(int age) => age <= 5 ? AgeMode.toddler : AgeMode.junior;
 
 class _ProgressView extends ConsumerWidget {
   const _ProgressView();
@@ -387,49 +395,51 @@ class _TimeView extends ConsumerWidget {
           style: _bodyStyle,
         ),
         const SizedBox(height: 12),
-        SizedBox(
-          height: 96,
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              for (final d in days)
-                Expanded(
-                  child: Builder(
-                    builder: (context) {
-                      final date = DateTime.parse(d.day);
-                      final label = material.narrowWeekdays[date.weekday % 7];
-                      return Semantics(
-                        label: l10n.parentTimeDay(
-                          material.formatShortMonthDay(date),
-                          minutes(d),
-                        ),
-                        excludeSemantics: true,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Container(
-                              width: 18,
-                              height: 4 + 60 * d.seconds / most,
-                              decoration: BoxDecoration(
-                                color: ForestPalette.leafLight,
-                                borderRadius: BorderRadius.circular(6),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            for (final d in days)
+              Expanded(
+                child: Builder(
+                  builder: (context) {
+                    final date = DateTime.parse(d.day);
+                    final label = material.narrowWeekdays[date.weekday % 7];
+                    return Semantics(
+                      label: l10n.parentTimeDay(
+                        material.formatShortMonthDay(date),
+                        minutes(d),
+                      ),
+                      excludeSemantics: true,
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: 64,
+                            child: Align(
+                              alignment: Alignment.bottomCenter,
+                              child: Container(
+                                width: 18,
+                                height: 4 + 60 * d.seconds / most,
+                                decoration: BoxDecoration(
+                                  color: ForestPalette.leafLight,
+                                  borderRadius: BorderRadius.circular(6),
+                                ),
                               ),
                             ),
-                            const SizedBox(height: 4),
-                            Text(
-                              label,
-                              maxLines: 1,
-                              overflow: TextOverflow.clip,
-                              style: _hintStyle.copyWith(fontSize: 12),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            label,
+                            maxLines: 1,
+                            overflow: TextOverflow.clip,
+                            style: _hintStyle.copyWith(fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    );
+                  },
                 ),
-            ],
-          ),
+              ),
+          ],
         ),
       ],
     );
@@ -449,19 +459,22 @@ class _LimitView extends ConsumerWidget {
     final today = ref.watch(todayUsageProvider).value;
     final usedUp =
         today != null && evaluateBedtime(limitMinutes: limit, today: today).due;
-    Widget choice(int? minutes) => ChoiceCard(
-      key: ValueKey('limit-${minutes ?? 'off'}'),
-      selected: limit == minutes,
-      label: minutes == null
-          ? l10n.parentLimitOff
-          : l10n.parentLimitMinutes(minutes),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-      onTap: () => unawaited(repo.setDailyLimit(kDefaultProfileId, minutes)),
-      child: Text(
-        minutes == null
+    Widget choice(int? minutes) => ConstrainedBox(
+      constraints: const BoxConstraints(minHeight: 52),
+      child: ChoiceCard(
+        key: ValueKey('limit-${minutes ?? 'off'}'),
+        selected: limit == minutes,
+        label: minutes == null
             ? l10n.parentLimitOff
             : l10n.parentLimitMinutes(minutes),
-        style: _bodyStyle.copyWith(fontWeight: FontWeight.w800),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        onTap: () => _save(repo.setDailyLimit(kDefaultProfileId, minutes)),
+        child: Text(
+          minutes == null
+              ? l10n.parentLimitOff
+              : l10n.parentLimitMinutes(minutes),
+          style: _bodyStyle.copyWith(fontWeight: FontWeight.w800),
+        ),
       ),
     );
     return Column(
@@ -489,16 +502,16 @@ class _LimitView extends ConsumerWidget {
           FilledButton.tonal(
             key: const ValueKey('parent-limit-extend'),
             style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
-            onPressed: () => unawaited(
+            onPressed: () => _save(
               ref
                   .read(usageRepositoryProvider)
                   .addExtraMinutes(
                     kDefaultProfileId,
-                    calendarDay(ref.read(clockProvider)()),
+                    ref.read(currentDayProvider),
                     kExtendMinutes,
                   ),
             ),
-            child: Text(l10n.parentLimitExtend),
+            child: Text(l10n.parentLimitExtend(kExtendMinutes)),
           ),
         ],
       ],
@@ -526,7 +539,7 @@ class _Toggle extends StatelessWidget {
     title: Text(label, style: _bodyStyle),
     value: value,
     activeThumbColor: ForestPalette.playGreen,
-    onChanged: (v) => unawaited(onChanged(enabled: v)),
+    onChanged: (v) => _save(onChanged(enabled: v)),
   );
 }
 
@@ -534,7 +547,7 @@ class _Toggle extends StatelessWidget {
 class _DeleteAll extends StatefulWidget {
   const _DeleteAll({required this.onConfirmed});
 
-  final Future<void> Function() onConfirmed;
+  final Future<bool> Function() onConfirmed;
 
   @override
   State<_DeleteAll> createState() => _DeleteAllState();
@@ -567,7 +580,8 @@ class _DeleteAllState extends State<_DeleteAll> {
     );
     if (sure != true || !mounted) return;
     setState(() => _busy = true);
-    await widget.onConfirmed();
+    final deleted = await widget.onConfirmed();
+    if (!deleted && mounted) setState(() => _busy = false);
   }
 
   static const _danger = Color(0xFFA33B2B);

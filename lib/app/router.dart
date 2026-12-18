@@ -37,18 +37,34 @@ final routerProvider = Provider<GoRouter>((ref) {
   // Only a change of what bedtime allows re-checks the location, not every
   // second of overtime.
   final bedtimeChanges = ValueNotifier<(bool, bool)>((false, false));
+  // The lesson, level or game the child was in when bedtime came; only that
+  // one may be finished (D-027).
+  String? finishing;
+  late final GoRouter router;
   ref
-    ..listen(
-      bedtimeProvider.select((b) => (b.due, b.insistent)),
-      (_, next) => bedtimeChanges.value = next,
-    )
+    ..listen(bedtimeProvider.select((b) => (b.due, b.insistent)), (
+      previous,
+      next,
+    ) {
+      final (due, _) = next;
+      if (!due) {
+        finishing = null;
+      } else if (!(previous?.$1 ?? false)) {
+        final path = currentPath(router);
+        finishing = isPlayingPath(path) ? path : null;
+      }
+      bedtimeChanges.value = next;
+    })
     ..onDispose(bedtimeChanges.dispose);
-  final router = GoRouter(
+  router = GoRouter(
     initialLocation: firstLaunch ? AppRoutes.welcome : AppRoutes.map,
     observers: [ref.read(leavingPagesProvider)],
     refreshListenable: bedtimeChanges,
-    redirect: (context, state) =>
-        bedtimeRedirect(state.uri.path, ref.read(bedtimeProvider)),
+    redirect: (context, state) => bedtimeRedirect(
+      state.uri.path,
+      ref.read(bedtimeProvider),
+      finishing: finishing,
+    ),
     routes: [
       GoRoute(
         path: AppRoutes.bedtime,
@@ -174,26 +190,57 @@ final routerProvider = Provider<GoRouter>((ref) {
     errorBuilder: (context, state) =>
         NotFoundScreen(onHome: () => context.go(AppRoutes.map)),
   );
-  ref.onDispose(router.dispose);
+  // A system back gesture pops without running `redirect`.
+  void recheck() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    final path = currentPath(router);
+    final target = bedtimeRedirect(
+      path,
+      ref.read(bedtimeProvider),
+      finishing: finishing,
+    );
+    if (target != null && target != path) router.go(target);
+  });
+  router.routerDelegate.addListener(recheck);
+  ref.onDispose(() {
+    router.routerDelegate.removeListener(recheck);
+    router.dispose();
+  });
   return router;
 });
 
+/// Where [router] is. Before the first page is built, or on the "not found"
+/// page, nothing has matched, and the location asked for is used.
+String currentPath(GoRouter router) {
+  return router.routerDelegate.currentConfiguration.isEmpty
+      ? router.routeInformationProvider.value.uri.path
+      : router.state.uri.path;
+}
+
 /// Where bedtime sends the child (D-027), or `null` to stay. Once the
-/// limit is reached the child may finish a lesson, level or game; bedtime
-/// comes on the next calm screen, or anywhere after [Bedtime.grace]. The
-/// grown-ups' area and the first launch are never interrupted.
-String? bedtimeRedirect(String path, Bedtime bedtime) {
+/// limit is reached the child may finish [finishing], the lesson, level or
+/// game they were in; anything else leads to bed, and after [Bedtime.grace]
+/// so does [finishing]. The grown-ups' area and the first launch are never
+/// interrupted.
+String? bedtimeRedirect(String path, Bedtime bedtime, {String? finishing}) {
   if (!bedtime.due) return path == AppRoutes.bedtime ? AppRoutes.map : null;
   if (path == AppRoutes.bedtime ||
       path == AppRoutes.grownUps ||
       path == AppRoutes.welcome) {
     return null;
   }
-  return bedtime.insistent || !_isPlaying(path) ? AppRoutes.bedtime : null;
+  final mayFinish = !bedtime.insistent && path == finishing;
+  return mayFinish ? null : AppRoutes.bedtime;
 }
 
+/// Time at [path] is not the child's screen time (D-027): a grown-up is in
+/// the parent area or setting the app up, or the animals are asleep.
+bool isUncountedPath(String path) =>
+    path == AppRoutes.grownUps ||
+    path == AppRoutes.welcome ||
+    path == AppRoutes.bedtime;
+
 /// A lesson, level or game is under way at [path].
-bool _isPlaying(String path) =>
+bool isPlayingPath(String path) =>
     path.startsWith('/lesson/') ||
     path.startsWith('${AppRoutes.minigames}/play/') ||
     path.startsWith('${AppRoutes.play}/') ||

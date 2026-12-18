@@ -1,6 +1,7 @@
 import 'package:chess_paws/app/router.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/data/db/database_provider.dart';
+import 'package:chess_paws/data/erase_all.dart';
 import 'package:chess_paws/data/progress/profile.dart';
 import 'package:chess_paws/data/progress/profile_repository.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
@@ -20,6 +21,8 @@ void main() {
   Future<void> openParentArea(AppHarness app) async {
     await app.go(AppRoutes.grownUps);
     final tester = app.tester;
+    await tester.ensureVisible(find.byKey(const ValueKey('gate-hold')));
+    await app.advance(0.3);
     final gesture = await tester.startGesture(
       tester.getCenter(find.byKey(const ValueKey('gate-hold'))),
     );
@@ -42,6 +45,7 @@ void main() {
     }
     expect(number, isNonZero);
     for (final digit in '$number'.split('')) {
+      await tester.ensureVisible(find.byKey(ValueKey('gate-$digit')));
       await tester.tap(find.byKey(ValueKey('gate-$digit')));
       await app.advance(0.2);
     }
@@ -104,6 +108,77 @@ void main() {
     expect(settings.dailyLimitMinutes, isNull);
     profile = await c.read(profileRepositoryProvider).load(kDefaultProfileId);
     expect(profile.name, 'Aysel');
+
+    await tapVisible(app, 'age-years-4');
+    profile = await c.read(profileRepositoryProvider).load(kDefaultProfileId);
+    expect(profile.age, isNull, reason: 'tapping the picked age removes it');
+    expect(profile.name, 'Aysel');
+  });
+
+  testWidgets('limit choices are big enough to tap', (tester) async {
+    final app = AppHarness(tester);
+    await app.boot();
+    await openParentArea(app);
+    for (final key in ['limit-off', 'limit-15', 'limit-60']) {
+      expect(
+        tester.getSize(find.byKey(ValueKey(key))).height,
+        greaterThanOrEqualTo(48),
+        reason: key,
+      );
+    }
+  });
+
+  testWidgets('small phone, largest text: everything fits or scrolls', (
+    tester,
+  ) async {
+    final app = AppHarness(tester);
+    await app.boot(size: const Size(320, 568), textScale: 2);
+    await app.container
+        .read(usageRepositoryProvider)
+        .addTime(kDefaultProfileId, '2026-12-18', const Duration(minutes: 4));
+    await openParentArea(app);
+    for (final key in ['parent-time-week', 'parent-delete']) {
+      await tapVisible(app, key);
+    }
+    await app.tester.tap(find.byKey(const ValueKey('parent-delete-cancel')));
+    await app.advance(0.6);
+    await app.go(AppRoutes.map);
+    app.container.read(bedtimeProvider.notifier).set(const Bedtime(due: true));
+    await app.advance(1);
+    expect(find.byType(BedtimeScreen), findsOneWidget);
+    await tapVisible(app, 'bedtime-grown-ups');
+    expect(app.location, AppRoutes.grownUps);
+  });
+
+  testWidgets('a failed delete keeps everything and can be tried again', (
+    tester,
+  ) async {
+    final app = AppHarness(tester);
+    await app.boot(
+      done: {'board_j1': 2},
+      overrides: [
+        eraseAllDataProvider.overrideWithValue(
+          () async => throw StateError('disk full'),
+        ),
+      ],
+    );
+    await openParentArea(app);
+    await tapVisible(app, 'parent-delete');
+    await app.tester.tap(find.byKey(const ValueKey('parent-delete-confirm')));
+    await app.advance(1);
+    expect(
+      find.text('Something went wrong. Nothing was deleted. Please try again.'),
+      findsOneWidget,
+    );
+    expect(app.location, AppRoutes.grownUps);
+    final db = app.container.read(appDatabaseProvider);
+    expect(await db.select(db.lessonResults).get(), isNotEmpty);
+    await app.advance(5);
+    await tapVisible(app, 'parent-delete');
+    expect(
+      find.byKey(const ValueKey('parent-delete-confirm')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('progress, weak topics and time', (tester) async {
@@ -147,6 +222,10 @@ void main() {
     }
     await openParentArea(app);
     expect(find.byKey(const ValueKey('parent-limit-reached')), findsOneWidget);
+    expect(
+      app.textIn(find.byKey(const ValueKey('parent-limit-extend')))?.data,
+      'Add 15 minutes for today',
+    );
     await tapVisible(app, 'parent-limit-extend');
     final db = c.read(appDatabaseProvider);
     final today = (await db.select(db.appUsage).get()).single;
@@ -201,7 +280,7 @@ void main() {
       expect(app.feedback.voice.keys, contains(BedtimeScreen.voiceKey));
       expect(
         tester.widget<Text>(find.byKey(const ValueKey('bedtime-text'))).data,
-        'Good night, Aysel! See you tomorrow.',
+        'Aysel, the animals are sleepy. See you tomorrow!',
       );
       expect(
         visibleText(tester).where((t) => RegExp(r'\d').hasMatch(t)),
@@ -250,6 +329,39 @@ void main() {
       await app.advance(1);
       expect(app.location, AppRoutes.bedtime);
       expect(find.byType(LessonScreen), findsNothing);
+      await app.advance(5);
+    });
+
+    testWidgets('only the lesson under way may finish, not a new one', (
+      tester,
+    ) async {
+      final app = AppHarness(tester);
+      await app.boot();
+      await app.go(AppRoutes.lesson('board_j1'));
+      app.container
+          .read(bedtimeProvider.notifier)
+          .set(const Bedtime(due: true));
+      await app.advance(1);
+      expect(find.byType(LessonScreen), findsOneWidget);
+      await app.go(AppRoutes.lesson('board_j2'));
+      expect(app.location, AppRoutes.bedtime);
+      await app.advance(5);
+    });
+
+    testWidgets('system back from a lesson lands in bed, not on the map', (
+      tester,
+    ) async {
+      final app = AppHarness(tester);
+      await app.boot();
+      await app.go(AppRoutes.lesson('board_j1'));
+      app.container
+          .read(bedtimeProvider.notifier)
+          .set(const Bedtime(due: true));
+      await app.advance(1);
+      expect(find.byType(LessonScreen), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await app.advance(1);
+      expect(app.location, AppRoutes.bedtime);
       await app.advance(5);
     });
   });

@@ -1,6 +1,9 @@
+import 'package:chess_paws/core/settings/age_mode.dart';
+import 'package:chess_paws/core/utils/calendar_day.dart';
 import 'package:chess_paws/data/db/app_database.dart';
 import 'package:chess_paws/data/db/database_provider.dart';
 import 'package:chess_paws/data/progress/profile.dart';
+import 'package:chess_paws/data/progress/settings_repository.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -76,6 +79,16 @@ class ProfileRepository {
     return _upsert(profileId, ProfilesCompanion(age: Value(age)));
   }
 
+  /// Sets [age] and the age mode made for it ([AgeMode.forAge]) together.
+  Future<void> setAgeAndMode(String profileId, int age) =>
+      _db.transaction(() async {
+        await setAge(profileId, age);
+        await SettingsRepository(
+          _db,
+          now: _now,
+        ).setAgeMode(profileId, AgeMode.forAge(age));
+      });
+
   Future<void> _upsert(String profileId, ProfilesCompanion change) {
     final now = _now();
     final insert = change.copyWith(
@@ -110,7 +123,10 @@ String? cleanName(String? name) {
 }
 
 final profileRepositoryProvider = Provider<ProfileRepository>(
-  (ref) => ProfileRepository(ref.watch(appDatabaseProvider)),
+  (ref) => ProfileRepository(
+    ref.watch(appDatabaseProvider),
+    now: ref.watch(clockProvider),
+  ),
 );
 
 /// The default profile's child (until profiles can be switched).

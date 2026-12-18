@@ -55,6 +55,26 @@ void main() {
       );
     });
 
+    test('an age brings its age mode along', () async {
+      final repo = ProfileRepository(db);
+      final settings = SettingsRepository(db);
+      expect(AgeMode.forAge(3), AgeMode.toddler);
+      expect(AgeMode.forAge(5), AgeMode.toddler);
+      expect(AgeMode.forAge(6), AgeMode.junior);
+      expect(AgeMode.forAge(10), AgeMode.junior);
+      await repo.setAgeAndMode(kDefaultProfileId, 4);
+      expect((await repo.load(kDefaultProfileId)).age, 4);
+      expect((await settings.load(kDefaultProfileId)).ageMode, AgeMode.toddler);
+      await repo.setAgeAndMode(kDefaultProfileId, 8);
+      expect((await settings.load(kDefaultProfileId)).ageMode, AgeMode.junior);
+      await expectLater(
+        repo.setAgeAndMode(kDefaultProfileId, 2),
+        throwsArgumentError,
+      );
+      expect((await repo.load(kDefaultProfileId)).age, 8);
+      expect((await settings.load(kDefaultProfileId)).ageMode, AgeMode.junior);
+    });
+
     test('profiles are separate by profileId', () async {
       final repo = ProfileRepository(db);
       await repo.setName(kDefaultProfileId, 'Aysel');
