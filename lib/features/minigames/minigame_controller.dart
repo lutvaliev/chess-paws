@@ -22,7 +22,7 @@ class MinigameController extends ChangeNotifier {
   }) : _voice = voice,
        _sfx = sfx,
        _haptics = haptics,
-       _session = openSession(level) {
+       _session = openSession(level, mode: mode) {
     _state = _session.state;
   }
 
@@ -33,9 +33,10 @@ class MinigameController extends ChangeNotifier {
   final HapticsService _haptics;
   final void Function(int stars)? onWon;
 
-  late MinigameSession _session;
+  late final MinigameSession _session;
   late MinigameViewState _state;
   var _introIndex = 0;
+  var _disposed = false;
   Timer? _opponentTimer;
 
   MinigameViewState get state => _state;
@@ -48,7 +49,8 @@ class MinigameController extends ChangeNotifier {
 
   Future<void> _playIntro() async {
     if (_introIndex < level.intro.length) {
-      await _voice.say([level.intro[_introIndex]]);
+      await _say(level.intro[_introIndex]);
+      if (_disposed) return;
       _introIndex++;
       if (_introIndex < level.intro.length) {
         await _playIntro();
@@ -62,14 +64,14 @@ class MinigameController extends ChangeNotifier {
 
   Future<void> repeat() async {
     final key = _state.spokenKey ?? level.voice.instruction;
-    await _voice.say([key]);
+    await _say(key);
   }
 
   Future<void> onMove(Move move) async {
     if (_state.phase != MinigamePhase.playing || !_state.moveMode) return;
     final result = _session.onMove(move);
     await _handle(result);
-    if (result.won || result.softLost) return;
+    if (_disposed || result.won || result.softLost) return;
     if (level.type == MinigameType.bunnyBattle &&
         _session.state.opponentThinking) {
       _scheduleOpponent();
@@ -92,6 +94,7 @@ class MinigameController extends ChangeNotifier {
   }
 
   void softRetry() {
+    if (_disposed) return;
     _opponentTimer?.cancel();
     _session.softReset();
     _push();
@@ -101,12 +104,12 @@ class MinigameController extends ChangeNotifier {
   void _scheduleOpponent() {
     _opponentTimer?.cancel();
     _opponentTimer = Timer(const Duration(milliseconds: 700), () async {
+      if (_disposed) return;
       final move = _session.pickOpponentMove();
       if (move == null) return;
       final result = _session.applyOpponentMove(move);
       await _handle(result);
-      if (result.softLost && mode == AgeMode.toddler) {
-        // Auto soft-reset after a short beat.
+      if (result.softLost) {
         await Future<void>.delayed(const Duration(milliseconds: 900));
         softRetry();
       }
@@ -114,16 +117,23 @@ class MinigameController extends ChangeNotifier {
   }
 
   Future<void> _handle(MinigameStepResult result) async {
+    if (_disposed) return;
     _cue(result.cue);
-    _push();
-    await _speakState();
     if (result.won) {
+      // Reward opens before any await so a second tap cannot win twice or
+      // add misses, and progress is saved even if the child leaves now.
+      final praise = _session.state.spokenKey;
       final stars = _session.starsFor(mode: mode);
       _session.showReward(stars);
       _push();
       onWon?.call(stars);
-      await _voice.say([level.outro]);
+      if (praise != null) await _say(praise);
+      if (_disposed) return;
+      await _say(level.outro);
+      return;
     }
+    _push();
+    await _speakState();
   }
 
   void _cue(MinigameCue? cue) {
@@ -156,16 +166,23 @@ class MinigameController extends ChangeNotifier {
 
   Future<void> _speakState() async {
     final key = _state.spokenKey;
-    if (key != null) await _voice.say([key]);
+    if (key != null) await _say(key);
+  }
+
+  Future<void> _say(String key) async {
+    if (_disposed) return;
+    await _voice.say([key]);
   }
 
   void _push() {
+    if (_disposed) return;
     _state = _session.state;
     notifyListeners();
   }
 
   @override
   void dispose() {
+    _disposed = true;
     _opponentTimer?.cancel();
     super.dispose();
   }

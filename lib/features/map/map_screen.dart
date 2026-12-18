@@ -758,10 +758,11 @@ class _MinigamesButton extends StatelessWidget {
           onTap: onTap,
           customBorder: const CircleBorder(),
           child: const SizedBox(
-            width: 56,
-            height: 56,
+            width: 72,
+            height: 72,
             child: Icon(
               Icons.sports_esports_rounded,
+              size: 36,
               color: ForestPalette.bubble,
             ),
           ),

@@ -80,6 +80,8 @@
   "lessonBasket": "{total} yerkökündən {count} yığıldı",
   "minigamesTitle": "Mini-oyunlar",
   "minigamesOpen": "Mini-oyunlar",
+  "minigameComplete": "Səviyyə tamamlandı!",
+  "minigameBackToGames": "Oyunlara qayıt",
   "minigameLevel": "Səviyyə {number}",
   "minigameCountOption": "Rəqəm {value}"
 }

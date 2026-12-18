@@ -1,5 +1,4 @@
 import 'package:chess_paws/core/settings/age_mode.dart';
-import 'package:chess_paws/data/content/content_models.dart';
 import 'package:chess_paws/data/content/content_repository.dart'
     show ContentLoadException;
 import 'package:chess_paws/data/content/minigame_models.dart';
@@ -105,6 +104,19 @@ class MinigameHub {
 
   final AgeMode mode;
   final List<MinigameHubGame> games;
+
+  /// Whether [levelId] may be played now: it is listed for [mode], its game
+  /// is accessible and the level is not locked.
+  bool canPlay(String levelId) {
+    for (final game in games) {
+      for (final level in game.levels) {
+        if (level.id == levelId) {
+          return level.status != MinigameLevelStatus.locked;
+        }
+      }
+    }
+    return false;
+  }
 }
 
 @immutable

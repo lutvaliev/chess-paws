@@ -41,7 +41,7 @@ class MinigameReward extends StatelessWidget {
         if (mode != AgeMode.toddler) ...[
           const SizedBox(height: 12),
           Text(
-            l10n.lessonComplete,
+            l10n.minigameComplete,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
               color: ForestPalette.ink,
               fontWeight: FontWeight.w700,
@@ -56,7 +56,7 @@ class MinigameReward extends StatelessWidget {
             children: [
               _RoundAction(
                 icon: Icons.home_rounded,
-                label: l10n.lessonBackToMap,
+                label: l10n.minigameBackToGames,
                 onTap: onHub,
               ),
               const SizedBox(width: 20),

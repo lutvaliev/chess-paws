@@ -34,7 +34,6 @@ final class MinigameViewState {
     required this.lastMove,
     required this.childSide,
     this.spokenKey,
-    this.countAnswer,
     this.softRetry = false,
     this.opponentThinking = false,
   });
@@ -56,7 +55,6 @@ final class MinigameViewState {
   final Move? lastMove;
   final Side childSide;
   final String? spokenKey;
-  final int? countAnswer;
   final bool softRetry;
   final bool opponentThinking;
 }
@@ -89,21 +87,31 @@ final class MinigameStepResult {
 }
 
 /// Factory for the right session from level data.
-MinigameSession openSession(MinigameLevel level, {Random? random}) =>
-    switch (level) {
-      CollectCarrotsLevel() => CollectCarrotsSession(level),
-      HideLionLevel() => HideLionSession(level),
-      BunnyBattleLevel() => BunnyBattleSession(level, random: random),
-      WhereCanGoLevel() => WhereCanGoSession(level),
-      CountThreatsLevel() => CountThreatsSession(level),
-      MateInOneLevel() => MateInOneSession(level),
-    };
+///
+/// Glow after repeated misses is a toddler aid only (D-018), so it is on
+/// only when [mode] is [AgeMode.toddler].
+MinigameSession openSession(
+  MinigameLevel level, {
+  AgeMode mode = AgeMode.junior,
+  Random? random,
+}) {
+  final session = switch (level) {
+    CollectCarrotsLevel() => CollectCarrotsSession(level),
+    HideLionLevel() => HideLionSession(level),
+    BunnyBattleLevel() => BunnyBattleSession(level, random: random),
+    WhereCanGoLevel() => WhereCanGoSession(level),
+    CountThreatsLevel() => CountThreatsSession(level),
+    MateInOneLevel() => MateInOneSession(level),
+  };
+  return session..glowAfterMisses = mode == AgeMode.toddler;
+}
 
 /// Base session API.
 abstract class MinigameSession {
-  MinigameSession(this.level);
+  MinigameLevel get level;
 
-  final MinigameLevel level;
+  /// Light the next step after two misses.
+  bool glowAfterMisses = true;
 
   MinigameViewState get state;
   int get hintPoints;
@@ -117,9 +125,7 @@ abstract class MinigameSession {
       CollectCarrotsLevel(:final par) || HideLionLevel(:final par) => par,
       _ => null,
     };
-    if (par != null && moveCount > par) {
-      points = max(points, level.stars.twoMaxHintPoints + 1);
-    }
+    if (par != null && moveCount > par) points++;
     return level.stars.starsFor(points);
   }
 
@@ -143,7 +149,7 @@ abstract class MinigameSession {
 }
 
 mixin _SessionBase on MinigameSession {
-  var _phase = MinigamePhase.intro;
+  MinigamePhase _phase = MinigamePhase.intro;
   var _hintPoints = 0;
   var _moveCount = 0;
   var _stars = 0;
@@ -159,7 +165,7 @@ mixin _SessionBase on MinigameSession {
 
   void _miss() {
     _hintPoints++;
-    if (_hintPoints >= 2) _glow = true;
+    if (_hintPoints >= 2 && glowAfterMisses) _glow = true;
   }
 
   @override
@@ -180,7 +186,7 @@ mixin _SessionBase on MinigameSession {
     _phase = MinigamePhase.playing;
     _moveCount = 0;
     _lastMove = null;
-    _spoken = level.voice.hint ?? level.voice.instruction;
+    _spoken = level.voice.instruction;
   }
 
   @override
@@ -196,7 +202,9 @@ mixin _SessionBase on MinigameSession {
   MinigameStepResult onCount(int value) => MinigameStepResult(state: state);
 
   @override
-  MinigameStepResult onIllegal() {
+  MinigameStepResult onIllegal() => _missed();
+
+  MinigameStepResult _missed() {
     _miss();
     _spoken = level.voice.hint ?? 'uhu.common.try_again.1';
     return MinigameStepResult(state: state, cue: MinigameCue.miss);
@@ -221,10 +229,9 @@ mixin _SessionBase on MinigameSession {
     bool moveMode = true,
     bool countMode = false,
     Set<Square>? movableSquares,
-    Side childSide = Side.white,
+    Side? childSide,
     bool softRetry = false,
     bool opponentThinking = false,
-    int? countAnswer,
   }) => MinigameViewState(
     phase: _phase,
     position: position,
@@ -241,9 +248,8 @@ mixin _SessionBase on MinigameSession {
     countMode: countMode,
     movableSquares: movableSquares,
     lastMove: _lastMove,
-    childSide: childSide,
+    childSide: childSide ?? level.position.sideToMove,
     spokenKey: _spoken,
-    countAnswer: countAnswer,
     softRetry: softRetry,
     opponentThinking: opponentThinking,
   );
@@ -251,11 +257,10 @@ mixin _SessionBase on MinigameSession {
 
 /// Collect all carrots with one-sided moves.
 final class CollectCarrotsSession extends MinigameSession with _SessionBase {
-  CollectCarrotsSession(CollectCarrotsLevel this.level)
+  CollectCarrotsSession(this.level)
     : _carrots = Set.of(level.carrots),
       _position = level.position,
-      _movable = level.movable == null ? null : Set.of(level.movable!),
-      super(level);
+      _movable = level.movable == null ? null : Set.of(level.movable!);
 
   @override
   final CollectCarrotsLevel level;
@@ -275,7 +280,6 @@ final class CollectCarrotsSession extends MinigameSession with _SessionBase {
     carrotsLeft: _carrots.length,
     carrotsTotal: _level.carrots.length,
     movableSquares: _movable,
-    moveMode: true,
   );
 
   Set<Square> _hintSquares() {
@@ -308,11 +312,7 @@ final class CollectCarrotsSession extends MinigameSession with _SessionBase {
 
   @override
   MinigameStepResult onMove(Move move) {
-    if (!_accepts(move)) {
-      _miss();
-      _spoken = level.voice.hint ?? 'uhu.common.try_again.1';
-      return MinigameStepResult(state: state, cue: MinigameCue.miss);
-    }
+    if (!_accepts(move)) return _missed();
     final captured = _position.pieceAt(move.to) != null;
     _position = _position.playKeepingTurn(move);
     _lastMove = move;
@@ -340,10 +340,7 @@ final class CollectCarrotsSession extends MinigameSession with _SessionBase {
 
 /// Escape check with the Lion.
 final class HideLionSession extends MinigameSession with _SessionBase {
-  HideLionSession(HideLionLevel this.level)
-    : _position = level.position,
-      _king = level.piece,
-      super(level);
+  HideLionSession(this.level) : _position = level.position, _king = level.piece;
 
   @override
   final HideLionLevel level;
@@ -356,7 +353,6 @@ final class HideLionSession extends MinigameSession with _SessionBase {
   MinigameViewState get state => _view(
     position: _position,
     glowSquares: _hintSquares(),
-    moveMode: true,
     movableSquares: {_king},
   );
 
@@ -367,53 +363,30 @@ final class HideLionSession extends MinigameSession with _SessionBase {
     return {next.to};
   }
 
-  bool _kingSafe(Position after, Side child) {
-    Square? kingSq;
-    for (final e in after.pieces.entries) {
-      if (e.value.type == PieceType.king && e.value.side == child) {
-        kingSq = e.key;
-        break;
-      }
-    }
-    if (kingSq == null) return false;
-    return !after.isAttacked(kingSq, child.opposite);
-  }
-
+  /// Any legal move leaves the Lion unattacked, so the first legal move
+  /// is the escape.
   @override
   MinigameStepResult onMove(Move move) {
-    if (!_position.isLegal(move)) {
-      _miss();
-      return MinigameStepResult(state: state, cue: MinigameCue.miss);
-    }
-    final child = level.position.sideToMove;
-    final after = _position.play(move);
+    if (!_position.isLegal(move)) return _missed();
+    _position = _position.play(move);
     if (move.from == _king) _king = move.to;
     _lastMove = move;
     _moveCount++;
-    final safe = _kingSafe(after, child);
-    // Keep the child's turn for further escapes when multiMove and still
-    // unsafe; otherwise park on the post-move position (opponent to move).
-    _position = safe || !_level.multiMove ? after : after.withSideToMove(child);
-    if (safe) {
-      _spoken = level.voice.success ?? 'uhu.common.praise.1';
-      return MinigameStepResult(
-        state: state,
-        cue: MinigameCue.success,
-        won: true,
-      );
-    }
-    _spoken = level.voice.instruction;
-    return MinigameStepResult(state: state, cue: MinigameCue.move);
+    _spoken = level.voice.success ?? 'uhu.common.praise.1';
+    return MinigameStepResult(
+      state: state,
+      cue: MinigameCue.success,
+      won: true,
+    );
   }
 }
 
 /// Pawn race vs a sleepy opponent.
 final class BunnyBattleSession extends MinigameSession with _SessionBase {
-  BunnyBattleSession(BunnyBattleLevel this.level, {Random? random})
+  BunnyBattleSession(this.level, {Random? random})
     : _position = level.position,
       _random = random ?? Random(),
-      _child = level.childSide,
-      super(level);
+      _child = level.childSide;
 
   @override
   final BunnyBattleLevel level;
@@ -432,58 +405,26 @@ final class BunnyBattleSession extends MinigameSession with _SessionBase {
   @override
   MinigameViewState get state => _view(
     position: _position,
-    moveMode: true,
     childSide: _child,
     opponentThinking: _thinking,
     boardEnabled: !_thinking,
   );
 
-  bool _hasPromoted(Side side, Position before, Position after) {
-    for (final e in after.pieces.entries) {
-      if (e.value.side != side) continue;
-      if (e.value.type == PieceType.pawn) continue;
-      final was = before.pieceAt(e.key);
-      // Promoted piece appears on the last rank; treat any non-pawn of that
-      // side that wasn't a non-pawn before as promotion (pawns-only boards).
-      if (was == null || was.type == PieceType.pawn) {
-        if (e.value.type != PieceType.pawn) return true;
-      }
-    }
-    // Also: a pawn that left the board on promotion square.
-    final beforePawns = before.pieces.entries
-        .where((e) => e.value.side == side && e.value.type == PieceType.pawn)
-        .length;
-    final afterPawns = after.pieces.entries
-        .where((e) => e.value.side == side && e.value.type == PieceType.pawn)
-        .length;
-    final afterOthers = after.pieces.entries
-        .where((e) => e.value.side == side && e.value.type != PieceType.pawn)
-        .length;
-    final beforeOthers = before.pieces.entries
-        .where((e) => e.value.side == side && e.value.type != PieceType.pawn)
-        .length;
-    return afterPawns < beforePawns && afterOthers > beforeOthers;
-  }
-
   @override
   MinigameStepResult onMove(Move move) {
-    if (_position.sideToMove != _child || !_position.isLegal(move)) {
-      _miss();
-      return MinigameStepResult(state: state, cue: MinigameCue.miss);
+    if (_phase != MinigamePhase.playing || _position.sideToMove != _child) {
+      return MinigameStepResult(state: state);
     }
-    final before = _position;
     // Auto-promote to queen/fox for the child.
     final promo =
         move.promotion ?? (_needsPromo(move) ? PieceType.queen : null);
     final played = Move(move.from, move.to, promotion: promo);
-    if (!_position.isLegal(played)) {
-      _miss();
-      return MinigameStepResult(state: state, cue: MinigameCue.miss);
-    }
+    if (!_position.isLegal(played)) return _missed();
     _position = _position.play(played);
     _lastMove = played;
     _moveCount++;
-    if (_hasPromoted(_child, before, _position)) {
+    // A stuck opponent can no longer race, so that counts as a win too.
+    if (played.promotion != null || _position.legalMoves.isEmpty) {
       _spoken = level.voice.success ?? 'uhu.common.praise.1';
       _thinking = false;
       return MinigameStepResult(
@@ -526,13 +467,12 @@ final class BunnyBattleSession extends MinigameSession with _SessionBase {
 
   @override
   MinigameStepResult applyOpponentMove(Move move) {
-    final before = _position;
     _position = _position.play(move);
     _lastMove = move;
     _thinking = false;
-    if (_hasPromoted(_child.opposite, before, _position)) {
+    if (move.promotion != null || _position.legalMoves.isEmpty) {
       _phase = MinigamePhase.softRetry;
-      _spoken = level.voice.hint ?? 'uhu.common.try_again.1';
+      _spoken = 'uhu.minigame.common.almost';
       return MinigameStepResult(
         state: state.copySoftRetry(),
         cue: MinigameCue.softReset,
@@ -562,17 +502,13 @@ extension on MinigameViewState {
     lastMove: lastMove,
     childSide: childSide,
     spokenKey: spokenKey,
-    countAnswer: countAnswer,
     softRetry: true,
-    opponentThinking: false,
   );
 }
 
 /// Tap every reachable square.
 final class WhereCanGoSession extends MinigameSession with _SessionBase {
-  WhereCanGoSession(WhereCanGoLevel this.level)
-    : _targets = _reachable(level),
-      super(level);
+  WhereCanGoSession(this.level) : _targets = _reachable(level);
 
   @override
   final WhereCanGoLevel level;
@@ -618,11 +554,7 @@ final class WhereCanGoSession extends MinigameSession with _SessionBase {
     if (_found.contains(square)) {
       return MinigameStepResult(state: state, cue: MinigameCue.select);
     }
-    if (!_targets.contains(square)) {
-      _miss();
-      _spoken = level.voice.hint ?? 'uhu.common.try_again.1';
-      return MinigameStepResult(state: state, cue: MinigameCue.miss);
-    }
+    if (!_targets.contains(square)) return _missed();
     _found.add(square);
     final won = _found.length == _targets.length;
     if (won) {
@@ -640,7 +572,7 @@ final class WhereCanGoSession extends MinigameSession with _SessionBase {
 
 /// Count attackers of a square (junior).
 final class CountThreatsSession extends MinigameSession with _SessionBase {
-  CountThreatsSession(CountThreatsLevel this.level) : super(level);
+  CountThreatsSession(this.level);
 
   @override
   final CountThreatsLevel level;
@@ -654,11 +586,9 @@ final class CountThreatsSession extends MinigameSession with _SessionBase {
     decorations: {
       _level.target: const [DecorationKind.highlight],
     },
-    tapMode: false,
     moveMode: false,
     countMode: true,
     boardEnabled: false,
-    countAnswer: _level.answer,
   );
 
   @override
@@ -671,17 +601,13 @@ final class CountThreatsSession extends MinigameSession with _SessionBase {
         won: true,
       );
     }
-    _miss();
-    _spoken = level.voice.hint ?? 'uhu.common.try_again.1';
-    return MinigameStepResult(state: state, cue: MinigameCue.miss);
+    return _missed();
   }
 }
 
 /// Mate in one move (junior).
 final class MateInOneSession extends MinigameSession with _SessionBase {
-  MateInOneSession(MateInOneLevel this.level)
-    : _position = level.position,
-      super(level);
+  MateInOneSession(this.level) : _position = level.position;
 
   @override
   final MateInOneLevel level;
@@ -696,20 +622,16 @@ final class MateInOneSession extends MinigameSession with _SessionBase {
       if (_glow && _level.solutionMoves.isNotEmpty)
         _level.solutionMoves.first.to,
     },
-    moveMode: true,
   );
 
   @override
   MinigameStepResult onMove(Move move) {
-    if (!_position.isLegal(move)) {
-      _miss();
-      return MinigameStepResult(state: state, cue: MinigameCue.miss);
-    }
+    if (!_position.isLegal(move)) return _missed();
     final after = _position.play(move);
-    _lastMove = move;
     _moveCount++;
     if (after.isCheckmate) {
       _position = after;
+      _lastMove = move;
       _spoken = level.voice.success ?? 'uhu.common.praise.1';
       return MinigameStepResult(
         state: state,
@@ -717,9 +639,7 @@ final class MateInOneSession extends MinigameSession with _SessionBase {
         won: true,
       );
     }
-    // Bounce: illegal for the goal — count as miss, restore.
-    _miss();
-    _spoken = level.voice.hint ?? 'uhu.common.try_again.1';
-    return MinigameStepResult(state: state, cue: MinigameCue.miss);
+    // Not mate: the move bounces back and counts as a miss.
+    return _missed();
   }
 }

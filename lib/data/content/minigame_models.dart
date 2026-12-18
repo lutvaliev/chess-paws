@@ -168,13 +168,11 @@ final class HideLionLevel extends MinigameLevel {
     required this.piece,
     required this.par,
     required this.solutionMoves,
-    this.multiMove = false,
   });
 
   final Square piece;
   final int par;
   final List<Move> solutionMoves;
-  final bool multiMove;
 
   @override
   MinigameType get type => MinigameType.hideLion;

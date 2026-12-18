@@ -5,7 +5,6 @@ import 'dart:convert';
 
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
-import 'package:chess_paws/data/content/content_models.dart';
 import 'package:chess_paws/data/content/content_parser.dart'
     show ContentException, contentSchemaVersion;
 import 'package:chess_paws/data/content/minigame_models.dart';
@@ -96,8 +95,7 @@ MinigameLevel parseMinigameLevel(String json, {required String source}) {
   }
   final outro = l.voiceKey('outro');
   final solution = [
-    for (final (i, v) in l.list('solution').indexed)
-      v.string('solution[$i]'),
+    for (final (i, v) in l.list('solution').indexed) v.string('solution[$i]'),
   ];
   if (solution.isEmpty) l.fail('solution', 'must not be empty');
 
@@ -195,9 +193,7 @@ CollectCarrotsLevel _collect(
   };
   if (carrots.isEmpty) l.fail('carrots', 'must not be empty');
   final par = l.integer('par', min: 1);
-  final allowCaptures = l.has('allowCaptures')
-      ? l.boolean('allowCaptures')
-      : true;
+  final allowCaptures = !l.has('allowCaptures') || l.boolean('allowCaptures');
   Set<Square>? movable;
   if (l.has('board')) {
     final board = l.obj('board');
@@ -251,10 +247,9 @@ HideLionLevel _hideLion(
     l.fail('position', 'the lion must start in check');
   }
   final par = l.integer('par', min: 1);
-  final multiMove = l.has('multiMove') && l.boolean('multiMove');
   final moves = _parseMoves(solution, position, 'solution');
-  if (!multiMove && moves.length != 1) {
-    l.fail('solution', 'single-move hideLion needs exactly one UCI');
+  if (moves.length != 1) {
+    l.fail('solution', 'hideLion needs exactly one UCI');
   }
   return HideLionLevel(
     id: id,
@@ -270,7 +265,6 @@ HideLionLevel _hideLion(
     piece: piece,
     par: par,
     solutionMoves: moves,
-    multiMove: multiMove,
   );
 }
 
@@ -292,7 +286,7 @@ BunnyBattleLevel _bunny(
     }
   }
   final childSide = l.has('childSide')
-      ? (l.string('childSide') == 'black' ? Side.black : Side.white)
+      ? l.enumValue('childSide', Side.values)
       : Side.white;
   if (position.sideToMove != childSide) {
     l.fail('position', 'sideToMove must be the child side');
@@ -342,8 +336,7 @@ WhereCanGoLevel _whereCanGo(
     for (final s in position.reachableSquares(piece)) s.name,
   };
   final authored = {...solution};
-  if (authored.length != expected.length ||
-      !authored.containsAll(expected)) {
+  if (authored.length != expected.length || !authored.containsAll(expected)) {
     l.fail(
       'solution',
       'must list reachable squares $expected, got $authored',
@@ -377,8 +370,9 @@ CountThreatsLevel _countThreats(
   required List<String> solution,
 }) {
   final target = l.field('target').square('target', position.size);
-  final by = l.string('by') == 'black' ? Side.black : Side.white;
-  final answer = l.integer('answer', min: 0, max: 16);
+  final by = l.enumValue('by', Side.values);
+  // The count pad offers 0 to 8.
+  final answer = l.integer('answer', min: 0, max: 8);
   final truth = position.attackersOf(target, by).length;
   if (answer != truth) {
     l.fail('answer', 'attackersOf = $truth, authored $answer');

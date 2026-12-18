@@ -103,31 +103,22 @@ chapters). First level always unlocked. Progress keys are level ids via
 ### 4.2 `hideLion`
 - `piece`: square of the child's Lion (king) — must be in check at start
 - `par`: int ≥ 1
-- One-sided or with blockers: child moves until the Lion is **not** in check.
-- Win: `!position.isCheck` after a legal move by the side to move's opponent wait —
-  actually after the child's move with turn kept or flipped per engine:
-  engine uses normal `play` (turn flips) only if needed; default is
-  `playKeepingTurn` when only the Lion moves and the threat is static after escape.
-  **Rule:** apply `play` (full turn flip). Win when after the child's move the
-  opponent to-move is **not** delivering check to the child — i.e. the child's
-  king is safe in the resulting position (`!after.withSideToMove(child).isCheck`).
-  Practical check: `!position.play(move).isAttacked(kingSq, enemy)`.
-
-Simpler authored rule used by the engine:
-- Start: child's side to move, king in check.
-- Child plays one legal move (or more if `multiMove: true`).
-- Win when the child's king is not attacked after the move(s).
-- Default `multiMove: false` (one escape move). Levels may set `multiMove: true`
-  with `par` > 1 for longer escapes.
+- `solution`: exactly one UCI escape move.
+- Start: the child's side is to move and the Lion is in check.
+- The child plays one legal move (`play`, turn flips). A legal move never
+  leaves the Lion attacked, so any legal move (step away, block or capture)
+  wins; illegal attempts count as misses.
 
 ### 4.3 `bunnyBattle`
 - `childSide`: `"white"` | `"black"` (default white / Sun)
 - Pawns only on the board (validated).
 - Two-sided `play`. Child moves; then a sleepy opponent pushes a random legal
   pawn move (prefer forward non-capture).
-- Win: child's pawn promotes (any promotion).
-- Toddler: if the opponent would promote first → soft reset + hint (no "you lost").
-- Junior: friendly Moon-wins message + replay.
+- Win: child's pawn promotes (any promotion), or the opponent has no legal
+  move left after the child's move.
+- Soft loss: the opponent promotes first, or the child has no legal move.
+  Uhu says `uhu.minigame.common.almost` and the board resets after a short
+  beat (same for toddler and junior; never "you lost").
 - `solution`: one winning UCI line for the child assuming a fixed opponent
   script in `opponentScript` (UCI[]), used only by the content test.
 
@@ -140,7 +131,9 @@ Simpler authored rule used by the engine:
 ### 4.5 `countThreats` (junior only)
 - `target`: square to count attackers on
 - `by`: `"white"` | `"black"` (who attacks)
-- `answer`: int (must equal `position.attackersOf(target, by).length`)
+- `by`: `"white"` | `"black"` (required)
+- `answer`: int 0 to 8, the range of the count pad (must equal
+  `position.attackersOf(target, by).length`)
 - UI: large number buttons 0–8; one tap submits.
 - `solution`: `["<answer>"]` as a string for the verifier.
 
@@ -153,9 +146,13 @@ Simpler authored rule used by the engine:
 ## 5. Stars and hints
 
 Same hint-point idea as lessons: miss / illegal → +1 hint point; glow after 2
-misses (toddler). Toddler completion always awards 3 stars. Junior uses
-`stars.threeMaxHintPoints` / `twoMaxHintPoints`, and over-`par` moves only
-affect collect/hide/mate stars the same way (silent over-par, D-018).
+misses (toddler only). Toddler completion always awards 3 stars. Junior uses
+`stars.threeMaxHintPoints` / `twoMaxHintPoints`; finishing collect/hide over
+`par` adds one hint point, as in lessons (silent over-par, D-018).
+
+Levels open only from the hub's rules: the game's tier must be accessible,
+the level must belong to the current age mode and the previous level must be
+completed. A deep link to any other level redirects to the hub.
 
 ## 6. Voice keys
 

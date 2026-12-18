@@ -1,6 +1,7 @@
+import 'dart:async';
+
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/audio/sfx_service.dart';
-import 'package:chess_paws/core/board/board_decoration_kind.dart';
 import 'package:chess_paws/core/board/chess_board.dart';
 import 'package:chess_paws/core/haptics/haptics_service.dart';
 import 'package:chess_paws/core/routing/app_routes.dart';
@@ -12,6 +13,7 @@ import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
 import 'package:chess_paws/data/content/minigame_models.dart';
 import 'package:chess_paws/data/content/minigame_repository.dart';
+import 'package:chess_paws/data/entitlements/entitlement_service.dart';
 import 'package:chess_paws/data/progress/profile.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
@@ -31,9 +33,11 @@ class MinigameScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final mode =
-        ref.watch(storedSettingsProvider).value?.ageMode ?? AgeMode.junior;
+    final settings = ref.watch(storedSettingsProvider).value;
+    final mode = settings?.ageMode ?? AgeMode.junior;
     final content = ref.watch(minigameContentProvider);
+    final progress = ref.watch(lessonProgressProvider);
+    final entitlement = ref.watch(entitlementServiceProvider);
     return Scaffold(
       backgroundColor: ForestPalette.meadow,
       body: content.when(
@@ -48,8 +52,24 @@ class MinigameScreen extends ConsumerWidget {
           Text(AppLocalizations.of(context).contentLoadError),
         ),
         data: (data) {
+          final done = progress.value;
+          if (settings == null || done == null) {
+            return _shell(
+              mode,
+              context,
+              const UhuView(size: 96, thinking: true),
+            );
+          }
+          final hub = buildHub(
+            content: data,
+            mode: mode,
+            bestStarsByLevel: {
+              for (final e in done.entries) e.key: e.value.bestStars,
+            },
+            canAccess: entitlement.canAccess,
+          );
           final level = data.level(levelId);
-          if (level == null) {
+          if (level == null || !hub.canPlay(levelId)) {
             WidgetsBinding.instance.addPostFrameCallback((_) {
               if (context.mounted) context.go(AppRoutes.minigames);
             });
@@ -96,6 +116,7 @@ class _MinigameRunState extends ConsumerState<_MinigameRun> {
   @override
   void initState() {
     super.initState();
+    final progress = ref.read(progressRepositoryProvider);
     _controller = MinigameController(
       level: widget.level,
       mode: widget.mode,
@@ -104,17 +125,17 @@ class _MinigameRunState extends ConsumerState<_MinigameRun> {
       haptics: ref.read(hapticsServiceProvider),
       onWon: (stars) {
         _rewardStars = stars;
-        ref
-            .read(progressRepositoryProvider)
-            .recordCompletion(
-              profileId: kDefaultProfileId,
-              lessonId: widget.level.id,
-              stars: stars,
-            );
+        unawaited(
+          progress.recordCompletion(
+            profileId: kDefaultProfileId,
+            lessonId: widget.level.id,
+            stars: stars,
+          ),
+        );
       },
     )..addListener(_onChange);
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _controller.start();
+      unawaited(_controller.start());
     });
   }
 
@@ -245,7 +266,6 @@ class _Board extends StatelessWidget {
     return ChessBoard(
       position: state.position,
       lastMove: state.lastMove,
-      orientation: BoardOrientation.sunAtBottom,
       interactiveSides: state.moveMode
           ? (state.childSide == Side.white
                 ? InteractiveSides.sun

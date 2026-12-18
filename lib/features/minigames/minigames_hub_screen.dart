@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:chess_paws/core/routing/app_routes.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
@@ -38,9 +40,11 @@ class MinigamesHubScreen extends ConsumerWidget {
               ageMode: mode,
               onHome: () => context.go(AppRoutes.map),
               onRepeat: () {
-                ref.read(voiceServiceProvider).say([
-                  'uhu.minigame.hub.welcome',
-                ]);
+                unawaited(
+                  ref.read(voiceServiceProvider).say([
+                    'uhu.minigame.hub.welcome',
+                  ]),
+                );
               },
             ),
             Padding(
@@ -95,9 +99,11 @@ class MinigamesHubScreen extends ConsumerWidget {
                         mode: mode,
                         onLevel: (id) => context.go(AppRoutes.minigame(id)),
                         onLocked: () {
-                          ref.read(voiceServiceProvider).say([
-                            'uhu.minigame.common.locked',
-                          ]);
+                          unawaited(
+                            ref.read(voiceServiceProvider).say([
+                              'uhu.minigame.common.locked',
+                            ]),
+                          );
                         },
                       );
                     },
