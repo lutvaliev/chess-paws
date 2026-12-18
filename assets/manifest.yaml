@@ -193,3 +193,135 @@ assets:
   chapter.beaver:
     kind: painted
     status: placeholder
+
+  # Rewards (docs/ux/rewards.md §7), drawn in code (D-012): stickers by art
+  # kind and id, costumes, board themes, and the glyphs that lead to them.
+  sticker.animal.bunny:
+    kind: painted
+    status: placeholder
+  sticker.animal.beaver:
+    kind: painted
+    status: placeholder
+  sticker.animal.lion:
+    kind: painted
+    status: placeholder
+  sticker.animal.elephant:
+    kind: painted
+    status: placeholder
+  sticker.animal.pony:
+    kind: painted
+    status: placeholder
+  sticker.animal.fox:
+    kind: painted
+    status: placeholder
+  sticker.chapter.board:
+    kind: painted
+    status: placeholder
+  sticker.chapter.bunny:
+    kind: painted
+    status: placeholder
+  sticker.chapter.beaver:
+    kind: painted
+    status: placeholder
+  sticker.minigame.collect_carrots:
+    kind: painted
+    status: placeholder
+  sticker.minigame.hide_lion:
+    kind: painted
+    status: placeholder
+  sticker.minigame.bunny_battle:
+    kind: painted
+    status: placeholder
+  sticker.minigame.where_can_go:
+    kind: painted
+    status: placeholder
+  sticker.minigame.count_threats:
+    kind: painted
+    status: placeholder
+  sticker.minigame.mate_in_one:
+    kind: painted
+    status: placeholder
+  sticker.opponent.hedgehog:
+    kind: painted
+    status: placeholder
+  sticker.opponent.badger:
+    kind: painted
+    status: placeholder
+  sticker.opponent.wolf:
+    kind: painted
+    status: placeholder
+  sticker.opponent.bear:
+    kind: painted
+    status: placeholder
+  sticker.leaf.leaf_1:
+    kind: painted
+    status: placeholder
+  sticker.leaf.leaf_2:
+    kind: painted
+    status: placeholder
+  sticker.leaf.leaf_3:
+    kind: painted
+    status: placeholder
+  sticker.leaf.leaf_4:
+    kind: painted
+    status: placeholder
+  sticker.leaf.leaf_5:
+    kind: painted
+    status: placeholder
+  sticker.leaf.leaf_6:
+    kind: painted
+    status: placeholder
+  sticker.leaf.leaf_7:
+    kind: painted
+    status: placeholder
+  sticker.leaf.leaf_8:
+    kind: painted
+    status: placeholder
+  sticker.leaf.leaf_9:
+    kind: painted
+    status: placeholder
+  sticker.leaf.leaf_10:
+    kind: painted
+    status: placeholder
+  sticker.leaf.leaf_11:
+    kind: painted
+    status: placeholder
+  sticker.leaf.leaf_12:
+    kind: painted
+    status: placeholder
+  costume.scarf_red:
+    kind: painted
+    status: placeholder
+  costume.hat_straw:
+    kind: painted
+    status: placeholder
+  costume.hat_wizard:
+    kind: painted
+    status: placeholder
+  costume.crown_flowers:
+    kind: painted
+    status: placeholder
+  costume.hat_winter:
+    kind: painted
+    status: placeholder
+  theme.meadow:
+    kind: painted
+    status: placeholder
+  theme.winter:
+    kind: painted
+    status: placeholder
+  theme.swamp:
+    kind: painted
+    status: placeholder
+  reward.quest_leaf:
+    kind: painted
+    status: placeholder
+  reward.new_star:
+    kind: painted
+    status: placeholder
+  reward.album:
+    kind: painted
+    status: placeholder
+  reward.wardrobe:
+    kind: painted
+    status: placeholder

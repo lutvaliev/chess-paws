@@ -35,7 +35,7 @@ class ChessPawsColors extends ThemeExtension<ChessPawsColors> {
     required this.boardFrame,
   });
 
-  /// Default forest-glade palette.
+  /// Default forest-glade palette; also the `meadow` board theme.
   static const glade = ChessPawsColors(
     sunTeam: Color(0xFFF2A33A),
     moonTeam: Color(0xFF6B5BD6),
@@ -51,7 +51,7 @@ class ChessPawsColors extends ThemeExtension<ChessPawsColors> {
     moonMuzzle: Color(0xFFCFC8FF),
     moonScarf: Color(0xFF2E2670),
     moonBadge: Color(0xFFF4EFD8),
-    coordinate: Color(0xFF2F4A1F),
+    coordinate: Color(0xFF29431A),
     moveDot: Color(0xA62F4A1F), // #2F4A1F @ 65 %
     selection: Color(0xCCFFE066), // hint @ 80 %
     selectionBorder: Color(0xFFE0A800),
@@ -59,6 +59,38 @@ class ChessPawsColors extends ThemeExtension<ChessPawsColors> {
     checkHalo: Color(0xFFFF8A65),
     boardFrame: Color(0xFFB07A4A),
   );
+
+  /// Snowy board (docs/ux/rewards.md §7.5). Only the board tokens differ.
+  static final ChessPawsColors winter = glade.copyWith(
+    lightSquare: const Color(0xFFF5F9FC),
+    darkSquare: const Color(0xFF90B6CC),
+    coordinate: const Color(0xFF1E3F57),
+    moveDot: const Color(0xA61E3F57),
+    lastMove: const Color(0x8CFFC45C), // 55 %
+    selectionBorder: const Color(0xFF8A5A00),
+    boardFrame: const Color(0xFF6B7F95),
+  );
+
+  /// Reed-green board.
+  static final ChessPawsColors swamp = glade.copyWith(
+    lightSquare: const Color(0xFFEAF0BE),
+    darkSquare: const Color(0xFF88B2A4),
+    coordinate: const Color(0xFF1F3F38),
+    moveDot: const Color(0xA61F3F38),
+    lastMove: const Color(0x8CFFC45C), // 55 %
+    selectionBorder: const Color(0xFF8A5A00),
+    boardFrame: const Color(0xFF5F6B3C),
+  );
+
+  /// Every board theme by its id in `rewards.json`.
+  static final Map<String, ChessPawsColors> boardThemes = Map.unmodifiable({
+    'meadow': glade,
+    'winter': winter,
+    'swamp': swamp,
+  });
+
+  /// The colors of board theme [id]; unknown or `null` = meadow.
+  static ChessPawsColors boardTheme(String? id) => boardThemes[id] ?? glade;
 
   /// The palette of the nearest theme, or [glade] if the theme has none.
   static ChessPawsColors of(BuildContext context) =>

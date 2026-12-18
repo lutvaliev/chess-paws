@@ -1,14 +1,20 @@
 import 'dart:math' as math;
 
 import 'package:chess_paws/chess/chess.dart';
+import 'package:chess_paws/core/board/costume.dart';
 import 'package:chess_paws/core/board/painters/animal_shapes.dart';
+import 'package:chess_paws/core/board/painters/costume_painter.dart';
 import 'package:chess_paws/core/board/painters/team_badge_painter.dart';
 import 'package:chess_paws/core/theme/chess_paws_colors.dart';
 import 'package:flutter/widgets.dart';
 
-/// Piece colors for [side] from the theme palette (§3.1).
-PiecePalette piecePalette(ChessPawsColors colors, Side side) =>
-    side == Side.white
+/// Piece colors for [side] from the theme palette (§3.1). [costume] matters
+/// for Sun only: Moon pieces never wear anything.
+PiecePalette piecePalette(
+  ChessPawsColors colors,
+  Side side, {
+  Costume? costume,
+}) => side == Side.white
     ? PiecePalette(
         fur: colors.sunFur,
         muzzle: colors.sunMuzzle,
@@ -16,6 +22,8 @@ PiecePalette piecePalette(ChessPawsColors colors, Side side) =>
         badge: colors.sunBadge,
         outline: colors.pieceOutline,
         crown: colors.sunBadge,
+        band: costume == Costume.scarfRed ? Costume.red : null,
+        bandStripes: costume == Costume.scarfRed ? colors.sunMuzzle : null,
       )
     : PiecePalette(
         fur: colors.moonFur,
@@ -34,6 +42,7 @@ class AnimalPiecePainter extends CustomPainter {
     required this.colors,
     this.lift = 0,
     this.outlineFlash = 0,
+    this.costume,
   });
 
   final Piece piece;
@@ -45,6 +54,9 @@ class AnimalPiecePainter extends CustomPainter {
   /// 0..1: outline tinted towards `hint` (reduced-motion cue).
   final double outlineFlash;
 
+  /// Worn by Sun pieces only; ignored for Moon.
+  final Costume? costume;
+
   /// Eye glints are omitted below this square size (§3.2).
   static const double glintMinSize = 44;
 
@@ -52,7 +64,8 @@ class AnimalPiecePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final side = size.shortestSide;
     if (side <= 0) return;
-    final palette = piecePalette(colors, piece.side);
+    final worn = piece.side == Side.white ? costume : null;
+    final palette = piecePalette(colors, piece.side, costume: worn);
     final shape = animalShape(piece.type, palette);
     final outlineColor = Color.lerp(
       colors.pieceOutline,
@@ -129,6 +142,18 @@ class AnimalPiecePainter extends CustomPainter {
       }
     }
 
+    if (worn != null) {
+      paintHat(
+        canvas,
+        worn,
+        piece.type,
+        outline: outlineColor,
+        outlineWidth: unit * 1.2,
+        showSmallDetails: glint,
+      );
+    }
+
+    // Always last: nothing may cover the team (§7.4).
     paintTeamBadge(
       canvas,
       center: shape.badgeCenter,
@@ -145,15 +170,24 @@ class AnimalPiecePainter extends CustomPainter {
       old.piece != piece ||
       old.colors != colors ||
       old.lift != lift ||
-      old.outlineFlash != outlineFlash;
+      old.outlineFlash != outlineFlash ||
+      old.costume != costume;
 }
 
-/// A static animal piece (menus, chooser, game-end card).
+/// A static animal piece (menus, game-end card, stickers). It ignores the
+/// `CostumeScope` on purpose, because most of these pictures must stay
+/// recognisable (docs/ux/rewards.md §5.3); pass [costume] to dress it.
 class AnimalPiece extends StatelessWidget {
-  const AnimalPiece({required this.piece, this.size = 48, super.key});
+  const AnimalPiece({
+    required this.piece,
+    this.size = 48,
+    this.costume,
+    super.key,
+  });
 
   final Piece piece;
   final double size;
+  final Costume? costume;
 
   @override
   Widget build(BuildContext context) {
@@ -163,6 +197,7 @@ class AnimalPiece extends StatelessWidget {
         painter: AnimalPiecePainter(
           piece: piece,
           colors: ChessPawsColors.of(context),
+          costume: costume,
         ),
       ),
     );

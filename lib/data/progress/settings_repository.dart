@@ -17,6 +17,8 @@ class StoredSettings {
     this.languageCode,
     this.animal,
     this.onboarded = false,
+    this.costumeId,
+    this.boardThemeId,
   });
 
   factory StoredSettings._fromRow(ProfileSettingsRow row) => StoredSettings(
@@ -26,6 +28,8 @@ class StoredSettings {
     languageCode: row.languageCode,
     animal: row.animal,
     onboarded: row.onboarded,
+    costumeId: row.costume,
+    boardThemeId: row.boardTheme,
   );
 
   /// Defaults before anything was saved (D-017: age mode 6–10).
@@ -44,6 +48,14 @@ class StoredSettings {
   /// The first-launch screens were finished.
   final bool onboarded;
 
+  /// Stored costume id, `null` = none. It may name a costume that no longer
+  /// exists: screens use `wornCostumeProvider` instead.
+  final String? costumeId;
+
+  /// Stored board theme id, `null` = default. It may name a theme that no
+  /// longer exists: screens use `boardThemeProvider` instead.
+  final String? boardThemeId;
+
   @override
   bool operator ==(Object other) =>
       other is StoredSettings &&
@@ -52,7 +64,9 @@ class StoredSettings {
       other.mapGreeted == mapGreeted &&
       other.languageCode == languageCode &&
       other.animal == animal &&
-      other.onboarded == onboarded;
+      other.onboarded == onboarded &&
+      other.costumeId == costumeId &&
+      other.boardThemeId == boardThemeId;
 
   @override
   int get hashCode => Object.hash(
@@ -62,13 +76,16 @@ class StoredSettings {
     languageCode,
     animal,
     onboarded,
+    costumeId,
+    boardThemeId,
   );
 
   @override
   String toString() =>
       'StoredSettings(${ageMode.name}, subtitles: $subtitles, '
       'mapGreeted: $mapGreeted, language: $languageCode, '
-      'animal: ${animal?.name}, onboarded: $onboarded)';
+      'animal: ${animal?.name}, onboarded: $onboarded, '
+      'costume: $costumeId, theme: $boardThemeId)';
 }
 
 /// Per-profile settings (age mode, subtitles, first map greeting).
@@ -120,6 +137,14 @@ class SettingsRepository {
   /// Marks the first-launch screens as finished (`false`: debug only).
   Future<void> setOnboarded(String profileId, {required bool done}) =>
       _upsert(profileId, ProfileSettingsCompanion(onboarded: Value(done)));
+
+  /// Puts on the costume [costumeId]; `null` takes it off.
+  Future<void> setCostume(String profileId, String? costumeId) =>
+      _upsert(profileId, ProfileSettingsCompanion(costume: Value(costumeId)));
+
+  /// Sets the board theme; `null` goes back to the default.
+  Future<void> setBoardTheme(String profileId, String? themeId) =>
+      _upsert(profileId, ProfileSettingsCompanion(boardTheme: Value(themeId)));
 
   Future<void> _upsert(String profileId, ProfileSettingsCompanion change) {
     final row = change.copyWith(

@@ -141,13 +141,25 @@ void main() {
   testWidgets('reward: 3 stars, Map / Replay / Next (toddler)', (
     tester,
   ) async {
-    await pumpApp(tester, mode: AgeMode.toddler);
+    // Played before: nothing new is earned, so only stars and buttons.
+    await pumpApp(tester, mode: AgeMode.toddler, done: {'board_t1': 3});
     await playBoardT1(tester);
     await advance(tester, 4);
     expect(find.byKey(const ValueKey('reward-next')), findsOneWidget);
     await expectLater(
       find.byType(LessonScreen),
       matchesGoldenFile('goldens/reward_toddler.png'),
+    );
+  });
+
+  testWidgets('reward: the first three stars bring a costume', (tester) async {
+    await pumpApp(tester, mode: AgeMode.junior);
+    await playBoardT1(tester);
+    await advance(tester, 4);
+    expect(find.byKey(const ValueKey('reward-card-0')), findsOneWidget);
+    await expectLater(
+      find.byType(LessonScreen),
+      matchesGoldenFile('goldens/reward_new_junior.png'),
     );
   });
 
@@ -159,6 +171,7 @@ void main() {
     await pumpApp(
       tester,
       mode: AgeMode.junior,
+      done: {'board_t1': 3},
       voice: FakeVoice(texts: const {'uhu.common.lesson.to_map': long}),
     );
     await playBoardT1(tester);

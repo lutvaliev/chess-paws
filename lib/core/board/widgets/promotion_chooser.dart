@@ -1,5 +1,6 @@
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/board/board_semantics.dart';
+import 'package:chess_paws/core/board/costume.dart';
 import 'package:chess_paws/core/board/painters/animal_piece_painter.dart';
 import 'package:chess_paws/core/theme/chess_paws_colors.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
@@ -127,6 +128,7 @@ class _Portrait extends StatelessWidget {
             painter: AnimalPiecePainter(
               piece: piece,
               colors: ChessPawsColors.of(context),
+              costume: CostumeScope.of(context),
             ),
           ),
         ),

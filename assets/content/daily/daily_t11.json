@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "daily_t11",
+  "gameId": "daily",
+  "type": "bunnyBattle",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.daily.title",
+  "intro": [
+    "uhu.daily.intro.race"
+  ],
+  "position": {
+    "placement": "4/2p1/1P2/4/4",
+    "sideToMove": "white",
+    "rules": {
+      "pawnDoubleStep": false
+    }
+  },
+  "childSide": "white",
+  "opponentScript": [],
+  "voice": {
+    "instruction": "uhu.daily.race.instruction",
+    "hint": "uhu.daily.hint.side_hop",
+    "glowHint": "uhu.common.hint.glow",
+    "success": "uhu.common.praise.5"
+  },
+  "stars": {
+    "threeMaxHintPoints": 0,
+    "twoMaxHintPoints": 2
+  },
+  "outro": "uhu.daily.outro.2",
+  "solution": [
+    "b3c4"
+  ]
+}

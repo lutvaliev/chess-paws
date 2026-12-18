@@ -9,11 +9,11 @@ import 'package:chess_paws/core/widgets/board_top_bar.dart';
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/forest/star_shape.dart';
 import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
+import 'package:chess_paws/core/widgets/game_picture.dart';
 import 'package:chess_paws/data/content/minigame_repository.dart';
 import 'package:chess_paws/data/entitlements/entitlement_service.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
-import 'package:chess_paws/features/minigames/widgets/game_picture.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -194,7 +194,7 @@ class _GameCard extends StatelessWidget {
                   label: title,
                   child: GestureDetector(
                     onTap: onPicture,
-                    child: GamePicture(type: game.info.type),
+                    child: GamePicture(gameId: game.info.id),
                   ),
                 ),
                 const SizedBox(width: 12),

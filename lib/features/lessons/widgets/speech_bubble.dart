@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/forest/star_shape.dart';
+import 'package:chess_paws/core/widgets/uhu_bubble.dart';
 import 'package:chess_paws/features/lessons/lesson_controller.dart';
 import 'package:flutter/material.dart';
 
@@ -24,9 +25,7 @@ class SpeechBubble extends StatelessWidget {
   /// Subtitle font size (lesson.md §3.2).
   static const double fontSize = 18;
 
-  /// Smallest font the bubble shrinks to before it scrolls.
-  static const double minFontSize = 12;
-  static const double _lineHeight = 1.25;
+  static const double _lineHeight = bubbleLineHeight;
 
   /// Padding + border around the content.
   static const double chrome = 2 * 8 + 2 * 2;
@@ -34,30 +33,6 @@ class SpeechBubble extends StatelessWidget {
   /// Height a bubble needs for [lines] subtitle lines at [scaler].
   static double heightFor(int lines, TextScaler scaler) =>
       scaler.scale(fontSize) * _lineHeight * lines + chrome + 2;
-
-  /// The largest font size from [fontSize] down to [minFontSize] at which
-  /// [text] fits in [width] × [height].
-  static double fitFontSize(
-    String text,
-    TextScaler scaler, {
-    required double width,
-    required double height,
-  }) {
-    for (var size = fontSize; size >= minFontSize; size -= 1) {
-      final painter = TextPainter(
-        text: TextSpan(
-          text: text,
-          style: TextStyle(fontSize: size, height: _lineHeight),
-        ),
-        textDirection: TextDirection.ltr,
-        textScaler: scaler,
-      )..layout(maxWidth: width);
-      final fits = painter.height <= height;
-      painter.dispose();
-      if (fits) return size;
-    }
-    return minFontSize;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -72,11 +47,12 @@ class SpeechBubble extends StatelessWidget {
             constraints.maxWidth - 24 - (silent ? pictogramSize + 10 : 0) - 4;
         final size = text == null || !textWidth.isFinite || textWidth <= 0
             ? fontSize
-            : fitFontSize(
+            : fitBubbleFont(
                 text,
                 scaler,
                 width: textWidth,
                 height: maxHeight - chrome,
+                largest: fontSize,
               );
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),

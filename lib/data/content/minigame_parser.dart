@@ -1,25 +1,22 @@
 /// Strict parsing of mini-game content (docs/content/MINIGAME_SCHEMA.md v1).
 library;
 
-import 'dart:convert';
-
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/data/content/content_parser.dart'
-    show ContentException, contentSchemaVersion;
+    show ContentException;
+import 'package:chess_paws/data/content/json_fields.dart';
 import 'package:chess_paws/data/content/minigame_models.dart';
 
 export 'package:chess_paws/data/content/content_parser.dart'
     show ContentException, contentSchemaVersion;
-
-final _idPattern = RegExp(r'^[a-z][a-z0-9_]*$');
 
 /// Parses `minigames.json`.
 MinigameCatalog parseMinigameCatalog(
   String json, {
   String source = 'minigames.json',
 }) {
-  final root = _Obj.root(json, source)..schemaVersion();
+  final root = JsonFields.root(json, source)..schemaVersion();
   final list = root.list('games');
   if (list.isEmpty) root.fail('games', 'must not be empty');
   final games = <MinigameInfo>[];
@@ -63,7 +60,7 @@ MinigameCatalog parseMinigameCatalog(
 
 /// Parses one level file.
 MinigameLevel parseMinigameLevel(String json, {required String source}) {
-  final l = _Obj.root(json, source)..schemaVersion();
+  final l = JsonFields.root(json, source)..schemaVersion();
   final id = l.id('id');
   final gameId = l.id('gameId');
   final type = l.enumValue('type', MinigameType.values);
@@ -176,7 +173,7 @@ MinigameLevel parseMinigameLevel(String json, {required String source}) {
 }
 
 CollectCarrotsLevel _collect(
-  _Obj l, {
+  JsonFields l, {
   required String id,
   required String gameId,
   required Set<AgeMode> modes,
@@ -225,7 +222,7 @@ CollectCarrotsLevel _collect(
 }
 
 HideLionLevel _hideLion(
-  _Obj l, {
+  JsonFields l, {
   required String id,
   required String gameId,
   required Set<AgeMode> modes,
@@ -269,7 +266,7 @@ HideLionLevel _hideLion(
 }
 
 BunnyBattleLevel _bunny(
-  _Obj l, {
+  JsonFields l, {
   required String id,
   required String gameId,
   required Set<AgeMode> modes,
@@ -317,7 +314,7 @@ BunnyBattleLevel _bunny(
 }
 
 WhereCanGoLevel _whereCanGo(
-  _Obj l, {
+  JsonFields l, {
   required String id,
   required String gameId,
   required Set<AgeMode> modes,
@@ -358,7 +355,7 @@ WhereCanGoLevel _whereCanGo(
 }
 
 CountThreatsLevel _countThreats(
-  _Obj l, {
+  JsonFields l, {
   required String id,
   required String gameId,
   required Set<AgeMode> modes,
@@ -398,7 +395,7 @@ CountThreatsLevel _countThreats(
 }
 
 MateInOneLevel _mateInOne(
-  _Obj l, {
+  JsonFields l, {
   required String id,
   required String gameId,
   required Set<AgeMode> modes,
@@ -478,7 +475,7 @@ List<Move> _parseUciList(List<String> ucis, String path) {
   }
 }
 
-Position _parsePosition(_Obj p) {
+Position _parsePosition(JsonFields p) {
   final placement = p.string('placement');
   final side = p.has('sideToMove')
       ? (p.string('sideToMove') == 'black' ? 'b' : 'w')
@@ -503,150 +500,9 @@ Position _parsePosition(_Obj p) {
   }
 }
 
-TaskVoice _parseVoice(_Obj v) => TaskVoice(
+TaskVoice _parseVoice(JsonFields v) => TaskVoice(
   instruction: v.voiceKey('instruction'),
   hint: v.has('hint') ? v.voiceKey('hint') : null,
   glowHint: v.has('glowHint') ? v.voiceKey('glowHint') : null,
   success: v.has('success') ? v.voiceKey('success') : null,
 );
-
-// --- Minimal JSON helpers (mirrors content_parser.dart) -------------------
-
-class _Val {
-  const _Val(this.value, this.path, this.source);
-
-  final Object? value;
-  final String path;
-  final String source;
-
-  Never fail(String rel, String message) {
-    final p = rel.isEmpty ? path : (path.isEmpty ? rel : '$path.$rel');
-    throw ContentException(source, '$p: $message');
-  }
-
-  String _join(String key) => path.isEmpty ? key : '$path.$key';
-
-  _Obj obj(String rel) {
-    final v = value;
-    if (v is! Map<String, Object?>) fail('', 'must be an object');
-    return _Obj(v, path, source);
-  }
-
-  String string(String rel) {
-    final v = value;
-    if (v is! String || v.isEmpty) fail('', 'must be a non-empty string');
-    return v;
-  }
-
-  List<_Val> list(String rel) {
-    final v = value;
-    if (v is! List<Object?>) fail('', 'must be an array');
-    return [for (final (i, e) in v.indexed) _Val(e, '$path[$i]', source)];
-  }
-
-  String voiceKey(String rel) {
-    final s = string(rel);
-    if (!s.startsWith('uhu.')) fail('', 'voice key "$s" must start with uhu.');
-    return s;
-  }
-
-  Square square(String rel, BoardSize size) {
-    final v = value;
-    final s = v is String ? Square.tryParse(v) : null;
-    if (s == null) fail('', '"$v" is not a square');
-    if (!size.contains(s)) fail('', '${s.name} is off the $size board');
-    return s;
-  }
-}
-
-class _Obj extends _Val {
-  const _Obj(Map<String, Object?> super.value, super.path, super.source);
-
-  factory _Obj.root(String json, String source) {
-    final Object? doc;
-    try {
-      doc = jsonDecode(json);
-    } on FormatException catch (e) {
-      throw ContentException(source, 'invalid JSON: ${e.message}');
-    }
-    if (doc is! Map<String, Object?>) {
-      throw ContentException(source, 'top level must be an object');
-    }
-    return _Obj(doc, '', source);
-  }
-
-  Map<String, Object?> get map => value! as Map<String, Object?>;
-
-  bool has(String key) => map[key] != null;
-
-  _Val field(String key) {
-    if (!map.containsKey(key) || map[key] == null) {
-      fail(key, 'is required');
-    }
-    return _Val(map[key], _join(key), source);
-  }
-
-  @override
-  _Obj obj(String key) => field(key).obj('');
-
-  @override
-  String string(String key) => field(key).string('');
-
-  @override
-  List<_Val> list(String key) => field(key).list('');
-
-  @override
-  String voiceKey(String key) => field(key).voiceKey('');
-
-  String id(String key) {
-    final s = string(key);
-    if (!_idPattern.hasMatch(s)) fail(key, '"$s" must be snake_case');
-    return s;
-  }
-
-  int integer(String key, {int? min, int? max}) {
-    final v = map[key];
-    if (v is! int) fail(key, 'must be an integer');
-    if ((min != null && v < min) || (max != null && v > max)) {
-      fail(key, '$v is out of range ${min ?? ''}–${max ?? ''}');
-    }
-    return v;
-  }
-
-  bool boolean(String key) {
-    final v = map[key];
-    if (v is! bool) fail(key, 'must be true or false');
-    return v;
-  }
-
-  T enumValue<T extends Enum>(String key, List<T> values) {
-    final s = string(key);
-    for (final v in values) {
-      if (v.name == s) return v;
-    }
-    return fail(key, '"$s" is not one of ${values.map((v) => v.name)}');
-  }
-
-  Set<AgeMode> ageModes(String key) {
-    final modes = {
-      for (final (i, v) in list(key).indexed)
-        () {
-          final s = v.string('$key[$i]');
-          for (final m in AgeMode.values) {
-            if (m.name == s) return m;
-          }
-          return v.fail('', '"$s" is not an age mode');
-        }(),
-    };
-    if (modes.isEmpty) fail(key, 'must not be empty');
-    return Set.unmodifiable(modes);
-  }
-
-  void schemaVersion() {
-    final v = map['schemaVersion'];
-    if (v is! int || v < 1) fail('schemaVersion', 'must be a positive integer');
-    if (v > contentSchemaVersion) {
-      fail('schemaVersion', 'version $v is newer than this app understands');
-    }
-  }
-}

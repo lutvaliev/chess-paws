@@ -7,6 +7,7 @@ import 'package:chess_paws/core/board/board_input_gate.dart';
 import 'package:chess_paws/core/board/board_semantics.dart';
 import 'package:chess_paws/core/board/board_signals.dart';
 import 'package:chess_paws/core/board/board_types.dart';
+import 'package:chess_paws/core/board/costume.dart';
 import 'package:chess_paws/core/board/painters/animal_piece_painter.dart';
 import 'package:chess_paws/core/board/painters/board_squares_painter.dart';
 import 'package:chess_paws/core/board/piece_identity.dart';
@@ -28,7 +29,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 export 'package:chess_paws/core/board/board_decoration_kind.dart';
 export 'package:chess_paws/core/board/board_input_gate.dart';
 export 'package:chess_paws/core/board/board_signals.dart';
+export 'package:chess_paws/core/board/board_theme_scope.dart';
 export 'package:chess_paws/core/board/board_types.dart';
+export 'package:chess_paws/core/board/costume.dart';
 export 'package:chess_paws/core/board/widgets/board_decoration.dart';
 
 /// The shared chess board (D-014, spec: docs/ux/board.md).
@@ -986,6 +989,7 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
     final piece = widget.position.pieceAt(from);
     if (piece == null) return const SizedBox.shrink();
     final colors = ChessPawsColors.of(context);
+    final costume = CostumeScope.of(context);
     const scale = 1.3;
     return ValueListenableBuilder<Offset?>(
       key: const ValueKey('drag-layer'),
@@ -1004,6 +1008,7 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
                 piece: piece,
                 colors: colors,
                 lift: 1,
+                costume: costume,
               ),
             ),
           ),

@@ -2,7 +2,11 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:chess_paws/chess/chess.dart';
+import 'package:chess_paws/core/audio/audio_session.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
+import 'package:chess_paws/core/voice/default_voice_service.dart';
+import 'package:chess_paws/core/voice/voice_backends.dart';
+import 'package:chess_paws/core/voice/voice_lines.dart';
 import 'package:chess_paws/data/content/minigame_models.dart';
 import 'package:chess_paws/data/content/minigame_parser.dart';
 import 'package:chess_paws/features/minigames/engine/minigame_session.dart';
@@ -17,6 +21,24 @@ MinigameLevel _load(String id) => parseMinigameLevel(
   File('assets/content/minigames/$id.json').readAsStringSync(),
   source: '$id.json',
 );
+
+final VoiceLines _realLines = VoiceLines.parse(
+  File(VoiceLines.bundleKey).readAsStringSync(),
+);
+
+/// Never used: without a voice every line is only simulated.
+class _NoBackend implements VoiceAudioBackend, TtsBackend {
+  @override
+  Future<void> stop() async {}
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _NoSession implements AudioSessionPlatform {
+  @override
+  Future<void> apply(AudioSessionMode mode) async {}
+}
 
 /// White a1 vs black e2 on 5×5 without double steps: Moon promotes first.
 BunnyBattleLevel _losingBattle(AgeMode mode) {
@@ -237,5 +259,83 @@ void main() {
     expect(errors, isEmpty);
     expect(voice.keys, isNot(contains(level.outro)));
     expect(won, [3]);
+  });
+
+  group('new reward and Repeat, with the real voice rules', () {
+    const news = 'uhu.rewards.new.sticker';
+    final level = _load('threats_j1') as CountThreatsLevel;
+
+    /// Wins, taps Repeat after [repeatAt] ms, and has the reward ready after
+    /// [newsAt] ms. Returns the lines that were started.
+    List<String> run({required List<int> repeatAt, required int newsAt}) {
+      final started = <String>[];
+      final errors = _guarded((async) {
+        final start = DateTime(2026);
+        final service = DefaultVoiceService(
+          lines: Future.value(_realLines),
+          language: () => 'en',
+          audio: _NoBackend(),
+          tts: _NoBackend(),
+          bundledAssets: () async => const {},
+          sfx: FakeSfx(),
+          session: AudioSessionCoordinator(_NoSession()),
+          simulateNoVoice: () => true,
+          now: () => start.add(async.elapsed),
+        );
+        late final MinigameController c;
+        c = MinigameController(
+          level: level,
+          mode: AgeMode.junior,
+          voice: service,
+          sfx: FakeSfx(),
+          haptics: FakeHaptics(),
+          onWon: (_) => c.rewardLines = Future.delayed(
+            Duration(milliseconds: newsAt),
+            () => const [news],
+          ),
+        );
+        startAndPlay(async, c);
+        async.elapse(const Duration(seconds: 30));
+        service.lineChanges.listen((line) {
+          if (line != null) started.add(line.key);
+        });
+        unawaited(c.onCount(level.answer));
+        for (final ms in repeatAt) {
+          Timer(Duration(milliseconds: ms), () => unawaited(c.repeat()));
+        }
+        async.elapse(const Duration(seconds: 60));
+        c.dispose();
+      });
+      expect(errors, isEmpty);
+      return started;
+    }
+
+    test('no Repeat: praise, outro, reward', () {
+      expect(run(repeatAt: [], newsAt: 10), [
+        level.voice.success,
+        level.outro,
+        news,
+      ]);
+    });
+
+    test('Repeat during the praise: one outro, the reward once', () {
+      for (final newsAt in [10, 300, 5000, 20000]) {
+        expect(run(repeatAt: [100], newsAt: newsAt), [
+          level.voice.success,
+          level.outro,
+          news,
+        ], reason: 'news after $newsAt ms');
+      }
+    });
+
+    test('a late reward never cuts off Repeat', () {
+      // Any moment, also right after a line has begun or ended.
+      for (var at = 0; at < 12000; at += 250) {
+        final started = run(repeatAt: [at], newsAt: 4000);
+        expect(started.last, news, reason: 'Repeat at $at ms');
+        final outros = started.where((k) => k == level.outro).length;
+        expect(outros, inInclusiveRange(1, 2), reason: 'Repeat at $at ms');
+      }
+    });
   });
 }

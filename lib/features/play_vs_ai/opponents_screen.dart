@@ -11,10 +11,10 @@ import 'package:chess_paws/core/widgets/board_top_bar.dart';
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/forest/star_shape.dart';
 import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
+import 'package:chess_paws/core/widgets/opponent_face.dart';
 import 'package:chess_paws/data/entitlements/entitlement_service.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/features/play_vs_ai/forest_opponent.dart';
-import 'package:chess_paws/features/play_vs_ai/widgets/opponent_face.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -174,7 +174,7 @@ class _OpponentCard extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
-                OpponentFace(opponent: opponent, size: 80),
+                OpponentFace(id: opponent.name, size: 80),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(

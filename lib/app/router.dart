@@ -2,8 +2,11 @@ import 'package:chess_paws/core/config/flags.dart';
 import 'package:chess_paws/core/routing/app_routes.dart';
 import 'package:chess_paws/core/widgets/not_found_screen.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
+import 'package:chess_paws/features/daily/daily_play_screen.dart';
+import 'package:chess_paws/features/daily/daily_screen.dart';
 import 'package:chess_paws/features/lessons/lesson_screen.dart';
 import 'package:chess_paws/features/map/map_screen.dart';
+import 'package:chess_paws/features/minigames/minigame_play.dart';
 import 'package:chess_paws/features/minigames/minigame_screen.dart';
 import 'package:chess_paws/features/minigames/minigames_hub_screen.dart';
 import 'package:chess_paws/features/onboarding/onboarding_screen.dart';
@@ -14,6 +17,10 @@ import 'package:chess_paws/features/playground/full_game_screen.dart';
 import 'package:chess_paws/features/playground/playground_controllers.dart';
 import 'package:chess_paws/features/playground/playground_menu_screen.dart';
 import 'package:chess_paws/features/playground/sandbox_screen.dart';
+import 'package:chess_paws/features/rewards/album_screen.dart';
+import 'package:chess_paws/features/rewards/sticker_screen.dart';
+import 'package:chess_paws/features/rewards/wardrobe_screen.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
@@ -84,6 +91,42 @@ final routerProvider = Provider<GoRouter>((ref) {
               ),
             ],
           ),
+          // Before the album: the tabs replace each other, so "back" from
+          // the wardrobe leads to the map.
+          GoRoute(
+            path: 'album/wardrobe',
+            builder: (context, state) => const WardrobeScreen(),
+          ),
+          GoRoute(
+            path: 'album',
+            builder: (context, state) => const AlbumScreen(),
+            routes: [
+              GoRoute(
+                path: 'sticker/:${AppRoutes.stickerIdParam}',
+                pageBuilder: (context, state) => _fadePage(
+                  context,
+                  state,
+                  StickerScreen(
+                    stickerId:
+                        state.pathParameters[AppRoutes.stickerIdParam] ?? '',
+                  ),
+                ),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'daily',
+            builder: (context, state) => const DailyScreen(),
+            routes: [
+              GoRoute(
+                path: 'play',
+                // Features do not import each other: the mini-game's play
+                // part is handed to the daily quest here.
+                builder: (context, state) =>
+                    const DailyPlayScreen(levelBuilder: MinigamePlay.new),
+              ),
+            ],
+          ),
           if (kShowPlayground)
             GoRoute(
               path: 'playground',
@@ -114,3 +157,22 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// A short fade, so the sticker seems to grow out of its tile.
+CustomTransitionPage<void> _fadePage(
+  BuildContext context,
+  GoRouterState state,
+  Widget child,
+) {
+  final time = Duration(
+    milliseconds: MediaQuery.disableAnimationsOf(context) ? 150 : 250,
+  );
+  return CustomTransitionPage(
+    key: state.pageKey,
+    transitionDuration: time,
+    reverseTransitionDuration: time,
+    transitionsBuilder: (context, animation, _, child) =>
+        FadeTransition(opacity: animation, child: child),
+    child: child,
+  );
+}

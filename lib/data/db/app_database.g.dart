@@ -527,6 +527,28 @@ class $ProfileSettingsTable extends ProfileSettings
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _costumeMeta = const VerificationMeta(
+    'costume',
+  );
+  @override
+  late final GeneratedColumn<String> costume = GeneratedColumn<String>(
+    'costume',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _boardThemeMeta = const VerificationMeta(
+    'boardTheme',
+  );
+  @override
+  late final GeneratedColumn<String> boardTheme = GeneratedColumn<String>(
+    'board_theme',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
@@ -547,6 +569,8 @@ class $ProfileSettingsTable extends ProfileSettings
     languageCode,
     animal,
     onboarded,
+    costume,
+    boardTheme,
     updatedAt,
   ];
   @override
@@ -594,6 +618,18 @@ class $ProfileSettingsTable extends ProfileSettings
       context.handle(
         _onboardedMeta,
         onboarded.isAcceptableOrUnknown(data['onboarded']!, _onboardedMeta),
+      );
+    }
+    if (data.containsKey('costume')) {
+      context.handle(
+        _costumeMeta,
+        costume.isAcceptableOrUnknown(data['costume']!, _costumeMeta),
+      );
+    }
+    if (data.containsKey('board_theme')) {
+      context.handle(
+        _boardThemeMeta,
+        boardTheme.isAcceptableOrUnknown(data['board_theme']!, _boardThemeMeta),
       );
     }
     if (data.containsKey('updated_at')) {
@@ -645,6 +681,14 @@ class $ProfileSettingsTable extends ProfileSettings
         DriftSqlType.bool,
         data['${effectivePrefix}onboarded'],
       )!,
+      costume: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}costume'],
+      ),
+      boardTheme: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}board_theme'],
+      ),
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
@@ -686,6 +730,12 @@ class ProfileSettingsRow extends DataClass
 
   /// The first-launch screens were finished (since v2).
   final bool onboarded;
+
+  /// Id of the worn costume; null = none (since v3).
+  final String? costume;
+
+  /// Id of the board theme; null = the default one (since v3).
+  final String? boardTheme;
   final DateTime updatedAt;
   const ProfileSettingsRow({
     required this.profileId,
@@ -695,6 +745,8 @@ class ProfileSettingsRow extends DataClass
     this.languageCode,
     this.animal,
     required this.onboarded,
+    this.costume,
+    this.boardTheme,
     required this.updatedAt,
   });
   @override
@@ -717,6 +769,12 @@ class ProfileSettingsRow extends DataClass
       );
     }
     map['onboarded'] = Variable<bool>(onboarded);
+    if (!nullToAbsent || costume != null) {
+      map['costume'] = Variable<String>(costume);
+    }
+    if (!nullToAbsent || boardTheme != null) {
+      map['board_theme'] = Variable<String>(boardTheme);
+    }
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
@@ -734,6 +792,12 @@ class ProfileSettingsRow extends DataClass
           ? const Value.absent()
           : Value(animal),
       onboarded: Value(onboarded),
+      costume: costume == null && nullToAbsent
+          ? const Value.absent()
+          : Value(costume),
+      boardTheme: boardTheme == null && nullToAbsent
+          ? const Value.absent()
+          : Value(boardTheme),
       updatedAt: Value(updatedAt),
     );
   }
@@ -755,6 +819,8 @@ class ProfileSettingsRow extends DataClass
         serializer.fromJson<String?>(json['animal']),
       ),
       onboarded: serializer.fromJson<bool>(json['onboarded']),
+      costume: serializer.fromJson<String?>(json['costume']),
+      boardTheme: serializer.fromJson<String?>(json['boardTheme']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
@@ -773,6 +839,8 @@ class ProfileSettingsRow extends DataClass
         $ProfileSettingsTable.$converteranimaln.toJson(animal),
       ),
       'onboarded': serializer.toJson<bool>(onboarded),
+      'costume': serializer.toJson<String?>(costume),
+      'boardTheme': serializer.toJson<String?>(boardTheme),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
@@ -785,6 +853,8 @@ class ProfileSettingsRow extends DataClass
     Value<String?> languageCode = const Value.absent(),
     Value<ForestAnimal?> animal = const Value.absent(),
     bool? onboarded,
+    Value<String?> costume = const Value.absent(),
+    Value<String?> boardTheme = const Value.absent(),
     DateTime? updatedAt,
   }) => ProfileSettingsRow(
     profileId: profileId ?? this.profileId,
@@ -794,6 +864,8 @@ class ProfileSettingsRow extends DataClass
     languageCode: languageCode.present ? languageCode.value : this.languageCode,
     animal: animal.present ? animal.value : this.animal,
     onboarded: onboarded ?? this.onboarded,
+    costume: costume.present ? costume.value : this.costume,
+    boardTheme: boardTheme.present ? boardTheme.value : this.boardTheme,
     updatedAt: updatedAt ?? this.updatedAt,
   );
   ProfileSettingsRow copyWithCompanion(ProfileSettingsCompanion data) {
@@ -809,6 +881,10 @@ class ProfileSettingsRow extends DataClass
           : this.languageCode,
       animal: data.animal.present ? data.animal.value : this.animal,
       onboarded: data.onboarded.present ? data.onboarded.value : this.onboarded,
+      costume: data.costume.present ? data.costume.value : this.costume,
+      boardTheme: data.boardTheme.present
+          ? data.boardTheme.value
+          : this.boardTheme,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -823,6 +899,8 @@ class ProfileSettingsRow extends DataClass
           ..write('languageCode: $languageCode, ')
           ..write('animal: $animal, ')
           ..write('onboarded: $onboarded, ')
+          ..write('costume: $costume, ')
+          ..write('boardTheme: $boardTheme, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
@@ -837,6 +915,8 @@ class ProfileSettingsRow extends DataClass
     languageCode,
     animal,
     onboarded,
+    costume,
+    boardTheme,
     updatedAt,
   );
   @override
@@ -850,6 +930,8 @@ class ProfileSettingsRow extends DataClass
           other.languageCode == this.languageCode &&
           other.animal == this.animal &&
           other.onboarded == this.onboarded &&
+          other.costume == this.costume &&
+          other.boardTheme == this.boardTheme &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -861,6 +943,8 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
   final Value<String?> languageCode;
   final Value<ForestAnimal?> animal;
   final Value<bool> onboarded;
+  final Value<String?> costume;
+  final Value<String?> boardTheme;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
   const ProfileSettingsCompanion({
@@ -871,6 +955,8 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     this.languageCode = const Value.absent(),
     this.animal = const Value.absent(),
     this.onboarded = const Value.absent(),
+    this.costume = const Value.absent(),
+    this.boardTheme = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -882,6 +968,8 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     this.languageCode = const Value.absent(),
     this.animal = const Value.absent(),
     this.onboarded = const Value.absent(),
+    this.costume = const Value.absent(),
+    this.boardTheme = const Value.absent(),
     required DateTime updatedAt,
     this.rowid = const Value.absent(),
   }) : profileId = Value(profileId),
@@ -894,6 +982,8 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     Expression<String>? languageCode,
     Expression<String>? animal,
     Expression<bool>? onboarded,
+    Expression<String>? costume,
+    Expression<String>? boardTheme,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
@@ -905,6 +995,8 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
       if (languageCode != null) 'language_code': languageCode,
       if (animal != null) 'animal': animal,
       if (onboarded != null) 'onboarded': onboarded,
+      if (costume != null) 'costume': costume,
+      if (boardTheme != null) 'board_theme': boardTheme,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -918,6 +1010,8 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     Value<String?>? languageCode,
     Value<ForestAnimal?>? animal,
     Value<bool>? onboarded,
+    Value<String?>? costume,
+    Value<String?>? boardTheme,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
   }) {
@@ -929,6 +1023,8 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
       languageCode: languageCode ?? this.languageCode,
       animal: animal ?? this.animal,
       onboarded: onboarded ?? this.onboarded,
+      costume: costume ?? this.costume,
+      boardTheme: boardTheme ?? this.boardTheme,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -962,6 +1058,12 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     if (onboarded.present) {
       map['onboarded'] = Variable<bool>(onboarded.value);
     }
+    if (costume.present) {
+      map['costume'] = Variable<String>(costume.value);
+    }
+    if (boardTheme.present) {
+      map['board_theme'] = Variable<String>(boardTheme.value);
+    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
@@ -981,6 +1083,655 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
           ..write('languageCode: $languageCode, ')
           ..write('animal: $animal, ')
           ..write('onboarded: $onboarded, ')
+          ..write('costume: $costume, ')
+          ..write('boardTheme: $boardTheme, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $DailyQuestsTable extends DailyQuests
+    with TableInfo<$DailyQuestsTable, DailyQuestRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DailyQuestsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dayMeta = const VerificationMeta('day');
+  @override
+  late final GeneratedColumn<String> day = GeneratedColumn<String>(
+    'day',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _levelIdMeta = const VerificationMeta(
+    'levelId',
+  );
+  @override
+  late final GeneratedColumn<String> levelId = GeneratedColumn<String>(
+    'level_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completedAtMeta = const VerificationMeta(
+    'completedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> completedAt = GeneratedColumn<DateTime>(
+    'completed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    profileId,
+    day,
+    levelId,
+    completedAt,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'daily_quests';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DailyQuestRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('day')) {
+      context.handle(
+        _dayMeta,
+        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dayMeta);
+    }
+    if (data.containsKey('level_id')) {
+      context.handle(
+        _levelIdMeta,
+        levelId.isAcceptableOrUnknown(data['level_id']!, _levelIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_levelIdMeta);
+    }
+    if (data.containsKey('completed_at')) {
+      context.handle(
+        _completedAtMeta,
+        completedAt.isAcceptableOrUnknown(
+          data['completed_at']!,
+          _completedAtMeta,
+        ),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {profileId, day};
+  @override
+  DailyQuestRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DailyQuestRow(
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      day: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day'],
+      )!,
+      levelId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}level_id'],
+      )!,
+      completedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}completed_at'],
+      ),
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $DailyQuestsTable createAlias(String alias) {
+    return $DailyQuestsTable(attachedDatabase, alias);
+  }
+}
+
+class DailyQuestRow extends DataClass implements Insertable<DailyQuestRow> {
+  final String profileId;
+
+  /// Local calendar day, `YYYY-MM-DD`.
+  final String day;
+  final String levelId;
+
+  /// First completion on that day; null = not completed.
+  final DateTime? completedAt;
+  final DateTime updatedAt;
+  const DailyQuestRow({
+    required this.profileId,
+    required this.day,
+    required this.levelId,
+    this.completedAt,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['profile_id'] = Variable<String>(profileId);
+    map['day'] = Variable<String>(day);
+    map['level_id'] = Variable<String>(levelId);
+    if (!nullToAbsent || completedAt != null) {
+      map['completed_at'] = Variable<DateTime>(completedAt);
+    }
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  DailyQuestsCompanion toCompanion(bool nullToAbsent) {
+    return DailyQuestsCompanion(
+      profileId: Value(profileId),
+      day: Value(day),
+      levelId: Value(levelId),
+      completedAt: completedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(completedAt),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory DailyQuestRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DailyQuestRow(
+      profileId: serializer.fromJson<String>(json['profileId']),
+      day: serializer.fromJson<String>(json['day']),
+      levelId: serializer.fromJson<String>(json['levelId']),
+      completedAt: serializer.fromJson<DateTime?>(json['completedAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'profileId': serializer.toJson<String>(profileId),
+      'day': serializer.toJson<String>(day),
+      'levelId': serializer.toJson<String>(levelId),
+      'completedAt': serializer.toJson<DateTime?>(completedAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  DailyQuestRow copyWith({
+    String? profileId,
+    String? day,
+    String? levelId,
+    Value<DateTime?> completedAt = const Value.absent(),
+    DateTime? updatedAt,
+  }) => DailyQuestRow(
+    profileId: profileId ?? this.profileId,
+    day: day ?? this.day,
+    levelId: levelId ?? this.levelId,
+    completedAt: completedAt.present ? completedAt.value : this.completedAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  DailyQuestRow copyWithCompanion(DailyQuestsCompanion data) {
+    return DailyQuestRow(
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      day: data.day.present ? data.day.value : this.day,
+      levelId: data.levelId.present ? data.levelId.value : this.levelId,
+      completedAt: data.completedAt.present
+          ? data.completedAt.value
+          : this.completedAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyQuestRow(')
+          ..write('profileId: $profileId, ')
+          ..write('day: $day, ')
+          ..write('levelId: $levelId, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(profileId, day, levelId, completedAt, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DailyQuestRow &&
+          other.profileId == this.profileId &&
+          other.day == this.day &&
+          other.levelId == this.levelId &&
+          other.completedAt == this.completedAt &&
+          other.updatedAt == this.updatedAt);
+}
+
+class DailyQuestsCompanion extends UpdateCompanion<DailyQuestRow> {
+  final Value<String> profileId;
+  final Value<String> day;
+  final Value<String> levelId;
+  final Value<DateTime?> completedAt;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const DailyQuestsCompanion({
+    this.profileId = const Value.absent(),
+    this.day = const Value.absent(),
+    this.levelId = const Value.absent(),
+    this.completedAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DailyQuestsCompanion.insert({
+    required String profileId,
+    required String day,
+    required String levelId,
+    this.completedAt = const Value.absent(),
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : profileId = Value(profileId),
+       day = Value(day),
+       levelId = Value(levelId),
+       updatedAt = Value(updatedAt);
+  static Insertable<DailyQuestRow> custom({
+    Expression<String>? profileId,
+    Expression<String>? day,
+    Expression<String>? levelId,
+    Expression<DateTime>? completedAt,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (profileId != null) 'profile_id': profileId,
+      if (day != null) 'day': day,
+      if (levelId != null) 'level_id': levelId,
+      if (completedAt != null) 'completed_at': completedAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DailyQuestsCompanion copyWith({
+    Value<String>? profileId,
+    Value<String>? day,
+    Value<String>? levelId,
+    Value<DateTime?>? completedAt,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return DailyQuestsCompanion(
+      profileId: profileId ?? this.profileId,
+      day: day ?? this.day,
+      levelId: levelId ?? this.levelId,
+      completedAt: completedAt ?? this.completedAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
+    if (day.present) {
+      map['day'] = Variable<String>(day.value);
+    }
+    if (levelId.present) {
+      map['level_id'] = Variable<String>(levelId.value);
+    }
+    if (completedAt.present) {
+      map['completed_at'] = Variable<DateTime>(completedAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyQuestsCompanion(')
+          ..write('profileId: $profileId, ')
+          ..write('day: $day, ')
+          ..write('levelId: $levelId, ')
+          ..write('completedAt: $completedAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SeenRewardsTable extends SeenRewards
+    with TableInfo<$SeenRewardsTable, SeenRewardRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SeenRewardsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rewardIdMeta = const VerificationMeta(
+    'rewardId',
+  );
+  @override
+  late final GeneratedColumn<String> rewardId = GeneratedColumn<String>(
+    'reward_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [profileId, rewardId, updatedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'seen_rewards';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SeenRewardRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('reward_id')) {
+      context.handle(
+        _rewardIdMeta,
+        rewardId.isAcceptableOrUnknown(data['reward_id']!, _rewardIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_rewardIdMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {profileId, rewardId};
+  @override
+  SeenRewardRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SeenRewardRow(
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      rewardId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reward_id'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SeenRewardsTable createAlias(String alias) {
+    return $SeenRewardsTable(attachedDatabase, alias);
+  }
+}
+
+class SeenRewardRow extends DataClass implements Insertable<SeenRewardRow> {
+  final String profileId;
+
+  /// `Reward.key`, e.g. `sticker:beaver`.
+  final String rewardId;
+  final DateTime updatedAt;
+  const SeenRewardRow({
+    required this.profileId,
+    required this.rewardId,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['profile_id'] = Variable<String>(profileId);
+    map['reward_id'] = Variable<String>(rewardId);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  SeenRewardsCompanion toCompanion(bool nullToAbsent) {
+    return SeenRewardsCompanion(
+      profileId: Value(profileId),
+      rewardId: Value(rewardId),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory SeenRewardRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SeenRewardRow(
+      profileId: serializer.fromJson<String>(json['profileId']),
+      rewardId: serializer.fromJson<String>(json['rewardId']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'profileId': serializer.toJson<String>(profileId),
+      'rewardId': serializer.toJson<String>(rewardId),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  SeenRewardRow copyWith({
+    String? profileId,
+    String? rewardId,
+    DateTime? updatedAt,
+  }) => SeenRewardRow(
+    profileId: profileId ?? this.profileId,
+    rewardId: rewardId ?? this.rewardId,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  SeenRewardRow copyWithCompanion(SeenRewardsCompanion data) {
+    return SeenRewardRow(
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      rewardId: data.rewardId.present ? data.rewardId.value : this.rewardId,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SeenRewardRow(')
+          ..write('profileId: $profileId, ')
+          ..write('rewardId: $rewardId, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(profileId, rewardId, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SeenRewardRow &&
+          other.profileId == this.profileId &&
+          other.rewardId == this.rewardId &&
+          other.updatedAt == this.updatedAt);
+}
+
+class SeenRewardsCompanion extends UpdateCompanion<SeenRewardRow> {
+  final Value<String> profileId;
+  final Value<String> rewardId;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const SeenRewardsCompanion({
+    this.profileId = const Value.absent(),
+    this.rewardId = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SeenRewardsCompanion.insert({
+    required String profileId,
+    required String rewardId,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : profileId = Value(profileId),
+       rewardId = Value(rewardId),
+       updatedAt = Value(updatedAt);
+  static Insertable<SeenRewardRow> custom({
+    Expression<String>? profileId,
+    Expression<String>? rewardId,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (profileId != null) 'profile_id': profileId,
+      if (rewardId != null) 'reward_id': rewardId,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SeenRewardsCompanion copyWith({
+    Value<String>? profileId,
+    Value<String>? rewardId,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return SeenRewardsCompanion(
+      profileId: profileId ?? this.profileId,
+      rewardId: rewardId ?? this.rewardId,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
+    if (rewardId.present) {
+      map['reward_id'] = Variable<String>(rewardId.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SeenRewardsCompanion(')
+          ..write('profileId: $profileId, ')
+          ..write('rewardId: $rewardId, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -995,6 +1746,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ProfileSettingsTable profileSettings = $ProfileSettingsTable(
     this,
   );
+  late final $DailyQuestsTable dailyQuests = $DailyQuestsTable(this);
+  late final $SeenRewardsTable seenRewards = $SeenRewardsTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1002,6 +1755,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     lessonResults,
     profileSettings,
+    dailyQuests,
+    seenRewards,
   ];
 }
 
@@ -1235,6 +1990,8 @@ typedef $$ProfileSettingsTableCreateCompanionBuilder =
       Value<String?> languageCode,
       Value<ForestAnimal?> animal,
       Value<bool> onboarded,
+      Value<String?> costume,
+      Value<String?> boardTheme,
       required DateTime updatedAt,
       Value<int> rowid,
     });
@@ -1247,6 +2004,8 @@ typedef $$ProfileSettingsTableUpdateCompanionBuilder =
       Value<String?> languageCode,
       Value<ForestAnimal?> animal,
       Value<bool> onboarded,
+      Value<String?> costume,
+      Value<String?> boardTheme,
       Value<DateTime> updatedAt,
       Value<int> rowid,
     });
@@ -1294,6 +2053,16 @@ class $$ProfileSettingsTableFilterComposer
 
   ColumnFilters<bool> get onboarded => $composableBuilder(
     column: $table.onboarded,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get costume => $composableBuilder(
+    column: $table.costume,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get boardTheme => $composableBuilder(
+    column: $table.boardTheme,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1347,6 +2116,16 @@ class $$ProfileSettingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get costume => $composableBuilder(
+    column: $table.costume,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get boardTheme => $composableBuilder(
+    column: $table.boardTheme,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
@@ -1386,6 +2165,14 @@ class $$ProfileSettingsTableAnnotationComposer
 
   GeneratedColumn<bool> get onboarded =>
       $composableBuilder(column: $table.onboarded, builder: (column) => column);
+
+  GeneratedColumn<String> get costume =>
+      $composableBuilder(column: $table.costume, builder: (column) => column);
+
+  GeneratedColumn<String> get boardTheme => $composableBuilder(
+    column: $table.boardTheme,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
@@ -1435,6 +2222,8 @@ class $$ProfileSettingsTableTableManager
                 Value<String?> languageCode = const Value.absent(),
                 Value<ForestAnimal?> animal = const Value.absent(),
                 Value<bool> onboarded = const Value.absent(),
+                Value<String?> costume = const Value.absent(),
+                Value<String?> boardTheme = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ProfileSettingsCompanion(
@@ -1445,6 +2234,8 @@ class $$ProfileSettingsTableTableManager
                 languageCode: languageCode,
                 animal: animal,
                 onboarded: onboarded,
+                costume: costume,
+                boardTheme: boardTheme,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -1457,6 +2248,8 @@ class $$ProfileSettingsTableTableManager
                 Value<String?> languageCode = const Value.absent(),
                 Value<ForestAnimal?> animal = const Value.absent(),
                 Value<bool> onboarded = const Value.absent(),
+                Value<String?> costume = const Value.absent(),
+                Value<String?> boardTheme = const Value.absent(),
                 required DateTime updatedAt,
                 Value<int> rowid = const Value.absent(),
               }) => ProfileSettingsCompanion.insert(
@@ -1467,6 +2260,8 @@ class $$ProfileSettingsTableTableManager
                 languageCode: languageCode,
                 animal: animal,
                 onboarded: onboarded,
+                costume: costume,
+                boardTheme: boardTheme,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -1499,6 +2294,370 @@ typedef $$ProfileSettingsTableProcessedTableManager =
       ProfileSettingsRow,
       PrefetchHooks Function()
     >;
+typedef $$DailyQuestsTableCreateCompanionBuilder =
+    DailyQuestsCompanion Function({
+      required String profileId,
+      required String day,
+      required String levelId,
+      Value<DateTime?> completedAt,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$DailyQuestsTableUpdateCompanionBuilder =
+    DailyQuestsCompanion Function({
+      Value<String> profileId,
+      Value<String> day,
+      Value<String> levelId,
+      Value<DateTime?> completedAt,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$DailyQuestsTableFilterComposer
+    extends Composer<_$AppDatabase, $DailyQuestsTable> {
+  $$DailyQuestsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get levelId => $composableBuilder(
+    column: $table.levelId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$DailyQuestsTableOrderingComposer
+    extends Composer<_$AppDatabase, $DailyQuestsTable> {
+  $$DailyQuestsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get levelId => $composableBuilder(
+    column: $table.levelId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$DailyQuestsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DailyQuestsTable> {
+  $$DailyQuestsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
+
+  GeneratedColumn<String> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => column);
+
+  GeneratedColumn<String> get levelId =>
+      $composableBuilder(column: $table.levelId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get completedAt => $composableBuilder(
+    column: $table.completedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$DailyQuestsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DailyQuestsTable,
+          DailyQuestRow,
+          $$DailyQuestsTableFilterComposer,
+          $$DailyQuestsTableOrderingComposer,
+          $$DailyQuestsTableAnnotationComposer,
+          $$DailyQuestsTableCreateCompanionBuilder,
+          $$DailyQuestsTableUpdateCompanionBuilder,
+          (
+            DailyQuestRow,
+            BaseReferences<_$AppDatabase, $DailyQuestsTable, DailyQuestRow>,
+          ),
+          DailyQuestRow,
+          PrefetchHooks Function()
+        > {
+  $$DailyQuestsTableTableManager(_$AppDatabase db, $DailyQuestsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DailyQuestsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DailyQuestsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DailyQuestsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> profileId = const Value.absent(),
+                Value<String> day = const Value.absent(),
+                Value<String> levelId = const Value.absent(),
+                Value<DateTime?> completedAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DailyQuestsCompanion(
+                profileId: profileId,
+                day: day,
+                levelId: levelId,
+                completedAt: completedAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String profileId,
+                required String day,
+                required String levelId,
+                Value<DateTime?> completedAt = const Value.absent(),
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => DailyQuestsCompanion.insert(
+                profileId: profileId,
+                day: day,
+                levelId: levelId,
+                completedAt: completedAt,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$DailyQuestsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DailyQuestsTable,
+      DailyQuestRow,
+      $$DailyQuestsTableFilterComposer,
+      $$DailyQuestsTableOrderingComposer,
+      $$DailyQuestsTableAnnotationComposer,
+      $$DailyQuestsTableCreateCompanionBuilder,
+      $$DailyQuestsTableUpdateCompanionBuilder,
+      (
+        DailyQuestRow,
+        BaseReferences<_$AppDatabase, $DailyQuestsTable, DailyQuestRow>,
+      ),
+      DailyQuestRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SeenRewardsTableCreateCompanionBuilder =
+    SeenRewardsCompanion Function({
+      required String profileId,
+      required String rewardId,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$SeenRewardsTableUpdateCompanionBuilder =
+    SeenRewardsCompanion Function({
+      Value<String> profileId,
+      Value<String> rewardId,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$SeenRewardsTableFilterComposer
+    extends Composer<_$AppDatabase, $SeenRewardsTable> {
+  $$SeenRewardsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get rewardId => $composableBuilder(
+    column: $table.rewardId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SeenRewardsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SeenRewardsTable> {
+  $$SeenRewardsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get rewardId => $composableBuilder(
+    column: $table.rewardId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SeenRewardsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SeenRewardsTable> {
+  $$SeenRewardsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
+
+  GeneratedColumn<String> get rewardId =>
+      $composableBuilder(column: $table.rewardId, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$SeenRewardsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SeenRewardsTable,
+          SeenRewardRow,
+          $$SeenRewardsTableFilterComposer,
+          $$SeenRewardsTableOrderingComposer,
+          $$SeenRewardsTableAnnotationComposer,
+          $$SeenRewardsTableCreateCompanionBuilder,
+          $$SeenRewardsTableUpdateCompanionBuilder,
+          (
+            SeenRewardRow,
+            BaseReferences<_$AppDatabase, $SeenRewardsTable, SeenRewardRow>,
+          ),
+          SeenRewardRow,
+          PrefetchHooks Function()
+        > {
+  $$SeenRewardsTableTableManager(_$AppDatabase db, $SeenRewardsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SeenRewardsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SeenRewardsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SeenRewardsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> profileId = const Value.absent(),
+                Value<String> rewardId = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SeenRewardsCompanion(
+                profileId: profileId,
+                rewardId: rewardId,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String profileId,
+                required String rewardId,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SeenRewardsCompanion.insert(
+                profileId: profileId,
+                rewardId: rewardId,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SeenRewardsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SeenRewardsTable,
+      SeenRewardRow,
+      $$SeenRewardsTableFilterComposer,
+      $$SeenRewardsTableOrderingComposer,
+      $$SeenRewardsTableAnnotationComposer,
+      $$SeenRewardsTableCreateCompanionBuilder,
+      $$SeenRewardsTableUpdateCompanionBuilder,
+      (
+        SeenRewardRow,
+        BaseReferences<_$AppDatabase, $SeenRewardsTable, SeenRewardRow>,
+      ),
+      SeenRewardRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -1507,4 +2666,8 @@ class $AppDatabaseManager {
       $$LessonResultsTableTableManager(_db, _db.lessonResults);
   $$ProfileSettingsTableTableManager get profileSettings =>
       $$ProfileSettingsTableTableManager(_db, _db.profileSettings);
+  $$DailyQuestsTableTableManager get dailyQuests =>
+      $$DailyQuestsTableTableManager(_db, _db.dailyQuests);
+  $$SeenRewardsTableTableManager get seenRewards =>
+      $$SeenRewardsTableTableManager(_db, _db.seenRewards);
 }

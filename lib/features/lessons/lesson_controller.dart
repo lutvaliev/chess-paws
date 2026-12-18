@@ -9,6 +9,8 @@ import 'package:chess_paws/core/voice/voice_service.dart';
 import 'package:chess_paws/data/content/content_models.dart';
 import 'package:chess_paws/data/progress/profile.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
+import 'package:chess_paws/data/rewards/reward_reveal.dart';
+import 'package:chess_paws/data/rewards/rewards_repository.dart';
 import 'package:chess_paws/features/lessons/engine/lesson_engine.dart';
 import 'package:chess_paws/features/lessons/lesson_launch.dart';
 import 'package:flutter/foundation.dart';
@@ -63,12 +65,14 @@ class LessonController extends ChangeNotifier {
     required SfxService sfx,
     required HapticsService haptics,
     required ProgressRepository progress,
+    RewardLedger? ledger,
     this.timings = const LessonTimings(),
     LessonTimerFactory? timer,
   }) : _voice = voice,
        _sfx = sfx,
        _haptics = haptics,
        _progress = progress,
+       _ledger = ledger,
        _timer = timer ?? Timer.new,
        _isReplay = launch.isReplay {
     _engine = _newEngine();
@@ -89,6 +93,7 @@ class LessonController extends ChangeNotifier {
   final SfxService _sfx;
   final HapticsService _haptics;
   final ProgressRepository _progress;
+  final RewardLedger? _ledger;
   final LessonTimerFactory _timer;
 
   /// Board effects (miss ripple, found sparkle, invite hop, celebrate).
@@ -112,6 +117,7 @@ class LessonController extends ChangeNotifier {
   var _replayKick = 0;
   var _run = 0;
   LessonResult? _saved;
+  List<Reward> _news = const [];
 
   Lesson get lesson => launch.lesson;
 
@@ -136,6 +142,9 @@ class LessonController extends ChangeNotifier {
   /// The saved result of this run (reward screen).
   LessonResult? get saved => _saved;
 
+  /// Rewards this run earned; empty until the result is saved.
+  List<Reward> get news => _news;
+
   LessonEngine _newEngine() => LessonEngine(
     lesson: launch.lesson,
     ageMode: launch.mode,
@@ -144,6 +153,7 @@ class LessonController extends ChangeNotifier {
     onCue: _onCue,
     isReplay: _isReplay,
     nextLessonAvailable: () => launch.after.nextLessonId != null,
+    rewardLines: () => newRewardLines(_news),
     // TODO(stage-7): pass the junior "show coordinates" setting from the
     // Parent Zone (`coordinatesSetting`); until then `auto` means off.
     timings: timings,
@@ -215,6 +225,7 @@ class LessonController extends ChangeNotifier {
     _bubbleTimer?.cancel();
     _bubble = null;
     _saved = null;
+    _news = const [];
     _run++;
     _engine = _newEngine();
     _state = _engine.state;
@@ -279,19 +290,31 @@ class LessonController extends ChangeNotifier {
       case CueLessonCompleted(:final result):
         _saved = result;
         // Saved when the reward opens, before any animation (lesson.md §2).
-        unawaited(
-          _progress
-              .recordCompletion(
-                profileId: kDefaultProfileId,
-                lessonId: result.lessonId,
-                stars: result.stars,
-              )
-              .catchError((Object e) {
-                debugPrint('Saving lesson result failed: $e');
-              }),
-        );
+        unawaited(_save(result, _run));
         notifyListeners();
     }
+  }
+
+  Future<void> _save(LessonResult result, int run) async {
+    Future<void> record() => _progress.recordCompletion(
+      profileId: kDefaultProfileId,
+      lessonId: result.lessonId,
+      stars: result.stars,
+    );
+    final ledger = _ledger;
+    if (ledger == null) {
+      try {
+        await record();
+      } on Object catch (e) {
+        debugPrint('Saving lesson result failed: ${e.runtimeType}');
+      }
+      return;
+    }
+    final news = await ledger.record(record);
+    // Saved even if the child has left or plays again already.
+    if (_disposed || run != _run || news.isEmpty) return;
+    _news = news;
+    notifyListeners();
   }
 
   void _onLine(VoiceLine? line) {

@@ -14,6 +14,7 @@ abstract final class MapVoiceKeys {
   static const locked = 'uhu.map.lesson.locked';
   static const askGrownUp = 'uhu.map.ask_grown_up';
   static const oops = 'uhu.common.oops';
+  static const dailySleeping = 'uhu.daily.sleeping';
 }
 
 /// Creates timers (injectable for tests).
@@ -62,8 +63,7 @@ class MapGuide {
   var _dozing = false;
   var _active = false;
   var _disposed = false;
-  DateTime? _lockedAt;
-  DateTime? _premiumAt;
+  final _saidAt = <String, DateTime>{};
 
   /// Whether Uhu dozes.
   bool get dozing => _dozing;
@@ -89,22 +89,21 @@ class MapGuide {
   }
 
   /// A sleeping stone or glade was tapped.
-  void sleepingTapped() => _feedback(MapVoiceKeys.locked, premium: false);
+  void sleepingTapped() => _feedback(MapVoiceKeys.locked);
 
   /// A premium stone or glade was tapped.
-  void premiumTapped() => _feedback(MapVoiceKeys.askGrownUp, premium: true);
+  void premiumTapped() => _feedback(MapVoiceKeys.askGrownUp);
 
-  void _feedback(String key, {required bool premium}) {
+  /// The daily quest button was tapped while there is no quest.
+  void dailySleepingTapped() => _feedback(MapVoiceKeys.dailySleeping);
+
+  void _feedback(String key) {
     if (_disposed) return;
     _resetIdle();
     final now = _now();
-    final last = premium ? _premiumAt : _lockedAt;
+    final last = _saidAt[key];
     if (last != null && now.difference(last) < feedbackWindow) return;
-    if (premium) {
-      _premiumAt = now;
-    } else {
-      _lockedAt = now;
-    }
+    _saidAt[key] = now;
     unawaited(_voice.say([key], kind: VoiceLineKind.feedback));
   }
 

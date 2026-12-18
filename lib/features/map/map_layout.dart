@@ -68,8 +68,8 @@ final class MapMetrics {
   /// Stone x positions as fractions of the column width (repeating).
   static const List<double> stoneColumns = [0.5, 0.72, 0.5, 0.28];
 
-  /// Where the current stone sits in the viewport (fraction from the top).
-  static const double currentStoneViewportFraction = 0.55;
+  /// Space below the first glade at the end of the scroll.
+  static const double bottomPadding = 8;
 }
 
 /// A stone placed on the map.
@@ -188,18 +188,17 @@ final class MapLayout {
     return section.bottom + stone.y;
   }
 
-  /// Scroll offset (reversed list: 0 = bottom) that puts [lessonId] at
-  /// [MapMetrics.currentStoneViewportFraction] of the viewport height.
+  /// Scroll offset (reversed list: 0 = bottom) that centres [lessonId] in the
+  /// viewport. The viewport is only the visible part of the map: it ends at
+  /// the top bar and at the button shelf.
   double scrollOffsetFor(
     String? lessonId, {
     required double viewport,
-    required double bottomPadding,
     required double maxExtent,
   }) {
     final y = lessonId == null ? sectionsHeight : stoneY(lessonId);
     if (y == null) return 0;
-    final fromBottom = viewport * (1 - MapMetrics.currentStoneViewportFraction);
-    final offset = y + bottomPadding - fromBottom;
+    final offset = y + MapMetrics.bottomPadding - viewport / 2;
     return offset.clamp(0, maxExtent < 0 ? 0 : maxExtent);
   }
 

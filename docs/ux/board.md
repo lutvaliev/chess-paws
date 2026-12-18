@@ -61,7 +61,7 @@ Teams then differ by **hue + lightness + accessory shape** (three independent cu
 | `moonMuzzle` | #CFC8FF | Moon muzzle, belly, tail tip | — |
 | `moonScarf` | #2E2670 | Moon scarf | — |
 | `moonBadge` | #F4EFD8 | Moon badge (crescent), outlined | — |
-| `coordinate` | #2F4A1F | coordinate labels | 8.3:1 on light, 4.66:1 on dark (AA) |
+| `coordinate` | #29431A | coordinate labels | 9.19:1 on light, 4.64:1 on dark (AA) |
 | `moveDot` | #2F4A1F @ 65 % + 1.5 pt `lightSquare` rim | legal-move dot / capture ring | ≈ 3:1 (rim covers dark squares) |
 | `selection` | `hint` #FFE066 @ 80 % + 3 pt inner border #E0A800 | selected square | — |
 | `lastMove` | #FFD27A @ 40 % | from + to squares of last move | — |

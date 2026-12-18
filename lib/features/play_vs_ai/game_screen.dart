@@ -13,12 +13,15 @@ import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/core/widgets/board_top_bar.dart';
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
+import 'package:chess_paws/core/widgets/opponent_face.dart';
+import 'package:chess_paws/core/widgets/reward_strip.dart';
 import 'package:chess_paws/data/entitlements/entitlement_service.dart';
 import 'package:chess_paws/data/progress/profile.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
+import 'package:chess_paws/data/rewards/reward_reveal.dart';
+import 'package:chess_paws/data/rewards/rewards_repository.dart';
 import 'package:chess_paws/features/play_vs_ai/forest_opponent.dart';
-import 'package:chess_paws/features/play_vs_ai/widgets/opponent_face.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -113,6 +116,9 @@ class _GameViewState extends ConsumerState<_GameView> {
   Move? _seenHint;
   var _left = false;
 
+  /// What the win on the screen has earned.
+  List<Reward> _news = const [];
+
   @override
   void initState() {
     super.initState();
@@ -135,6 +141,7 @@ class _GameViewState extends ConsumerState<_GameView> {
     if (!identical(game, _seen)) {
       final movePlayed = game.moves.length > _seen.moves.length;
       _seen = game;
+      _news = const [];
       _games.save(widget.opponent, _session);
       if (movePlayed) _react(game);
     }
@@ -153,27 +160,35 @@ class _GameViewState extends ConsumerState<_GameView> {
       final winner = outcome.winner;
       ref.read(sfxServiceProvider).play(winner == null ? Sfx.draw : Sfx.win);
       ref.read(hapticsServiceProvider).play(Haptic.medium);
-      unawaited(
-        _voice.say(
-          [if (winner == null) _drawKey else _winKey],
-          kind: VoiceLineKind.praise,
-        ),
+      final praise = _voice.say(
+        [if (winner == null) _drawKey else _winKey],
+        kind: VoiceLineKind.praise,
       );
-      if (winner == _session.childSide) {
-        unawaited(
-          ref
-              .read(progressRepositoryProvider)
-              .recordCompletion(
-                profileId: kDefaultProfileId,
-                lessonId: widget.opponent.progressId,
-                stars: 3,
-              ),
-        );
-      }
+      if (winner == _session.childSide) unawaited(_won(game, praise));
     } else if (game.position.isCheck &&
         game.position.sideToMove == _session.childSide) {
       _feedback(_checkKey);
     }
+  }
+
+  /// Saves the win (also when the child leaves at once) and then tells
+  /// about new rewards, if this game is still on the screen.
+  Future<void> _won(Game game, Future<VoiceOutcome> praise) async {
+    final progress = ref.read(progressRepositoryProvider);
+    final news = await ref
+        .read(rewardLedgerProvider)
+        .record(
+          () => progress.recordCompletion(
+            profileId: kDefaultProfileId,
+            lessonId: widget.opponent.progressId,
+            stars: 3,
+          ),
+        );
+    bool gone() => _left || !mounted || !identical(game, _session.game);
+    if (news.isEmpty || gone()) return;
+    setState(() => _news = news);
+    if (await praise == VoiceOutcome.interrupted || gone()) return;
+    await _voice.say(newRewardLines(news), kind: VoiceLineKind.praise);
   }
 
   void _feedback(String key) =>
@@ -183,7 +198,12 @@ class _GameViewState extends ConsumerState<_GameView> {
   void _repeat() {
     final outcome = _session.game.outcome;
     if (outcome != null) {
-      _feedback(outcome.winner == null ? _drawKey : _winKey);
+      unawaited(
+        _voice.say([
+          if (outcome.winner == null) _drawKey else _winKey,
+          ...newRewardLines(_news),
+        ], kind: VoiceLineKind.feedback),
+      );
     } else if (_session.hint != null) {
       _feedback(_hintKey);
     } else if (_session.canMove) {
@@ -241,14 +261,17 @@ class _GameViewState extends ConsumerState<_GameView> {
                     Positioned.fill(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: ChessBoard(
-                          position: game.position,
-                          lastMove: _session.lastMove,
-                          interactiveSides: InteractiveSides.sun,
-                          showCoordinates: true,
-                          glowSquares: {?hint?.from, ?hint?.to},
-                          enabled: _session.canMove,
-                          onMove: _session.play,
+                        child: BoardThemeScope(
+                          themeId: ref.watch(boardThemeProvider),
+                          child: ChessBoard(
+                            position: game.position,
+                            lastMove: _session.lastMove,
+                            interactiveSides: InteractiveSides.sun,
+                            showCoordinates: true,
+                            glowSquares: {?hint?.from, ?hint?.to},
+                            enabled: _session.canMove,
+                            onMove: _session.play,
+                          ),
                         ),
                       ),
                     ),
@@ -259,6 +282,12 @@ class _GameViewState extends ConsumerState<_GameView> {
                           ageMode: AgeMode.junior,
                           onRestart: _session.restart,
                           onHome: _leave,
+                          rewards: _news.isEmpty
+                              ? null
+                              : RewardStrip(
+                                  cards: rewardCards(_news),
+                                  cardSize: 80,
+                                ),
                         ),
                       ),
                   ],
@@ -367,7 +396,7 @@ class _StatusRow extends StatelessWidget {
             duration: MediaQuery.disableAnimationsOf(context)
                 ? Duration.zero
                 : const Duration(milliseconds: 250),
-            child: OpponentFace(opponent: opponent, size: 60),
+            child: OpponentFace(id: opponent.name, size: 60),
           ),
           const SizedBox(width: 12),
           Expanded(

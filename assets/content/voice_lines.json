@@ -200,6 +200,324 @@
       "az": "İndi sənin növbəndir!",
       "notes": "End of a demonstration; hands the board to the child. Both age modes; toddler-safe (max 10 words)."
     },
+    "uhu.costume.common.hint": {
+      "en": "Collect more stars, and this one will be yours!",
+      "ru": "Собери ещё звёздочек, и этот наряд будет твоим!",
+      "az": "Bir az da ulduz yığ, bu geyim sənin olacaq!",
+      "notes": "Wardrobe, tap on a costume not found yet. Says how to earn it, no pressure. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.costume.crown_flowers.name": {
+      "en": "Flower crown",
+      "ru": "Венок из цветов",
+      "az": "Çiçək tacı",
+      "notes": "Costume name (wardrobe, new reward). Also shown as text in 6-10 mode. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.costume.hat_straw.name": {
+      "en": "Straw hat",
+      "ru": "Соломенная шляпа",
+      "az": "Həsir şlyapa",
+      "notes": "Costume name (wardrobe, new reward). Also shown as text in 6-10 mode. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.costume.hat_winter.name": {
+      "en": "Warm winter hat",
+      "ru": "Зимняя шапка",
+      "az": "İsti qış papağı",
+      "notes": "Costume name (wardrobe, new reward). Also shown as text in 6-10 mode. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.costume.hat_wizard.name": {
+      "en": "Wizard's hat",
+      "ru": "Шляпа волшебника",
+      "az": "Sehrbaz papağı",
+      "notes": "Costume name (wardrobe, new reward). Also shown as text in 6-10 mode. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.costume.scarf_red.name": {
+      "en": "Red scarf",
+      "ru": "Красный шарф",
+      "az": "Qırmızı şərf",
+      "notes": "Costume name (wardrobe, new reward). Also shown as text in 6-10 mode. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.again": {
+      "en": "You did today's quest! Want to play it again?",
+      "ru": "Задание на сегодня выполнено! Хочешь сыграть ещё раз?",
+      "az": "Bugünkü tapşırıq hazırdır! Yenə oynamaq istəyirsən?",
+      "notes": "rewards.md §9. /daily opens, quest already done today. No mention of other days. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.collect.instruction": {
+      "en": "Collect every carrot!",
+      "ru": "Собери все морковки!",
+      "az": "Bütün yerköküləri yığ!",
+      "notes": "Daily quest, task instruction. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.collect.one": {
+      "en": "Help your animal get to the carrot!",
+      "ru": "Помоги зверьку добраться до морковки!",
+      "az": "Heyvana yerkökünə çatmağa kömək et!",
+      "notes": "Daily quest, task instruction. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.count.instruction": {
+      "en": "How many Sun animals can reach the marked square?",
+      "ru": "Сколько солнечных зверят могут попасть на отмеченную клетку?",
+      "az": "Neçə Günəş heyvanı işarəli xanaya çata bilər?",
+      "notes": "Daily quest, task instruction. Junior levels only; kept to 10 words."
+    },
+    "uhu.daily.hide.instruction": {
+      "en": "Move the Lion to a safe square!",
+      "ru": "Уведи Льва на безопасную клетку!",
+      "az": "Şiri təhlükəsiz xanaya apar!",
+      "notes": "Daily quest, task instruction. \"Move\", not \"take\": take means capture. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.hint.beaver": {
+      "en": "Walk straight to a carrot and stop on it.",
+      "ru": "Иди прямо к морковке и остановись на ней.",
+      "az": "Düz yerkökünə get və üstündə dayan.",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.hint.big_jump": {
+      "en": "Start with a big jump!",
+      "ru": "Начни с большого прыжка!",
+      "az": "Böyük sıçrayışla başla!",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.hint.bunny": {
+      "en": "Hop straight ahead, one square.",
+      "ru": "Прыгай прямо вперёд, на одну клетку.",
+      "az": "Düz irəli, bir xana hoppan.",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.hint.count": {
+      "en": "Check each animal. Is someone standing in its way?",
+      "ru": "Посмотри на каждого зверька. Не загородил ли кто-то дорогу?",
+      "az": "Hər heyvana bax. Yolunu kəsən varmı?",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Junior levels only; kept to 10 words."
+    },
+    "uhu.daily.hint.elephant": {
+      "en": "Follow the slanted line.",
+      "ru": "Иди по косой линии.",
+      "az": "Çəp xətt boyunca get.",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Slanted = toddler word for diagonal. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.hint.fox": {
+      "en": "Look along the straight lines and the slanted ones.",
+      "ru": "Посмотри вдоль прямых линий и вдоль косых.",
+      "az": "Həm düz, həm də çəp xətlərə bax.",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.hint.hide": {
+      "en": "Find a square no Moon animal can reach.",
+      "ru": "Найди клетку, куда не дотянется ни один лунный зверёк.",
+      "az": "Heç bir Ay heyvanının çata bilmədiyi xananı tap.",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.hint.lion": {
+      "en": "The Lion goes just one square at a time.",
+      "ru": "Лев ходит только на одну клетку за раз.",
+      "az": "Şir hər dəfə yalnız bir xana gedir.",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.hint.mate": {
+      "en": "Put the Moon Lion in danger, with no way out.",
+      "ru": "Пусть Лунному Льву грозит опасность, а уйти будет некуда.",
+      "az": "Ay Şirini elə təhlükəyə sal ki, çıxış yolu qalmasın.",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Junior levels only; kept to 10 words."
+    },
+    "uhu.daily.hint.pony": {
+      "en": "Two squares straight, then one to the side.",
+      "ru": "Две клетки прямо, потом одна вбок.",
+      "az": "İki xana düz, sonra bir xana yana.",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.hint.race": {
+      "en": "Hop with the Bunny closest to the far edge!",
+      "ru": "Прыгай Зайчонком, который ближе всех к дальнему краю!",
+      "az": "Uzaq kənara ən yaxın Dovşancıqla hoppan!",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.hint.side_hop": {
+      "en": "Side hop onto the Moon Bunny!",
+      "ru": "Прыгни вбок на Лунного Зайчонка!",
+      "az": "Ay Dovşancığının üstünə yana hoppan!",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Side hop = pawn capture. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.hint.side_hop_j": {
+      "en": "Take the Moon Bunny diagonally!",
+      "ru": "Возьми Лунного Зайчонка по диагонали!",
+      "az": "Ay Dovşancığını çəpinə götür!",
+      "notes": "Daily quest, gentle hint. 'take' = capture; junior (6-10) wording of side_hop."
+    },
+    "uhu.daily.hint.tap": {
+      "en": "Tap the animal, then tap the carrot.",
+      "ru": "Нажми на зверька, потом на морковку.",
+      "az": "Heyvana toxun, sonra yerkökünə.",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.hint.where_beaver": {
+      "en": "Look up, down and to both sides.",
+      "ru": "Посмотри вверх, вниз и в обе стороны.",
+      "az": "Yuxarı, aşağı və hər iki yana bax.",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.hint.where_blocked": {
+      "en": "Stop before a friend. A Moon animal can be taken.",
+      "ru": "Остановись перед другом. А лунного зверька можно взять.",
+      "az": "Dostun qarşısında dayan. Ay heyvanını isə götürmək olar.",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.hint.where_lion": {
+      "en": "Look at the squares right next to the Lion.",
+      "ru": "Посмотри на клетки рядом со Львом.",
+      "az": "Şirin düz yanındakı xanalara bax.",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.hint.where_side_hop": {
+      "en": "Look up and to the side, at the Moon Bunnies.",
+      "ru": "Посмотри вверх и вбок, на Лунных Зайчат.",
+      "az": "Yuxarı və yana, Ay Dovşancıqlarına bax.",
+      "notes": "Daily quest, gentle hint after a tap that does not fit or on request. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.intro.beaver": {
+      "en": "The Beaver walks straight, as far as he likes.",
+      "ru": "Бобёр ходит прямо, сколько захочет.",
+      "az": "Qunduz düz gedir, istədiyi qədər.",
+      "notes": "Daily quest, intro before the task. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.intro.beaver_friend": {
+      "en": "The Bunny stays put. Beaver can't jump over friends!",
+      "ru": "Зайчонок стоит на месте. Бобёр через друзей не прыгает!",
+      "az": "Dovşancıq yerində durur. Qunduz dostların üstündən atlaya bilmir!",
+      "notes": "Daily quest, intro before the task. \"Stays put\", not \"resting\": resting means captured. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.intro.beaver_takes": {
+      "en": "Beaver can't jump over friends. He can take Moon animals.",
+      "ru": "Через друзей Бобёр не прыгает. Лунных зверят он берёт.",
+      "az": "Qunduz dostların üstündən atlaya bilmir. Ay heyvanlarını götürə bilir.",
+      "notes": "Daily quest, intro before the task. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.intro.big_jump": {
+      "en": "A Bunny's first hop can be a big jump!",
+      "ru": "Первый прыжок Зайчонка может быть большим!",
+      "az": "Dovşancığın ilk hoppanışı böyük sıçrayış ola bilər!",
+      "notes": "Daily quest, intro before the task. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.intro.bunny": {
+      "en": "The Bunny hops forward, one square at a time.",
+      "ru": "Зайчонок прыгает вперёд, по одной клетке.",
+      "az": "Dovşancıq irəli hoppanır, hər dəfə bir xana.",
+      "notes": "Daily quest, intro before the task. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.intro.count": {
+      "en": "Let's look around and count!",
+      "ru": "Давай посмотрим вокруг и посчитаем!",
+      "az": "Gəl ətrafa baxaq və sayaq!",
+      "notes": "Daily quest, intro before the task. Junior levels only; kept to 10 words."
+    },
+    "uhu.daily.intro.elephant": {
+      "en": "The Little elephant walks along slanted lines.",
+      "ru": "Слонёнок ходит по косым линиям.",
+      "az": "Fil balası çəp xətlərlə gedir.",
+      "notes": "Daily quest, intro before the task. Slanted = toddler word for diagonal. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.intro.elephant_color": {
+      "en": "He always stays on squares of one color.",
+      "ru": "Он всегда остаётся на клетках одного цвета.",
+      "az": "O, həmişə eyni rəngli xanalarda qalır.",
+      "notes": "Daily quest, intro before the task. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.intro.fox": {
+      "en": "The Fox goes far, straight or slanted.",
+      "ru": "Лиса ходит далеко, по прямым и косым линиям.",
+      "az": "Tülkü uzağa gedir, həm düz, həm çəp.",
+      "notes": "Daily quest, intro before the task. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.intro.lion": {
+      "en": "The Lion takes one small step in any direction.",
+      "ru": "Лев делает один маленький шаг в любую сторону.",
+      "az": "Şir istənilən tərəfə bir kiçik addım atır.",
+      "notes": "Daily quest, intro before the task. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.intro.mate": {
+      "en": "One move, and the Moon Lion has nowhere to hide!",
+      "ru": "Один ход, и Лунному Льву некуда спрятаться!",
+      "az": "Bir gediş et, Ay Şirinin gizlənməyə yeri qalmasın!",
+      "notes": "Daily quest, intro before the task. Junior levels only; kept to 10 words."
+    },
+    "uhu.daily.intro.pony": {
+      "en": "The Pony jumps! Two squares straight, then one sideways.",
+      "ru": "Пони прыгает! Две клетки прямо, потом одна вбок.",
+      "az": "Poni tullanır! İki xana düz, sonra bir xana yana.",
+      "notes": "Daily quest, intro before the task. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.intro.race": {
+      "en": "A Bunny race! Let's hop to the far edge!",
+      "ru": "Гонка зайчат! Прыгаем к дальнему краю!",
+      "az": "Dovşancıq yarışı! Gəl uzaq kənara hoppanaq!",
+      "notes": "Daily quest, intro before the task. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.intro.side_hop": {
+      "en": "The way is blocked. Time for a side hop!",
+      "ru": "Дорога закрыта. Пора прыгнуть вбок!",
+      "az": "Yol bağlıdır. Yana hoppanmaq vaxtıdır!",
+      "notes": "Daily quest, intro before the task. Side hop = pawn capture. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.intro.side_hop_j": {
+      "en": "The way is blocked. Time to take diagonally!",
+      "ru": "Дорога закрыта. Пора брать по диагонали!",
+      "az": "Yol bağlıdır. Çəpinə götürmək vaxtıdır!",
+      "notes": "Daily quest, intro before the task. 'take' = capture; junior (6-10) wording of side_hop."
+    },
+    "uhu.daily.mate.instruction": {
+      "en": "Find the move that wins right away!",
+      "ru": "Найди ход, который сразу побеждает!",
+      "az": "Dərhal qələbə gətirən gedişi tap!",
+      "notes": "Daily quest, task instruction. Junior levels only; kept to 10 words."
+    },
+    "uhu.daily.outro.1": {
+      "en": "Today's quest is done. Thank you for helping!",
+      "ru": "Задание на сегодня выполнено. Спасибо за помощь!",
+      "az": "Bugünkü tapşırıq bitdi. Kömək üçün sağ ol!",
+      "notes": "Daily quest, after the win. Never mentions other days. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.outro.2": {
+      "en": "The forest is happy today. Well done!",
+      "ru": "Сегодня лес радуется. Молодец!",
+      "az": "Bu gün meşə sevinir. Afərin!",
+      "notes": "Daily quest, after the win. Never mentions other days. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.outro.3": {
+      "en": "What a lovely quest! The animals say thank you.",
+      "ru": "Какое чудесное задание! Зверята говорят тебе спасибо.",
+      "az": "Nə gözəl tapşırıq! Heyvanlar sənə təşəkkür edir.",
+      "notes": "Daily quest, after the win. Never mentions other days. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.race.instruction": {
+      "en": "Hop to the far edge first!",
+      "ru": "Пусть твой Зайчонок первым допрыгает до дальнего края!",
+      "az": "Dovşancığını uzaq kənara birinci çatdır!",
+      "notes": "Daily quest, task instruction. ru: \"первым\" refers to the Bunny, not the child. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.sleeping": {
+      "en": "This quest is still sleeping. Play the bouncing stone first!",
+      "ru": "Это задание ещё спит. Сначала поиграй на прыгающем камешке!",
+      "az": "Bu tapşırıq hələ yatır. Əvvəlcə hoppanan daşda oyna!",
+      "notes": "rewards.md §9. Tap on the quest button when no quest is available. Bouncing stone = current lesson. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.title": {
+      "en": "Today's forest quest!",
+      "ru": "Лесное задание на сегодня!",
+      "az": "Bugünkü meşə tapşırığı!",
+      "notes": "Title of every daily quest level. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.welcome": {
+      "en": "Here is today's little quest! Shall we play?",
+      "ru": "Вот маленькое задание на сегодня! Поиграем?",
+      "az": "Budur, bugünkü balaca tapşırıq! Oynayaq?",
+      "notes": "rewards.md §9. /daily opens, quest not done today. An offer, no pressure. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.daily.where.instruction": {
+      "en": "Tap every square this animal can go to!",
+      "ru": "Нажми на все клетки, куда может пойти этот зверёк!",
+      "az": "Bu heyvanın gedə biləcəyi bütün xanalara toxun!",
+      "notes": "Daily quest, task instruction. Both age modes; toddler-safe (max 10 words)."
+    },
     "uhu.gate.grown_up": {
       "en": "This door is for grown-ups. Tap the house to return!",
       "ru": "Эта дверь для взрослых. Нажми на домик, чтобы вернуться!",
@@ -2677,6 +2995,546 @@
       "ru": "Добро пожаловать на игровую площадку! Выбери доску и играй!",
       "az": "Oyun meydançasına xoş gəldin! Bir taxta seç və oyna!",
       "notes": "board.md: Playground (temporary sandbox, debug builds for now). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.rewards.album.empty": {
+      "en": "Your album is ready! Play, and stickers will come.",
+      "ru": "Твой альбом готов! Играй, и в нём появятся наклейки.",
+      "az": "Albomun hazırdır! Oyna, stikerlər də gələcək.",
+      "notes": "rewards.md §9. Album opens: nothing earned yet; inviting, never a blank page. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.rewards.album.new": {
+      "en": "Look, new stickers! Tap one!",
+      "ru": "Смотри, новые наклейки! Нажми на любую!",
+      "az": "Bax, yeni stikerlər! Birinə toxun!",
+      "notes": "rewards.md §9. Album opens: new stickers inside. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.rewards.album.welcome": {
+      "en": "This is your album! Tap a sticker.",
+      "ru": "Это твой альбом! Нажми на наклейку.",
+      "az": "Bu sənin albomundur! Bir stikerə toxun.",
+      "notes": "rewards.md §9. Album opens: nothing new. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.rewards.new.costume": {
+      "en": "New clothes for your animals!",
+      "ru": "Новый наряд для твоих зверят!",
+      "az": "Heyvanların üçün yeni geyim!",
+      "notes": "rewards.md §9. After a level, new reward: one costume; its name follows. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.rewards.new.many": {
+      "en": "Wow, so many new surprises! They are in your album.",
+      "ru": "Ух ты, сколько новых сюрпризов! Они в твоём альбоме.",
+      "az": "Vay, nə qədər yeni sürpriz! Hamısı albomundadır.",
+      "notes": "rewards.md §9. After a level, new reward: two or more at once; names are not listed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.rewards.new.sticker": {
+      "en": "A new sticker for your album!",
+      "ru": "Новая наклейка для твоего альбома!",
+      "az": "Albomun üçün yeni stiker!",
+      "notes": "rewards.md §9. After a level, new reward: one sticker; its name follows. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.rewards.new.theme": {
+      "en": "A new board for you!",
+      "ru": "Новая доска для тебя!",
+      "az": "Sənin üçün yeni taxta!",
+      "notes": "rewards.md §9. After a level, new reward: one board theme; its name follows. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.rewards.wardrobe.empty": {
+      "en": "Play with me, and we will find new clothes!",
+      "ru": "Играй со мной, и мы найдём новые наряды!",
+      "az": "Mənimlə oyna, birlikdə yeni geyimlər taparıq!",
+      "notes": "rewards.md §9. Wardrobe: opens, only the default items owned. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.rewards.wardrobe.none": {
+      "en": "No costume. Lovely too!",
+      "ru": "Без наряда тоже красиво!",
+      "az": "Belə də çox gözəldir!",
+      "notes": "rewards.md §9. Wardrobe: child takes the costume off; plain animals are lovely too. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.rewards.wardrobe.welcome": {
+      "en": "Let's dress up the animals! Tap what you like.",
+      "ru": "Давай нарядим зверят! Нажми на то, что нравится.",
+      "az": "Gəl heyvanları geyindirək! Xoşuna gələnə toxun.",
+      "notes": "rewards.md §9. Wardrobe: opens. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.badger.fact": {
+      "en": "Badgers dig cozy homes under the ground.",
+      "ru": "Барсуки роют уютные домики под землёй.",
+      "az": "Porsuqlar yerin altında rahat yuva qazır.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.badger.hint": {
+      "en": "Win a game with the Badger to meet him here!",
+      "ru": "Выиграй партию у Барсука, и он появится здесь!",
+      "az": "Porsuqla oyunda qalib gəl, onu burada görəcəksən!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.badger.name": {
+      "en": "Badger",
+      "ru": "Барсук",
+      "az": "Porsuq",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.bear.fact": {
+      "en": "Bears sleep through winter in a cozy den.",
+      "ru": "Медведи всю зиму спят в уютной берлоге.",
+      "az": "Ayılar bütün qışı rahat yuvasında yatır.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.bear.hint": {
+      "en": "Win a game with the Bear to meet him here!",
+      "ru": "Выиграй партию у Медведя, и он появится здесь!",
+      "az": "Ayı ilə oyunda qalib gəl, onu burada görəcəksən!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.bear.name": {
+      "en": "Bear",
+      "ru": "Медведь",
+      "az": "Ayı",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.beaver.fact": {
+      "en": "Beavers build houses of sticks right in the water.",
+      "ru": "Бобры строят домики из веток прямо в воде.",
+      "az": "Qunduzlar budaqlardan düz suyun içində ev tikir.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.beaver.hint": {
+      "en": "Play the first stone on the Beaver's glade!",
+      "ru": "Поиграй на первом камешке полянки Бобра!",
+      "az": "Qunduzun talasındakı ilk daşda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.beaver.name": {
+      "en": "Beaver",
+      "ru": "Бобёр",
+      "az": "Qunduz",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.bunny.fact": {
+      "en": "Long ears help the Bunny hear the quietest sounds.",
+      "ru": "Длинные ушки помогают Зайчонку слышать самые тихие звуки.",
+      "az": "Uzun qulaqlar Dovşancığa ən sakit səsləri eşitməyə kömək edir.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.bunny.hint": {
+      "en": "Play the first stone on the Bunny's glade!",
+      "ru": "Поиграй на первом камешке полянки Зайчонка!",
+      "az": "Dovşancığın talasındakı ilk daşda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.bunny.name": {
+      "en": "Bunny",
+      "ru": "Зайчонок",
+      "az": "Dovşancıq",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_beaver.fact": {
+      "en": "Beavers love straight roads most of all.",
+      "ru": "Больше всего Бобры любят прямые дорожки.",
+      "az": "Qunduzlar ən çox düz yolları sevir.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_beaver.hint": {
+      "en": "Play every stone on the Beaver's glade!",
+      "ru": "Поиграй на всех камешках полянки Бобра!",
+      "az": "Qunduzun talasındakı bütün daşlarda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_beaver.name": {
+      "en": "Beaver's glade",
+      "ru": "Полянка Бобра",
+      "az": "Qunduzun talası",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_board.fact": {
+      "en": "A big chessboard has as many light squares as dark.",
+      "ru": "На большой доске светлых и тёмных клеток поровну.",
+      "az": "Böyük taxtada açıq və tünd xanalar bərabər saydadır.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_board.hint": {
+      "en": "Play every stone on the first glade!",
+      "ru": "Поиграй на всех камешках первой полянки!",
+      "az": "Birinci taladakı bütün daşlarda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_board.name": {
+      "en": "Forest board",
+      "ru": "Лесная доска",
+      "az": "Meşə taxtası",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_bunny.fact": {
+      "en": "Every Bunny dreams of reaching the far edge.",
+      "ru": "Каждый Зайчонок мечтает добраться до дальнего края.",
+      "az": "Hər Dovşancıq uzaq kənara çatmağı arzulayır.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_bunny.hint": {
+      "en": "Play every stone on the Bunny's glade!",
+      "ru": "Поиграй на всех камешках полянки Зайчонка!",
+      "az": "Dovşancığın talasındakı bütün daşlarda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_bunny.name": {
+      "en": "Bunny's glade",
+      "ru": "Полянка Зайчонка",
+      "az": "Dovşancığın talası",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.elephant.fact": {
+      "en": "Elephants say hello with their trunks.",
+      "ru": "Слоны здороваются хоботами.",
+      "az": "Fillər xortumları ilə salamlaşır.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.elephant.hint": {
+      "en": "Look for the Little elephant in the mini-games!",
+      "ru": "Поищи Слонёнка в мини-играх!",
+      "az": "Fil balasını mini-oyunlarda axtar!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.elephant.name": {
+      "en": "Little elephant",
+      "ru": "Слонёнок",
+      "az": "Fil balası",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.fox.fact": {
+      "en": "A fluffy tail keeps the Fox warm, like a blanket.",
+      "ru": "Пушистый хвост греет Лису, как одеяло.",
+      "az": "Tüklü quyruq Tülkünü yorğan kimi isidir.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.fox.hint": {
+      "en": "Win a Bunny race, and the Fox will come!",
+      "ru": "Победи в гонке зайчат, и Лиса придёт!",
+      "az": "Dovşancıq yarışında qalib gəl, Tülkü gələcək!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.fox.name": {
+      "en": "Fox",
+      "ru": "Лиса",
+      "az": "Tülkü",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.game_bunny_battle.fact": {
+      "en": "A Bunny at the far edge can become a Fox!",
+      "ru": "На дальнем краю Зайчонок может стать Лисой!",
+      "az": "Uzaq kənarda Dovşancıq Tülküyə çevrilə bilər!",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.game_bunny_battle.hint": {
+      "en": "Play every Bunny race to find this one!",
+      "ru": "Сыграй во все гонки зайчат, и наклейка найдётся!",
+      "az": "Bütün dovşancıq yarışlarını oyna, bu stikeri taparsan!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.game_collect_carrots.fact": {
+      "en": "Carrots can be orange, yellow and even purple!",
+      "ru": "Морковка бывает оранжевой, жёлтой и даже фиолетовой!",
+      "az": "Yerkökü narıncı, sarı, hətta bənövşəyi də olur!",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.game_collect_carrots.hint": {
+      "en": "Play every carrot game to find this one!",
+      "ru": "Сыграй во все игры с морковками, и наклейка найдётся!",
+      "az": "Bütün yerkökü oyunlarını oyna, bu stikeri taparsan!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.game_count_threats.fact": {
+      "en": "Clever players look around before every move.",
+      "ru": "Умные игроки смотрят вокруг перед каждым ходом.",
+      "az": "Ağıllı oyunçular hər gedişdən əvvəl ətrafa baxır.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.game_count_threats.hint": {
+      "en": "Count the dangers in every game!",
+      "ru": "Сосчитай угрозы во всех играх!",
+      "az": "Bütün oyunlarda təhlükələri say!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.game_hide_lion.fact": {
+      "en": "In chess, the whole team takes care of the Lion.",
+      "ru": "В шахматах о Льве заботится вся команда.",
+      "az": "Şahmatda bütün komanda Şirin qayğısına qalır.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.game_hide_lion.hint": {
+      "en": "Help the Lion hide in every game!",
+      "ru": "Помоги Льву спрятаться во всех играх!",
+      "az": "Bütün oyunlarda Şirə gizlənməyə kömək et!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.game_mate_in_one.fact": {
+      "en": "Checkmate means the Lion has nowhere to hide.",
+      "ru": "Мат значит, что Льву некуда спрятаться.",
+      "az": "Mat o deməkdir ki, Şirin gizlənməyə yeri yoxdur.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.game_mate_in_one.hint": {
+      "en": "Find the winning move in every game!",
+      "ru": "Найди победный ход во всех играх!",
+      "az": "Bütün oyunlarda qələbə gedişini tap!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.game_where_can_go.fact": {
+      "en": "Every animal has its own way of walking.",
+      "ru": "Каждый зверёк ходит по-своему.",
+      "az": "Hər heyvan özünəməxsus gedir.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.game_where_can_go.hint": {
+      "en": "Find where the animals can go in every game!",
+      "ru": "Найди во всех играх, куда могут пойти зверята!",
+      "az": "Bütün oyunlarda heyvanların hara gedə bildiyini tap!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.hedgehog.fact": {
+      "en": "A hedgehog can curl up into a prickly ball.",
+      "ru": "Ёжик умеет сворачиваться в колючий клубок.",
+      "az": "Kirpi yumrulanıb tikanlı topa çevrilə bilir.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.hedgehog.hint": {
+      "en": "Win a game with the Hedgehog to meet him here!",
+      "ru": "Выиграй партию у Ёжика, и он появится здесь!",
+      "az": "Kirpi ilə oyunda qalib gəl, onu burada görəcəksən!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.hedgehog.name": {
+      "en": "Hedgehog",
+      "ru": "Ёжик",
+      "az": "Kirpi",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf.hint": {
+      "en": "Play today's quests, and new leaves will fly in!",
+      "ru": "Выполняй лесные задания, и прилетят новые листики!",
+      "az": "Meşə tapşırıqlarını oyna, yeni yarpaqlar uçub gələcək!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_1.fact": {
+      "en": "Birch trees wear white bark.",
+      "ru": "У берёзы белая кора.",
+      "az": "Tozağacının qabığı ağ olur.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_1.name": {
+      "en": "Birch leaf",
+      "ru": "Листик берёзы",
+      "az": "Tozağacı yarpağı",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_10.fact": {
+      "en": "Frogs love to rest on water lily leaves.",
+      "ru": "Лягушки любят отдыхать на листьях кувшинки.",
+      "az": "Qurbağalar suzanbağı yarpaqlarında dincəlməyi sevir.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_10.name": {
+      "en": "Water lily leaf",
+      "ru": "Листик кувшинки",
+      "az": "Suzanbağı yarpağı",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_11.fact": {
+      "en": "Chestnuts grow up in green, prickly coats.",
+      "ru": "Каштаны растут в зелёных колючих шубках.",
+      "az": "Şabalıdlar yaşıl, tikanlı qabıqda böyüyür.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_11.name": {
+      "en": "Chestnut leaf",
+      "ru": "Листик каштана",
+      "az": "Şabalıd yarpağı",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_12.fact": {
+      "en": "Ginkgo trees were here when dinosaurs lived!",
+      "ru": "Деревья гинкго росли ещё при динозаврах!",
+      "az": "Ginkqo ağacları hələ dinozavrların vaxtında bitirdi!",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_12.name": {
+      "en": "Ginkgo leaf",
+      "ru": "Листик гинкго",
+      "az": "Ginkqo yarpağı",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_2.fact": {
+      "en": "Acorns grow on oak trees. Squirrels love them!",
+      "ru": "На дубе растут жёлуди. Белки их обожают!",
+      "az": "Palıd ağacında qozalar bitir. Sincablar onları çox sevir!",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_2.name": {
+      "en": "Oak leaf",
+      "ru": "Листик дуба",
+      "az": "Palıd yarpağı",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_3.fact": {
+      "en": "Maple leaves turn red and gold in autumn.",
+      "ru": "Осенью листья клёна становятся красными и золотыми.",
+      "az": "Payızda ağcaqayın yarpaqları qırmızı və qızılı olur.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_3.name": {
+      "en": "Maple leaf",
+      "ru": "Листик клёна",
+      "az": "Ağcaqayın yarpağı",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_4.fact": {
+      "en": "Clover has three little leaves, and sometimes four!",
+      "ru": "У клевера три листочка, а иногда четыре!",
+      "az": "Yoncanın üç yarpağı olur, bəzən də dörd!",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_4.name": {
+      "en": "Clover leaf",
+      "ru": "Листик клевера",
+      "az": "Yonca yarpağı",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_5.fact": {
+      "en": "Willow branches hang down like long hair.",
+      "ru": "Ветки ивы свисают, как длинные волосы.",
+      "az": "Söyüdün budaqları uzun saç kimi sallanır.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_5.name": {
+      "en": "Willow leaf",
+      "ru": "Листик ивы",
+      "az": "Söyüd yarpağı",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_6.fact": {
+      "en": "Aspen leaves tremble in the softest wind.",
+      "ru": "Листья осины дрожат даже от лёгкого ветерка.",
+      "az": "Titrək qovağın yarpaqları zəif küləkdə də titrəyir.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_6.name": {
+      "en": "Aspen leaf",
+      "ru": "Листик осины",
+      "az": "Titrək qovaq yarpağı",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_7.fact": {
+      "en": "Birds love the red berries of the rowan tree.",
+      "ru": "Птицы обожают красные ягоды рябины.",
+      "az": "Quşlar quşarmudunun qırmızı giləmeyvələrini çox sevir.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_7.name": {
+      "en": "Rowan leaf",
+      "ru": "Листик рябины",
+      "az": "Quşarmudu yarpağı",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_8.fact": {
+      "en": "Baby fern leaves curl up like little snails.",
+      "ru": "Молодые листья папоротника закручены, как улитки.",
+      "az": "Qıjının körpə yarpaqları ilbiz kimi burulur.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_8.name": {
+      "en": "Fern leaf",
+      "ru": "Листик папоротника",
+      "az": "Qıjı yarpağı",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_9.fact": {
+      "en": "Bees make sweet honey from linden flowers.",
+      "ru": "Пчёлы делают из цветов липы сладкий мёд.",
+      "az": "Arılar cökə çiçəklərindən şirin bal düzəldir.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.leaf_9.name": {
+      "en": "Linden leaf",
+      "ru": "Листик липы",
+      "az": "Cökə yarpağı",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.lion.fact": {
+      "en": "You can hear a lion's roar from very far away.",
+      "ru": "Львиный рык слышно очень-очень далеко.",
+      "az": "Şirin nərəsi çox uzaqdan eşidilir.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.lion.hint": {
+      "en": "Help the Lion hide in the mini-games!",
+      "ru": "Помоги Льву спрятаться в мини-играх!",
+      "az": "Mini-oyunlarda Şirə gizlənməyə kömək et!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.lion.name": {
+      "en": "Lion",
+      "ru": "Лев",
+      "az": "Şir",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.pony.fact": {
+      "en": "Ponies can sleep standing up!",
+      "ru": "Пони умеют спать стоя!",
+      "az": "Ponilər ayaq üstə yata bilir!",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.pony.hint": {
+      "en": "Look for the Pony in the mini-games!",
+      "ru": "Поищи Пони в мини-играх!",
+      "az": "Ponini mini-oyunlarda axtar!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.pony.name": {
+      "en": "Pony",
+      "ru": "Пони",
+      "az": "Poni",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.wolf.fact": {
+      "en": "Wolves live in families and sing together at night.",
+      "ru": "Волки живут семьями и вместе поют по ночам.",
+      "az": "Canavarlar ailə ilə yaşayır, gecələr birlikdə ulayır.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.wolf.hint": {
+      "en": "Win a game with the Wolf to meet him here!",
+      "ru": "Выиграй партию у Волка, и он появится здесь!",
+      "az": "Canavarla oyunda qalib gəl, onu burada görəcəksən!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.wolf.name": {
+      "en": "Wolf",
+      "ru": "Волк",
+      "az": "Canavar",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.theme.common.hint": {
+      "en": "Collect more stars, and this board will be yours!",
+      "ru": "Собери ещё звёздочек, и эта доска будет твоей!",
+      "az": "Bir az da ulduz yığ, bu taxta sənin olacaq!",
+      "notes": "Wardrobe, tap on a board theme not found yet. \"Board\", as in uhu.rewards.new.theme. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.theme.meadow.name": {
+      "en": "Sunny meadow",
+      "ru": "Солнечная полянка",
+      "az": "Günəşli çəmən",
+      "notes": "Board theme name (recolors the board only). Also shown as text in 6-10 mode. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.theme.swamp.name": {
+      "en": "Green swamp",
+      "ru": "Зелёное болото",
+      "az": "Yaşıl bataqlıq",
+      "notes": "Board theme name (recolors the board only). Also shown as text in 6-10 mode. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.theme.winter.name": {
+      "en": "Snowy forest",
+      "ru": "Снежный лес",
+      "az": "Qarlı meşə",
+      "notes": "Board theme name (recolors the board only). Also shown as text in 6-10 mode. Both age modes; toddler-safe (max 10 words)."
     }
   }
 }

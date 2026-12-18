@@ -1,14 +1,12 @@
 import 'dart:async';
 
-import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/audio/sfx.dart';
 import 'package:chess_paws/core/audio/sfx_service.dart';
-import 'package:chess_paws/core/board/painters/animal_piece_painter.dart';
 import 'package:chess_paws/core/config/flags.dart';
 import 'package:chess_paws/core/haptics/haptics_service.dart';
 import 'package:chess_paws/core/routing/app_routes.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
-import 'package:chess_paws/core/settings/forest_animal.dart';
+import 'package:chess_paws/core/utils/calendar_day.dart';
 import 'package:chess_paws/core/voice/voice_lines.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/core/widgets/board_top_bar.dart';
@@ -16,15 +14,18 @@ import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/forest/round_button.dart';
 import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
 import 'package:chess_paws/data/content/content_repository.dart';
+import 'package:chess_paws/data/daily/daily_quest_repository.dart';
 import 'package:chess_paws/data/entitlements/entitlement_service.dart';
 import 'package:chess_paws/data/progress/lesson_map.dart';
 import 'package:chess_paws/data/progress/profile.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
+import 'package:chess_paws/data/rewards/rewards_repository.dart';
 import 'package:chess_paws/features/map/debug_menu.dart';
 import 'package:chess_paws/features/map/map_guide.dart';
 import 'package:chess_paws/features/map/map_layout.dart';
 import 'package:chess_paws/features/map/widgets/forest_painters.dart';
+import 'package:chess_paws/features/map/widgets/map_actions.dart';
 import 'package:chess_paws/features/map/widgets/map_section_view.dart';
 import 'package:chess_paws/features/map/widgets/map_uhu.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
@@ -152,7 +153,13 @@ class _MapScreenState extends ConsumerState<MapScreen>
       // While covered, Riverpod paused this screen's providers; reload the
       // progress so the stones show the new result (not during build).
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) ref.invalidate(lessonProgressProvider);
+        if (!mounted) return;
+        ref
+          ..invalidate(lessonProgressProvider)
+          ..invalidate(dailyRecordsProvider)
+          ..invalidate(seenRewardsProvider);
+        // The day may have changed.
+        ref.read(currentDayProvider.notifier).refresh();
       });
       _guide.resume();
     }
@@ -177,13 +184,13 @@ class _MapScreenState extends ConsumerState<MapScreen>
   // -------------------------------------------------------------------
   // Arrival (map.md §5 "back from lesson", §6 greetings)
 
-  void _scheduleArrival(LessonMap map, MapLayout layout, double padBottom) {
+  void _scheduleArrival(LessonMap map, MapLayout layout) {
     if (!_arrivalPending || _covered) return;
     _arrivalPending = false;
     final gen = ++_arrivalGen;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted && gen == _arrivalGen) {
-        unawaited(_arrive(map, layout, padBottom, gen));
+        unawaited(_arrive(map, layout, gen));
       }
     });
   }
@@ -211,7 +218,6 @@ class _MapScreenState extends ConsumerState<MapScreen>
   Future<void> _arrive(
     LessonMap built,
     MapLayout builtLayout,
-    double padBottom,
     int gen,
   ) async {
     LessonMap map;
@@ -219,7 +225,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
     try {
       (map, settings) = await _fresh();
     } on Object catch (e) {
-      debugPrint('Map: fresh arrival data failed: $e');
+      debugPrint('Map: fresh arrival data failed: ${e.runtimeType}');
       map = built;
       settings = await ref.read(storedSettingsProvider.future);
     }
@@ -242,7 +248,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
         _popStarsFor = null;
         _waking = const {};
       });
-      _jumpTo(layout, target, padBottom);
+      _jumpTo(layout, target);
       switch (arrival.kind) {
         case MapArrivalKind.coldStart:
           if (!await wait(MapScreen.firstGreetingDelay)) return;
@@ -271,7 +277,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
       _uhuFade = false;
       _waking = const {};
     });
-    _jumpTo(layout, played ?? target, padBottom);
+    _jumpTo(layout, played ?? target);
     if (!await wait(const Duration(milliseconds: 450))) return;
 
     if (arrival.wokeChapters.isNotEmpty) {
@@ -293,7 +299,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
         _uhuFade = !sameSection || reduced;
         _uhuHopFrom = _uhuFade ? null : _uhuOffset(layout, from, target);
       });
-      _animateTo(layout, target, padBottom);
+      _animateTo(layout, target);
       final hopTime = _uhuFade
           ? const Duration(milliseconds: 250)
           : Duration(milliseconds: 280 * hops + 50);
@@ -352,24 +358,23 @@ class _MapScreenState extends ConsumerState<MapScreen>
     return Offset(dx, by - ay);
   }
 
-  double _offsetFor(MapLayout layout, String? id, double padBottom) {
+  double _offsetFor(MapLayout layout, String? id) {
     final position = _scroll.position;
     return layout.scrollOffsetFor(
       id,
       viewport: position.viewportDimension,
-      bottomPadding: padBottom,
       maxExtent: position.maxScrollExtent,
     );
   }
 
-  void _jumpTo(MapLayout layout, String? id, double padBottom) {
+  void _jumpTo(MapLayout layout, String? id) {
     if (!_scroll.hasClients) return;
-    _scroll.jumpTo(_offsetFor(layout, id, padBottom));
+    _scroll.jumpTo(_offsetFor(layout, id));
   }
 
-  void _animateTo(MapLayout layout, String? id, double padBottom) {
+  void _animateTo(MapLayout layout, String? id) {
     if (!_scroll.hasClients) return;
-    final offset = _offsetFor(layout, id, padBottom);
+    final offset = _offsetFor(layout, id);
     if (_reduced) {
       _scroll.jumpTo(offset);
     } else {
@@ -433,11 +438,11 @@ class _MapScreenState extends ConsumerState<MapScreen>
     _guide.repeat();
   }
 
-  void _home(MapLayout? layout, double padBottom) {
+  void _home(MapLayout? layout) {
     _feedback(Sfx.uiTap, Haptic.light);
     final map = _shown;
     if (layout == null || map == null) return;
-    _animateTo(layout, map.currentLessonId ?? _lastLesson(map), padBottom);
+    _animateTo(layout, map.currentLessonId ?? _lastLesson(map));
   }
 
   void _retry() {
@@ -460,13 +465,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
     final voiceLines = ref.watch(voiceLinesProvider).value;
     final mode = settingsAsync.value?.ageMode;
     final mapAsync = mode == null ? null : ref.watch(lessonMapProvider(mode));
-    final padding = MediaQuery.paddingOf(context);
     final ageMode = mode ?? AgeMode.junior;
-    final topBarHeight = ageMode.minTapTarget + 8;
-    // Keeps the first stone and the sign clear of the floating buttons.
-    final junior = ageMode == AgeMode.junior;
-    final padBottom =
-        padding.bottom + (junior ? 104 + _ContinueButton.height + 12 : 104);
 
     final map = mapAsync?.value;
     final failed =
@@ -496,25 +495,15 @@ class _MapScreenState extends ConsumerState<MapScreen>
       }
       _shown = map;
       layout = MapLayout.build(map, MapMetrics.forMode(map.mode));
-      _scheduleArrival(map, layout, padBottom);
+      _scheduleArrival(map, layout);
       body = _MapList(
         layout: layout,
         controller: _scroll,
-        padTop: padding.top + topBarHeight,
-        padBottom: padBottom,
         sectionBuilder: (section, index, width) =>
             _section(context, layout!, section, index, width, voiceLines),
         allDone: map.allCompleted,
       );
     }
-
-    final continueButton = map?.currentLessonId == null
-        ? null
-        : _ContinueButton(
-            mode: ageMode,
-            animal: settingsAsync.value?.animal,
-            onTap: _continue,
-          );
 
     return Scaffold(
       backgroundColor: ForestPalette.meadow,
@@ -525,81 +514,72 @@ class _MapScreenState extends ConsumerState<MapScreen>
         child: Listener(
           behavior: HitTestBehavior.translucent,
           onPointerDown: (_) => _guide.touch(),
-          child: Stack(
+          // The map is visible only between the top bar and the shelf, so no
+          // button ever covers a stone, Uhu or a sign.
+          child: Column(
             children: [
-              Positioned.fill(child: body),
-              Positioned(
-                left: 0,
-                right: 0,
-                top: 0,
-                child: DecoratedBox(
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [ForestPalette.meadow, Color(0x00C9DC9C)],
-                    ),
-                  ),
-                  child: SafeArea(
-                    bottom: false,
-                    child: BoardTopBar(
-                      ageMode: ageMode,
-                      homeHint: l10n.mapGoToUhu,
-                      onHome: () => _home(layout, padBottom),
-                      onRepeat: _repeat,
-                      center: Center(child: _GrownUpsButton(mode: ageMode)),
-                    ),
-                  ),
+              SafeArea(
+                bottom: false,
+                child: BoardTopBar(
+                  ageMode: ageMode,
+                  homeHint: l10n.mapGoToUhu,
+                  onHome: () => _home(layout),
+                  onRepeat: _repeat,
+                  center: Center(child: _GrownUpsButton(mode: ageMode)),
                 ),
               ),
-              Positioned(
-                left: 16 + padding.left,
-                right: 16 + padding.right,
-                bottom: 16 + padding.bottom,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
+              Expanded(
+                child: Stack(
+                  key: const ValueKey('map-viewport'),
                   children: [
-                    if (junior && continueButton != null) ...[
-                      SizedBox(width: 360, child: continueButton),
-                      const SizedBox(height: 12),
-                    ],
-                    Row(
-                      children: [
-                        if (!junior) ?continueButton,
-                        const Spacer(),
-                        _MapButton(
-                          label: l10n.minigamesOpen,
-                          onTap: () => context.go(AppRoutes.minigames),
-                          child: const Icon(
-                            Icons.sports_esports_rounded,
-                            size: 36,
-                            color: ForestPalette.bubble,
-                          ),
-                        ),
-                        // Full games are for 6–10 only (PROJECT_BRIEF §3.3).
-                        if (mode == AgeMode.junior) ...[
-                          const SizedBox(width: 12),
-                          _MapButton(
-                            label: l10n.playOpen,
-                            onTap: () => context.go(AppRoutes.play),
-                            child: const AnimalPiece(
-                              piece: Piece.whiteKing,
-                              size: 52,
+                    Positioned.fill(child: body),
+                    const Positioned(
+                      left: 0,
+                      right: 0,
+                      top: 0,
+                      height: 16,
+                      child: IgnorePointer(
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              colors: [ForestPalette.meadow, Color(0x00C9DC9C)],
                             ),
                           ),
-                        ],
-                      ],
+                        ),
+                      ),
                     ),
+                    // Narrow and at the right edge: stones, Uhu and glades
+                    // never reach that far (map.md §8).
+                    if (kShowPlayground)
+                      const Positioned(
+                        right: 0,
+                        bottom: 8,
+                        child: DebugMenuButton(),
+                      ),
                   ],
                 ),
               ),
-              if (kShowPlayground)
-                Positioned(
-                  left: 16 + padding.left,
-                  // Above Continue, which is on the left in 3-5 mode.
-                  bottom: (junior ? 24 : 100) + padding.bottom,
-                  child: const DebugMenuButton(),
-                ),
+              MapShelf(
+                mode: ageMode,
+                // Unknown age mode: no button that only one mode has.
+                showPlay: mode == AgeMode.junior,
+                animal: settingsAsync.value?.animal,
+                loading: map == null && !failed,
+                onContinue: map?.currentLessonId == null ? null : _continue,
+                onDailySleeping: () {
+                  _feedback(Sfx.mapSleeping, Haptic.selection);
+                  // The line points at the bouncing stone.
+                  if (_shown?.currentLessonId != null) {
+                    _guide.dailySleepingTapped();
+                  }
+                },
+                onOpen: (route) {
+                  _feedback(Sfx.uiTap, Haptic.light);
+                  context.go(route);
+                },
+              ),
             ],
           ),
         ),
@@ -668,16 +648,12 @@ class _MapList extends StatelessWidget {
   const _MapList({
     required this.layout,
     required this.controller,
-    required this.padTop,
-    required this.padBottom,
     required this.sectionBuilder,
     required this.allDone,
   });
 
   final MapLayout layout;
   final ScrollController controller;
-  final double padTop;
-  final double padBottom;
   final Widget Function(MapSection section, int index, double width)
   sectionBuilder;
   final bool allDone;
@@ -693,7 +669,7 @@ class _MapList extends StatelessWidget {
           key: const ValueKey('map-list'),
           controller: controller,
           reverse: true,
-          padding: EdgeInsets.only(top: padTop, bottom: padBottom),
+          padding: const EdgeInsets.only(bottom: MapMetrics.bottomPadding),
           itemCount: sections.length + 1,
           itemExtentBuilder: (index, _) => index < sections.length
               ? sections[index].height
@@ -829,113 +805,6 @@ class _GrownUpsButton extends StatelessWidget {
       tooltip: AppLocalizations.of(context).grownUpsTitle,
       onPressed: () => context.go(AppRoutes.grownUps),
       icon: const Icon(Icons.escalator_warning_rounded),
-    );
-  }
-}
-
-/// One clear "go on" action with the child's own animal; no words in the
-/// 3-5 mode.
-class _ContinueButton extends StatelessWidget {
-  const _ContinueButton({
-    required this.mode,
-    required this.animal,
-    required this.onTap,
-  });
-
-  static const double height = 72;
-
-  final AgeMode mode;
-  final ForestAnimal? animal;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final text = AppLocalizations.of(context).mapContinue;
-    final animal = this.animal;
-    return Semantics(
-      button: true,
-      label: text,
-      excludeSemantics: true,
-      onTap: onTap,
-      child: Material(
-        key: const ValueKey('map-continue'),
-        color: ForestPalette.gold,
-        elevation: 2,
-        shape: const StadiumBorder(
-          side: BorderSide(color: ForestPalette.goldEdge, width: 2),
-        ),
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: onTap,
-          child: SizedBox(
-            height: height,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 14),
-              // Only very large text has to shrink: 6-10 mode has a full row.
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (animal != null) AnimalPiece(piece: animal.piece),
-                    if (mode == AgeMode.junior)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 6),
-                        child: Text(
-                          text,
-                          style: const TextStyle(
-                            fontSize: 19,
-                            fontWeight: FontWeight.w800,
-                            color: ForestPalette.ink,
-                          ),
-                        ),
-                      ),
-                    const Icon(
-                      Icons.play_arrow_rounded,
-                      size: 40,
-                      color: ForestPalette.ink,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _MapButton extends StatelessWidget {
-  const _MapButton({
-    required this.label,
-    required this.onTap,
-    required this.child,
-  });
-
-  final String label;
-  final VoidCallback onTap;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    // Icon-first so toddler mode stays text-free; label is semantics-only.
-    return Semantics(
-      button: true,
-      label: label,
-      child: Material(
-        color: ForestPalette.playGreen,
-        elevation: 2,
-        shape: const CircleBorder(),
-        child: InkWell(
-          onTap: onTap,
-          customBorder: const CircleBorder(),
-          child: SizedBox.square(
-            dimension: 72,
-            child: Center(child: child),
-          ),
-        ),
-      ),
     );
   }
 }

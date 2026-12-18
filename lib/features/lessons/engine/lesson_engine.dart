@@ -93,6 +93,7 @@ class LessonEngine {
     this.isReplay = false,
     this.coordinatesSetting = false,
     bool Function()? nextLessonAvailable,
+    List<String> Function()? rewardLines,
     this.timings = const LessonTimings(),
     Random? random,
     LessonTimerFactory? timer,
@@ -100,6 +101,7 @@ class LessonEngine {
        _onState = onState,
        _onCue = onCue,
        _nextLessonAvailable = nextLessonAvailable ?? _no,
+       _rewardLines = rewardLines ?? _none,
        _random = random ?? Random(),
        _timer = timer ?? Timer.new,
        _state = LessonState(
@@ -110,6 +112,7 @@ class LessonEngine {
        );
 
   static bool _no() => false;
+  static List<String> _none() => const [];
 
   final Lesson lesson;
   final AgeMode ageMode;
@@ -125,6 +128,9 @@ class LessonEngine {
   final void Function(LessonState state) _onState;
   final void Function(LessonCue cue) _onCue;
   final bool Function() _nextLessonAvailable;
+
+  /// Lines about new rewards, said between the outro and the choice.
+  final List<String> Function() _rewardLines;
   final Random _random;
   final LessonTimerFactory _timer;
 
@@ -686,6 +692,7 @@ class LessonEngine {
       _voice.say([
         LessonVoiceKeys.lessonStars,
         lesson.outro,
+        ..._rewardLines(),
       ], kind: VoiceLineKind.praise),
     );
     // Queued behind the praise by the voice contract.

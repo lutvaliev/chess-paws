@@ -13,11 +13,22 @@ class PiecePalette {
     required this.badge,
     required this.outline,
     required this.crown,
-  });
+    Color? band,
+    this.bandStripes,
+  }) : band = band ?? scarf;
 
   final Color fur;
   final Color muzzle;
+
+  /// Also colors the beaver's tail and the manes; see [band].
   final Color scarf;
+
+  /// The scarf band and its hanging tail: [scarf] unless a costume scarf is
+  /// worn.
+  final Color band;
+
+  /// Stripes on the band and its tail, or `null` = plain.
+  final Color? bandStripes;
   final Color badge;
   final Color outline;
 
@@ -106,7 +117,14 @@ List<ShapePart> _bodyAndScarf(
   double left = 22,
   double right = 78,
   bool boxy = false,
+  bool rightStripe = true,
 }) {
+  final hangingTail = _poly([
+    Offset(right - 10, top + 4),
+    Offset(right - 2, top + 4),
+    Offset(right + 2, top + 20),
+    Offset(right - 6, top + 21),
+  ]);
   return [
     ShapePart(
       boxy
@@ -114,17 +132,51 @@ List<ShapePart> _bodyAndScarf(
           : (Path()..addOval(Rect.fromLTRB(left, top, right, 94))),
       p.fur,
     ),
-    ShapePart(_rrect(left - 2, top, right + 2, top + 10, 5), p.scarf),
-    ShapePart(
-      _poly([
-        Offset(right - 10, top + 4),
-        Offset(right - 2, top + 4),
-        Offset(right + 2, top + 20),
-        Offset(right - 6, top + 21),
-      ]),
-      p.scarf,
-    ),
+    ShapePart(_rrect(left - 2, top, right + 2, top + 10, 5), p.band),
+    ShapePart(hangingTail, p.band),
+    if (p.bandStripes case final stripes?)
+      ShapePart(
+        _scarfStripes(
+          hangingTail,
+          top: top,
+          left: left,
+          right: right,
+          rightStripe: rightStripe,
+        ),
+        stripes,
+      ),
   ];
+}
+
+/// Red scarf stripes (docs/ux/rewards.md §7.4). Part of the silhouette list,
+/// so heads, manes and trunks cover them like the band itself; they never
+/// leave the band, so the outline stays the same. [rightStripe] is off where
+/// the neck would leave only a sliver of it.
+Path _scarfStripes(
+  Path hangingTail, {
+  required double top,
+  required double left,
+  required double right,
+  required bool rightStripe,
+}) {
+  final onTail = Path()
+    ..addRect(Rect.fromLTRB(right - 12, top + 11, right + 4, top + 14));
+  // Fringe: three lines along the slant of the tail's end.
+  for (final x in [right - 5.8, right - 3, right - 0.2]) {
+    onTail.addPolygon([
+      Offset(x, top + 17),
+      Offset(x + 2, top + 17),
+      Offset(x + 2.9, top + 22),
+      Offset(x + 0.9, top + 22),
+    ], true);
+  }
+  final stripes = Path.combine(PathOperation.intersect, hangingTail, onTail)
+    ..addRect(Rect.fromLTRB(left + 3, top, left + 6, top + 10))
+    ..addRect(Rect.fromLTRB(left + 9, top, left + 12, top + 10));
+  if (rightStripe) {
+    stripes.addRect(Rect.fromLTRB(right - 13, top, right - 10, top + 10));
+  }
+  return stripes;
 }
 
 ShapePart _neck(PiecePalette p, double headY, double bodyTop) =>
@@ -296,7 +348,7 @@ AnimalShape _pony(PiecePalette p) {
     ..close();
   return AnimalShape(
     silhouette: [
-      ..._bodyAndScarf(p),
+      ..._bodyAndScarf(p, rightStripe: false),
       for (final c in const [
         Offset(57, 15),
         Offset(66, 24),

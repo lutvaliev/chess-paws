@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/board/board_geometry.dart';
+import 'package:chess_paws/core/board/costume.dart';
 import 'package:chess_paws/core/board/painters/animal_piece_painter.dart';
 import 'package:chess_paws/core/board/painters/board_squares_painter.dart';
 import 'package:chess_paws/core/board/widgets/piece_visual.dart';
@@ -57,6 +58,7 @@ class _CaptureGhostState extends State<CaptureGhost>
   Widget build(BuildContext context) {
     final s = widget.squareSize;
     final colors = ChessPawsColors.of(context);
+    final costume = CostumeScope.of(context);
     return Positioned(
       left: widget.topLeft.dx,
       top: widget.topLeft.dy,
@@ -69,7 +71,11 @@ class _CaptureGhostState extends State<CaptureGhost>
             final t = _c.value;
             final piece = CustomPaint(
               size: Size.square(s),
-              painter: AnimalPiecePainter(piece: widget.piece, colors: colors),
+              painter: AnimalPiecePainter(
+                piece: widget.piece,
+                colors: colors,
+                costume: costume,
+              ),
             );
             if (widget.reduceMotion) {
               return Opacity(opacity: 1 - t, child: piece);

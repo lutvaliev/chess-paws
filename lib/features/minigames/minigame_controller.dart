@@ -31,7 +31,20 @@ class MinigameController extends ChangeNotifier {
   final VoiceService _voice;
   final SfxService _sfx;
   final HapticsService _haptics;
+
+  /// The level was won; called once per run, before anything is said.
   final void Function(int stars)? onWon;
+
+  /// Lines about new rewards, said after the outro. [onWon] sets it; it must
+  /// never throw.
+  Future<List<String>>? rewardLines;
+  var _extraLines = const <String>[];
+  Future<List<String>> _news = Future.value(const []);
+
+  /// The latest Repeat of the reward, and whether one was really heard: that
+  /// one takes over from the sequence that starts by itself.
+  var _rewardRepeat = 0;
+  var _repeatsHeard = 0;
 
   late final MinigameSession _session;
   late MinigameViewState _state;
@@ -63,6 +76,21 @@ class MinigameController extends ChangeNotifier {
   }
 
   Future<void> repeat() async {
+    if (_disposed) return;
+    if (_state.phase == MinigamePhase.reward) {
+      final repeat = ++_rewardRepeat;
+      _repeatsHeard++;
+      final known = _extraLines;
+      final outcome = await _voice.say([level.outro, ...known]);
+      // Ignored, e.g. because the same line has only just begun.
+      if (outcome == VoiceOutcome.dropped) _repeatsHeard--;
+      if (known.isNotEmpty || _cutShort(outcome)) return;
+      // The reward was not known yet when Repeat was tapped.
+      final extra = await _news;
+      if (_disposed || repeat != _rewardRepeat || extra.isEmpty) return;
+      await _voice.say(extra);
+      return;
+    }
     final key = _state.spokenKey ?? level.voice.instruction;
     await _say(key);
   }
@@ -124,9 +152,23 @@ class MinigameController extends ChangeNotifier {
       _session.showReward(stars);
       _push();
       onWon?.call(stars);
-      if (praise != null) await _say(praise, kind: VoiceLineKind.praise);
-      if (_disposed) return;
-      await _say(level.outro);
+      _news = (rewardLines ?? Future.value(const <String>[])).then(
+        (lines) => _extraLines = lines,
+      );
+      // A line the child asks for meanwhile (Repeat, a reward card) ends this
+      // sequence instead of being talked over.
+      if (praise != null &&
+          await _say(praise, kind: VoiceLineKind.praise) ==
+              VoiceOutcome.interrupted) {
+        return;
+      }
+      // A Repeat tapped during the praise has the outro already.
+      if (_disposed || _repeatsHeard > 0) return;
+      final outro = await _say(level.outro);
+      if (_cutShort(outro)) return;
+      final extra = await _news;
+      if (_disposed || _repeatsHeard > 0) return;
+      if (extra.isNotEmpty) await _voice.say(extra);
       return;
     }
     _push();
@@ -166,17 +208,22 @@ class MinigameController extends ChangeNotifier {
     }
   }
 
+  /// Another line took over. (Without a voice a line ends as `unavailable`:
+  /// that is a normal end.)
+  static bool _cutShort(VoiceOutcome outcome) =>
+      outcome == VoiceOutcome.interrupted || outcome == VoiceOutcome.dropped;
+
   Future<void> _speakState() async {
     final key = _state.spokenKey;
     if (key != null) await _say(key);
   }
 
-  Future<void> _say(
+  Future<VoiceOutcome> _say(
     String key, {
     VoiceLineKind kind = VoiceLineKind.instruction,
   }) async {
-    if (_disposed) return;
-    await _voice.say([key], kind: kind);
+    if (_disposed) return VoiceOutcome.dropped;
+    return _voice.say([key], kind: kind);
   }
 
   /// The child leaves the level: Uhu goes quiet at once and nothing more

@@ -87,6 +87,7 @@ class GameEndOverlay extends StatefulWidget {
     required this.ageMode,
     required this.onRestart,
     required this.onHome,
+    this.rewards,
     super.key,
   });
 
@@ -94,6 +95,9 @@ class GameEndOverlay extends StatefulWidget {
   final AgeMode ageMode;
   final VoidCallback onRestart;
   final VoidCallback onHome;
+
+  /// What a win has earned, shown above the buttons.
+  final Widget? rewards;
 
   @override
   State<GameEndOverlay> createState() => _GameEndOverlayState();
@@ -185,62 +189,89 @@ class _GameEndOverlayState extends State<GameEndOverlay>
               ),
             ),
           ),
-        // Scrolls instead of overflowing at large text sizes (Q2).
-        Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.all(8),
-            child: Semantics(
-              liveRegion: true,
-              label: message,
-              child: Card(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      ExcludeSemantics(
-                        child: FittedBox(fit: BoxFit.scaleDown, child: hero),
-                      ),
-                      if (widget.ageMode == AgeMode.junior) ...[
-                        const SizedBox(height: 12),
-                        ExcludeSemantics(
-                          child: Text(
-                            message,
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.titleLarge,
-                          ),
-                        ),
-                      ],
-                      const SizedBox(height: 16),
-                      Row(
+        LayoutBuilder(
+          builder: (context, c) {
+            final rewards = widget.rewards;
+            // Small phone with rewards: everything a bit closer together.
+            final tight = rewards != null && c.maxHeight < 440;
+            final gap = SizedBox(height: tight ? 8 : 16);
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Semantics(
+                  liveRegion: true,
+                  label: message,
+                  child: Card(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Padding(
+                      padding: EdgeInsets.all(tight ? 12 : 20),
+                      child: Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          IconButton.filled(
-                            style: style,
-                            iconSize: size * 0.55,
-                            tooltip: l10n.playgroundRestart,
-                            onPressed: widget.onRestart,
-                            icon: const Icon(Icons.replay_rounded),
+                          // At large text sizes this part scrolls (Q2); the
+                          // buttons always stay in view.
+                          Flexible(
+                            child: SingleChildScrollView(
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  ExcludeSemantics(
+                                    child: SizedBox(
+                                      height: tight ? 72 : null,
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: hero,
+                                      ),
+                                    ),
+                                  ),
+                                  if (widget.ageMode == AgeMode.junior) ...[
+                                    SizedBox(height: tight ? 8 : 12),
+                                    ExcludeSemantics(
+                                      child: Text(
+                                        message,
+                                        textAlign: TextAlign.center,
+                                        style: Theme.of(
+                                          context,
+                                        ).textTheme.titleLarge,
+                                      ),
+                                    ),
+                                  ],
+                                  if (rewards != null) ...[gap, rewards],
+                                ],
+                              ),
+                            ),
                           ),
-                          const SizedBox(width: 16),
-                          IconButton.filledTonal(
-                            style: style,
-                            iconSize: size * 0.55,
-                            tooltip: l10n.homeButtonLabel,
-                            onPressed: widget.onHome,
-                            icon: const Icon(Icons.home_rounded),
+                          gap,
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton.filled(
+                                style: style,
+                                iconSize: size * 0.55,
+                                tooltip: l10n.playgroundRestart,
+                                onPressed: widget.onRestart,
+                                icon: const Icon(Icons.replay_rounded),
+                              ),
+                              const SizedBox(width: 16),
+                              IconButton.filledTonal(
+                                style: style,
+                                iconSize: size * 0.55,
+                                tooltip: l10n.homeButtonLabel,
+                                onPressed: widget.onHome,
+                                icon: const Icon(Icons.home_rounded),
+                              ),
+                            ],
                           ),
                         ],
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          ),
+            );
+          },
         ),
       ],
     );

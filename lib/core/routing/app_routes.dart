@@ -46,4 +46,18 @@ abstract final class AppRoutes {
 
   static String playAgainst(String opponentId) =>
       '/play/${Uri.encodeComponent(opponentId)}';
+
+  /// Sticker album (docs/ux/rewards.md §4).
+  static const album = '/album';
+  static const wardrobe = '/album/wardrobe';
+
+  /// Path parameter: the sticker's id.
+  static const stickerIdParam = 'stickerId';
+
+  static String sticker(String id) =>
+      '/album/sticker/${Uri.encodeComponent(id)}';
+
+  /// Today's quest (docs/ux/rewards.md §3).
+  static const daily = '/daily';
+  static const dailyPlay = '/daily/play';
 }

@@ -6,9 +6,11 @@ import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/data/content/content_repository.dart';
+import 'package:chess_paws/data/daily/daily_quest_repository.dart';
 import 'package:chess_paws/data/progress/profile.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
+import 'package:chess_paws/data/rewards/rewards_repository.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -42,16 +44,27 @@ class DebugActions {
       .read(settingsRepositoryProvider)
       .setOnboarded(kDefaultProfileId, done: false);
 
-  Future<void> resetProgress() =>
-      _ref.read(progressRepositoryProvider).reset(kDefaultProfileId);
+  /// Erases stars, daily quests, seen rewards, the costume and the theme.
+  Future<void> resetProgress() async {
+    final progress = _ref.read(progressRepositoryProvider);
+    final daily = _ref.read(dailyQuestRepositoryProvider);
+    final rewards = _ref.read(rewardsRepositoryProvider);
+    final settings = _ref.read(settingsRepositoryProvider);
+    await progress.reset(kDefaultProfileId);
+    await daily.reset(kDefaultProfileId);
+    await rewards.reset(kDefaultProfileId);
+    await settings.setCostume(kDefaultProfileId, null);
+    await settings.setBoardTheme(kDefaultProfileId, null);
+  }
 }
 
-/// 56-pt "unofficial looking" button bottom-left of the map; only when
-/// [kShowPlayground] (compiled out of release builds).
+/// "Unofficial looking" button at the right edge of the map, above the shelf;
+/// only when [kShowPlayground] (compiled out of release builds).
 class DebugMenuButton extends StatelessWidget {
   const DebugMenuButton({super.key});
 
-  static const double size = 56;
+  /// Not wider: on a 320 pt phone a glade ends 37 pt from the edge.
+  static const size = Size(32, 48);
 
   @override
   Widget build(BuildContext context) {
@@ -67,14 +80,14 @@ class DebugMenuButton extends StatelessWidget {
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => _open(context),
-          child: const SizedBox.square(
-            dimension: size,
-            child: CustomPaint(
+          child: SizedBox.fromSize(
+            size: size,
+            child: const CustomPaint(
               painter: _DashedCirclePainter(),
               child: Icon(
                 Icons.bug_report_rounded,
                 color: ForestPalette.ink,
-                size: 28,
+                size: 20,
               ),
             ),
           ),

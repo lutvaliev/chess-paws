@@ -13,6 +13,7 @@ import 'package:chess_paws/core/widgets/forest/round_button.dart';
 import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
+import 'package:chess_paws/data/rewards/reward_reveal.dart';
 import 'package:chess_paws/features/lessons/engine/lesson_engine.dart';
 import 'package:chess_paws/features/lessons/engine/lesson_voice_keys.dart';
 import 'package:chess_paws/features/lessons/lesson_controller.dart';
@@ -205,6 +206,7 @@ class _LessonRunState extends ConsumerState<_LessonRun>
       sfx: ref.read(sfxServiceProvider),
       haptics: ref.read(hapticsServiceProvider),
       progress: ref.read(progressRepositoryProvider),
+      ledger: ref.read(rewardLedgerProvider),
       timings: ref.read(lessonTimingsProvider),
     );
     WidgetsBinding.instance.addObserver(this);
@@ -345,6 +347,7 @@ class _LessonLayout extends StatelessWidget {
             ],
           ),
         ),
+        news: rewardCards(c.news),
         onStarShown: c.onStarShown,
         onStarsDone: c.onStarsDone,
         onMap: () => _goToMap(context),

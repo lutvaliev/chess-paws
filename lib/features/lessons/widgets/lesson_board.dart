@@ -4,14 +4,16 @@ import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/theme/chess_paws_colors.dart';
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/data/content/content_models.dart';
+import 'package:chess_paws/data/rewards/rewards_repository.dart';
 import 'package:chess_paws/features/lessons/engine/lesson_engine.dart';
 import 'package:chess_paws/features/lessons/lesson_controller.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The shared [ChessBoard] configured from a [LessonState]
 /// (LESSON_SCHEMA §5, §7, §10). All events go to the [LessonController].
-class LessonBoard extends StatelessWidget {
+class LessonBoard extends ConsumerWidget {
   const LessonBoard({
     required this.controller,
     required this.state,
@@ -28,7 +30,7 @@ class LessonBoard extends StatelessWidget {
   final Position? position;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final position = this.position ?? state.position;
     if (position == null) return const SizedBox.shrink();
     final l10n = AppLocalizations.of(context);
@@ -56,33 +58,40 @@ class LessonBoard extends StatelessWidget {
     }
     final interaction = state.interaction;
     final promotion = state.promotion.pieceType;
-    return ChessBoard(
-      position: position,
-      lastMove: state.lastMove,
-      orientation: state.orientation == TaskOrientation.moonAtBottom
-          ? BoardOrientation.moonAtBottom
-          : BoardOrientation.sunAtBottom,
-      interactiveSides: interaction == BoardInteraction.move
-          ? (position.sideToMove == Side.white
-                ? InteractiveSides.sun
-                : InteractiveSides.moon)
-          : InteractiveSides.none,
-      ageMode: mode,
-      showCoordinates: state.showCoordinates,
-      glowSquares: state.glowSquares,
-      decorations: decorations,
-      decorationLabels: labels,
-      promotionPolicy: promotion == null ? null : FixedPromotion(promotion),
-      enabled: state.boardEnabled,
-      tapMode: interaction == BoardInteraction.tap,
-      onSquareTap: controller.onSquareTap,
-      onMove: controller.onMove,
-      onIllegalAttempt: controller.onIllegalAttempt,
-      onPieceHasNoMoves: controller.onPieceHasNoMoves,
-      onMoveAnimationEnd: controller.onMoveAnimationEnd,
-      acceptMove: state.acceptMove,
-      movableSquares: state.movableSquares,
-      signals: controller.signals,
+    // In the `board` chapter Uhu describes the meadow's colors (D-026).
+    final themeId = controller.lesson.chapterId == 'board'
+        ? kDefaultBoardTheme
+        : ref.watch(boardThemeProvider);
+    return BoardThemeScope(
+      themeId: themeId,
+      child: ChessBoard(
+        position: position,
+        lastMove: state.lastMove,
+        orientation: state.orientation == TaskOrientation.moonAtBottom
+            ? BoardOrientation.moonAtBottom
+            : BoardOrientation.sunAtBottom,
+        interactiveSides: interaction == BoardInteraction.move
+            ? (position.sideToMove == Side.white
+                  ? InteractiveSides.sun
+                  : InteractiveSides.moon)
+            : InteractiveSides.none,
+        ageMode: mode,
+        showCoordinates: state.showCoordinates,
+        glowSquares: state.glowSquares,
+        decorations: decorations,
+        decorationLabels: labels,
+        promotionPolicy: promotion == null ? null : FixedPromotion(promotion),
+        enabled: state.boardEnabled,
+        tapMode: interaction == BoardInteraction.tap,
+        onSquareTap: controller.onSquareTap,
+        onMove: controller.onMove,
+        onIllegalAttempt: controller.onIllegalAttempt,
+        onPieceHasNoMoves: controller.onPieceHasNoMoves,
+        onMoveAnimationEnd: controller.onMoveAnimationEnd,
+        acceptMove: state.acceptMove,
+        movableSquares: state.movableSquares,
+        signals: controller.signals,
+      ),
     );
   }
 

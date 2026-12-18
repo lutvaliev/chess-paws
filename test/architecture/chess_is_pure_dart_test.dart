@@ -63,6 +63,17 @@ void main() {
     expect(offenders, isEmpty);
   });
 
+  test('data does not import widgets', () {
+    final re = RegExp(
+      r'''(import|export)\s+['"]package:chess_paws/core/widgets/''',
+    );
+    final offenders = [
+      for (final file in dartFiles('lib/data'))
+        if (re.hasMatch(file.readAsStringSync())) file.path,
+    ];
+    expect(offenders, isEmpty);
+  });
+
   test('the lesson engine is pure Dart (transitively, no Flutter)', () {
     final importRe = RegExp(r'''import\s+['"]package:([\w_]+)/([^'"]+)['"]''');
     final seen = <String>{};

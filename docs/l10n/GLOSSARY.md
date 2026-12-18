@@ -102,6 +102,38 @@ Russian, gender-neutral child: Uhu never uses past-tense verbs or adjectives abo
 ("ты нашёл", "готов", "ты настоящий …"). Use present/future, impersonal forms or "Молодец!"
 ("Получилось!", "Эта клетка уже найдена!", "Начинаем?").
 
+## 3b. Rewards and the daily quest (Stage 6)
+
+| Concept | en | ru | az | Notes |
+|---|---|---|---|---|
+| Sticker | sticker | наклейка | stiker * | Found or earned, never bought |
+| Album | album | альбом | albom | |
+| Costume | costume; clothes | наряд | geyim * | Hats and scarves of the Sun animals. Wardrobe tab = Наряды / Geyimlər |
+| Board theme | board | доска | taxta | To the child it is "a new board"; the word "theme" is not used |
+| Daily quest | today's quest | задание на сегодня; лесное задание | bugünkü tapşırıq; meşə tapşırığı * | Never "квест". No tomorrow, missed days or days in a row |
+| Leaf (sticker) | … leaf; golden leaf | листик …; золотой листик | … yarpağı; qızıl yarpaq | |
+| Star (reward) | star | звёздочка | ulduz | Screen reader labels say "звезда" |
+| Surprise | surprise | сюрприз | sürpriz | Several new rewards at once |
+| Not found yet | not found yet | ещё не найдено | hələ tapılmayıb | Never "locked" or "missed" |
+| Forest rivals | Forest rivals | Лесные соперники | Meşə rəqibləri | Album group: computer opponents |
+| Slanted line (diagonal, toddler) | slanted line | косая линия | çəp xətt * | Junior lessons say "по диагонали" / "çəpinə" |
+| Far edge | far edge | дальний край | uzaq kənar | Last rank |
+| Blocking friend | stays put | стоит на месте | yerində durur | Not "resting": that means captured |
+
+Costumes: Straw hat = Соломенная шляпа = Həsir şlyapa * · Wizard's hat = Шляпа волшебника = Sehrbaz papağı ·
+Warm winter hat = Зимняя шапка = İsti qış papağı · Flower crown = Венок из цветов = Çiçək tacı * ·
+Red scarf = Красный шарф = Qırmızı şərf.
+
+Board themes: Sunny meadow = Солнечная полянка = Günəşli çəmən · Snowy forest = Снежный лес = Qarlı meşə ·
+Green swamp = Зелёное болото = Yaşıl bataqlıq.
+
+Plants (ru "листик" + genitive, az + "yarpağı"): birch = берёза = tozağacı · oak = дуб = palıd ·
+maple = клён = ağcaqayın · clover = клевер = yonca · willow = ива = söyüd · aspen = осина = titrək qovaq * ·
+rowan = рябина = quşarmudu * · fern = папоротник = qıjı * · linden = липа = cökə · water lily = кувшинка =
+suzanbağı * · chestnut = каштан = şabalıd · ginkgo = гинкго = ginkqo *.
+
+\* For a native speaker to confirm, see §6.
+
 ## 4. Words to avoid
 
 - "Ay!" as an interjection in az — collides with the Moon team name (Ay). Use "Vay!" / "Ups!".
@@ -150,6 +182,16 @@ Russian, gender-neutral child: Uhu never uses past-tense verbs or adjectives abo
 22. **Yenə cəhd et** for the retry button (vs "Yenidən cəhd et" / "Bir də sına").
 23. First launch and parent area (D-024): "Böyüklər üçün bir dəqiqə" (setup title), "Meşədə kim olacaqsan?",
     "Uşağın heyvanı", "Düyməni 3 saniyə basıb saxlayın", "Davam et" (Continue on the map). Parents are addressed as siz.
+
+24. **stiker** for sticker (alternative: "yapışqan şəkil").
+25. **geyim** for a costume made of one hat or scarf, and "Geyim olmadan" for "No costume".
+26. **tapşırıq** for the daily quest: "Bugünkü meşə tapşırığı", "Günün tapşırığında tapılıb".
+27. **çəp xətt** for the toddler "slanted line": would a child of 3–5 understand it?
+28. **Çiçək tacı** (flower crown; "çələng" was avoided because it also means a funeral wreath) and **Həsir şlyapa**.
+29. Plants: **titrək qovaq** (aspen), **quşarmudu** (rowan), **qıjı** (fern), **suzanbağı** (water lily),
+    **ginkqo** (spelling), and **qoza** for "acorn" ("Palıd ağacında qozalar bitir").
+30. **Porsuqla / Ayı ilə oyunda qalib gəl** for "win a game with …".
+31. **Kirpi yumrulanıb tikanlı topa çevrilə bilir** ("curls up into a prickly ball") and **ulayır** (wolves "sing").
 
 ## 7. Screen reader / UI notes (Stage 3)
 

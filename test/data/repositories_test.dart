@@ -120,10 +120,31 @@ void main() {
       final row = await db.select(db.profileSettings).getSingle();
       expect(row.updatedAt.isAtSameMomentAs(clock), isTrue);
     });
+
+    test('costume and board theme are set and cleared', () async {
+      final r = SettingsRepository(db);
+      await r.setAgeMode(kDefaultProfileId, AgeMode.toddler);
+      await r.setCostume(kDefaultProfileId, 'scarf');
+      await r.setBoardTheme(kDefaultProfileId, 'winter');
+      expect(
+        await r.load(kDefaultProfileId),
+        const StoredSettings(
+          ageMode: AgeMode.toddler,
+          costumeId: 'scarf',
+          boardThemeId: 'winter',
+        ),
+      );
+      await r.setCostume(kDefaultProfileId, null);
+      await r.setBoardTheme(kDefaultProfileId, null);
+      expect(
+        await r.load(kDefaultProfileId),
+        const StoredSettings(ageMode: AgeMode.toddler),
+      );
+    });
   });
 
-  test('schema version 2 with a migration strategy', () async {
-    expect(db.schemaVersion, 2);
+  test('schema version 3 with a migration strategy', () async {
+    expect(db.schemaVersion, 3);
     expect(db.migration, isA<MigrationStrategy>());
     // Opening runs onCreate + beforeOpen.
     expect(await db.select(db.lessonResults).get(), isEmpty);

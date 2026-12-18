@@ -1,0 +1,778 @@
+{
+  "schemaVersion": 1,
+  "stickers": [
+    {
+      "id": "bunny",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "animal",
+        "id": "bunny"
+      },
+      "nameVoiceKey": "uhu.sticker.bunny.name",
+      "factVoiceKey": "uhu.sticker.bunny.fact",
+      "hintVoiceKey": "uhu.sticker.bunny.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "bunny_t1"
+          ],
+          "junior": [
+            "bunny_j1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "beaver",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "animal",
+        "id": "beaver"
+      },
+      "nameVoiceKey": "uhu.sticker.beaver.name",
+      "factVoiceKey": "uhu.sticker.beaver.fact",
+      "hintVoiceKey": "uhu.sticker.beaver.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "beaver_t1"
+          ],
+          "junior": [
+            "beaver_j1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "lion",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "animal",
+        "id": "lion"
+      },
+      "nameVoiceKey": "uhu.sticker.lion.name",
+      "factVoiceKey": "uhu.sticker.lion.fact",
+      "hintVoiceKey": "uhu.sticker.lion.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "hide_t1"
+          ],
+          "junior": [
+            "hide_j1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "elephant",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "animal",
+        "id": "elephant"
+      },
+      "nameVoiceKey": "uhu.sticker.elephant.name",
+      "factVoiceKey": "uhu.sticker.elephant.fact",
+      "hintVoiceKey": "uhu.sticker.elephant.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "hide_t3"
+          ],
+          "junior": [
+            "where_j2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "pony",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "animal",
+        "id": "pony"
+      },
+      "nameVoiceKey": "uhu.sticker.pony.name",
+      "factVoiceKey": "uhu.sticker.pony.fact",
+      "hintVoiceKey": "uhu.sticker.pony.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "where_t1"
+          ],
+          "junior": [
+            "carrots_j2"
+          ]
+        }
+      }
+    },
+    {
+      "id": "fox",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "animal",
+        "id": "fox"
+      },
+      "nameVoiceKey": "uhu.sticker.fox.name",
+      "factVoiceKey": "uhu.sticker.fox.fact",
+      "hintVoiceKey": "uhu.sticker.fox.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "battle_t1"
+          ],
+          "junior": [
+            "battle_j1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chapter_board",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "chapter",
+        "id": "board"
+      },
+      "nameVoiceKey": "uhu.sticker.chapter_board.name",
+      "factVoiceKey": "uhu.sticker.chapter_board.fact",
+      "hintVoiceKey": "uhu.sticker.chapter_board.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "board_t1",
+            "board_t2",
+            "board_t3"
+          ],
+          "junior": [
+            "board_j1",
+            "board_j2",
+            "board_j3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chapter_bunny",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "chapter",
+        "id": "bunny"
+      },
+      "nameVoiceKey": "uhu.sticker.chapter_bunny.name",
+      "factVoiceKey": "uhu.sticker.chapter_bunny.fact",
+      "hintVoiceKey": "uhu.sticker.chapter_bunny.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "bunny_t1",
+            "bunny_t2"
+          ],
+          "junior": [
+            "bunny_j1",
+            "bunny_j2",
+            "bunny_j3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chapter_beaver",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "chapter",
+        "id": "beaver"
+      },
+      "nameVoiceKey": "uhu.sticker.chapter_beaver.name",
+      "factVoiceKey": "uhu.sticker.chapter_beaver.fact",
+      "hintVoiceKey": "uhu.sticker.chapter_beaver.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "beaver_t1",
+            "beaver_t2",
+            "beaver_t3"
+          ],
+          "junior": [
+            "beaver_j1",
+            "beaver_j2",
+            "beaver_j3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "game_collect_carrots",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "minigame",
+        "id": "collect_carrots"
+      },
+      "nameVoiceKey": "uhu.minigame.collect_carrots.title",
+      "factVoiceKey": "uhu.sticker.game_collect_carrots.fact",
+      "hintVoiceKey": "uhu.sticker.game_collect_carrots.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "carrots_t1",
+            "carrots_t2",
+            "carrots_t3"
+          ],
+          "junior": [
+            "carrots_j1",
+            "carrots_j2",
+            "carrots_j3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "game_hide_lion",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "minigame",
+        "id": "hide_lion"
+      },
+      "nameVoiceKey": "uhu.minigame.hide_lion.title",
+      "factVoiceKey": "uhu.sticker.game_hide_lion.fact",
+      "hintVoiceKey": "uhu.sticker.game_hide_lion.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "hide_t1",
+            "hide_t2",
+            "hide_t3"
+          ],
+          "junior": [
+            "hide_j1",
+            "hide_j2",
+            "hide_j3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "game_bunny_battle",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "minigame",
+        "id": "bunny_battle"
+      },
+      "nameVoiceKey": "uhu.minigame.bunny_battle.title",
+      "factVoiceKey": "uhu.sticker.game_bunny_battle.fact",
+      "hintVoiceKey": "uhu.sticker.game_bunny_battle.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "battle_t1",
+            "battle_t2",
+            "battle_t3"
+          ],
+          "junior": [
+            "battle_j1",
+            "battle_j2",
+            "battle_j3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "game_where_can_go",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "minigame",
+        "id": "where_can_go"
+      },
+      "nameVoiceKey": "uhu.minigame.where_can_go.title",
+      "factVoiceKey": "uhu.sticker.game_where_can_go.fact",
+      "hintVoiceKey": "uhu.sticker.game_where_can_go.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "where_t1",
+            "where_t2",
+            "where_t3"
+          ],
+          "junior": [
+            "where_j1",
+            "where_j2",
+            "where_j3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "game_count_threats",
+      "ageModes": [
+        "junior"
+      ],
+      "art": {
+        "kind": "minigame",
+        "id": "count_threats"
+      },
+      "nameVoiceKey": "uhu.minigame.count_threats.title",
+      "factVoiceKey": "uhu.sticker.game_count_threats.fact",
+      "hintVoiceKey": "uhu.sticker.game_count_threats.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "junior": [
+            "threats_j1",
+            "threats_j2",
+            "threats_j3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "game_mate_in_one",
+      "ageModes": [
+        "junior"
+      ],
+      "art": {
+        "kind": "minigame",
+        "id": "mate_in_one"
+      },
+      "nameVoiceKey": "uhu.minigame.mate_in_one.title",
+      "factVoiceKey": "uhu.sticker.game_mate_in_one.fact",
+      "hintVoiceKey": "uhu.sticker.game_mate_in_one.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "junior": [
+            "mate_j1",
+            "mate_j2",
+            "mate_j3"
+          ]
+        }
+      }
+    },
+    {
+      "id": "hedgehog",
+      "ageModes": [
+        "junior"
+      ],
+      "art": {
+        "kind": "opponent",
+        "id": "hedgehog"
+      },
+      "nameVoiceKey": "uhu.sticker.hedgehog.name",
+      "factVoiceKey": "uhu.sticker.hedgehog.fact",
+      "hintVoiceKey": "uhu.sticker.hedgehog.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "junior": [
+            "play_hedgehog"
+          ]
+        }
+      }
+    },
+    {
+      "id": "badger",
+      "ageModes": [
+        "junior"
+      ],
+      "art": {
+        "kind": "opponent",
+        "id": "badger"
+      },
+      "nameVoiceKey": "uhu.sticker.badger.name",
+      "factVoiceKey": "uhu.sticker.badger.fact",
+      "hintVoiceKey": "uhu.sticker.badger.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "junior": [
+            "play_badger"
+          ]
+        }
+      }
+    },
+    {
+      "id": "wolf",
+      "ageModes": [
+        "junior"
+      ],
+      "art": {
+        "kind": "opponent",
+        "id": "wolf"
+      },
+      "nameVoiceKey": "uhu.sticker.wolf.name",
+      "factVoiceKey": "uhu.sticker.wolf.fact",
+      "hintVoiceKey": "uhu.sticker.wolf.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "junior": [
+            "play_wolf"
+          ]
+        }
+      }
+    },
+    {
+      "id": "bear",
+      "ageModes": [
+        "junior"
+      ],
+      "art": {
+        "kind": "opponent",
+        "id": "bear"
+      },
+      "nameVoiceKey": "uhu.sticker.bear.name",
+      "factVoiceKey": "uhu.sticker.bear.fact",
+      "hintVoiceKey": "uhu.sticker.bear.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "junior": [
+            "play_bear"
+          ]
+        }
+      }
+    },
+    {
+      "id": "leaf_1",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "leaf",
+        "id": "leaf_1"
+      },
+      "nameVoiceKey": "uhu.sticker.leaf_1.name",
+      "factVoiceKey": "uhu.sticker.leaf_1.fact",
+      "hintVoiceKey": "uhu.sticker.leaf.hint",
+      "rule": {
+        "type": "daily",
+        "count": 1
+      }
+    },
+    {
+      "id": "leaf_2",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "leaf",
+        "id": "leaf_2"
+      },
+      "nameVoiceKey": "uhu.sticker.leaf_2.name",
+      "factVoiceKey": "uhu.sticker.leaf_2.fact",
+      "hintVoiceKey": "uhu.sticker.leaf.hint",
+      "rule": {
+        "type": "daily",
+        "count": 2
+      }
+    },
+    {
+      "id": "leaf_3",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "leaf",
+        "id": "leaf_3"
+      },
+      "nameVoiceKey": "uhu.sticker.leaf_3.name",
+      "factVoiceKey": "uhu.sticker.leaf_3.fact",
+      "hintVoiceKey": "uhu.sticker.leaf.hint",
+      "rule": {
+        "type": "daily",
+        "count": 3
+      }
+    },
+    {
+      "id": "leaf_4",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "leaf",
+        "id": "leaf_4"
+      },
+      "nameVoiceKey": "uhu.sticker.leaf_4.name",
+      "factVoiceKey": "uhu.sticker.leaf_4.fact",
+      "hintVoiceKey": "uhu.sticker.leaf.hint",
+      "rule": {
+        "type": "daily",
+        "count": 5
+      }
+    },
+    {
+      "id": "leaf_5",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "leaf",
+        "id": "leaf_5"
+      },
+      "nameVoiceKey": "uhu.sticker.leaf_5.name",
+      "factVoiceKey": "uhu.sticker.leaf_5.fact",
+      "hintVoiceKey": "uhu.sticker.leaf.hint",
+      "rule": {
+        "type": "daily",
+        "count": 7
+      }
+    },
+    {
+      "id": "leaf_6",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "leaf",
+        "id": "leaf_6"
+      },
+      "nameVoiceKey": "uhu.sticker.leaf_6.name",
+      "factVoiceKey": "uhu.sticker.leaf_6.fact",
+      "hintVoiceKey": "uhu.sticker.leaf.hint",
+      "rule": {
+        "type": "daily",
+        "count": 10
+      }
+    },
+    {
+      "id": "leaf_7",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "leaf",
+        "id": "leaf_7"
+      },
+      "nameVoiceKey": "uhu.sticker.leaf_7.name",
+      "factVoiceKey": "uhu.sticker.leaf_7.fact",
+      "hintVoiceKey": "uhu.sticker.leaf.hint",
+      "rule": {
+        "type": "daily",
+        "count": 13
+      }
+    },
+    {
+      "id": "leaf_8",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "leaf",
+        "id": "leaf_8"
+      },
+      "nameVoiceKey": "uhu.sticker.leaf_8.name",
+      "factVoiceKey": "uhu.sticker.leaf_8.fact",
+      "hintVoiceKey": "uhu.sticker.leaf.hint",
+      "rule": {
+        "type": "daily",
+        "count": 16
+      }
+    },
+    {
+      "id": "leaf_9",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "leaf",
+        "id": "leaf_9"
+      },
+      "nameVoiceKey": "uhu.sticker.leaf_9.name",
+      "factVoiceKey": "uhu.sticker.leaf_9.fact",
+      "hintVoiceKey": "uhu.sticker.leaf.hint",
+      "rule": {
+        "type": "daily",
+        "count": 20
+      }
+    },
+    {
+      "id": "leaf_10",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "leaf",
+        "id": "leaf_10"
+      },
+      "nameVoiceKey": "uhu.sticker.leaf_10.name",
+      "factVoiceKey": "uhu.sticker.leaf_10.fact",
+      "hintVoiceKey": "uhu.sticker.leaf.hint",
+      "rule": {
+        "type": "daily",
+        "count": 25
+      }
+    },
+    {
+      "id": "leaf_11",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "leaf",
+        "id": "leaf_11"
+      },
+      "nameVoiceKey": "uhu.sticker.leaf_11.name",
+      "factVoiceKey": "uhu.sticker.leaf_11.fact",
+      "hintVoiceKey": "uhu.sticker.leaf.hint",
+      "rule": {
+        "type": "daily",
+        "count": 30
+      }
+    },
+    {
+      "id": "leaf_12",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "leaf",
+        "id": "leaf_12"
+      },
+      "nameVoiceKey": "uhu.sticker.leaf_12.name",
+      "factVoiceKey": "uhu.sticker.leaf_12.fact",
+      "hintVoiceKey": "uhu.sticker.leaf.hint",
+      "rule": {
+        "type": "daily",
+        "count": 36
+      }
+    }
+  ],
+  "costumes": [
+    {
+      "id": "scarf_red",
+      "nameVoiceKey": "uhu.costume.scarf_red.name",
+      "hintVoiceKey": "uhu.costume.common.hint",
+      "rule": {
+        "type": "stars",
+        "count": 3
+      }
+    },
+    {
+      "id": "hat_straw",
+      "nameVoiceKey": "uhu.costume.hat_straw.name",
+      "hintVoiceKey": "uhu.costume.common.hint",
+      "rule": {
+        "type": "stars",
+        "count": 8
+      }
+    },
+    {
+      "id": "hat_wizard",
+      "nameVoiceKey": "uhu.costume.hat_wizard.name",
+      "hintVoiceKey": "uhu.costume.common.hint",
+      "rule": {
+        "type": "stars",
+        "count": 20
+      }
+    },
+    {
+      "id": "crown_flowers",
+      "nameVoiceKey": "uhu.costume.crown_flowers.name",
+      "hintVoiceKey": "uhu.costume.common.hint",
+      "rule": {
+        "type": "stars",
+        "count": 26
+      }
+    },
+    {
+      "id": "hat_winter",
+      "nameVoiceKey": "uhu.costume.hat_winter.name",
+      "hintVoiceKey": "uhu.costume.common.hint",
+      "rule": {
+        "type": "stars",
+        "count": 38
+      }
+    }
+  ],
+  "themes": [
+    {
+      "id": "meadow",
+      "nameVoiceKey": "uhu.theme.meadow.name",
+      "hintVoiceKey": "uhu.theme.common.hint",
+      "rule": {
+        "type": "always"
+      }
+    },
+    {
+      "id": "winter",
+      "nameVoiceKey": "uhu.theme.winter.name",
+      "hintVoiceKey": "uhu.theme.common.hint",
+      "rule": {
+        "type": "stars",
+        "count": 14
+      }
+    },
+    {
+      "id": "swamp",
+      "nameVoiceKey": "uhu.theme.swamp.name",
+      "hintVoiceKey": "uhu.theme.common.hint",
+      "rule": {
+        "type": "stars",
+        "count": 32
+      }
+    }
+  ]
+}

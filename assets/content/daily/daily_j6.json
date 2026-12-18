@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "daily_j6",
+  "gameId": "daily",
+  "type": "whereCanGo",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.daily.title",
+  "intro": [
+    "uhu.daily.intro.beaver"
+  ],
+  "position": {
+    "placement": "6/6/6/6/4R1/6",
+    "sideToMove": "white"
+  },
+  "piece": "e2",
+  "voice": {
+    "instruction": "uhu.daily.where.instruction",
+    "hint": "uhu.daily.hint.where_beaver",
+    "success": "uhu.common.praise.1"
+  },
+  "stars": {
+    "threeMaxHintPoints": 1,
+    "twoMaxHintPoints": 3
+  },
+  "outro": "uhu.daily.outro.1",
+  "solution": [
+    "e6",
+    "e5",
+    "e4",
+    "e3",
+    "a2",
+    "b2",
+    "c2",
+    "d2",
+    "f2",
+    "e1"
+  ]
+}

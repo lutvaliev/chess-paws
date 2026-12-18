@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "id": "daily_j16",
+  "gameId": "daily",
+  "type": "mateInOne",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.daily.title",
+  "intro": [
+    "uhu.daily.intro.mate"
+  ],
+  "position": {
+    "placement": "3k4/8/3K4/8/8/8/8/7R",
+    "sideToMove": "white"
+  },
+  "voice": {
+    "instruction": "uhu.daily.mate.instruction",
+    "hint": "uhu.daily.hint.mate",
+    "success": "uhu.common.praise.5"
+  },
+  "stars": {
+    "threeMaxHintPoints": 1,
+    "twoMaxHintPoints": 3
+  },
+  "outro": "uhu.daily.outro.2",
+  "solution": [
+    "h1h8"
+  ]
+}

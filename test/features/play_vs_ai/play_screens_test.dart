@@ -172,7 +172,9 @@ void main() {
       await play(tester, m);
     }
     expect(find.byType(GameEndOverlay), findsOneWidget);
-    expect(voice.keys.last, 'uhu.board.game_end.win');
+    expect(voice.keys, contains('uhu.board.game_end.win'));
+    // The badger's sticker and the first costume.
+    expect(voice.keys.last, 'uhu.rewards.new.many');
     final saved = await container
         .read(progressRepositoryProvider)
         .load(kDefaultProfileId);

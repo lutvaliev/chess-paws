@@ -1,17 +1,22 @@
 import 'package:chess_paws/core/settings/age_mode.dart';
+import 'package:chess_paws/core/widgets/board_top_bar.dart';
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/forest/star_shape.dart';
 import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
+import 'package:chess_paws/core/widgets/reward_strip.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
-/// Compact reward strip for a finished mini-game level.
+/// The reward of a finished mini-game level: stars, new rewards if there are
+/// any, and the two buttons.
 class MinigameReward extends StatelessWidget {
   const MinigameReward({
     required this.stars,
     required this.mode,
     required this.onHub,
     required this.onReplay,
+    required this.onRepeat,
+    this.news = const [],
     super.key,
   });
 
@@ -19,36 +24,64 @@ class MinigameReward extends StatelessWidget {
   final AgeMode mode;
   final VoidCallback onHub;
   final VoidCallback onReplay;
+  final VoidCallback onRepeat;
+  final List<RewardCard> news;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return Column(
+    final toddler = mode == AgeMode.toddler;
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
       children: [
-        const Spacer(),
         const UhuView(size: 96),
         const SizedBox(height: 16),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            for (var i = 0; i < 3; i++)
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 6),
-                child: StarSlot(size: 36, earned: i < stars),
-              ),
-          ],
+        Semantics(
+          label: l10n.lessonStars(stars),
+          excludeSemantics: true,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              for (var i = 0; i < 3; i++)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 6),
+                  child: StarSlot(size: 36, earned: i < stars),
+                ),
+            ],
+          ),
         ),
-        if (mode != AgeMode.toddler) ...[
+        if (!toddler) ...[
           const SizedBox(height: 12),
           Text(
             l10n.minigameComplete,
+            textAlign: TextAlign.center,
             style: Theme.of(context).textTheme.titleLarge?.copyWith(
               color: ForestPalette.ink,
               fontWeight: FontWeight.w700,
             ),
           ),
         ],
-        const Spacer(),
+        if (news.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 12),
+            child: RewardStrip(
+              cards: news,
+              cardSize: toddler ? 96 : 88,
+            ),
+          ),
+      ],
+    );
+    return Column(
+      children: [
+        BoardTopBar(
+          ageMode: mode,
+          showHome: false,
+          onHome: onHub,
+          onRepeat: onRepeat,
+        ),
+        Expanded(
+          child: Center(child: SingleChildScrollView(child: content)),
+        ),
         Padding(
           padding: const EdgeInsets.only(bottom: 24),
           child: Row(

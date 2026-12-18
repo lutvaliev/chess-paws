@@ -8,6 +8,7 @@ import 'package:chess_paws/core/haptics/haptics_service.dart';
 import 'package:chess_paws/core/routing/app_routes.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/widgets/board_top_bar.dart';
+import 'package:chess_paws/data/rewards/rewards_repository.dart';
 import 'package:chess_paws/features/playground/playground_controllers.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -90,16 +91,19 @@ class FullGameScreen extends ConsumerWidget {
                             ),
                         ],
                       ),
-                      child: ChessBoard(
+                      child: BoardThemeScope(
                         key: ValueKey(state.orientation),
-                        position: game.position,
-                        lastMove: state.lastMove,
-                        orientation: state.orientation,
-                        ageMode: ageMode,
-                        showCoordinates: settings.showCoordinates,
-                        enabled: outcome == null,
-                        onMove: controller.play,
-                        onNotYourTurn: (_) => controller.bounceTurnBadge(),
+                        themeId: ref.watch(boardThemeProvider),
+                        child: ChessBoard(
+                          position: game.position,
+                          lastMove: state.lastMove,
+                          orientation: state.orientation,
+                          ageMode: ageMode,
+                          showCoordinates: settings.showCoordinates,
+                          enabled: outcome == null,
+                          onMove: controller.play,
+                          onNotYourTurn: (_) => controller.bounceTurnBadge(),
+                        ),
                       ),
                     ),
                   ),

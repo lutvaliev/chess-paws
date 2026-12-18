@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "daily_j14",
+  "gameId": "daily",
+  "type": "countThreats",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.daily.title",
+  "intro": [
+    "uhu.daily.intro.count"
+  ],
+  "position": {
+    "placement": "8/8/8/R2n2PR/2P1P3/8/8/3R4",
+    "sideToMove": "white"
+  },
+  "target": "d5",
+  "by": "white",
+  "answer": 4,
+  "voice": {
+    "instruction": "uhu.daily.count.instruction",
+    "hint": "uhu.daily.hint.count",
+    "success": "uhu.common.praise.3"
+  },
+  "stars": {
+    "threeMaxHintPoints": 1,
+    "twoMaxHintPoints": 3
+  },
+  "outro": "uhu.daily.outro.3",
+  "solution": [
+    "4"
+  ]
+}

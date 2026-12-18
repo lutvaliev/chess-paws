@@ -4,6 +4,7 @@ import 'package:chess_paws/core/board/chess_board.dart';
 import 'package:chess_paws/core/routing/app_routes.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/widgets/board_top_bar.dart';
+import 'package:chess_paws/data/rewards/rewards_repository.dart';
 import 'package:chess_paws/features/playground/playground_controllers.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -37,13 +38,16 @@ class SandboxScreen extends ConsumerWidget {
               onRepeat: () => ref.read(sfxServiceProvider).play(Sfx.select),
             ),
             Expanded(
-              child: ChessBoard(
-                position: state.position,
-                lastMove: state.lastMove,
-                interactiveSides: InteractiveSides.sun,
-                ageMode: ageMode,
-                showCoordinates: settings.showCoordinates,
-                onMove: controller.play,
+              child: BoardThemeScope(
+                themeId: ref.watch(boardThemeProvider),
+                child: ChessBoard(
+                  position: state.position,
+                  lastMove: state.lastMove,
+                  interactiveSides: InteractiveSides.sun,
+                  ageMode: ageMode,
+                  showCoordinates: settings.showCoordinates,
+                  onMove: controller.play,
+                ),
               ),
             ),
             Padding(

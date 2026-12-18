@@ -5,6 +5,7 @@ import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/forest/idle_bounce.dart';
 import 'package:chess_paws/core/widgets/forest/round_button.dart';
 import 'package:chess_paws/core/widgets/forest/star_shape.dart';
+import 'package:chess_paws/core/widgets/reward_strip.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
@@ -22,6 +23,7 @@ class RewardView extends StatefulWidget {
     required this.replayKick,
     this.onNext,
     this.completesChapter = false,
+    this.news = const [],
     super.key,
   });
 
@@ -42,6 +44,9 @@ class RewardView extends StatefulWidget {
 
   /// Only Map (and Replay) are shown; Map is bigger and bounces.
   final bool completesChapter;
+
+  /// New rewards (docs/ux/rewards.md §6), shown together with the buttons.
+  final List<RewardCard> news;
 
   @override
   State<RewardView> createState() => _RewardViewState();
@@ -104,7 +109,7 @@ class _RewardViewState extends State<RewardView> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final toddler = widget.mode == AgeMode.toddler;
-    final starSize = toddler ? 96.0 : 80.0;
+    final hasNews = widget.news.isNotEmpty;
     final next = toddler ? 96.0 : 72.0;
     final map = widget.completesChapter ? next : (toddler ? 80.0 : 56.0);
     final replay = toddler ? 80.0 : 56.0;
@@ -123,10 +128,32 @@ class _RewardViewState extends State<RewardView> with TickerProviderStateMixin {
     );
     final content = LayoutBuilder(
       builder: (context, c) {
+        // With new rewards on a small screen or with large text, stars and
+        // cards get smaller so that the buttons stay in view.
+        final tight =
+            hasNews &&
+            c.maxHeight <
+                (toddler
+                    ? 440
+                    : 360 + 100 * MediaQuery.textScalerOf(context).scale(1));
+        final starSize = tight
+            ? (toddler ? 56.0 : 44.0)
+            : (toddler ? 96.0 : 80.0);
+        final cardSize = toddler ? 96.0 : (tight ? 64.0 : 88.0);
+        // Landscape phones: the cards stand next to Uhu.
+        final beside = hasNews && c.maxHeight < 400 && c.maxWidth > c.maxHeight;
+        final stripSpace = hasNews && !beside ? cardSize + 24 : 0.0;
         final titleSpace = toddler ? 0.0 : 48.0;
-        final uhuSize = (c.maxHeight - starSize - next - titleSpace - 40).clamp(
-          56.0,
-          tablet ? 200.0 : 160.0,
+        final uhuSize =
+            (c.maxHeight - starSize - next - titleSpace - 40 - stripSpace)
+                .clamp(
+                  56.0,
+                  tablet ? 200.0 : 160.0,
+                );
+        Widget strip({required bool started}) => RewardStrip(
+          cards: widget.news,
+          cardSize: cardSize,
+          started: started,
         );
         final starsRowSize = math.min(starSize, (c.maxWidth - 32) / 3.4);
         return AnimatedBuilder(
@@ -183,8 +210,22 @@ class _RewardViewState extends State<RewardView> with TickerProviderStateMixin {
                         ),
                       ),
                     const SizedBox(height: 8),
-                    widget.uhu(uhuSize),
+                    if (beside)
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Flexible(child: widget.uhu(uhuSize)),
+                          const SizedBox(width: 12),
+                          strip(started: buttons),
+                        ],
+                      )
+                    else
+                      widget.uhu(uhuSize),
                     const SizedBox(height: 12),
+                    if (hasNews && !beside) ...[
+                      strip(started: buttons),
+                      const SizedBox(height: 12),
+                    ],
                     SizedBox(
                       height: next + 20,
                       child: AnimatedOpacity(

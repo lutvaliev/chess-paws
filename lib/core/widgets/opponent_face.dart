@@ -1,30 +1,33 @@
 import 'dart:math' as math;
 
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
-import 'package:chess_paws/features/play_vs_ai/forest_opponent.dart';
+import 'package:chess_paws/core/widgets/neutral_paw.dart';
 import 'package:flutter/material.dart';
 
 /// Placeholder portrait of an opponent, drawn in code until final art
-/// exists. Friendly on purpose: even the Wolf smiles.
+/// exists. Friendly on purpose: even the Wolf smiles. An unknown [id] shows
+/// the neutral paw.
 class OpponentFace extends StatelessWidget {
-  const OpponentFace({required this.opponent, required this.size, super.key});
+  const OpponentFace({required this.id, required this.size, super.key});
 
-  final ForestOpponent opponent;
+  /// Opponents with a portrait.
+  static const Set<String> ids = {'hedgehog', 'badger', 'wolf', 'bear'};
+
+  final String id;
   final double size;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
-    child: CustomPaint(
-      size: Size.square(size),
-      painter: _FacePainter(opponent),
-    ),
+    child: ids.contains(id)
+        ? CustomPaint(size: Size.square(size), painter: _FacePainter(id))
+        : NeutralPaw(size: size),
   );
 }
 
 class _FacePainter extends CustomPainter {
-  const _FacePainter(this.opponent);
+  const _FacePainter(this.id);
 
-  final ForestOpponent opponent;
+  final String id;
 
   static const _cream = Color(0xFFF6E6CB);
 
@@ -35,14 +38,14 @@ class _FacePainter extends CustomPainter {
       ..save()
       ..translate(size.width / 2, size.height / 2)
       ..scale(s / 100);
-    switch (opponent) {
-      case ForestOpponent.hedgehog:
+    switch (id) {
+      case 'hedgehog':
         _hedgehog(canvas);
-      case ForestOpponent.badger:
+      case 'badger':
         _badger(canvas);
-      case ForestOpponent.wolf:
+      case 'wolf':
         _wolf(canvas);
-      case ForestOpponent.bear:
+      case 'bear':
         _bear(canvas);
     }
     canvas.restore();
@@ -176,5 +179,5 @@ class _FacePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_FacePainter old) => old.opponent != opponent;
+  bool shouldRepaint(_FacePainter old) => old.id != id;
 }

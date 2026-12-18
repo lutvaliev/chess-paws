@@ -68,11 +68,12 @@ background (meadow + extra trees) fills the full width.
   centre (glade at x = 0.5 W).
 - **Uhu** sits on a tree stump beside the current stone, on the side with more room: stone at 0.72 or
   0.50 → Uhu at stone x − 0.30 W; stone at 0.28 → Uhu at stone x + 0.30 W. Bottom-aligned with the stone.
-- **Top bar** (fixed, inside SafeArea, over the scroll view with a soft top gradient #C9DC9C → transparent,
-  56 pt): reuses `BoardTopBar` positions. Top-left **Home** = "go to Uhu": smooth-scrolls to the current
+- **Top bar** (fixed, inside SafeArea, on plain #C9DC9C; the map starts below it with a 16 pt soft fade,
+  so its buttons never cover a stone): reuses `BoardTopBar` positions. Top-left **Home** = "go to Uhu": smooth-scrolls to the current
   stone (on the map there is no other home; the button keeps its place and meaning "back to my spot").
   Top-right **Repeat** replays the last map instruction (§6). Sizes 64 / 48 as on board screens.
-- Bottom-left (debug builds only): debug button, §8.
+- **Bottom shelf** with the buttons: rewards.md §2.1. The map ends at its top edge.
+- Right edge above the shelf (debug builds only): debug button, §8.
 - Phones 375×667: toddler shows ~3 stones + Uhu at once; junior ~4–5.
 - Tablets: same sizes (do not scale stones up past these values); more of the path is visible.
 - Text scaling: only the junior chapter sign has text; it scales up to 1.3×, then ellipsizes. Full name
@@ -150,8 +151,8 @@ Repeat on the map always plays the current guidance (`greeting.*`, `next`, `all_
 Replaces the Stage 2 Playground button (board.md §8 — 96 pt bottom-centre button is retired because it
 would cover the path). Shown only when `kShowPlayground` (= `kDebugMode`); compiled out of release.
 
-- Fixed button bottom-left, 56×56 pt, 16 pt from the safe-area edges, 70 % opacity, dashed 2 pt
-  outline #3A2E2A (looks "unofficial" on purpose), icon `bug_report_rounded`. Semantics `debugMenu`.
+- Fixed button at the right edge, 8 pt above the shelf, 32×48 pt (wider would touch stones and glades on
+  320 pt phones), 70 % opacity, dashed 2 pt outline #3A2E2A (looks "unofficial" on purpose), icon `bug_report_rounded`. Semantics `debugMenu`.
 - Opens a bottom sheet (developer-facing; text OK, still from ARB):
   - **Playground** → `/playground` (existing screen)
   - **Age mode**: segmented Toddler / Junior (`playgroundAgeToddler` / `playgroundAgeJunior`)
@@ -237,7 +238,7 @@ Note: `homeButtonLabel` stays "Home"; on the map its semantics hint is `mapGoToU
 ## 12. Acceptance checklist (QA)
 
 - Toddler map shows only toddler chapters, no visible text; junior shows chapter signs.
-- Opening the map scrolls (jump) so the current stone is at ~55 % of viewport height; Home returns there.
+- Opening the map scrolls (jump) so the current stone is centred between the top bar and the shelf; Home returns there.
 - Stones ≥ 96 pt toddler / ≥ 72 pt junior; sleeping and premium taps play feedback, never navigate.
 - With `kUnlockAll = true` no lock appears; with it false and no entitlement, premium glades show the
   small lock and `uhu.map.ask_grown_up` only.

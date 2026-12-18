@@ -1,0 +1,318 @@
+{
+  "schemaVersion": 1,
+  "quests": [
+    {
+      "levelId": "daily_t1",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": []
+    },
+    {
+      "levelId": "daily_t2",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": []
+    },
+    {
+      "levelId": "daily_t3",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": []
+    },
+    {
+      "levelId": "daily_t4",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": []
+    },
+    {
+      "levelId": "daily_t5",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": []
+    },
+    {
+      "levelId": "daily_t6",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "board_t2"
+      ]
+    },
+    {
+      "levelId": "daily_t7",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "board_t3"
+      ]
+    },
+    {
+      "levelId": "daily_t8",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "bunny_t1"
+      ]
+    },
+    {
+      "levelId": "daily_t9",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "bunny_t1"
+      ]
+    },
+    {
+      "levelId": "daily_t10",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "bunny_t2"
+      ]
+    },
+    {
+      "levelId": "daily_t11",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "bunny_t2"
+      ]
+    },
+    {
+      "levelId": "daily_t12",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "bunny_t2"
+      ]
+    },
+    {
+      "levelId": "daily_t13",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "beaver_t1"
+      ]
+    },
+    {
+      "levelId": "daily_t14",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "beaver_t1"
+      ]
+    },
+    {
+      "levelId": "daily_t15",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "beaver_t2"
+      ]
+    },
+    {
+      "levelId": "daily_t16",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "beaver_t3"
+      ]
+    },
+    {
+      "levelId": "daily_t17",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "beaver_t3"
+      ]
+    },
+    {
+      "levelId": "daily_t18",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "beaver_t3"
+      ]
+    },
+    {
+      "levelId": "daily_t19",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "beaver_t3"
+      ]
+    },
+    {
+      "levelId": "daily_j1",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": []
+    },
+    {
+      "levelId": "daily_j2",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": []
+    },
+    {
+      "levelId": "daily_j3",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": []
+    },
+    {
+      "levelId": "daily_j4",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": []
+    },
+    {
+      "levelId": "daily_j5",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": []
+    },
+    {
+      "levelId": "daily_j6",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "board_j2"
+      ]
+    },
+    {
+      "levelId": "daily_j7",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "bunny_j1"
+      ]
+    },
+    {
+      "levelId": "daily_j8",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "bunny_j2"
+      ]
+    },
+    {
+      "levelId": "daily_j9",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "bunny_j2"
+      ]
+    },
+    {
+      "levelId": "daily_j10",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "bunny_j3"
+      ]
+    },
+    {
+      "levelId": "daily_j11",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "bunny_j3"
+      ]
+    },
+    {
+      "levelId": "daily_j12",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "beaver_j1"
+      ]
+    },
+    {
+      "levelId": "daily_j13",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "beaver_j2"
+      ]
+    },
+    {
+      "levelId": "daily_j14",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "beaver_j3"
+      ]
+    },
+    {
+      "levelId": "daily_j15",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "beaver_j3"
+      ]
+    },
+    {
+      "levelId": "daily_j16",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "beaver_j3"
+      ]
+    },
+    {
+      "levelId": "daily_j17",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "beaver_j3"
+      ]
+    },
+    {
+      "levelId": "daily_j18",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "beaver_j3"
+      ]
+    }
+  ]
+}

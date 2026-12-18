@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:chess_paws/chess/chess.dart';
+import 'package:chess_paws/core/board/costume.dart';
 import 'package:chess_paws/core/board/painters/animal_piece_painter.dart';
 import 'package:chess_paws/core/theme/chess_paws_colors.dart';
 import 'package:flutter/widgets.dart';
@@ -196,6 +197,7 @@ class _PieceVisualState extends State<PieceVisual>
   @override
   Widget build(BuildContext context) {
     final colors = ChessPawsColors.of(context);
+    final costume = CostumeScope.of(context);
     final s = widget.squareSize;
     return AnimatedBuilder(
       animation: Listenable.merge([_lift, _fx, _flash, _morph]),
@@ -210,6 +212,7 @@ class _PieceVisualState extends State<PieceVisual>
             colors: colors,
             lift: lift.clamp(0, 1),
             outlineFlash: _flashValue,
+            costume: costume,
           ),
         );
 
