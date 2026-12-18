@@ -159,7 +159,7 @@ void main() {
       final c = make(_losingBattle(AgeMode.toddler), AgeMode.toddler);
       startAndPlay(async, c);
       unawaited(c.onMove(Move.fromUci('a1a2')));
-      async.elapse(const Duration(milliseconds: 2800));
+      async.elapse(const Duration(milliseconds: 1500));
       expect(c.state.phase, MinigamePhase.softRetry);
       c.dispose();
       async.elapse(const Duration(seconds: 5));
@@ -204,5 +204,38 @@ void main() {
     });
     expect(voice.keys, [level.voice.hint]);
     expect(won, isEmpty);
+  });
+
+  test('the opponent replies without waiting for a voice line', () {
+    final level = _load('battle_t1') as BunnyBattleLevel;
+    _guarded((async) {
+      final c = make(level, AgeMode.toddler);
+      startAndPlay(async, c);
+      voice.said.clear();
+      unawaited(c.onMove(level.solutionMoves.first));
+      async.elapse(const Duration(milliseconds: 750));
+      expect(c.state.opponentThinking, isFalse);
+      expect(c.state.boardEnabled, isTrue);
+      expect(c.state.position.sideToMove, level.childSide);
+    });
+    expect(voice.keys, isEmpty, reason: 'a good step is not narrated');
+  });
+
+  test('leaving after a win stops the praise and skips the outro', () {
+    final level = _load('threats_j1') as CountThreatsLevel;
+    final errors = _guarded((async) {
+      final c = make(level, AgeMode.junior);
+      startAndPlay(async, c);
+      unawaited(c.onCount(level.answer));
+      async.elapse(const Duration(milliseconds: 200));
+      final stops = voice.stops;
+      c.leave();
+      expect(voice.stops, stops + 1);
+      async.elapse(const Duration(seconds: 5));
+      c.dispose();
+    });
+    expect(errors, isEmpty);
+    expect(voice.keys, isNot(contains(level.outro)));
+    expect(won, [3]);
   });
 }

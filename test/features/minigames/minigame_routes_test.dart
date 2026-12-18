@@ -9,6 +9,7 @@ import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
 import 'package:chess_paws/features/minigames/minigame_screen.dart';
 import 'package:chess_paws/features/minigames/minigames_hub_screen.dart';
+import 'package:chess_paws/features/minigames/widgets/game_picture.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,6 +19,7 @@ import '../../helpers/fakes.dart';
 
 void main() {
   late ProviderContainer container;
+  late FakeVoice voice;
 
   Future<void> advance(WidgetTester tester, double seconds) async {
     for (var t = 0; t < seconds * 10; t++) {
@@ -31,7 +33,7 @@ void main() {
     bool unlockAll = true,
     Map<String, int> done = const {},
   }) async {
-    final feedback = TestFeedback(voice: FakeVoice());
+    final feedback = TestFeedback(voice: voice = FakeVoice());
     usePhoneScreen(tester);
     container = ProviderContainer(
       overrides: [
@@ -114,5 +116,37 @@ void main() {
     await boot(tester, mode: AgeMode.toddler);
     await open(tester, 'mate_j1');
     expectHub();
+  });
+
+  testWidgets('toddler hub: pictures speak, no digits or titles', (
+    tester,
+  ) async {
+    await boot(tester, mode: AgeMode.toddler);
+    container.read(routerProvider).go(AppRoutes.minigames);
+    await advance(tester, 2);
+    expect(voice.keys.last, MinigamesHubScreen.welcomeKey);
+    final texts = [
+      for (final t in tester.widgetList<Text>(
+        find.descendant(
+          of: find.byType(MinigamesHubScreen),
+          matching: find.byType(Text),
+        ),
+      ))
+        if ((t.data ?? '').isNotEmpty) t.data,
+    ];
+    expect(texts, isEmpty);
+    expect(tester.getSize(find.byType(GamePicture).first).width, 72);
+    await tester.tap(find.byType(GamePicture).first);
+    await advance(tester, 1);
+    expect(voice.keys.last, 'uhu.minigame.collect_carrots.title');
+  });
+
+  testWidgets('a deep link to a level does not start the hub welcome', (
+    tester,
+  ) async {
+    await boot(tester);
+    await open(tester, 'carrots_j1');
+    expect(find.byType(MinigameScreen), findsOneWidget);
+    expect(voice.keys, isNot(contains(MinigamesHubScreen.welcomeKey)));
   });
 }

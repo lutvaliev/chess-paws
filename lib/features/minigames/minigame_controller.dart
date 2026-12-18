@@ -70,12 +70,9 @@ class MinigameController extends ChangeNotifier {
   Future<void> onMove(Move move) async {
     if (_state.phase != MinigamePhase.playing || !_state.moveMode) return;
     final result = _session.onMove(move);
+    // Scheduled before any voice await: the reply must not wait for Uhu.
+    if (!result.won && _session.state.opponentThinking) _scheduleOpponent();
     await _handle(result);
-    if (_disposed || result.won || result.softLost) return;
-    if (level.type == MinigameType.bunnyBattle &&
-        _session.state.opponentThinking) {
-      _scheduleOpponent();
-    }
   }
 
   Future<void> onTap(Square square) async {
@@ -127,13 +124,18 @@ class MinigameController extends ChangeNotifier {
       _session.showReward(stars);
       _push();
       onWon?.call(stars);
-      if (praise != null) await _say(praise);
+      if (praise != null) await _say(praise, kind: VoiceLineKind.praise);
       if (_disposed) return;
       await _say(level.outro);
       return;
     }
     _push();
-    await _speakState();
+    // A good step needs no words: repeating the instruction after every move
+    // is tiring, and the Repeat button is there for it.
+    final key = _state.spokenKey;
+    if (key != null && (result.softLost || result.cue == MinigameCue.miss)) {
+      await _say(key, kind: VoiceLineKind.feedback);
+    }
   }
 
   void _cue(MinigameCue? cue) {
@@ -169,9 +171,22 @@ class MinigameController extends ChangeNotifier {
     if (key != null) await _say(key);
   }
 
-  Future<void> _say(String key) async {
+  Future<void> _say(
+    String key, {
+    VoiceLineKind kind = VoiceLineKind.instruction,
+  }) async {
     if (_disposed) return;
-    await _voice.say([key]);
+    await _voice.say([key], kind: kind);
+  }
+
+  /// The child leaves the level: Uhu goes quiet at once and nothing more
+  /// happens. Separate from [dispose], which runs only after the route
+  /// transition, when the next screen may already be speaking.
+  void leave() {
+    if (_disposed) return;
+    _disposed = true;
+    _opponentTimer?.cancel();
+    _voice.stop();
   }
 
   void _push() {

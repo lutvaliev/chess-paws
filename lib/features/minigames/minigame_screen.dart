@@ -9,6 +9,7 @@ import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/theme/chess_paws_colors.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/core/widgets/board_top_bar.dart';
+import 'package:chess_paws/core/widgets/carrot_basket.dart';
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
 import 'package:chess_paws/data/content/minigame_models.dart';
@@ -139,6 +140,11 @@ class _MinigameRunState extends ConsumerState<_MinigameRun> {
     });
   }
 
+  void _leaveTo(void Function() navigate) {
+    _controller.leave();
+    navigate();
+  }
+
   void _onChange() {
     if (mounted) setState(() {});
   }
@@ -152,7 +158,15 @@ class _MinigameRunState extends ConsumerState<_MinigameRun> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => PopScope(
+    // System back gesture: Uhu stops talking here too.
+    onPopInvokedWithResult: (didPop, _) {
+      if (didPop) _controller.leave();
+    },
+    child: _content(context),
+  );
+
+  Widget _content(BuildContext context) {
     final state = _controller.state;
     final l10n = AppLocalizations.of(context);
     final lines = ref.watch(voiceLinesProvider).value;
@@ -166,9 +180,9 @@ class _MinigameRunState extends ConsumerState<_MinigameRun> {
         child: MinigameReward(
           stars: _rewardStars == 0 ? state.stars : _rewardStars,
           mode: widget.mode,
-          onHub: () => context.go(AppRoutes.minigames),
-          onReplay: () => context.pushReplacement(
-            AppRoutes.minigame(widget.level.id),
+          onHub: () => _leaveTo(() => context.go(AppRoutes.minigames)),
+          onReplay: () => _leaveTo(
+            () => context.pushReplacement(AppRoutes.minigame(widget.level.id)),
           ),
         ),
       );
@@ -179,7 +193,7 @@ class _MinigameRunState extends ConsumerState<_MinigameRun> {
         children: [
           BoardTopBar(
             ageMode: widget.mode,
-            onHome: () => context.go(AppRoutes.minigames),
+            onHome: () => _leaveTo(() => context.go(AppRoutes.minigames)),
             onRepeat: _controller.repeat,
           ),
           Padding(
@@ -217,23 +231,10 @@ class _MinigameRunState extends ConsumerState<_MinigameRun> {
           if (state.carrotsTotal > 0)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
-              child: Semantics(
-                label: l10n.lessonBasket(
-                  state.carrotsTotal - state.carrotsLeft,
-                  state.carrotsTotal,
-                ),
-                child: Text(
-                  widget.mode == AgeMode.toddler
-                      ? ''
-                      : l10n.lessonBasket(
-                          state.carrotsTotal - state.carrotsLeft,
-                          state.carrotsTotal,
-                        ),
-                  textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                    color: ForestPalette.ink,
-                  ),
-                ),
+              child: CarrotBasket(
+                total: state.carrotsTotal,
+                collected: state.carrotsTotal - state.carrotsLeft,
+                height: 56,
               ),
             ),
           Expanded(
@@ -261,7 +262,7 @@ class _Board extends StatelessWidget {
     final colors = ChessPawsColors.of(context);
     final decorations = <Square, Widget>{
       for (final e in state.decorations.entries)
-        e.key: _Deco(kinds: e.value, paw: colors.sunScarf),
+        e.key: BoardDecoration(kinds: e.value, pawColor: colors.sunScarf),
     };
     return ChessBoard(
       position: state.position,
@@ -283,69 +284,6 @@ class _Board extends StatelessWidget {
       movableSquares: state.movableSquares,
     );
   }
-}
-
-class _Deco extends StatelessWidget {
-  const _Deco({required this.kinds, required this.paw});
-
-  final List<DecorationKind> kinds;
-  final Color paw;
-
-  @override
-  Widget build(BuildContext context) => CustomPaint(
-    painter: _DecoPainter(kinds: kinds, paw: paw),
-  );
-}
-
-class _DecoPainter extends CustomPainter {
-  _DecoPainter({required this.kinds, required this.paw});
-
-  final List<DecorationKind> kinds;
-  final Color paw;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final c = Offset(size.width / 2, size.height / 2);
-    for (final k in kinds) {
-      switch (k) {
-        case DecorationKind.carrot:
-          canvas.drawOval(
-            Rect.fromCenter(
-              center: c,
-              width: size.width * 0.35,
-              height: size.height * 0.55,
-            ),
-            Paint()..color = const Color(0xFFFF8A3D),
-          );
-        case DecorationKind.pawprint:
-          canvas.drawCircle(c, size.shortestSide * 0.22, Paint()..color = paw);
-        case DecorationKind.flag:
-          canvas.drawCircle(
-            c,
-            size.shortestSide * 0.28,
-            Paint()..color = ForestPalette.flowerYellow.withValues(alpha: 0.55),
-          );
-        // A frame, because the highlighted square usually holds a piece
-        // that would cover a centred mark.
-        case DecorationKind.highlight:
-          final stroke = size.shortestSide * 0.08;
-          canvas.drawRRect(
-            RRect.fromRectAndRadius(
-              (Offset.zero & size).deflate(stroke / 2),
-              Radius.circular(size.shortestSide * 0.12),
-            ),
-            Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = stroke
-              ..color = ForestPalette.flowerYellow,
-          );
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _DecoPainter oldDelegate) =>
-      oldDelegate.kinds != kinds || oldDelegate.paw != paw;
 }
 
 class _CountPad extends StatelessWidget {

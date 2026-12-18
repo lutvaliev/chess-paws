@@ -166,3 +166,11 @@ The project is versioned with git and hosted in a **private** GitHub repository 
 - **Access**: free games are `collect_carrots` and `hide_lion`; the rest are
   `premium` labels evaluated by `EntitlementService` (still unlocked while
   `kUnlockAll`).
+
+## D-022 Stage 4 integration
+
+- **Toolchain baseline stays Flutter 3.41.3 / Dart 3.11.1**, the version on the only machine that builds iOS. `pubspec.lock` and the goldens belong to that version. Stage 4 was written on Flutter 3.50, whose lock file needs Dart 3.13 and whose rendering differs slightly. Upgrading is a separate change that every developer makes together.
+- **Toddler hub has no digits or titles:** each game has a picture (`GamePicture`, placeholder art from shared pieces) that says the game's name when tapped, and levels are shown as one to three paws. The hub greets by voice unless a level opened on top of it.
+- **Mini-game pacing:** the sleepy opponent answers 0.7 s after the child's move instead of after the voice line. Uhu speaks on misses, soft retries and wins; he does not repeat the instruction after every good move (Repeat does that).
+- **Leaving a level** silences Uhu at once (`MinigameController.leave`), not on `dispose`, which runs after the next screen may already be speaking.
+- **Shared art:** mini-games use `BoardDecoration` and `CarrotBasket` (moved to `core/widgets/`).

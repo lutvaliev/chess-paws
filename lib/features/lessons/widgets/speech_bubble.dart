@@ -69,10 +69,7 @@ class SpeechBubble extends StatelessWidget {
     final content = LayoutBuilder(
       builder: (context, constraints) {
         final textWidth =
-            constraints.maxWidth -
-            24 -
-            (silent ? pictogramSize + 10 : 0) -
-            4;
+            constraints.maxWidth - 24 - (silent ? pictogramSize + 10 : 0) - 4;
         final size = text == null || !textWidth.isFinite || textWidth <= 0
             ? fontSize
             : fitFontSize(
