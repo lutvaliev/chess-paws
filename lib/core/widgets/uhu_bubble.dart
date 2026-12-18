@@ -8,10 +8,12 @@ const double bubbleLineHeight = 1.25;
 const double bubbleMinFontSize = 12;
 
 /// The largest font size from [largest] down to [bubbleMinFontSize] at which
-/// [text] fits in [width] × [height].
+/// [text] fits in [width] × [height]. [style]: the one it is shown in, with
+/// its font.
 double fitBubbleFont(
   String text,
   TextScaler scaler, {
+  required TextStyle style,
   required double width,
   required double height,
   required double largest,
@@ -20,7 +22,7 @@ double fitBubbleFont(
     final painter = TextPainter(
       text: TextSpan(
         text: text,
-        style: TextStyle(fontSize: size, height: bubbleLineHeight),
+        style: style.copyWith(fontSize: size, height: bubbleLineHeight),
       ),
       textDirection: TextDirection.ltr,
       textScaler: scaler,
@@ -62,6 +64,13 @@ class UhuBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final text = this.text;
     final scaler = scalerOf(context);
+    final style = DefaultTextStyle.of(context).style.merge(
+      const TextStyle(
+        height: bubbleLineHeight,
+        fontWeight: FontWeight.w600,
+        color: ForestPalette.ink,
+      ),
+    );
     return ExcludeSemantics(
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: maxHeight),
@@ -80,17 +89,15 @@ class UhuBubble extends StatelessWidget {
                       child: Text(
                         text,
                         textScaler: scaler,
-                        style: TextStyle(
+                        style: style.copyWith(
                           fontSize: fitBubbleFont(
                             text,
                             scaler,
+                            style: style,
                             width: c.maxWidth - 2,
                             height: maxHeight - _chrome,
                             largest: _font,
                           ),
-                          height: bubbleLineHeight,
-                          fontWeight: FontWeight.w600,
-                          color: ForestPalette.ink,
                         ),
                       ),
                     ),

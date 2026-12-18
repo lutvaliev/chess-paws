@@ -50,6 +50,7 @@ class SpeechBubble extends StatelessWidget {
             : fitBubbleFont(
                 text,
                 scaler,
+                style: DefaultTextStyle.of(context).style,
                 width: textWidth,
                 height: maxHeight - chrome,
                 largest: fontSize,

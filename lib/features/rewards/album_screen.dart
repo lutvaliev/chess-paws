@@ -9,7 +9,6 @@ import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/core/widgets/rewards/reward_glyphs.dart';
 import 'package:chess_paws/core/widgets/rewards/sticker.dart';
-import 'package:chess_paws/core/widgets/uhu_bubble.dart';
 import 'package:chess_paws/data/rewards/rewards_repository.dart';
 import 'package:chess_paws/features/rewards/rewards_visit.dart';
 import 'package:chess_paws/features/rewards/widgets/reward_tabs.dart';
@@ -153,16 +152,24 @@ class _StickerGridState extends ConsumerState<_StickerGrid> {
     final lines = ref.watch(voiceLinesProvider).value;
     final toddler = widget.mode == AgeMode.toddler;
     final wide = c.maxWidth >= 600;
-    final scaler = UhuBubble.scalerOf(context);
     final gap = toddler ? 16.0 : 12.0;
-    final columns = toddler
-        ? (wide ? 4 : 2)
-        : (wide ? 5 : 3) - (scaler.scale(10) > 13 ? 1 : 0);
-    final tile = (c.maxWidth - 32 - gap * (columns - 1)) / columns;
 
     String text(String key) => lines?.text(key, lang) ?? '';
     String? nameUnder(RewardStatus<StickerReward> s) =>
         toddler || !s.state.isOwned ? null : text(s.reward.nameVoiceKey);
+
+    final columns = toddler
+        ? (wide ? 4 : 2)
+        : RewardTile.columnsFor(
+            context,
+            widget.stickers.map(nameUnder).nonNulls,
+            most: wide ? 5 : 3,
+            width: c.maxWidth - 32,
+            gap: gap,
+          );
+    final tile = (c.maxWidth - 32 - gap * (columns - 1)) / columns;
+    // A single column is for long names, not for giant stickers.
+    final art = columns == 1 ? (tile - gap) / 2 : tile;
 
     final rows = <_AlbumRow>[];
     for (final kind in StickerArtKind.values) {
@@ -182,9 +189,10 @@ class _StickerGridState extends ConsumerState<_StickerGrid> {
       for (var i = 0; i < group.length; i += columns) {
         final stickers = group.sublist(i, math.min(i + columns, group.length));
         final names = [
-          for (final s in stickers) _nameHeight(nameUnder(s), tile, scaler),
+          for (final s in stickers)
+            RewardTile.nameHeight(context, nameUnder(s), tile),
         ].fold<double>(0, math.max);
-        rows.add(_AlbumRow.stickers(kind, stickers, tile + names + gap));
+        rows.add(_AlbumRow.stickers(kind, stickers, art + names + gap));
       }
     }
 
@@ -238,7 +246,7 @@ class _StickerGridState extends ConsumerState<_StickerGrid> {
                 if (j > 0) SizedBox(width: gap),
                 SizedBox(
                   width: tile,
-                  child: _tile(s, tile, nameUnder(s), text, l10n),
+                  child: _tile(s, art, nameUnder(s), text, l10n),
                 ),
               ],
             ],
@@ -285,19 +293,6 @@ class _StickerGridState extends ConsumerState<_StickerGrid> {
         ),
       ),
     );
-  }
-
-  static double _nameHeight(String? name, double width, TextScaler scaler) {
-    if (name == null) return 0;
-    final painter = TextPainter(
-      text: TextSpan(text: name, style: RewardTile.nameStyle),
-      textDirection: TextDirection.ltr,
-      textScaler: scaler,
-      maxLines: 2,
-    )..layout(maxWidth: width);
-    final height = painter.height;
-    painter.dispose();
-    return height + RewardTile.nameGap;
   }
 
   /// Scroll offset at which the first new sticker is fully visible.

@@ -25,6 +25,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/app_harness.dart';
 import '../../helpers/fake_voice.dart';
 import '../../helpers/fakes.dart';
+import '../../helpers/real_text.dart';
 
 /// Saving a costume or theme fails.
 class _FullDisk extends SettingsRepository {
@@ -44,6 +45,9 @@ class _FullDisk extends SettingsRepository {
 }
 
 void main() {
+  // Columns depend on how wide the names are.
+  setUpAll(loadRealFont);
+
   StickerState sticker(WidgetTester tester, String id) => tester
       .widget<Sticker>(
         find

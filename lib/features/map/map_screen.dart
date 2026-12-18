@@ -5,6 +5,7 @@ import 'package:chess_paws/core/audio/sfx_service.dart';
 import 'package:chess_paws/core/config/flags.dart';
 import 'package:chess_paws/core/haptics/haptics_service.dart';
 import 'package:chess_paws/core/routing/app_routes.dart';
+import 'package:chess_paws/core/routing/leaving_pages.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/utils/calendar_day.dart';
 import 'package:chess_paws/core/voice/voice_lines.dart';
@@ -505,82 +506,87 @@ class _MapScreenState extends ConsumerState<MapScreen>
       );
     }
 
-    return Scaffold(
-      backgroundColor: ForestPalette.meadow,
-      body: Semantics(
-        label: l10n.mapSemanticsLabel,
-        container: true,
-        explicitChildNodes: true,
-        child: Listener(
-          behavior: HitTestBehavior.translucent,
-          onPointerDown: (_) => _guide.touch(),
-          // The map is visible only between the top bar and the shelf, so no
-          // button ever covers a stone, Uhu or a sign.
-          child: Column(
-            children: [
-              SafeArea(
-                bottom: false,
-                child: BoardTopBar(
-                  ageMode: ageMode,
-                  homeHint: l10n.mapGoToUhu,
-                  onHome: () => _home(layout),
-                  onRepeat: _repeat,
-                  center: Center(child: _GrownUpsButton(mode: ageMode)),
+    return CalmAfterLeaving(
+      child: Scaffold(
+        backgroundColor: ForestPalette.meadow,
+        body: Semantics(
+          label: l10n.mapSemanticsLabel,
+          container: true,
+          explicitChildNodes: true,
+          child: Listener(
+            behavior: HitTestBehavior.translucent,
+            onPointerDown: (_) => _guide.touch(),
+            // The map is visible only between the top bar and the shelf, so no
+            // button ever covers a stone, Uhu or a sign.
+            child: Column(
+              children: [
+                SafeArea(
+                  bottom: false,
+                  child: BoardTopBar(
+                    ageMode: ageMode,
+                    homeHint: l10n.mapGoToUhu,
+                    onHome: () => _home(layout),
+                    onRepeat: _repeat,
+                    center: Center(child: _GrownUpsButton(mode: ageMode)),
+                  ),
                 ),
-              ),
-              Expanded(
-                child: Stack(
-                  key: const ValueKey('map-viewport'),
-                  children: [
-                    Positioned.fill(child: body),
-                    const Positioned(
-                      left: 0,
-                      right: 0,
-                      top: 0,
-                      height: 16,
-                      child: IgnorePointer(
-                        child: DecoratedBox(
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                              colors: [ForestPalette.meadow, Color(0x00C9DC9C)],
+                Expanded(
+                  child: Stack(
+                    key: const ValueKey('map-viewport'),
+                    children: [
+                      Positioned.fill(child: body),
+                      const Positioned(
+                        left: 0,
+                        right: 0,
+                        top: 0,
+                        height: 16,
+                        child: IgnorePointer(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [
+                                  ForestPalette.meadow,
+                                  Color(0x00C9DC9C),
+                                ],
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    // Narrow and at the right edge: stones, Uhu and glades
-                    // never reach that far (map.md §8).
-                    if (kShowPlayground)
-                      const Positioned(
-                        right: 0,
-                        bottom: 8,
-                        child: DebugMenuButton(),
-                      ),
-                  ],
+                      // Narrow and at the right edge: stones, Uhu and glades
+                      // never reach that far (map.md §8).
+                      if (kShowPlayground)
+                        const Positioned(
+                          right: 0,
+                          bottom: 8,
+                          child: DebugMenuButton(),
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-              MapShelf(
-                mode: ageMode,
-                // Unknown age mode: no button that only one mode has.
-                showPlay: mode == AgeMode.junior,
-                animal: settingsAsync.value?.animal,
-                loading: map == null && !failed,
-                onContinue: map?.currentLessonId == null ? null : _continue,
-                onDailySleeping: () {
-                  _feedback(Sfx.mapSleeping, Haptic.selection);
-                  // The line points at the bouncing stone.
-                  if (_shown?.currentLessonId != null) {
-                    _guide.dailySleepingTapped();
-                  }
-                },
-                onOpen: (route) {
-                  _feedback(Sfx.uiTap, Haptic.light);
-                  context.go(route);
-                },
-              ),
-            ],
+                MapShelf(
+                  mode: ageMode,
+                  // Unknown age mode: no button that only one mode has.
+                  showPlay: mode == AgeMode.junior,
+                  animal: settingsAsync.value?.animal,
+                  loading: map == null && !failed,
+                  onContinue: map?.currentLessonId == null ? null : _continue,
+                  onDailySleeping: () {
+                    _feedback(Sfx.mapSleeping, Haptic.selection);
+                    // The line points at the bouncing stone.
+                    if (_shown?.currentLessonId != null) {
+                      _guide.dailySleepingTapped();
+                    }
+                  },
+                  onOpen: (route) {
+                    _feedback(Sfx.uiTap, Haptic.light);
+                    context.go(route);
+                  },
+                ),
+              ],
+            ),
           ),
         ),
       ),

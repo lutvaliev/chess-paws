@@ -37,6 +37,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/app_harness.dart';
 import '../../helpers/fakes.dart';
+import '../../helpers/real_text.dart';
 import 'stage6_text_test.dart' show everything;
 
 /// Enough for a sticker, the scarf, the straw hat and the winter board.
@@ -49,6 +50,8 @@ const _some = {
 };
 
 void main() {
+  setUpAll(loadRealFont);
+
   Finder key(String name) => find.byKey(ValueKey(name));
 
   Future<List<DailyRecord>> records(AppHarness app) =>

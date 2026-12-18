@@ -1,5 +1,6 @@
 import 'package:chess_paws/core/config/flags.dart';
 import 'package:chess_paws/core/routing/app_routes.dart';
+import 'package:chess_paws/core/routing/leaving_pages.dart';
 import 'package:chess_paws/core/widgets/not_found_screen.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
 import 'package:chess_paws/features/daily/daily_play_screen.dart';
@@ -33,6 +34,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   final firstLaunch = !(ref.read(bootSettingsProvider)?.onboarded ?? true);
   final router = GoRouter(
     initialLocation: firstLaunch ? AppRoutes.welcome : AppRoutes.map,
+    observers: [ref.read(leavingPagesProvider)],
     routes: [
       GoRoute(
         path: AppRoutes.welcome,

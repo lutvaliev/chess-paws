@@ -44,6 +44,60 @@ class RewardTile extends ConsumerStatefulWidget {
     color: ForestPalette.ink,
   );
   static const double nameGap = 4;
+  static const nameLines = 3;
+
+  static TextPainter _measure(
+    BuildContext context,
+    String name,
+    double width,
+  ) => TextPainter(
+    text: TextSpan(
+      text: name,
+      style: DefaultTextStyle.of(context).style.merge(nameStyle),
+    ),
+    textDirection: TextDirection.ltr,
+    textScaler: UhuBubble.scalerOf(context),
+    maxLines: nameLines,
+  )..layout(maxWidth: width);
+
+  /// Height a [name] takes under art of this [width].
+  static double nameHeight(BuildContext context, String? name, double width) {
+    if (name == null) return 0;
+    final painter = _measure(context, name, width);
+    final height = painter.height;
+    painter.dispose();
+    return height + nameGap;
+  }
+
+  /// The largest number of columns, [most] or fewer, at which no name
+  /// breaks inside a word or is cut.
+  static int columnsFor(
+    BuildContext context,
+    Iterable<String> names, {
+    required int most,
+    required double width,
+    required double gap,
+  }) {
+    var widest = 0.0;
+    for (final word in names.expand((name) => name.split(' '))) {
+      final painter = _measure(context, word, double.infinity);
+      widest = math.max(widest, painter.width);
+      painter.dispose();
+    }
+    bool isCut(String name, double tile) {
+      final painter = _measure(context, name, tile);
+      final cut = painter.didExceedMaxLines;
+      painter.dispose();
+      return cut;
+    }
+
+    for (var n = most; n > 1; n--) {
+      // A little less: a word as wide as the tile may still break.
+      final tile = (width - gap * (n - 1)) / n - 2;
+      if (widest <= tile && !names.any((name) => isCut(name, tile))) return n;
+    }
+    return 1;
+  }
 
   @override
   ConsumerState<RewardTile> createState() => _RewardTileState();
@@ -114,7 +168,7 @@ class _RewardTileState extends ConsumerState<RewardTile>
                   padding: const EdgeInsets.only(top: RewardTile.nameGap),
                   child: Text(
                     name,
-                    maxLines: 2,
+                    maxLines: RewardTile.nameLines,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     textScaler: UhuBubble.scalerOf(context),

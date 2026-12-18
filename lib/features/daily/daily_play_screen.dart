@@ -87,11 +87,15 @@ class _DailyPlayScreenState extends ConsumerState<DailyPlayScreen> {
     return newRewardLines(news);
   }
 
-  void _replay() => setState(() {
-    _run++;
-    _win = _counted ? DailyWin.replay : DailyWin.saving;
-    _news = const [];
-  });
+  void _replay() {
+    // The quest is already closing.
+    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    setState(() {
+      _run++;
+      _win = _counted ? DailyWin.replay : DailyWin.saving;
+      _news = const [];
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

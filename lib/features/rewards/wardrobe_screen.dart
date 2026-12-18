@@ -10,7 +10,6 @@ import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/oops_view.dart';
 import 'package:chess_paws/core/widgets/rewards/reward_glyphs.dart';
 import 'package:chess_paws/core/widgets/rewards/wardrobe_tiles.dart';
-import 'package:chess_paws/core/widgets/uhu_bubble.dart';
 import 'package:chess_paws/data/progress/profile.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
 import 'package:chess_paws/data/rewards/rewards_repository.dart';
@@ -214,13 +213,25 @@ class _WardrobeScreenState extends ConsumerState<WardrobeScreen>
           child: BottomFade(
             child: LayoutBuilder(
               builder: (context, c) {
-                final big = UhuBubble.scalerOf(context).scale(10) > 13;
-                final columns = c.maxWidth >= 600
-                    ? 6
-                    : big && !toddler
-                    ? 2
-                    : 3;
-                final size = (c.maxWidth - 32 - 12 * (columns - 1)) / columns;
+                final most = c.maxWidth >= 600 ? 6 : 3;
+                final columns = toddler
+                    ? most
+                    : RewardTile.columnsFor(
+                        context,
+                        [
+                          l10n.wardrobeNone,
+                          for (final s in overview.costumes)
+                            text(s.reward.nameVoiceKey),
+                          for (final s in overview.themes)
+                            text(s.reward.nameVoiceKey),
+                        ],
+                        most: most,
+                        width: c.maxWidth - 32,
+                        gap: 12,
+                      );
+                final width = (c.maxWidth - 32 - 12 * (columns - 1)) / columns;
+                // A single column is for long names, not for giant tiles.
+                final size = columns == 1 ? (width - 12) / 2 : width;
                 return SingleChildScrollView(
                   key: const ValueKey('wardrobe-tiles'),
                   padding: const EdgeInsets.fromLTRB(
@@ -238,7 +249,7 @@ class _WardrobeScreenState extends ConsumerState<WardrobeScreen>
                         first: true,
                       ),
                       _Tiles(
-                        size: size,
+                        size: width,
                         children: [
                           _costumeTile(null, size, toddler, l10n, text),
                           for (final s in overview.costumes)
@@ -250,7 +261,7 @@ class _WardrobeScreenState extends ConsumerState<WardrobeScreen>
                         showText: !toddler,
                       ),
                       _Tiles(
-                        size: size,
+                        size: width,
                         children: [
                           for (final s in overview.themes)
                             _themeTile(s, size, toddler, l10n, text),

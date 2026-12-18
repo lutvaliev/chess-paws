@@ -134,7 +134,8 @@ chapters). First level always unlocked. Progress keys are level ids via
 - `by`: `"white"` | `"black"` (required)
 - `answer`: int 0 to 8, the range of the count pad (must equal
   `position.attackersOf(target, by).length`)
-- UI: large number buttons 0–8; one tap submits.
+- UI: number buttons 0–8 (48–64 pt; two rows, 5 + 4, on phones); one tap submits. The board gets its space
+  first; the question shrinks its text to a fixed height.
 - `solution`: `["<answer>"]` as a string for the verifier.
 
 ### 4.6 `mateInOne` (junior only)

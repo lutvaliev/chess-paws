@@ -131,8 +131,11 @@ Level missing or invalid: Uhu 128, `uhu.common.oops_map`, one Map button (as les
 | | Phone | ≥ 600 pt wide | Gap | Name under the sticker |
 |---|---|---|---|---|
 | 3–5 | 2 columns (≈ 163 pt at 375) | 4 | 16 | none |
-| 6–10 | 3 columns (≈ 106 pt at 375, 88 at 320) | 5 | 12 | 14 pt w700, max 2 lines, centred |
+| 6–10 | 3 columns (≈ 106 pt at 375, 88 at 320) | 5 | 12 | 14 pt w700, max 3 lines, centred |
 
+- 6–10: the column counts are the most allowed. The real count is the largest at which no visible name breaks
+  inside a word or needs a fourth line (measured in the real font and text size). With one column the art keeps
+  its two-column size.
 - Groups in a fixed order by art kind: `animal`, `chapter`, `minigame`, `opponent`, `leaf`; inside a
   group in data order. 6–10: a group heading, 18 pt w800. 3–5: a dotted trail line (6 pt dots,
   `pathScuff`, 14 pt apart) between groups. Empty groups are left out.
@@ -191,10 +194,11 @@ Beaver"). Opening a detail of an undiscovered sticker by a link returns to the a
    animals** in the chosen costume. Top row: lion, fox, pony; bottom row: elephant, beaver, bunny.
    It shows each costume on every animal, and the theme with both square colors. Square = 88 phone,
    76 if the height is below 620, 128 tablet. Not a playable board; a tap on an animal makes it hop.
-3. **Scrolling tiles**, 3 columns on phones (≈ 106 pt, 88 at 320), 6 on tablets, gap 12:
+3. **Scrolling tiles**, up to 3 columns on phones (≈ 106 pt, 88 at 320), 6 on tablets, gap 12; 6–10 use the
+   measured column rule of §4.1:
    - Costumes: `none` first (built in, not in the data), then the costumes in data order.
    - Themes: in data order, `meadow` first.
-   - 6–10: headings 18 pt w800 and names 14 pt w700, max 2 lines. 3–5: a dotted trail line between them.
+   - 6–10: headings 18 pt w800 and names 14 pt w700, max 3 lines. 3–5: a dotted trail line between them.
 
 | Tile | Art |
 |---|---|
