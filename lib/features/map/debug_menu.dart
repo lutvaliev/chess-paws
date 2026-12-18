@@ -38,6 +38,10 @@ class DebugActions {
         .completeAll(kDefaultProfileId, catalog.lessons.keys);
   }
 
+  Future<void> forgetFirstLaunch() => _ref
+      .read(settingsRepositoryProvider)
+      .setOnboarded(kDefaultProfileId, done: false);
+
   Future<void> resetProgress() =>
       _ref.read(progressRepositoryProvider).reset(kDefaultProfileId);
 }
@@ -139,6 +143,15 @@ class DebugSheet extends ConsumerWidget {
               title: Text(l10n.debugNoVoice),
               value: noVoice,
               onChanged: (v) => actions.setNoVoice(enabled: v),
+            ),
+            ListTile(
+              leading: const Icon(Icons.waving_hand_rounded),
+              title: Text(l10n.debugFirstLaunch),
+              onTap: () {
+                actions.forgetFirstLaunch().ignore();
+                Navigator.of(context).pop();
+                context.go(AppRoutes.welcome, extra: true);
+              },
             ),
             ListTile(
               leading: const Icon(Icons.star_rounded),

@@ -1,4 +1,5 @@
 import 'package:chess_paws/core/settings/age_mode.dart';
+import 'package:chess_paws/core/settings/forest_animal.dart';
 import 'package:chess_paws/data/db/app_database.dart';
 import 'package:chess_paws/data/db/database_provider.dart';
 import 'package:chess_paws/data/progress/profile.dart';
@@ -13,7 +14,19 @@ class StoredSettings {
     this.ageMode = AgeMode.junior,
     this.subtitles = true,
     this.mapGreeted = false,
+    this.languageCode,
+    this.animal,
+    this.onboarded = false,
   });
+
+  factory StoredSettings._fromRow(ProfileSettingsRow row) => StoredSettings(
+    ageMode: row.ageMode,
+    subtitles: row.subtitles,
+    mapGreeted: row.mapGreeted,
+    languageCode: row.languageCode,
+    animal: row.animal,
+    onboarded: row.onboarded,
+  );
 
   /// Defaults before anything was saved (D-017: age mode 6–10).
   static const defaults = StoredSettings();
@@ -22,20 +35,40 @@ class StoredSettings {
   final bool subtitles;
   final bool mapGreeted;
 
+  /// Language picked by a grown-up; `null` = follow the device.
+  final String? languageCode;
+
+  /// The animal the child picked, if any.
+  final ForestAnimal? animal;
+
+  /// The first-launch screens were finished.
+  final bool onboarded;
+
   @override
   bool operator ==(Object other) =>
       other is StoredSettings &&
       other.ageMode == ageMode &&
       other.subtitles == subtitles &&
-      other.mapGreeted == mapGreeted;
+      other.mapGreeted == mapGreeted &&
+      other.languageCode == languageCode &&
+      other.animal == animal &&
+      other.onboarded == onboarded;
 
   @override
-  int get hashCode => Object.hash(ageMode, subtitles, mapGreeted);
+  int get hashCode => Object.hash(
+    ageMode,
+    subtitles,
+    mapGreeted,
+    languageCode,
+    animal,
+    onboarded,
+  );
 
   @override
   String toString() =>
       'StoredSettings(${ageMode.name}, subtitles: $subtitles, '
-      'mapGreeted: $mapGreeted)';
+      'mapGreeted: $mapGreeted, language: $languageCode, '
+      'animal: ${animal?.name}, onboarded: $onboarded)';
 }
 
 /// Per-profile settings (age mode, subtitles, first map greeting).
@@ -51,13 +84,8 @@ class SettingsRepository {
     final query = _db.select(_db.profileSettings)
       ..where((s) => s.profileId.equals(profileId));
     return query.watchSingleOrNull().map(
-      (row) => row == null
-          ? StoredSettings.defaults
-          : StoredSettings(
-              ageMode: row.ageMode,
-              subtitles: row.subtitles,
-              mapGreeted: row.mapGreeted,
-            ),
+      (row) =>
+          row == null ? StoredSettings.defaults : StoredSettings._fromRow(row),
     );
   }
 
@@ -66,13 +94,7 @@ class SettingsRepository {
     final row = await (_db.select(
       _db.profileSettings,
     )..where((s) => s.profileId.equals(profileId))).getSingleOrNull();
-    return row == null
-        ? StoredSettings.defaults
-        : StoredSettings(
-            ageMode: row.ageMode,
-            subtitles: row.subtitles,
-            mapGreeted: row.mapGreeted,
-          );
+    return row == null ? StoredSettings.defaults : StoredSettings._fromRow(row);
   }
 
   Future<void> setAgeMode(String profileId, AgeMode mode) =>
@@ -85,6 +107,19 @@ class SettingsRepository {
     profileId,
     const ProfileSettingsCompanion(mapGreeted: Value(true)),
   );
+
+  /// Sets the app language (a code from `supportedAppLocales`).
+  Future<void> setLanguage(String profileId, String languageCode) => _upsert(
+    profileId,
+    ProfileSettingsCompanion(languageCode: Value(languageCode)),
+  );
+
+  Future<void> setAnimal(String profileId, ForestAnimal animal) =>
+      _upsert(profileId, ProfileSettingsCompanion(animal: Value(animal)));
+
+  /// Marks the first-launch screens as finished (`false`: debug only).
+  Future<void> setOnboarded(String profileId, {required bool done}) =>
+      _upsert(profileId, ProfileSettingsCompanion(onboarded: Value(done)));
 
   Future<void> _upsert(String profileId, ProfileSettingsCompanion change) {
     final row = change.copyWith(
@@ -111,3 +146,8 @@ final settingsRepositoryProvider = Provider<SettingsRepository>(
 final storedSettingsProvider = StreamProvider<StoredSettings>(
   (ref) => ref.watch(settingsRepositoryProvider).watch(kDefaultProfileId),
 );
+
+/// Settings read once before the first frame (see `main`), so the app opens
+/// in the right language and on the right screen without a flash. `null` in
+/// tests or when the database could not be read: the app then opens the map.
+final bootSettingsProvider = Provider<StoredSettings?>((ref) => null);

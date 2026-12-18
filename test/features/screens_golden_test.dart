@@ -74,7 +74,7 @@ void main() {
     // Scroll down to the glade so its sign is in the picture too.
     await tester.drag(
       find.byKey(const ValueKey('map-list')),
-      const Offset(0, -300),
+      const Offset(0, -500),
     );
     await advance(tester, 0.5);
     expect(find.byKey(const ValueKey('glade-sign-text')), findsWidgets);

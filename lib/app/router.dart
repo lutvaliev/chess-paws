@@ -1,10 +1,13 @@
 import 'package:chess_paws/core/config/flags.dart';
 import 'package:chess_paws/core/routing/app_routes.dart';
 import 'package:chess_paws/core/widgets/not_found_screen.dart';
+import 'package:chess_paws/data/progress/settings_repository.dart';
 import 'package:chess_paws/features/lessons/lesson_screen.dart';
 import 'package:chess_paws/features/map/map_screen.dart';
 import 'package:chess_paws/features/minigames/minigame_screen.dart';
 import 'package:chess_paws/features/minigames/minigames_hub_screen.dart';
+import 'package:chess_paws/features/onboarding/onboarding_screen.dart';
+import 'package:chess_paws/features/parent_zone/grown_ups_screen.dart';
 import 'package:chess_paws/features/play_vs_ai/game_screen.dart';
 import 'package:chess_paws/features/play_vs_ai/opponents_screen.dart';
 import 'package:chess_paws/features/playground/full_game_screen.dart';
@@ -19,8 +22,24 @@ export 'package:chess_paws/core/routing/app_routes.dart';
 /// The app router. A provider so tests can override it and later stages can
 /// add redirects (parental gate, onboarding) that read other providers.
 final routerProvider = Provider<GoRouter>((ref) {
+  // Unknown settings (database unreadable) open the map, not the setup.
+  final firstLaunch = !(ref.read(bootSettingsProvider)?.onboarded ?? true);
   final router = GoRouter(
+    initialLocation: firstLaunch ? AppRoutes.welcome : AppRoutes.map,
     routes: [
+      GoRoute(
+        path: AppRoutes.welcome,
+        // The ungated setup is for the first launch only (D-024); the debug
+        // menu passes `extra` to see it again.
+        redirect: (context, state) {
+          if (kShowPlayground && state.extra == true) return null;
+          final settings =
+              ref.read(storedSettingsProvider).value ??
+              ref.read(bootSettingsProvider);
+          return (settings?.onboarded ?? false) ? AppRoutes.map : null;
+        },
+        builder: (context, state) => const OnboardingScreen(),
+      ),
       GoRoute(
         path: AppRoutes.map,
         builder: (context, state) => const MapScreen(),
@@ -31,6 +50,10 @@ final routerProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => LessonScreen(
               lessonId: state.pathParameters[AppRoutes.lessonIdParam] ?? '',
             ),
+          ),
+          GoRoute(
+            path: 'grown-ups',
+            builder: (context, state) => const GrownUpsScreen(),
           ),
           GoRoute(
             path: 'minigames',

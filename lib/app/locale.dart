@@ -1,3 +1,4 @@
+import 'package:chess_paws/data/progress/settings_repository.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -55,9 +56,19 @@ String? _relatedSupportedLanguage(String languageCode) {
   };
 }
 
-/// Language chosen by a parent in the parent zone; `null` = follow the device.
-///
-/// In-memory for now; persisted with the profile settings in a later stage.
+/// The app's locale: [localeOverrideProvider], else the language a grown-up
+/// picked; `null` = follow the device.
+final appLocaleProvider = Provider<Locale?>((ref) {
+  final override = ref.watch(localeOverrideProvider);
+  if (override != null) return override;
+  final settings =
+      ref.watch(storedSettingsProvider).value ??
+      ref.watch(bootSettingsProvider);
+  final code = settings?.languageCode;
+  return code == null ? null : _supportedByLanguage(code);
+});
+
+/// Forces a locale for this run without saving it (tests).
 final localeOverrideProvider = NotifierProvider<LocaleOverride, Locale?>(
   LocaleOverride.new,
 );

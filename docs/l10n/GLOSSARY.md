@@ -148,6 +148,8 @@ Russian, gender-neutral child: Uhu never uses past-tense verbs or adjectives abo
 21. **{total} yerkökündən {count} yığıldı** ("2 of 3 carrots collected") and **Dərs bitdi!**
     ("Lesson complete!"; alternative "Dərs tamamlandı!").
 22. **Yenə cəhd et** for the retry button (vs "Yenidən cəhd et" / "Bir də sına").
+23. First launch and parent area (D-024): "Böyüklər üçün bir dəqiqə" (setup title), "Meşədə kim olacaqsan?",
+    "Uşağın heyvanı", "Düyməni 3 saniyə basıb saxlayın", "Davam et" (Continue on the map). Parents are addressed as siz.
 
 ## 7. Screen reader / UI notes (Stage 3)
 

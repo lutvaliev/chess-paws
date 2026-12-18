@@ -40,7 +40,7 @@ class MinigameScreen extends ConsumerWidget {
     final progress = ref.watch(lessonProgressProvider);
     final entitlement = ref.watch(entitlementServiceProvider);
     return Scaffold(
-      backgroundColor: ForestPalette.meadow,
+      backgroundColor: ForestPalette.cream,
       body: content.when(
         loading: () => _shell(
           mode,
@@ -211,7 +211,7 @@ class _MinigameRunState extends ConsumerState<_MinigameRun> {
                           label: l10n.lessonUhuSays(spoken),
                           child: DecoratedBox(
                             decoration: BoxDecoration(
-                              color: ForestPalette.bubble,
+                              color: ForestPalette.sage,
                               borderRadius: BorderRadius.circular(16),
                             ),
                             child: Padding(
@@ -312,7 +312,7 @@ class _CountPad extends StatelessWidget {
                   width: 64,
                   height: 64,
                   decoration: BoxDecoration(
-                    color: ForestPalette.stone,
+                    color: ForestPalette.sage,
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Center(

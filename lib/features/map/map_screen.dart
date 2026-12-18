@@ -8,6 +8,7 @@ import 'package:chess_paws/core/config/flags.dart';
 import 'package:chess_paws/core/haptics/haptics_service.dart';
 import 'package:chess_paws/core/routing/app_routes.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
+import 'package:chess_paws/core/settings/forest_animal.dart';
 import 'package:chess_paws/core/voice/voice_lines.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/core/widgets/board_top_bar.dart';
@@ -419,6 +420,14 @@ class _MapScreenState extends ConsumerState<MapScreen>
     }
   }
 
+  /// Opens the current lesson, the same as tapping the bouncing stone.
+  void _continue() {
+    final id = _shown?.currentLessonId;
+    if (id == null) return;
+    _feedback(Sfx.uiTap, Haptic.light);
+    context.go(AppRoutes.lesson(id));
+  }
+
   void _repeat() {
     _feedback(Sfx.uiTap, Haptic.light);
     _guide.repeat();
@@ -455,7 +464,9 @@ class _MapScreenState extends ConsumerState<MapScreen>
     final ageMode = mode ?? AgeMode.junior;
     final topBarHeight = ageMode.minTapTarget + 8;
     // Keeps the first stone and the sign clear of the floating buttons.
-    final padBottom = padding.bottom + 104;
+    final junior = ageMode == AgeMode.junior;
+    final padBottom =
+        padding.bottom + (junior ? 104 + _ContinueButton.height + 12 : 104);
 
     final map = mapAsync?.value;
     final failed =
@@ -497,6 +508,14 @@ class _MapScreenState extends ConsumerState<MapScreen>
       );
     }
 
+    final continueButton = map?.currentLessonId == null
+        ? null
+        : _ContinueButton(
+            mode: ageMode,
+            animal: settingsAsync.value?.animal,
+            onTap: _continue,
+          );
+
     return Scaffold(
       backgroundColor: ForestPalette.meadow,
       body: Semantics(
@@ -518,7 +537,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
                     gradient: LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      colors: [ForestPalette.meadow, Color(0x00CFE8B0)],
+                      colors: [ForestPalette.meadow, Color(0x00C9DC9C)],
                     ),
                   ),
                   child: SafeArea(
@@ -528,44 +547,57 @@ class _MapScreenState extends ConsumerState<MapScreen>
                       homeHint: l10n.mapGoToUhu,
                       onHome: () => _home(layout, padBottom),
                       onRepeat: _repeat,
+                      center: Center(child: _GrownUpsButton(mode: ageMode)),
                     ),
                   ),
                 ),
               ),
               Positioned(
+                left: 16 + padding.left,
                 right: 16 + padding.right,
                 bottom: 16 + padding.bottom,
-                child: Row(
+                child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    _MapButton(
-                      label: l10n.minigamesOpen,
-                      onTap: () => context.go(AppRoutes.minigames),
-                      child: const Icon(
-                        Icons.sports_esports_rounded,
-                        size: 36,
-                        color: ForestPalette.bubble,
-                      ),
-                    ),
-                    // Full games are for 6–10 only (PROJECT_BRIEF §3.3).
-                    if (mode == AgeMode.junior) ...[
-                      const SizedBox(width: 12),
-                      _MapButton(
-                        label: l10n.playOpen,
-                        onTap: () => context.go(AppRoutes.play),
-                        child: const AnimalPiece(
-                          piece: Piece.whiteKing,
-                          size: 52,
-                        ),
-                      ),
+                    if (junior && continueButton != null) ...[
+                      SizedBox(width: 360, child: continueButton),
+                      const SizedBox(height: 12),
                     ],
+                    Row(
+                      children: [
+                        if (!junior) ?continueButton,
+                        const Spacer(),
+                        _MapButton(
+                          label: l10n.minigamesOpen,
+                          onTap: () => context.go(AppRoutes.minigames),
+                          child: const Icon(
+                            Icons.sports_esports_rounded,
+                            size: 36,
+                            color: ForestPalette.bubble,
+                          ),
+                        ),
+                        // Full games are for 6–10 only (PROJECT_BRIEF §3.3).
+                        if (mode == AgeMode.junior) ...[
+                          const SizedBox(width: 12),
+                          _MapButton(
+                            label: l10n.playOpen,
+                            onTap: () => context.go(AppRoutes.play),
+                            child: const AnimalPiece(
+                              piece: Piece.whiteKing,
+                              size: 52,
+                            ),
+                          ),
+                        ],
+                      ],
+                    ),
                   ],
                 ),
               ),
               if (kShowPlayground)
                 Positioned(
                   left: 16 + padding.left,
-                  bottom: 16 + padding.bottom,
+                  // Above Continue, which is on the left in 3-5 mode.
+                  bottom: (junior ? 24 : 100) + padding.bottom,
                   child: const DebugMenuButton(),
                 ),
             ],
@@ -656,6 +688,7 @@ class _MapList extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
+        final column = width.clamp(0.0, MapMetrics.maxColumnWidth);
         return ListView.builder(
           key: const ValueKey('map-list'),
           controller: controller,
@@ -668,7 +701,21 @@ class _MapList extends StatelessWidget {
           itemBuilder: (context, index) {
             if (index == sections.length) {
               return ExcludeSemantics(
-                child: CustomPaint(painter: TopCapPainter(bright: allDone)),
+                child: RepaintBoundary(
+                  child: CustomPaint(
+                    painter: TopCapPainter(
+                      bright: allDone,
+                      frame: SectionFrame(
+                        columnLeft: (width - column) / 2,
+                        columnWidth: column,
+                        bottom: layout.sectionsHeight,
+                        height: MapMetrics.topCapHeight,
+                      ),
+                      pathPoints: layout.pathPoints,
+                      pathWidth: layout.metrics.pathWidth,
+                    ),
+                  ),
+                ),
               );
             }
             return RepaintBoundary(
@@ -757,6 +804,102 @@ class _ErrorView extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Opens the parent area; the parental gate is the first thing there.
+class _GrownUpsButton extends StatelessWidget {
+  const _GrownUpsButton({required this.mode});
+
+  final AgeMode mode;
+
+  @override
+  Widget build(BuildContext context) {
+    final size = mode.minTapTarget;
+    return IconButton.filledTonal(
+      key: const ValueKey('map-grown-ups'),
+      style: IconButton.styleFrom(
+        minimumSize: Size.square(size),
+        fixedSize: Size.square(size),
+      ),
+      iconSize: size * 0.55,
+      tooltip: AppLocalizations.of(context).grownUpsTitle,
+      onPressed: () => context.go(AppRoutes.grownUps),
+      icon: const Icon(Icons.escalator_warning_rounded),
+    );
+  }
+}
+
+/// One clear "go on" action with the child's own animal; no words in the
+/// 3-5 mode.
+class _ContinueButton extends StatelessWidget {
+  const _ContinueButton({
+    required this.mode,
+    required this.animal,
+    required this.onTap,
+  });
+
+  static const double height = 72;
+
+  final AgeMode mode;
+  final ForestAnimal? animal;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = AppLocalizations.of(context).mapContinue;
+    final animal = this.animal;
+    return Semantics(
+      button: true,
+      label: text,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: Material(
+        key: const ValueKey('map-continue'),
+        color: ForestPalette.gold,
+        elevation: 2,
+        shape: const StadiumBorder(
+          side: BorderSide(color: ForestPalette.goldEdge, width: 2),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: SizedBox(
+            height: height,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14),
+              // Only very large text has to shrink: 6-10 mode has a full row.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (animal != null) AnimalPiece(piece: animal.piece),
+                    if (mode == AgeMode.junior)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6),
+                        child: Text(
+                          text,
+                          style: const TextStyle(
+                            fontSize: 19,
+                            fontWeight: FontWeight.w800,
+                            color: ForestPalette.ink,
+                          ),
+                        ),
+                      ),
+                    const Icon(
+                      Icons.play_arrow_rounded,
+                      size: 40,
+                      color: ForestPalette.ink,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ),
       ),
     );

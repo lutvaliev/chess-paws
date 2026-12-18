@@ -45,7 +45,7 @@ class LessonScreen extends ConsumerWidget {
     final mode =
         ref.watch(storedSettingsProvider).value?.ageMode ?? AgeMode.junior;
     return Scaffold(
-      backgroundColor: ForestPalette.meadow,
+      backgroundColor: ForestPalette.cream,
       body: switch (launch) {
         AsyncData(value: final LaunchReady ready) => _LessonRun(
           key: ValueKey('run-$lessonId'),

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:chess_paws/core/settings/age_mode.dart';
+import 'package:chess_paws/core/settings/forest_animal.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path_provider/path_provider.dart';
@@ -47,6 +48,15 @@ class ProfileSettings extends Table {
 
   /// The first map greeting was played (map.md §6, `mapGreeted`).
   BoolColumn get mapGreeted => boolean().withDefault(const Constant(false))();
+
+  /// App language (`az`, `ru`, `en`); null = follow the device (since v2).
+  TextColumn get languageCode => text().nullable()();
+
+  /// The animal the child picked (since v2).
+  TextColumn get animal => textEnum<ForestAnimal>().nullable()();
+
+  /// The first-launch screens were finished (since v2).
+  BoolColumn get onboarded => boolean().withDefault(const Constant(false))();
   DateTimeColumn get updatedAt => dateTime()();
 
   @override
@@ -74,15 +84,33 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump together with a new step in [migration].
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
     onUpgrade: (m, from, to) async {
-      // Add one block per version, e.g.
-      // if (from < 2) await m.addColumn(lessonResults, lessonResults.x);
+      // Add one block per version.
       // Never drop progress: children's stars must survive updates.
+      if (from < 2) {
+        // The version number is written only after this returns. If the app
+        // is killed in between, the step runs again: it must be repeatable.
+        final rows = await customSelect(
+          'PRAGMA table_info(profile_settings)',
+        ).get();
+        final existing = {for (final r in rows) r.read<String>('name')};
+        await transaction(() async {
+          for (final column in [
+            profileSettings.languageCode,
+            profileSettings.animal,
+            profileSettings.onboarded,
+          ]) {
+            if (!existing.contains(column.name)) {
+              await m.addColumn(profileSettings, column);
+            }
+          }
+        });
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');

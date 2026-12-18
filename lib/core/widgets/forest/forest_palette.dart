@@ -4,18 +4,42 @@ import 'package:flutter/painting.dart';
 /// (docs/ux/map.md §4, docs/ux/lesson.md §3–§9). Final art replaces the
 /// drawings, not these names.
 abstract final class ForestPalette {
-  static const meadow = Color(0xFFCFE8B0);
-  static const meadowWash = Color(0xFFDCEFC4);
+  static const meadow = Color(0xFFC9DC9C);
+  static const meadowLight = Color(0xFFDFE9B4);
+  static const meadowDeep = Color(0xFFB0CB85);
+  static const contour = Color(0x73E7EBBA);
+  static const sunlight = Color(0xBDFFF5C5);
+  static const brookDeep = Color(0xFF83B4A5);
+  static const brookLight = Color(0xFFADD2BB);
+  static const brookBank = Color(0x59789D70);
+  static const ripple = Color(0xC7D7E9CA);
   static const trunk = Color(0xFF8A5A35);
   static const leafDark = Color(0xFF5E9C4A);
   static const leafLight = Color(0xFF7DB55B);
-  static const fir = Color(0xFF4E8A44);
-  static const bush = Color(0xFF6FAE5A);
-  static const ink = Color(0xFF3A2E2A);
-  static const path = Color(0xFFE9D3A0);
-  static const pathEdge = Color(0xFFC9A86A);
-  static const pebble = Color(0xFFD8C08C);
-  static const glade = Color(0xFFE3F2C8);
+
+  /// Text and outlines (forest green-black).
+  static const ink = Color(0xFF243E30);
+
+  /// Secondary text.
+  static const inkSoft = Color(0xFF4B6250);
+
+  /// Background of every screen except the map.
+  static const cream = Color(0xFFFFFBF2);
+
+  /// Quiet panels and small round-corner buttons.
+  static const sage = Color(0xFFE7EDD6);
+
+  /// Outline of cards on [cream].
+  static const cardEdge = Color(0xFFD6DDBF);
+
+  /// Progress and the chosen option.
+  static const gold = Color(0xFFF7D88D);
+  static const goldEdge = Color(0xFFBCA265);
+  static const path = Color(0xFFF1D8A6);
+  static const pathLight = Color(0xFFF9E9BC);
+  static const pathDeep = Color(0xFFE8C48A);
+  static const pathShade = Color(0x57AB8B55);
+  static const pathScuff = Color(0xFFBD9B65);
   static const flowerPink = Color(0xFFFFB3C7);
   static const flowerYellow = Color(0xFFFFE066);
   static const flowerLilac = Color(0xFFCFC8FF);
@@ -30,7 +54,7 @@ abstract final class ForestPalette {
   static const starOutline = Color(0xFFB07A1A);
   static const lockBody = Color(0xFFB07A4A);
   static const stumpTop = Color(0xFFC9A86A);
-  static const playGreen = Color(0xFF7DB55B);
+  static const playGreen = Color(0xFF31583F);
   static const bubble = Color(0xFFFFFDF5);
   static const neutralPaw = Color(0xFFC9A86A);
 }

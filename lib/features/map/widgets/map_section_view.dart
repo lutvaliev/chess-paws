@@ -84,9 +84,9 @@ class MapSectionView extends StatelessWidget {
               painter: SectionBackgroundPainter(
                 frame: frame,
                 pathPoints: layout.pathPoints,
-                pathWidth: m.pathWidth,
-                gladeHeight: m.gladeHeight,
+                metrics: m,
                 seed: index + 1,
+                brook: index.isEven,
               ),
             ),
           ),

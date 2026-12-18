@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:chess_paws/core/widgets/forest/chapter_emblem.dart';
+import 'package:chess_paws/core/widgets/forest/forest_art.dart';
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/data/progress/lesson_map.dart';
 import 'package:flutter/material.dart';
@@ -290,19 +291,18 @@ class _BushesPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final outline = Paint()
-      ..color = ForestPalette.ink.withValues(alpha: 0.4)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
-    final r = size.height * 0.55;
-    for (final fx in const [0.22, 0.78, 0.5]) {
-      final c = Offset(
-        size.width * fx,
-        size.height - r * (fx == 0.5 ? 0.9 : 0.7),
+    // The middle one is in front and hides the sleeping animal's body.
+    for (final (x, lift, height) in const [
+      (0.2, 0.1, 0.8),
+      (0.8, 0.1, 0.8),
+      (0.5, 0.0, 0.9),
+    ]) {
+      ForestSprite.shrub.paint(
+        canvas,
+        Offset(size.width * x, size.height * (0.92 - lift)),
+        scale: size.height * height / 21,
+        flip: x > 0.5,
       );
-      canvas
-        ..drawCircle(c, r, Paint()..color = ForestPalette.bush)
-        ..drawCircle(c, r, outline);
     }
   }
 

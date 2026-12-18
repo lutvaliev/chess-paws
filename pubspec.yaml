@@ -79,6 +79,20 @@ flutter:
     - assets/audio/az/
     - assets/audio/ru/
     - assets/audio/en/
+    # License text of the bundled font (registered in main.dart).
+    - assets/fonts/Nunito-OFL.txt
+  # Nunito (SIL OFL 1.1), static weights, Latin + Cyrillic subset (D-024).
+  fonts:
+    - family: Nunito
+      fonts:
+        - asset: assets/fonts/Nunito-500.ttf
+          weight: 500
+        - asset: assets/fonts/Nunito-600.ttf
+          weight: 600
+        - asset: assets/fonts/Nunito-700.ttf
+          weight: 700
+        - asset: assets/fonts/Nunito-800.ttf
+          weight: 800
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

@@ -492,6 +492,41 @@ class $ProfileSettingsTable extends ProfileSettings
     ),
     defaultValue: const Constant(false),
   );
+  static const VerificationMeta _languageCodeMeta = const VerificationMeta(
+    'languageCode',
+  );
+  @override
+  late final GeneratedColumn<String> languageCode = GeneratedColumn<String>(
+    'language_code',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<ForestAnimal?, String> animal =
+      GeneratedColumn<String>(
+        'animal',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      ).withConverter<ForestAnimal?>($ProfileSettingsTable.$converteranimaln);
+  static const VerificationMeta _onboardedMeta = const VerificationMeta(
+    'onboarded',
+  );
+  @override
+  late final GeneratedColumn<bool> onboarded = GeneratedColumn<bool>(
+    'onboarded',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("onboarded" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
@@ -509,6 +544,9 @@ class $ProfileSettingsTable extends ProfileSettings
     ageMode,
     subtitles,
     mapGreeted,
+    languageCode,
+    animal,
+    onboarded,
     updatedAt,
   ];
   @override
@@ -541,6 +579,21 @@ class $ProfileSettingsTable extends ProfileSettings
       context.handle(
         _mapGreetedMeta,
         mapGreeted.isAcceptableOrUnknown(data['map_greeted']!, _mapGreetedMeta),
+      );
+    }
+    if (data.containsKey('language_code')) {
+      context.handle(
+        _languageCodeMeta,
+        languageCode.isAcceptableOrUnknown(
+          data['language_code']!,
+          _languageCodeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('onboarded')) {
+      context.handle(
+        _onboardedMeta,
+        onboarded.isAcceptableOrUnknown(data['onboarded']!, _onboardedMeta),
       );
     }
     if (data.containsKey('updated_at')) {
@@ -578,6 +631,20 @@ class $ProfileSettingsTable extends ProfileSettings
         DriftSqlType.bool,
         data['${effectivePrefix}map_greeted'],
       )!,
+      languageCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}language_code'],
+      ),
+      animal: $ProfileSettingsTable.$converteranimaln.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}animal'],
+        ),
+      ),
+      onboarded: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}onboarded'],
+      )!,
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
@@ -592,6 +659,10 @@ class $ProfileSettingsTable extends ProfileSettings
 
   static JsonTypeConverter2<AgeMode, String, String> $converterageMode =
       const EnumNameConverter<AgeMode>(AgeMode.values);
+  static JsonTypeConverter2<ForestAnimal, String, String> $converteranimal =
+      const EnumNameConverter<ForestAnimal>(ForestAnimal.values);
+  static JsonTypeConverter2<ForestAnimal?, String?, String?> $converteranimaln =
+      JsonTypeConverter2.asNullable($converteranimal);
 }
 
 class ProfileSettingsRow extends DataClass
@@ -606,12 +677,24 @@ class ProfileSettingsRow extends DataClass
 
   /// The first map greeting was played (map.md §6, `mapGreeted`).
   final bool mapGreeted;
+
+  /// App language (`az`, `ru`, `en`); null = follow the device (since v2).
+  final String? languageCode;
+
+  /// The animal the child picked (since v2).
+  final ForestAnimal? animal;
+
+  /// The first-launch screens were finished (since v2).
+  final bool onboarded;
   final DateTime updatedAt;
   const ProfileSettingsRow({
     required this.profileId,
     required this.ageMode,
     required this.subtitles,
     required this.mapGreeted,
+    this.languageCode,
+    this.animal,
+    required this.onboarded,
     required this.updatedAt,
   });
   @override
@@ -625,6 +708,15 @@ class ProfileSettingsRow extends DataClass
     }
     map['subtitles'] = Variable<bool>(subtitles);
     map['map_greeted'] = Variable<bool>(mapGreeted);
+    if (!nullToAbsent || languageCode != null) {
+      map['language_code'] = Variable<String>(languageCode);
+    }
+    if (!nullToAbsent || animal != null) {
+      map['animal'] = Variable<String>(
+        $ProfileSettingsTable.$converteranimaln.toSql(animal),
+      );
+    }
+    map['onboarded'] = Variable<bool>(onboarded);
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
@@ -635,6 +727,13 @@ class ProfileSettingsRow extends DataClass
       ageMode: Value(ageMode),
       subtitles: Value(subtitles),
       mapGreeted: Value(mapGreeted),
+      languageCode: languageCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(languageCode),
+      animal: animal == null && nullToAbsent
+          ? const Value.absent()
+          : Value(animal),
+      onboarded: Value(onboarded),
       updatedAt: Value(updatedAt),
     );
   }
@@ -651,6 +750,11 @@ class ProfileSettingsRow extends DataClass
       ),
       subtitles: serializer.fromJson<bool>(json['subtitles']),
       mapGreeted: serializer.fromJson<bool>(json['mapGreeted']),
+      languageCode: serializer.fromJson<String?>(json['languageCode']),
+      animal: $ProfileSettingsTable.$converteranimaln.fromJson(
+        serializer.fromJson<String?>(json['animal']),
+      ),
+      onboarded: serializer.fromJson<bool>(json['onboarded']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
@@ -664,6 +768,11 @@ class ProfileSettingsRow extends DataClass
       ),
       'subtitles': serializer.toJson<bool>(subtitles),
       'mapGreeted': serializer.toJson<bool>(mapGreeted),
+      'languageCode': serializer.toJson<String?>(languageCode),
+      'animal': serializer.toJson<String?>(
+        $ProfileSettingsTable.$converteranimaln.toJson(animal),
+      ),
+      'onboarded': serializer.toJson<bool>(onboarded),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
@@ -673,12 +782,18 @@ class ProfileSettingsRow extends DataClass
     AgeMode? ageMode,
     bool? subtitles,
     bool? mapGreeted,
+    Value<String?> languageCode = const Value.absent(),
+    Value<ForestAnimal?> animal = const Value.absent(),
+    bool? onboarded,
     DateTime? updatedAt,
   }) => ProfileSettingsRow(
     profileId: profileId ?? this.profileId,
     ageMode: ageMode ?? this.ageMode,
     subtitles: subtitles ?? this.subtitles,
     mapGreeted: mapGreeted ?? this.mapGreeted,
+    languageCode: languageCode.present ? languageCode.value : this.languageCode,
+    animal: animal.present ? animal.value : this.animal,
+    onboarded: onboarded ?? this.onboarded,
     updatedAt: updatedAt ?? this.updatedAt,
   );
   ProfileSettingsRow copyWithCompanion(ProfileSettingsCompanion data) {
@@ -689,6 +804,11 @@ class ProfileSettingsRow extends DataClass
       mapGreeted: data.mapGreeted.present
           ? data.mapGreeted.value
           : this.mapGreeted,
+      languageCode: data.languageCode.present
+          ? data.languageCode.value
+          : this.languageCode,
+      animal: data.animal.present ? data.animal.value : this.animal,
+      onboarded: data.onboarded.present ? data.onboarded.value : this.onboarded,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -700,14 +820,25 @@ class ProfileSettingsRow extends DataClass
           ..write('ageMode: $ageMode, ')
           ..write('subtitles: $subtitles, ')
           ..write('mapGreeted: $mapGreeted, ')
+          ..write('languageCode: $languageCode, ')
+          ..write('animal: $animal, ')
+          ..write('onboarded: $onboarded, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(profileId, ageMode, subtitles, mapGreeted, updatedAt);
+  int get hashCode => Object.hash(
+    profileId,
+    ageMode,
+    subtitles,
+    mapGreeted,
+    languageCode,
+    animal,
+    onboarded,
+    updatedAt,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -716,6 +847,9 @@ class ProfileSettingsRow extends DataClass
           other.ageMode == this.ageMode &&
           other.subtitles == this.subtitles &&
           other.mapGreeted == this.mapGreeted &&
+          other.languageCode == this.languageCode &&
+          other.animal == this.animal &&
+          other.onboarded == this.onboarded &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -724,6 +858,9 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
   final Value<AgeMode> ageMode;
   final Value<bool> subtitles;
   final Value<bool> mapGreeted;
+  final Value<String?> languageCode;
+  final Value<ForestAnimal?> animal;
+  final Value<bool> onboarded;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
   const ProfileSettingsCompanion({
@@ -731,6 +868,9 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     this.ageMode = const Value.absent(),
     this.subtitles = const Value.absent(),
     this.mapGreeted = const Value.absent(),
+    this.languageCode = const Value.absent(),
+    this.animal = const Value.absent(),
+    this.onboarded = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -739,6 +879,9 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     this.ageMode = const Value.absent(),
     this.subtitles = const Value.absent(),
     this.mapGreeted = const Value.absent(),
+    this.languageCode = const Value.absent(),
+    this.animal = const Value.absent(),
+    this.onboarded = const Value.absent(),
     required DateTime updatedAt,
     this.rowid = const Value.absent(),
   }) : profileId = Value(profileId),
@@ -748,6 +891,9 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     Expression<String>? ageMode,
     Expression<bool>? subtitles,
     Expression<bool>? mapGreeted,
+    Expression<String>? languageCode,
+    Expression<String>? animal,
+    Expression<bool>? onboarded,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
@@ -756,6 +902,9 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
       if (ageMode != null) 'age_mode': ageMode,
       if (subtitles != null) 'subtitles': subtitles,
       if (mapGreeted != null) 'map_greeted': mapGreeted,
+      if (languageCode != null) 'language_code': languageCode,
+      if (animal != null) 'animal': animal,
+      if (onboarded != null) 'onboarded': onboarded,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -766,6 +915,9 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     Value<AgeMode>? ageMode,
     Value<bool>? subtitles,
     Value<bool>? mapGreeted,
+    Value<String?>? languageCode,
+    Value<ForestAnimal?>? animal,
+    Value<bool>? onboarded,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
   }) {
@@ -774,6 +926,9 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
       ageMode: ageMode ?? this.ageMode,
       subtitles: subtitles ?? this.subtitles,
       mapGreeted: mapGreeted ?? this.mapGreeted,
+      languageCode: languageCode ?? this.languageCode,
+      animal: animal ?? this.animal,
+      onboarded: onboarded ?? this.onboarded,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -796,6 +951,17 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     if (mapGreeted.present) {
       map['map_greeted'] = Variable<bool>(mapGreeted.value);
     }
+    if (languageCode.present) {
+      map['language_code'] = Variable<String>(languageCode.value);
+    }
+    if (animal.present) {
+      map['animal'] = Variable<String>(
+        $ProfileSettingsTable.$converteranimaln.toSql(animal.value),
+      );
+    }
+    if (onboarded.present) {
+      map['onboarded'] = Variable<bool>(onboarded.value);
+    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
@@ -812,6 +978,9 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
           ..write('ageMode: $ageMode, ')
           ..write('subtitles: $subtitles, ')
           ..write('mapGreeted: $mapGreeted, ')
+          ..write('languageCode: $languageCode, ')
+          ..write('animal: $animal, ')
+          ..write('onboarded: $onboarded, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -1063,6 +1232,9 @@ typedef $$ProfileSettingsTableCreateCompanionBuilder =
       Value<AgeMode> ageMode,
       Value<bool> subtitles,
       Value<bool> mapGreeted,
+      Value<String?> languageCode,
+      Value<ForestAnimal?> animal,
+      Value<bool> onboarded,
       required DateTime updatedAt,
       Value<int> rowid,
     });
@@ -1072,6 +1244,9 @@ typedef $$ProfileSettingsTableUpdateCompanionBuilder =
       Value<AgeMode> ageMode,
       Value<bool> subtitles,
       Value<bool> mapGreeted,
+      Value<String?> languageCode,
+      Value<ForestAnimal?> animal,
+      Value<bool> onboarded,
       Value<DateTime> updatedAt,
       Value<int> rowid,
     });
@@ -1103,6 +1278,22 @@ class $$ProfileSettingsTableFilterComposer
 
   ColumnFilters<bool> get mapGreeted => $composableBuilder(
     column: $table.mapGreeted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get languageCode => $composableBuilder(
+    column: $table.languageCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<ForestAnimal?, ForestAnimal, String>
+  get animal => $composableBuilder(
+    column: $table.animal,
+    builder: (column) => ColumnWithTypeConverterFilters(column),
+  );
+
+  ColumnFilters<bool> get onboarded => $composableBuilder(
+    column: $table.onboarded,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1141,6 +1332,21 @@ class $$ProfileSettingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get languageCode => $composableBuilder(
+    column: $table.languageCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get animal => $composableBuilder(
+    column: $table.animal,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get onboarded => $composableBuilder(
+    column: $table.onboarded,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
@@ -1169,6 +1375,17 @@ class $$ProfileSettingsTableAnnotationComposer
     column: $table.mapGreeted,
     builder: (column) => column,
   );
+
+  GeneratedColumn<String> get languageCode => $composableBuilder(
+    column: $table.languageCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<ForestAnimal?, String> get animal =>
+      $composableBuilder(column: $table.animal, builder: (column) => column);
+
+  GeneratedColumn<bool> get onboarded =>
+      $composableBuilder(column: $table.onboarded, builder: (column) => column);
 
   GeneratedColumn<DateTime> get updatedAt =>
       $composableBuilder(column: $table.updatedAt, builder: (column) => column);
@@ -1215,6 +1432,9 @@ class $$ProfileSettingsTableTableManager
                 Value<AgeMode> ageMode = const Value.absent(),
                 Value<bool> subtitles = const Value.absent(),
                 Value<bool> mapGreeted = const Value.absent(),
+                Value<String?> languageCode = const Value.absent(),
+                Value<ForestAnimal?> animal = const Value.absent(),
+                Value<bool> onboarded = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ProfileSettingsCompanion(
@@ -1222,6 +1442,9 @@ class $$ProfileSettingsTableTableManager
                 ageMode: ageMode,
                 subtitles: subtitles,
                 mapGreeted: mapGreeted,
+                languageCode: languageCode,
+                animal: animal,
+                onboarded: onboarded,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -1231,6 +1454,9 @@ class $$ProfileSettingsTableTableManager
                 Value<AgeMode> ageMode = const Value.absent(),
                 Value<bool> subtitles = const Value.absent(),
                 Value<bool> mapGreeted = const Value.absent(),
+                Value<String?> languageCode = const Value.absent(),
+                Value<ForestAnimal?> animal = const Value.absent(),
+                Value<bool> onboarded = const Value.absent(),
                 required DateTime updatedAt,
                 Value<int> rowid = const Value.absent(),
               }) => ProfileSettingsCompanion.insert(
@@ -1238,6 +1464,9 @@ class $$ProfileSettingsTableTableManager
                 ageMode: ageMode,
                 subtitles: subtitles,
                 mapGreeted: mapGreeted,
+                languageCode: languageCode,
+                animal: animal,
+                onboarded: onboarded,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),

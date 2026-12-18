@@ -63,7 +63,7 @@ class _MinigamesHubScreenState extends ConsumerState<MinigamesHubScreen> {
     final lang = Localizations.localeOf(context).languageCode;
 
     return Scaffold(
-      backgroundColor: ForestPalette.meadow,
+      backgroundColor: ForestPalette.cream,
       body: SafeArea(
         child: Column(
           children: [
@@ -181,7 +181,7 @@ class _GameCard extends StatelessWidget {
         label: title,
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: ForestPalette.glade.withValues(alpha: 0.85),
+            color: ForestPalette.sage,
             borderRadius: BorderRadius.circular(20),
           ),
           child: Padding(
@@ -269,12 +269,12 @@ class _LevelChip extends StatelessWidget {
       child: Material(
         color: locked
             ? ForestPalette.moss.withValues(alpha: 0.35)
-            : ForestPalette.stone,
+            : ForestPalette.bubble,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
           side: locked
               ? BorderSide.none
-              : const BorderSide(color: ForestPalette.ink, width: 2),
+              : const BorderSide(color: ForestPalette.goldEdge, width: 2),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(

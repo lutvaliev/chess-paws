@@ -200,6 +200,12 @@
       "az": "İndi sənin növbəndir!",
       "notes": "End of a demonstration; hands the board to the child. Both age modes; toddler-safe (max 10 words)."
     },
+    "uhu.gate.grown_up": {
+      "en": "This door is for grown-ups. Tap the house to return!",
+      "ru": "Эта дверь для взрослых. Нажми на домик, чтобы вернуться!",
+      "az": "Bu qapı böyüklər üçündür. Qayıtmaq üçün evciyə toxun!",
+      "notes": "A child opened the parental gate. Friendly, the little house leads back to the map. Both age modes; toddler-safe (max 10 words)."
+    },
     "uhu.lesson.beaver.j1.intro": {
       "en": "Meet the Beaver, the builder. He moves in straight lines.",
       "ru": "Знакомься: это Бобёр, строитель. Он ходит по прямым линиям.",
@@ -2611,6 +2617,24 @@
       "ru": "Где может пройти?",
       "az": "Hara gedə bilər?",
       "notes": "Hub card title of the Where can it go game."
+    },
+    "uhu.onboarding.animal": {
+      "en": "Who will you be? Tap your favourite animal!",
+      "ru": "Кем ты будешь? Нажми на любимого зверька!",
+      "az": "Kim olacaqsan? Sevdiyin heyvana toxun!",
+      "notes": "First launch: the child picks an animal of their own. Any choice is right. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.onboarding.grown_up": {
+      "en": "Now call a grown-up to help us!",
+      "ru": "А теперь позови взрослого, он нам поможет!",
+      "az": "İndi böyüklərdən birini çağır, bizə kömək etsin!",
+      "notes": "First launch: a parent picks language and age. Also repeated in the new language when it changes. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.onboarding.welcome": {
+      "en": "Hoo-hoo! Who is here? Come into the forest!",
+      "ru": "Ух-ух! Кто это тут? Заходи в лес!",
+      "az": "Hu-hu! Kim gəlib? Meşəyə buyur!",
+      "notes": "Very first screen ever, before the map. Curious, warm. Uhu introduces himself later on the map. Both age modes; toddler-safe (max 10 words)."
     },
     "uhu.play.badger.intro": {
       "en": "Badger likes to think. Your turn!",

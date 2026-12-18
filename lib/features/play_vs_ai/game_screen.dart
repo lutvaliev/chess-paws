@@ -46,7 +46,7 @@ class _Waiting extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => const Scaffold(
-    backgroundColor: ForestPalette.meadow,
+    backgroundColor: ForestPalette.cream,
     body: Center(child: UhuView(size: 96, thinking: true)),
   );
 }
@@ -225,7 +225,7 @@ class _GameViewState extends ConsumerState<_GameView> {
         if (didPop) _stopPlaying();
       },
       child: Scaffold(
-        backgroundColor: ForestPalette.meadow,
+        backgroundColor: ForestPalette.cream,
         body: SafeArea(
           child: Column(
             children: [

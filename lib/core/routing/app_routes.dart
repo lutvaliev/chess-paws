@@ -5,6 +5,12 @@
 abstract final class AppRoutes {
   static const map = '/';
 
+  /// First launch (D-024).
+  static const welcome = '/welcome';
+
+  /// Parent area behind the parental gate.
+  static const grownUps = '/grown-ups';
+
   /// Path parameter of [lessonPattern].
   static const lessonIdParam = 'lessonId';
 

@@ -68,7 +68,7 @@ background (meadow + extra trees) fills the full width.
   centre (glade at x = 0.5 W).
 - **Uhu** sits on a tree stump beside the current stone, on the side with more room: stone at 0.72 or
   0.50 → Uhu at stone x − 0.30 W; stone at 0.28 → Uhu at stone x + 0.30 W. Bottom-aligned with the stone.
-- **Top bar** (fixed, inside SafeArea, over the scroll view with a soft top gradient #CFE8B0 → transparent,
+- **Top bar** (fixed, inside SafeArea, over the scroll view with a soft top gradient #C9DC9C → transparent,
   56 pt): reuses `BoardTopBar` positions. Top-left **Home** = "go to Uhu": smooth-scrolls to the current
   stone (on the map there is no other home; the button keeps its place and meaning "back to my spot").
   Top-right **Repeat** replays the last map instruction (§6). Sizes 64 / 48 as on board screens.
@@ -85,10 +85,10 @@ All via CustomPaint; each glade section is one painter; registered in `assets/ma
 
 | Thing | Shapes and colors |
 |---|---|
-| Meadow background | flat #CFE8B0; every ~300 pt a lighter wash band #DCEFC4 (big soft ellipses) for depth |
-| Trees | 3 kinds, placed **deterministically** (seed = chapter index) outside the path corridor (± 0.18 W around path x): round tree = trunk rect 14×30 #8A5A35 + 3 overlapping circles Ø 50–70 in #5E9C4A / #7DB55B; fir = 3 stacked rounded triangles #4E8A44; bush = 3 circles Ø 28 #6FAE5A. Outline #3A2E2A @ 40 %, 2 pt |
-| Path | stroke 36 (toddler 44), #E9D3A0, round caps; edge stroke 4 #C9A86A on both sides; small pebbles Ø 6 #D8C08C scattered on it |
-| Glade (clearing) | ellipse 0.8 W × 180, #E3F2C8, soft 8 pt edge #CFE8B0; 5–7 small flowers (4 circle petals Ø 8, colors #FFB3C7 / #FFE066 / #CFC8FF, center #F2A33A) around the rim |
+| Meadow background | vertical gradient, the same color #C9DC9C at both section edges, #DFE9B4 in the light, #B0CB85 in the shade; pale contour lines every 150 pt (D-025) |
+| Trees | `ForestSprite` broadleaf, fir, shrub, flowers, grass from the owner's picture, placed **deterministically** (seed = chapter index) clear of the trail, stones, Uhu, glade and sign; far ones first |
+| Path | sandy stroke 36 (toddler 44), gradient #F9E9BC → #E8C48A, soft shade #AB8B55 @ 34 % below it, small scuffs #BD9B65. Brook #83B4A5 / #ADD2BB with a plank bridge in every other chapter |
+| Glade (clearing) | oval of sunlight #FFF5C5 fading to nothing |
 | Chapter emblem | the chapter's animal drawn with the existing animal piece painter (Sun team) at emblem size, standing on a light stone disc; chapter "board" = a mini 3×3 checker (`lightSquare` / `darkSquare`) with wooden frame |
 | Chapter sign (junior) | rounded rect radius 8, #F3D9A4 fill, #8A5A35 2 pt outline, two little posts; text #3A2E2A (contrast ≈ 10:1, AA) |
 | Stone | circle, fill #F3EBCB, outline #6B5A48 4 pt, bottom shadow = offset ellipse black 15 % (no blur), top highlight arc white 40 %. Completed: engraved paw print (4 toe ovals + pad) #C9B88E in the centre |
@@ -96,7 +96,7 @@ All via CustomPaint; each glade section is one painter; registered in `assets/ma
 | Star (slot) | 5-point rounded star; earned: fill `sunBadge` #FFE066 + #B07A1A 2 pt outline; not earned: no fill, #FFFFFF @ 70 % outline 2 pt (neutral, not grey/sad) |
 | Premium lock | rounded padlock 28 pt, body #B07A4A, shackle #6B5A48, outlined; on a cream disc |
 | Uhu | existing `UhuPlaceholder` (CustomPaint owl) at 88 / 72 on a stump (rounded rect #8A5A35, top ellipse #C9A86A with ring line) |
-| Top cap | 3 rows of overlapping fir shapes + a pastel rainbow arc (5 strokes, 10 pt each) |
+| Top cap | misty far tree line, pastel rainbow arc (5 strokes, 10 pt each), near trees; the trail ends behind bushes |
 
 ## 5. Interaction and feedback
 

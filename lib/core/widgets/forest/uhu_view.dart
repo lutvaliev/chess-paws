@@ -190,7 +190,7 @@ class _WingPainter extends CustomPainter {
       )
       ..close();
     canvas
-      ..drawPath(path, Paint()..color = const Color(0xFF9C6B3E))
+      ..drawPath(path, Paint()..color = const Color(0xFF9D5734))
       ..drawPath(
         path,
         Paint()

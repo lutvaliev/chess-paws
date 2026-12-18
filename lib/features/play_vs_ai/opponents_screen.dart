@@ -74,7 +74,7 @@ class _OpponentsScreenState extends ConsumerState<OpponentsScreen> {
         if (didPop) _voice.stop();
       },
       child: Scaffold(
-        backgroundColor: ForestPalette.meadow,
+        backgroundColor: ForestPalette.cream,
         body: SafeArea(
           child: Column(
             children: [
@@ -162,10 +162,10 @@ class _OpponentCard extends StatelessWidget {
       excludeSemantics: true,
       onTap: onTap,
       child: Material(
-        color: ForestPalette.stone,
+        color: ForestPalette.sage,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
-          side: const BorderSide(color: ForestPalette.stoneOutline, width: 2),
+          side: const BorderSide(color: ForestPalette.cardEdge, width: 2),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(

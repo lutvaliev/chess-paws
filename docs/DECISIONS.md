@@ -184,3 +184,22 @@ The project is versioned with git and hosted in a **private** GitHub repository 
 - **Full games exist only in 6–10 mode**; `/play` redirects to the map in 3–5 mode.
 - The child always plays Sun. Take-back and hints are unlimited and cost nothing. Both teams are celebrated at the end; only a child's win leaves a star (`play_<opponent>` in the progress table).
 - An unfinished game survives leaving the screen but not closing the app.
+
+## D-024 Design refresh, first launch, language switch (before Stage 6)
+
+- **Source:** the owner's Figma Make handoff (48 static frames). Taken: the new Uhu, Nunito, cream/sage/forest-green/gold palette, first-launch flow, Continue button. Not taken: the map as a small picture (ours is full screen and holds every chapter) and numbered opponent lists (faces and paws work without reading). Its album, stickers and daily quest are the reference for Stage 6; its parent and subscription frames for Stages 7–8.
+- **Uhu** is painted from the handoff's SVG path data (`uhu_art.dart`, `parseSvgPath`), no SVG package. Still a placeholder for Rive.
+- **Nunito** (SIL OFL 1.1) is bundled as four static weights subset to Latin + Cyrillic; nothing is downloaded at run time. The license is in `assets/fonts/` and on the licenses page.
+- **First launch** (`/welcome`): Uhu's hello → language and age (grown-up) → the child's animal → map. No name is asked. This one step has no parental gate (owner's decision, an exception to CLAUDE.md §3.2): it buys, links and sends nothing, and every choice can be changed later. The age must be picked; it has no default. If purchases, links, permissions or sign-in are ever added there, it needs the gate. `/welcome` redirects to the map once finished.
+- **Startup:** `main` reads the settings once before the first frame (`bootSettingsProvider`), so there is no flash of the wrong language or screen. If the database cannot be read, the map opens.
+- **Language** is stored in the profile settings; `null` follows the device. `localeOverrideProvider` remains for tests only.
+- **Parental gate** (PROJECT_BRIEF §3.6): hold 3 s, then type a two-digit number shown in words; a miss shows another number. Three misses start over with the hold. The gate has its own language links, so a grown-up gets in even if the child picked a language they cannot read. A screen reader skips the hold, not the question. The gate closes when the screen or the app is left. Behind it for now: language, age mode, animal. Stage 7 extends this screen. Before it guards purchases, links or sign-in, give it a harder question or a pause after misses, and add a licenses entry behind it.
+- **Database schema v2** adds `language_code`, `animal`, `onboarded`. Installs from before v2 keep their stars and see the first launch once.
+
+## D-025 Forest map art from the owner's picture
+
+- **Source:** the owner's `forest-trail.svg` (270 × 220). Its broadleaf tree, fir, shrub, flowers, grass and bridge are painted from the file's own path data (`forest_art.dart`), without an SVG package. Its meadow light, sandy trail and brook are painted by the map in the same colors.
+- **The map still scrolls and grows with the content.** The picture is the style, not a background image: a fixed image could not hold every chapter or keep stones on the trail.
+- **Sections join unseen:** meadow and trail start and end each section in the same color; plants never cross a section edge.
+- **Plants** are placed at random from a fixed seed, never where the trail, a stone with its stars, Uhu, a glade or its sign can be.
+- **Brook and bridge** are in every other chapter, between the glade and the first stone.

@@ -55,6 +55,10 @@ final class MapMetrics {
   /// Extra tap area around a stone on every side.
   static const double stoneSlop = 8;
 
+  /// Room above a section's last stone, so the next section does not cover
+  /// the tips of its stars.
+  static const double starHeadroom = 12;
+
   /// Max width of the map content column.
   static const double maxColumnWidth = 600;
 
@@ -123,7 +127,9 @@ final class MapLayout {
         points.add(Offset(x, bottom + y));
       }
       final height =
-          metrics.gladeHeight + chapter.lessons.length * metrics.stoneSpacing;
+          metrics.gladeHeight +
+          chapter.lessons.length * metrics.stoneSpacing +
+          MapMetrics.starHeadroom;
       sections.add(
         MapSection(
           chapter: chapter,
