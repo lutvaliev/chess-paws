@@ -1,4 +1,6 @@
 import 'package:chess_paws/app/app.dart';
+import 'package:chess_paws/app/app_shell.dart';
+import 'package:chess_paws/core/routing/app_restart.dart';
 import 'package:chess_paws/data/db/app_database.dart';
 import 'package:chess_paws/data/db/database_provider.dart';
 import 'package:chess_paws/data/progress/profile.dart';
@@ -23,14 +25,43 @@ Future<void> main() async {
   // while the file is created or migrated.
   final db = AppDatabase.onDevice();
   final boot = await _loadBootSettings(db);
-  runApp(
-    ProviderScope(
-      overrides: [
-        appDatabaseProvider.overrideWithValue(db),
-        bootSettingsProvider.overrideWithValue(boot),
-      ],
-      child: const ChessPawsApp(),
-    ),
+  runApp(_Root(db: db, boot: boot));
+}
+
+/// Holds the providers. A restart (after "Delete all data") replaces them
+/// all, so nothing from before stays in memory; the database stays open.
+class _Root extends StatefulWidget {
+  const _Root({required this.db, required this.boot});
+
+  final AppDatabase db;
+  final StoredSettings? boot;
+
+  @override
+  State<_Root> createState() => _RootState();
+}
+
+class _RootState extends State<_Root> {
+  late StoredSettings? _boot = widget.boot;
+  var _key = UniqueKey();
+
+  Future<void> _restart() async {
+    final boot = await _loadBootSettings(widget.db);
+    if (!mounted) return;
+    setState(() {
+      _boot = boot;
+      _key = UniqueKey();
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => ProviderScope(
+    key: _key,
+    overrides: [
+      appDatabaseProvider.overrideWithValue(widget.db),
+      bootSettingsProvider.overrideWithValue(_boot),
+      appRestartProvider.overrideWithValue(_restart),
+    ],
+    child: const AppShell(child: ChessPawsApp()),
   );
 }
 

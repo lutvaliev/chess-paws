@@ -8,6 +8,9 @@ abstract final class AppRoutes {
   /// First launch (D-024).
   static const welcome = '/welcome';
 
+  /// The daily limit is used up (D-027).
+  static const bedtime = '/bedtime';
+
   /// Parent area behind the parental gate.
   static const grownUps = '/grown-ups';
 

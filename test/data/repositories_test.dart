@@ -143,8 +143,8 @@ void main() {
     });
   });
 
-  test('schema version 3 with a migration strategy', () async {
-    expect(db.schemaVersion, 3);
+  test('schema version 4 with a migration strategy', () async {
+    expect(db.schemaVersion, 4);
     expect(db.migration, isA<MigrationStrategy>());
     // Opening runs onCreate + beforeOpen.
     expect(await db.select(db.lessonResults).get(), isEmpty);

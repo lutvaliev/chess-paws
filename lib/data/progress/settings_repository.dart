@@ -19,6 +19,10 @@ class StoredSettings {
     this.onboarded = false,
     this.costumeId,
     this.boardThemeId,
+    this.sounds = true,
+    this.music = true,
+    this.voice = true,
+    this.dailyLimitMinutes,
   });
 
   factory StoredSettings._fromRow(ProfileSettingsRow row) => StoredSettings(
@@ -30,6 +34,10 @@ class StoredSettings {
     onboarded: row.onboarded,
     costumeId: row.costume,
     boardThemeId: row.boardTheme,
+    sounds: row.sounds,
+    music: row.music,
+    voice: row.voice,
+    dailyLimitMinutes: row.dailyLimitMinutes,
   );
 
   /// Defaults before anything was saved (D-017: age mode 6–10).
@@ -56,6 +64,18 @@ class StoredSettings {
   /// longer exists: screens use `boardThemeProvider` instead.
   final String? boardThemeId;
 
+  /// Sound effects and haptics.
+  final bool sounds;
+
+  /// Background music (stored for when music is bundled).
+  final bool music;
+
+  /// Uhu's voice; off = pictures and bubbles only (D-017).
+  final bool voice;
+
+  /// Daily screen-time limit in minutes; `null` = no limit.
+  final int? dailyLimitMinutes;
+
   @override
   bool operator ==(Object other) =>
       other is StoredSettings &&
@@ -66,7 +86,11 @@ class StoredSettings {
       other.animal == animal &&
       other.onboarded == onboarded &&
       other.costumeId == costumeId &&
-      other.boardThemeId == boardThemeId;
+      other.boardThemeId == boardThemeId &&
+      other.sounds == sounds &&
+      other.music == music &&
+      other.voice == voice &&
+      other.dailyLimitMinutes == dailyLimitMinutes;
 
   @override
   int get hashCode => Object.hash(
@@ -78,6 +102,10 @@ class StoredSettings {
     onboarded,
     costumeId,
     boardThemeId,
+    sounds,
+    music,
+    voice,
+    dailyLimitMinutes,
   );
 
   @override
@@ -85,8 +113,12 @@ class StoredSettings {
       'StoredSettings(${ageMode.name}, subtitles: $subtitles, '
       'mapGreeted: $mapGreeted, language: $languageCode, '
       'animal: ${animal?.name}, onboarded: $onboarded, '
-      'costume: $costumeId, theme: $boardThemeId)';
+      'costume: $costumeId, theme: $boardThemeId, sounds: $sounds, '
+      'music: $music, voice: $voice, limit: $dailyLimitMinutes)';
 }
+
+/// Daily limits a grown-up can pick, in minutes (PROJECT_BRIEF §3.6).
+const List<int> dailyLimitChoices = [15, 30, 45, 60];
 
 /// Per-profile settings (age mode, subtitles, first map greeting).
 class SettingsRepository {
@@ -145,6 +177,26 @@ class SettingsRepository {
   /// Sets the board theme; `null` goes back to the default.
   Future<void> setBoardTheme(String profileId, String? themeId) =>
       _upsert(profileId, ProfileSettingsCompanion(boardTheme: Value(themeId)));
+
+  Future<void> setSounds(String profileId, {required bool enabled}) =>
+      _upsert(profileId, ProfileSettingsCompanion(sounds: Value(enabled)));
+
+  Future<void> setMusic(String profileId, {required bool enabled}) =>
+      _upsert(profileId, ProfileSettingsCompanion(music: Value(enabled)));
+
+  Future<void> setVoice(String profileId, {required bool enabled}) =>
+      _upsert(profileId, ProfileSettingsCompanion(voice: Value(enabled)));
+
+  /// Sets the daily limit to one of [dailyLimitChoices]; `null` = no limit.
+  Future<void> setDailyLimit(String profileId, int? minutes) {
+    if (minutes != null && !dailyLimitChoices.contains(minutes)) {
+      throw ArgumentError.value(minutes, 'minutes', 'not a limit choice');
+    }
+    return _upsert(
+      profileId,
+      ProfileSettingsCompanion(dailyLimitMinutes: Value(minutes)),
+    );
+  }
 
   Future<void> _upsert(String profileId, ProfileSettingsCompanion change) {
     final row = change.copyWith(

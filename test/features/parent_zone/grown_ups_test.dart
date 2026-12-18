@@ -144,6 +144,8 @@ void main() {
     expect(find.byKey(const ValueKey('language-az')), findsOneWidget);
 
     // Language changes at once and is saved.
+    await tester.ensureVisible(find.byKey(const ValueKey('language-az')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('language-az')));
     await tester.pumpAndSettle();
     expect(find.text('Böyüklər üçün'), findsOneWidget);

@@ -3,6 +3,8 @@ import 'package:chess_paws/core/routing/app_routes.dart';
 import 'package:chess_paws/core/routing/leaving_pages.dart';
 import 'package:chess_paws/core/widgets/not_found_screen.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
+import 'package:chess_paws/data/usage/screen_time.dart';
+import 'package:chess_paws/features/bedtime/bedtime_screen.dart';
 import 'package:chess_paws/features/daily/daily_play_screen.dart';
 import 'package:chess_paws/features/daily/daily_screen.dart';
 import 'package:chess_paws/features/lessons/lesson_screen.dart';
@@ -32,10 +34,26 @@ export 'package:chess_paws/core/routing/app_routes.dart';
 final routerProvider = Provider<GoRouter>((ref) {
   // Unknown settings (database unreadable) open the map, not the setup.
   final firstLaunch = !(ref.read(bootSettingsProvider)?.onboarded ?? true);
+  // Only a change of what bedtime allows re-checks the location, not every
+  // second of overtime.
+  final bedtimeChanges = ValueNotifier<(bool, bool)>((false, false));
+  ref
+    ..listen(
+      bedtimeProvider.select((b) => (b.due, b.insistent)),
+      (_, next) => bedtimeChanges.value = next,
+    )
+    ..onDispose(bedtimeChanges.dispose);
   final router = GoRouter(
     initialLocation: firstLaunch ? AppRoutes.welcome : AppRoutes.map,
     observers: [ref.read(leavingPagesProvider)],
+    refreshListenable: bedtimeChanges,
+    redirect: (context, state) =>
+        bedtimeRedirect(state.uri.path, ref.read(bedtimeProvider)),
     routes: [
+      GoRoute(
+        path: AppRoutes.bedtime,
+        builder: (context, state) => const BedtimeScreen(),
+      ),
       GoRoute(
         path: AppRoutes.welcome,
         // The ungated setup is for the first launch only (D-024); the debug
@@ -159,6 +177,28 @@ final routerProvider = Provider<GoRouter>((ref) {
   ref.onDispose(router.dispose);
   return router;
 });
+
+/// Where bedtime sends the child (D-027), or `null` to stay. Once the
+/// limit is reached the child may finish a lesson, level or game; bedtime
+/// comes on the next calm screen, or anywhere after [Bedtime.grace]. The
+/// grown-ups' area and the first launch are never interrupted.
+String? bedtimeRedirect(String path, Bedtime bedtime) {
+  if (!bedtime.due) return path == AppRoutes.bedtime ? AppRoutes.map : null;
+  if (path == AppRoutes.bedtime ||
+      path == AppRoutes.grownUps ||
+      path == AppRoutes.welcome) {
+    return null;
+  }
+  return bedtime.insistent || !_isPlaying(path) ? AppRoutes.bedtime : null;
+}
+
+/// A lesson, level or game is under way at [path].
+bool _isPlaying(String path) =>
+    path.startsWith('/lesson/') ||
+    path.startsWith('${AppRoutes.minigames}/play/') ||
+    path.startsWith('${AppRoutes.play}/') ||
+    path == AppRoutes.dailyPlay ||
+    path.startsWith(AppRoutes.playground);
 
 /// A short fade, so the sticker seems to grow out of its tile.
 CustomTransitionPage<void> _fadePage(

@@ -1,6 +1,7 @@
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/data/db/app_database.dart';
 import 'package:chess_paws/data/progress/profile.dart';
+import 'package:chess_paws/data/progress/profile_repository.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
 import 'package:drift/native.dart';
@@ -10,29 +11,60 @@ import 'package:sqlite3/sqlite3.dart';
 const _v2Columns = ['language_code', 'animal', 'onboarded'];
 const _v3Columns = ['costume', 'board_theme'];
 const _v3Tables = ['daily_quests', 'seen_rewards'];
+const _v4Columns = ['sounds', 'music', 'voice', 'daily_limit_minutes'];
+const _v4Tables = ['profiles', 'app_usage'];
 
 void main() {
   for (final (name, version, columns, tables) in [
-    ('v1', 1, [..._v2Columns, ..._v3Columns], _v3Tables),
+    (
+      'v1',
+      1,
+      [..._v2Columns, ..._v3Columns, ..._v4Columns],
+      [..._v3Tables, ..._v4Tables],
+    ),
     (
       'v1 interrupted after the first v2 column',
       1,
-      ['animal', 'onboarded', ..._v3Columns],
-      _v3Tables,
+      ['animal', 'onboarded', ..._v3Columns, ..._v4Columns],
+      [..._v3Tables, ..._v4Tables],
     ),
-    ('v1 interrupted between the steps', 1, _v3Columns, _v3Tables),
-    ('v2', 2, _v3Columns, _v3Tables),
-    ('v2 interrupted after the first table', 2, _v3Columns, ['seen_rewards']),
+    (
+      'v1 interrupted between the steps',
+      1,
+      [..._v3Columns, ..._v4Columns],
+      [..._v3Tables, ..._v4Tables],
+    ),
+    (
+      'v2',
+      2,
+      [..._v3Columns, ..._v4Columns],
+      [..._v3Tables, ..._v4Tables],
+    ),
+    (
+      'v2 interrupted after the first table',
+      2,
+      [..._v3Columns, ..._v4Columns],
+      ['seen_rewards', ..._v4Tables],
+    ),
     (
       'v2 interrupted after the first column',
       2,
-      ['board_theme'],
+      ['board_theme', ..._v4Columns],
+      _v4Tables,
+    ),
+    ('v2 interrupted at the very end', 2, _v4Columns, _v4Tables),
+    ('v3', 3, _v4Columns, _v4Tables),
+    ('v3 interrupted after the first table', 3, _v4Columns, ['app_usage']),
+    (
+      'v3 interrupted after the first column',
+      3,
+      ['music', 'voice', 'daily_limit_minutes'],
       const <String>[],
     ),
-    ('v2 interrupted at the very end', 2, const <String>[], const <String>[]),
+    ('v3 interrupted at the very end', 3, const <String>[], const <String>[]),
   ]) {
     test(
-      '$name → v3 keeps stars and settings',
+      '$name → v4 keeps stars and settings',
       () => _migrate(version, columns, tables),
     );
   }
@@ -81,17 +113,31 @@ Future<void> _migrate(
   expect(settings.onboarded, !missingColumns.contains('onboarded'));
   expect(settings.costumeId, isNull);
   expect(settings.boardThemeId, isNull);
+  expect(settings.sounds, isTrue);
+  expect(settings.music, isTrue);
+  expect(settings.voice, isTrue);
+  expect(settings.dailyLimitMinutes, isNull);
   final progress = await ProgressRepository(db).load(kDefaultProfileId);
   expect(progress['board_t1']!.bestStars, 3);
-  expect(raw.select('PRAGMA user_version').single.values.single, 3);
+  expect(raw.select('PRAGMA user_version').single.values.single, 4);
+  final profiles = await db.select(db.profiles).get();
+  expect(profiles.map((p) => p.profileId), [kDefaultProfileId]);
+  expect(profiles.single.name, isNull);
 
   await repo.setLanguage(kDefaultProfileId, 'ru');
   await repo.setCostume(kDefaultProfileId, 'scarf');
   await repo.setBoardTheme(kDefaultProfileId, 'winter');
+  await repo.setDailyLimit(kDefaultProfileId, 30);
+  await repo.setSounds(kDefaultProfileId, enabled: false);
+  await ProfileRepository(db).setName(kDefaultProfileId, 'Aysel');
   final changed = await repo.load(kDefaultProfileId);
   expect(changed.languageCode, 'ru');
   expect(changed.costumeId, 'scarf');
   expect(changed.boardThemeId, 'winter');
+  expect(changed.dailyLimitMinutes, 30);
+  expect(changed.sounds, isFalse);
+  expect((await ProfileRepository(db).load(kDefaultProfileId)).name, 'Aysel');
   expect(await db.select(db.dailyQuests).get(), isEmpty);
   expect(await db.select(db.seenRewards).get(), isEmpty);
+  expect(await db.select(db.appUsage).get(), isEmpty);
 }

@@ -1,21 +1,21 @@
 import 'dart:async';
 
+import 'package:chess_paws/core/routing/app_restart.dart';
 import 'package:chess_paws/core/routing/app_routes.dart';
 import 'package:chess_paws/core/theme/tap_targets.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
-import 'package:chess_paws/core/widgets/setup_choices.dart';
-import 'package:chess_paws/data/progress/profile.dart';
-import 'package:chess_paws/data/progress/settings_repository.dart';
+import 'package:chess_paws/data/erase_all.dart';
 import 'package:chess_paws/features/parent_zone/gate_challenge.dart';
+import 'package:chess_paws/features/parent_zone/parent_area.dart';
 import 'package:chess_paws/features/parent_zone/parental_gate.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-/// The parent area behind the parental gate: language, age mode and the
-/// child's animal for now (D-024); it grows into the full one in Stage 7.
+/// The parent area behind the parental gate (D-024, D-027): the child's
+/// profile, progress, time, the daily limit, settings and "Delete all data".
 /// Leaving the screen or the app closes the gate again.
 class GrownUpsScreen extends ConsumerStatefulWidget {
   const GrownUpsScreen({this.challenge, super.key});
@@ -51,6 +51,16 @@ class _GrownUpsScreenState extends ConsumerState<GrownUpsScreen> {
   void _leave() {
     _voice.stop();
     context.go(AppRoutes.map);
+  }
+
+  /// "Delete all data" (D-027): nothing is left to restore, and the app
+  /// starts over with the first launch.
+  Future<void> _deleteAll() async {
+    _voice.stop();
+    final restart = ref.read(appRestartProvider);
+    await ref.read(eraseAllDataProvider)();
+    if (restart != null) return restart();
+    if (mounted) context.go(AppRoutes.welcome);
   }
 
   @override
@@ -103,7 +113,7 @@ class _GrownUpsScreenState extends ConsumerState<GrownUpsScreen> {
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 460),
                       child: _open
-                          ? const _Settings()
+                          ? ParentArea(onDeleteAll: _deleteAll)
                           : ParentalGate(
                               challenge: widget.challenge,
                               onPassed: () {
@@ -119,42 +129,6 @@ class _GrownUpsScreenState extends ConsumerState<GrownUpsScreen> {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _Settings extends ConsumerWidget {
-  const _Settings();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final settings =
-        ref.watch(storedSettingsProvider).value ?? StoredSettings.defaults;
-    final repo = ref.read(settingsRepositoryProvider);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(l10n.setupLanguage),
-        LanguageChoice(
-          selected: Localizations.localeOf(context).languageCode,
-          onSelected: (code) =>
-              unawaited(repo.setLanguage(kDefaultProfileId, code)),
-        ),
-        ChoiceHeading(l10n.setupAge),
-        AgeChoice(
-          selected: settings.ageMode,
-          onSelected: (mode) =>
-              unawaited(repo.setAgeMode(kDefaultProfileId, mode)),
-        ),
-        ChoiceHeading(l10n.grownUpsAnimal),
-        AnimalChoice(
-          selected: settings.animal,
-          showNames: true,
-          onSelected: (animal) =>
-              unawaited(repo.setAnimal(kDefaultProfileId, animal)),
-        ),
-      ],
     );
   }
 }

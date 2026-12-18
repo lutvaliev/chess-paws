@@ -1,17 +1,17 @@
-# Handoff: after Stage 6, before Stage 7
+# Handoff: after Stage 7, before Stage 8
 
 Short notes for the developer who takes over. Rules: `CLAUDE.md`. What to build: `docs/PROJECT_BRIEF.md` (§9, stages). Why things are as they are: `docs/DECISIONS.md`.
 
 ## Where we are
 
-Stages 0–6 are built. Stage 6 (D-026) added stickers and the album, costumes, board themes, the daily quest and the reward cards after a level.
+Stages 0–7 are built. Stage 7 (D-027) added the child's profile (name, age), the full parent area (progress, weak topics, time in the app, daily limit, sound/music/voice switches, "Delete all data") and the bedtime screen. Stage 6 (D-026) added stickers and the album, costumes, board themes, the daily quest and the reward cards after a level.
 
 | Topic | Read |
 |---|---|
 | Screens and drawing specs | `docs/ux/rewards.md` |
 | Reward and quest data | `docs/content/REWARDS_SCHEMA.md` |
-| Data layer | `lib/data/rewards/`, `lib/data/daily/`, database schema v3 |
-| Screens | `lib/features/rewards/`, `lib/features/daily/` |
+| Data layer | `lib/data/rewards/`, `lib/data/daily/`, `lib/data/usage/`, `lib/data/progress/profile_repository.dart`, database schema v4 |
+| Screens | `lib/features/rewards/`, `lib/features/daily/`, `lib/features/parent_zone/`, `lib/features/bedtime/` |
 
 ## Setup
 
@@ -20,15 +20,15 @@ Stages 0–6 are built. Stage 6 (D-026) added stickers and the album, costumes, 
 - Generated localizations are not committed. `app_database.g.dart` is.
 - Only iOS builds have been verified; there was no Android SDK on the build machine.
 
-## Next: Stage 7
+## Next: Stage 8
 
-Profile, age modes, parent zone, parental gate, screen-time limit (brief §3.6, §3.7). Start from `lib/features/parent_zone/` and D-024. Carry-overs from Stage 6 are at the end of D-026:
+Subscriptions and purchases behind the parental gate (brief §4). Before `kUnlockAll` becomes false, read the Stage 8 notes in D-026: rewards do not respect paid access yet. Before the gate guards purchases, links or sign-in, give it a harder question or a pause after misses, and add a licenses entry behind it (D-024). Parent sign-in (email / Apple / Google) is still out of scope.
 
-- "Delete all data" must clear all four tables at once and leave nothing recoverable.
-- What the privacy policy has to list.
-- Revisit the backup rules once the child's name is stored (D-020).
+Stage 7 leftovers:
 
-Before Stage 8 switches purchases on, read the Stage 8 notes in D-026: rewards do not respect paid access yet.
+- The privacy policy has to list everything in D-026 and D-027 (name and age, time per day, the limit and switches, backups).
+- Music: the switch is stored, but there is no music player yet.
+- Check on a real phone: the bedtime screen with VoiceOver / TalkBack, the limit across midnight, "Delete all data" followed by the first launch, and that the keyboard does not suggest the child's name elsewhere.
 
 ## Still open
 

@@ -51,6 +51,22 @@ class SimulateNoVoice extends Notifier<bool> {
   void set({required bool enabled}) => state = enabled;
 }
 
+/// The grown-ups' "voice" switch (D-027). Off takes the no-voice path of
+/// D-017: Uhu's lines are shown, not spoken. Kept in sync with the stored
+/// setting by the app shell.
+final voiceEnabledProvider = NotifierProvider<VoiceEnabled, bool>(
+  VoiceEnabled.new,
+);
+
+class VoiceEnabled extends Notifier<bool> {
+  @override
+  bool build() => true;
+
+  // Riverpod notifiers expose intent-named methods by convention.
+  // ignore: use_setters_to_change_properties
+  void set({required bool enabled}) => state = enabled;
+}
+
 /// Uhu's voice. Override with a fake in tests.
 final voiceServiceProvider = Provider<VoiceService>((ref) {
   final session = ref.watch(audioSessionProvider);
@@ -63,7 +79,8 @@ final voiceServiceProvider = Provider<VoiceService>((ref) {
     bundledAssets: loadBundledAssets,
     sfx: ref.watch(sfxServiceProvider),
     session: session,
-    simulateNoVoice: () => ref.read(simulateNoVoiceProvider),
+    simulateNoVoice: () =>
+        ref.read(simulateNoVoiceProvider) || !ref.read(voiceEnabledProvider),
     warn: (m) {
       if (kDebugMode) debugPrint(m);
     },

@@ -63,10 +63,61 @@ class ProfileSettings extends Table {
 
   /// Id of the board theme; null = the default one (since v3).
   TextColumn get boardTheme => text().nullable()();
+
+  /// Sound effects and haptics (since v4).
+  BoolColumn get sounds => boolean().withDefault(const Constant(true))();
+
+  /// Background music (since v4; no music is bundled yet).
+  BoolColumn get music => boolean().withDefault(const Constant(true))();
+
+  /// Uhu's voice; off = the no-voice path of D-017 (since v4).
+  BoolColumn get voice => boolean().withDefault(const Constant(true))();
+
+  /// Daily screen-time limit in minutes; null = no limit (since v4).
+  IntColumn get dailyLimitMinutes => integer().nullable()();
   DateTimeColumn get updatedAt => dateTime()();
 
   @override
   Set<Column<Object>> get primaryKey => {profileId};
+}
+
+/// The child behind a profile (D-027, since v4). The name never leaves the
+/// device: no network, no logs, never spoken.
+@DataClassName('ProfileRow')
+class Profiles extends Table {
+  TextColumn get profileId => text()();
+
+  /// Name or nickname typed by a grown-up; null = not given.
+  TextColumn get name => text().nullable()();
+
+  /// Age in years, 3–10; null = not given.
+  // Drift's documented way to add a CHECK on the column itself.
+  // ignore: recursive_getters
+  IntColumn get age => integer().nullable().check(age.isBetweenValues(3, 10))();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {profileId};
+}
+
+/// Time spent in the app per local calendar day (D-027, since v4).
+@DataClassName('AppUsageRow')
+class AppUsage extends Table {
+  TextColumn get profileId => text()();
+
+  /// Local calendar day, `YYYY-MM-DD`.
+  TextColumn get day => text()();
+
+  /// Seconds the app was in the foreground on that day.
+  IntColumn get seconds => integer().withDefault(const Constant(0))();
+
+  /// Minutes a grown-up added to that day's limit.
+  IntColumn get extraMinutes => integer().withDefault(const Constant(0))();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {profileId, day};
 }
 
 /// The daily quest of each calendar day (D-026, since v3).
@@ -102,7 +153,14 @@ class SeenRewards extends Table {
 
 /// The app's local database (Drift on SQLite, D-001). Offline only.
 @DriftDatabase(
-  tables: [LessonResults, ProfileSettings, DailyQuests, SeenRewards],
+  tables: [
+    LessonResults,
+    ProfileSettings,
+    DailyQuests,
+    SeenRewards,
+    Profiles,
+    AppUsage,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e);
@@ -123,7 +181,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump together with a new step in [migration].
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -149,11 +207,40 @@ class AppDatabase extends _$AppDatabase {
           profileSettings.boardTheme,
         ]);
       }
+      if (from < 4) {
+        await m.createTable(profiles);
+        await m.createTable(appUsage);
+        await _addMissingSettingsColumns(m, [
+          profileSettings.sounds,
+          profileSettings.music,
+          profileSettings.voice,
+          profileSettings.dailyLimitMinutes,
+        ]);
+        // Every existing profile gets its (empty) profile row.
+        await customStatement(
+          'INSERT OR IGNORE INTO profiles (profile_id, created_at, updated_at) '
+          'SELECT profile_id, updated_at, updated_at FROM profile_settings',
+        );
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
+      // Deleted rows are overwritten with zeros, not just unlinked (D-027).
+      await customStatement('PRAGMA secure_delete = ON');
     },
   );
+
+  /// "Delete all data" (D-026, D-027): empties every table in one
+  /// transaction, then rebuilds the file so no deleted row stays readable
+  /// in free pages. Callers stop everything that writes first.
+  Future<void> eraseEverything() async {
+    await transaction(() async {
+      for (final table in allTables) {
+        await delete(table).go();
+      }
+    });
+    await customStatement('VACUUM');
+  }
 
   Future<void> _addMissingSettingsColumns(
     Migrator m,
