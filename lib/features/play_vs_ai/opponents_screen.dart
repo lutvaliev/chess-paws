@@ -1,0 +1,219 @@
+import 'dart:async';
+
+import 'package:chess_paws/core/audio/sfx.dart';
+import 'package:chess_paws/core/audio/sfx_service.dart';
+import 'package:chess_paws/core/board/board_decoration_kind.dart';
+import 'package:chess_paws/core/board/widgets/board_decoration.dart';
+import 'package:chess_paws/core/routing/app_routes.dart';
+import 'package:chess_paws/core/settings/age_mode.dart';
+import 'package:chess_paws/core/voice/voice_providers.dart';
+import 'package:chess_paws/core/widgets/board_top_bar.dart';
+import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
+import 'package:chess_paws/core/widgets/forest/star_shape.dart';
+import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
+import 'package:chess_paws/data/entitlements/entitlement_service.dart';
+import 'package:chess_paws/data/progress/progress_repository.dart';
+import 'package:chess_paws/features/play_vs_ai/forest_opponent.dart';
+import 'package:chess_paws/features/play_vs_ai/widgets/opponent_face.dart';
+import 'package:chess_paws/l10n/generated/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+/// `/play`: choose whom to play against (6–10 mode only).
+class OpponentsScreen extends ConsumerStatefulWidget {
+  const OpponentsScreen({super.key});
+
+  static const chooseKey = 'uhu.play.choose';
+  static const lockedKey = 'uhu.map.ask_grown_up';
+
+  @override
+  ConsumerState<OpponentsScreen> createState() => _OpponentsScreenState();
+}
+
+class _OpponentsScreenState extends ConsumerState<OpponentsScreen> {
+  late final VoiceService _voice = ref.read(voiceServiceProvider);
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // Underneath a deep-linked game this screen stays quiet.
+      if (mounted && (ModalRoute.of(context)?.isCurrent ?? true)) _greet();
+    });
+  }
+
+  void _greet() => unawaited(_voice.say(const [OpponentsScreen.chooseKey]));
+
+  void _open(ForestOpponent opponent) {
+    final allowed = ref
+        .read(entitlementServiceProvider)
+        .canAccess(opponent.tier);
+    if (!allowed) {
+      ref.read(sfxServiceProvider).play(Sfx.mapLocked);
+      unawaited(
+        _voice.say(
+          const [OpponentsScreen.lockedKey],
+          kind: VoiceLineKind.feedback,
+        ),
+      );
+      return;
+    }
+    ref.read(sfxServiceProvider).play(Sfx.uiTap);
+    _voice.stop();
+    context.go(AppRoutes.playAgainst(opponent.name));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final progress = ref.watch(lessonProgressProvider).value ?? const {};
+    final entitlements = ref.watch(entitlementServiceProvider);
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) _voice.stop();
+      },
+      child: Scaffold(
+        backgroundColor: ForestPalette.meadow,
+        body: SafeArea(
+          child: Column(
+            children: [
+              BoardTopBar(
+                ageMode: AgeMode.junior,
+                onHome: () {
+                  _voice.stop();
+                  context.go(AppRoutes.map);
+                },
+                onRepeat: _greet,
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+                child: Row(
+                  children: [
+                    const UhuView(size: 72),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        l10n.playChoose,
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: ForestPalette.ink,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                  children: [
+                    for (final opponent in ForestOpponent.values)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: _OpponentCard(
+                          opponent: opponent,
+                          beaten: progress.containsKey(opponent.progressId),
+                          locked: !entitlements.canAccess(opponent.tier),
+                          onTap: () => _open(opponent),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _OpponentCard extends StatelessWidget {
+  const _OpponentCard({
+    required this.opponent,
+    required this.beaten,
+    required this.locked,
+    required this.onTap,
+  });
+
+  final ForestOpponent opponent;
+  final bool beaten;
+  final bool locked;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final name = l10n.opponentName(opponent.name);
+    final strength = opponent.index + 1;
+    return Semantics(
+      button: true,
+      label: l10n.playOpponentLabel(
+        name,
+        strength,
+        ForestOpponent.values.length,
+      ),
+      value: locked
+          ? l10n.playNeedsGrownUp
+          : beaten
+          ? l10n.playBeaten
+          : null,
+      excludeSemantics: true,
+      onTap: onTap,
+      child: Material(
+        color: ForestPalette.stone,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(20),
+          side: const BorderSide(color: ForestPalette.stoneOutline, width: 2),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Row(
+              children: [
+                OpponentFace(opponent: opponent, size: 80),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        name,
+                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          color: ForestPalette.ink,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Row(
+                        children: [
+                          for (var i = 0; i < ForestOpponent.values.length; i++)
+                            Opacity(
+                              opacity: i < strength ? 1 : 0.25,
+                              child: SizedBox.square(
+                                dimension: 26,
+                                child: BoardDecoration.single(
+                                  DecorationKind.pawprint,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+                if (locked)
+                  const Icon(Icons.lock_rounded, color: ForestPalette.lockBody)
+                else if (beaten)
+                  const StarSlot(size: 36, earned: true),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

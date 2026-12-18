@@ -19,6 +19,15 @@ Conventions
 | Black side | Moon / Moon team | Лунная команда; adj. Лунный/-ая | Ay komandası; noun-attribute Ay | Moves second |
 | Whose turn | Sun's turn | Ходит Солнечная команда | Günəş komandasının növbəsi | |
 
+### Computer opponents (6–10)
+
+| Strength | en | ru | az | Notes |
+|---|---|---|---|---|
+| 1 | Hedgehog | Ёжик | Kirpi | |
+| 2 | Badger | Барсук | Porsuq | |
+| 3 | Wolf | Волк | Canavar | Native reviewer: "Canavar" or "Qurd"? |
+| 4 | Bear | Медведь | Ayı | Do not confuse with the Ay (Moon) team |
+
 ## 2. Pieces (animals)
 
 | Chess | en | ru (nom / acc / instr) | gender ru | az (base / with team / acc / dat) |

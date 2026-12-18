@@ -169,6 +169,20 @@ assets:
     kind: painted
     status: placeholder
 
+  # Computer opponents (PROJECT_BRIEF §3.3), drawn in code (D-012).
+  opponent.hedgehog:
+    kind: painted
+    status: placeholder
+  opponent.badger:
+    kind: painted
+    status: placeholder
+  opponent.wolf:
+    kind: painted
+    status: placeholder
+  opponent.bear:
+    kind: painted
+    status: placeholder
+
   # Chapter emblems on the map (LESSON_SCHEMA §3), drawn in code (D-012).
   chapter.board:
     kind: painted

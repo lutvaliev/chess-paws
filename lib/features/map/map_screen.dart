@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/audio/sfx.dart';
 import 'package:chess_paws/core/audio/sfx_service.dart';
+import 'package:chess_paws/core/board/painters/animal_piece_painter.dart';
 import 'package:chess_paws/core/config/flags.dart';
 import 'package:chess_paws/core/haptics/haptics_service.dart';
 import 'package:chess_paws/core/routing/app_routes.dart';
@@ -452,7 +454,8 @@ class _MapScreenState extends ConsumerState<MapScreen>
     final padding = MediaQuery.paddingOf(context);
     final ageMode = mode ?? AgeMode.junior;
     final topBarHeight = ageMode.minTapTarget + 8;
-    final padBottom = padding.bottom + (kShowPlayground ? 88 : 72);
+    // Keeps the first stone and the sign clear of the floating buttons.
+    final padBottom = padding.bottom + 104;
 
     final map = mapAsync?.value;
     final failed =
@@ -531,10 +534,32 @@ class _MapScreenState extends ConsumerState<MapScreen>
               ),
               Positioned(
                 right: 16 + padding.right,
-                top: padding.top + topBarHeight + 8,
-                child: _MinigamesButton(
-                  label: l10n.minigamesOpen,
-                  onTap: () => context.go(AppRoutes.minigames),
+                bottom: 16 + padding.bottom,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    _MapButton(
+                      label: l10n.minigamesOpen,
+                      onTap: () => context.go(AppRoutes.minigames),
+                      child: const Icon(
+                        Icons.sports_esports_rounded,
+                        size: 36,
+                        color: ForestPalette.bubble,
+                      ),
+                    ),
+                    // Full games are for 6–10 only (PROJECT_BRIEF §3.3).
+                    if (mode == AgeMode.junior) ...[
+                      const SizedBox(width: 12),
+                      _MapButton(
+                        label: l10n.playOpen,
+                        onTap: () => context.go(AppRoutes.play),
+                        child: const AnimalPiece(
+                          piece: Piece.whiteKing,
+                          size: 52,
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
               if (kShowPlayground)
@@ -738,11 +763,16 @@ class _ErrorView extends StatelessWidget {
   }
 }
 
-class _MinigamesButton extends StatelessWidget {
-  const _MinigamesButton({required this.label, required this.onTap});
+class _MapButton extends StatelessWidget {
+  const _MapButton({
+    required this.label,
+    required this.onTap,
+    required this.child,
+  });
 
   final String label;
   final VoidCallback onTap;
+  final Widget child;
 
   @override
   Widget build(BuildContext context) {
@@ -757,14 +787,9 @@ class _MinigamesButton extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           customBorder: const CircleBorder(),
-          child: const SizedBox(
-            width: 72,
-            height: 72,
-            child: Icon(
-              Icons.sports_esports_rounded,
-              size: 36,
-              color: ForestPalette.bubble,
-            ),
+          child: SizedBox.square(
+            dimension: 72,
+            child: Center(child: child),
           ),
         ),
       ),

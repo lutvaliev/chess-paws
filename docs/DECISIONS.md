@@ -174,3 +174,13 @@ The project is versioned with git and hosted in a **private** GitHub repository 
 - **Mini-game pacing:** the sleepy opponent answers 0.7 s after the child's move instead of after the voice line. Uhu speaks on misses, soft retries and wins; he does not repeat the instruction after every good move (Repeat does that).
 - **Leaving a level** silences Uhu at once (`MinigameController.leave`), not on `dispose`, which runs after the next screen may already be speaking.
 - **Shared art:** mini-games use `BoardDecoration` and `CarrotBasket` (moved to `core/widgets/`).
+
+## D-023 Stage 5: playing against the computer
+
+- **Engine:** own alpha-beta with quiescence in `lib/chess/` (`MoveSearch`, `ComputerPlayer`); no third-party engine (license rule). Effort is limited by visited positions, not time, so strength is the same on every device.
+- **Levels:** Hedgehog (1 half-move, 50 % random moves), Badger (1, 20 %), Wolf (2, 7 %), Bear (3, none). A test plays matches and requires each level to beat the one below.
+- **`GameSession` + `Opponent`** live in `lib/core/game/`. Opponents receive the game and return a move; the screen does not know who plays. Isolates receive the start position and a UCI move list, the form an online game would use.
+- **All opponents are open from the start**; strength is shown as paws. Only the Hedgehog is free content (PROJECT_BRIEF §4), the others are `premium` (open while `kUnlockAll`).
+- **Full games exist only in 6–10 mode**; `/play` redirects to the map in 3–5 mode.
+- The child always plays Sun. Take-back and hints are unlimited and cost nothing. Both teams are celebrated at the end; only a child's win leaves a star (`play_<opponent>` in the progress table).
+- An unfinished game survives leaving the screen but not closing the app.

@@ -12,6 +12,7 @@ import 'package:chess_paws/chess/src/types.dart';
 
 part 'fen.dart';
 part 'perft.dart';
+part 'search.dart';
 
 // Piece codes in the internal board: type 1..6 (+8 for black), 0 = empty.
 const int _pawn = 1;

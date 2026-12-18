@@ -2612,6 +2612,42 @@
       "az": "Hara gedə bilər?",
       "notes": "Hub card title of the Where can it go game."
     },
+    "uhu.play.badger.intro": {
+      "en": "Badger likes to think. Your turn!",
+      "ru": "Барсук любит подумать. Твой ход!",
+      "az": "Porsuq fikirləşməyi sevir. Sənin növbəndir!",
+      "notes": "Game against the second opponent starts; also Repeat."
+    },
+    "uhu.play.bear.intro": {
+      "en": "Bear is the forest champion. Let's play!",
+      "ru": "Медведь чемпион леса. Играем!",
+      "az": "Ayı meşənin çempionudur. Gəl oynayaq!",
+      "notes": "Game against the strongest opponent starts; also Repeat."
+    },
+    "uhu.play.choose": {
+      "en": "Who do you want to play with?",
+      "ru": "С кем хочешь сыграть?",
+      "az": "Kiminlə oynamaq istəyirsən?",
+      "notes": "Opponent list opened (6-10)."
+    },
+    "uhu.play.hedgehog.intro": {
+      "en": "Hedgehog is still learning. Your turn!",
+      "ru": "Ёжик ещё только учится. Твой ход!",
+      "az": "Kirpi hələ öyrənir. Sənin növbəndir!",
+      "notes": "Game against the weakest opponent starts; also Repeat."
+    },
+    "uhu.play.hint": {
+      "en": "Look at the sparkling squares!",
+      "ru": "Посмотри на сверкающие клетки!",
+      "az": "Parlayan xanalara bax!",
+      "notes": "A hint is shown: the piece's square and its target glow."
+    },
+    "uhu.play.wolf.intro": {
+      "en": "Wolf is clever. Look at the whole board!",
+      "ru": "Волк хитрый. Смотри на всю доску!",
+      "az": "Canavar hiyləgərdir. Bütün taxtaya bax!",
+      "notes": "Game against the third opponent starts; also Repeat."
+    },
     "uhu.playground.intro": {
       "en": "Welcome to the playground! Pick a board and play!",
       "ru": "Добро пожаловать на игровую площадку! Выбери доску и играй!",

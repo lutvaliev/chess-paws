@@ -5,6 +5,8 @@ import 'package:chess_paws/features/lessons/lesson_screen.dart';
 import 'package:chess_paws/features/map/map_screen.dart';
 import 'package:chess_paws/features/minigames/minigame_screen.dart';
 import 'package:chess_paws/features/minigames/minigames_hub_screen.dart';
+import 'package:chess_paws/features/play_vs_ai/game_screen.dart';
+import 'package:chess_paws/features/play_vs_ai/opponents_screen.dart';
 import 'package:chess_paws/features/playground/full_game_screen.dart';
 import 'package:chess_paws/features/playground/playground_controllers.dart';
 import 'package:chess_paws/features/playground/playground_menu_screen.dart';
@@ -39,6 +41,22 @@ final routerProvider = Provider<GoRouter>((ref) {
                 builder: (context, state) => MinigameScreen(
                   levelId:
                       state.pathParameters[AppRoutes.minigameIdParam] ?? '',
+                ),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'play',
+            builder: (context, state) =>
+                const JuniorOnly(child: OpponentsScreen()),
+            routes: [
+              GoRoute(
+                path: ':${AppRoutes.opponentIdParam}',
+                builder: (context, state) => JuniorOnly(
+                  child: GameScreen(
+                    opponentId:
+                        state.pathParameters[AppRoutes.opponentIdParam] ?? '',
+                  ),
                 ),
               ),
             ],

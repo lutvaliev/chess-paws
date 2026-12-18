@@ -83,5 +83,17 @@
   "minigameComplete": "Səviyyə tamamlandı!",
   "minigameBackToGames": "Oyunlara qayıt",
   "minigameLevel": "Səviyyə {number}",
-  "minigameCountOption": "Rəqəm {value}"
+  "minigameCountOption": "Rəqəm {value}",
+  "playOpen": "Meşə dostu ilə oyna",
+  "playChoose": "Kiminlə oynamaq istəyirsən?",
+  "opponentName": "{id, select, hedgehog{Kirpi} badger{Porsuq} wolf{Canavar} bear{Ayı} other{Ayı}}",
+  "playOpponentLabel": "{name}, gücü {strength}/{max}",
+  "playBeaten": "Burada artıq qələbən var",
+  "playThinking": "Fikirləşir…",
+  "playYourTurn": "Sənin növbəndir!",
+  "playUndo": "Gedişi geri qaytar",
+  "playHint": "Uhudan kömək istə",
+  "playRetry": "Yenidən gediş istə",
+  "playNoReply": "Gəl bir də sınayaq!",
+  "playNeedsGrownUp": "Böyüklərlə birlikdə açılır"
 }

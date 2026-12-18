@@ -1,0 +1,404 @@
+import 'dart:async';
+
+import 'package:chess_paws/chess/chess.dart';
+import 'package:chess_paws/core/audio/sfx.dart';
+import 'package:chess_paws/core/audio/sfx_service.dart';
+import 'package:chess_paws/core/board/chess_board.dart';
+import 'package:chess_paws/core/board/widgets/game_end_overlay.dart';
+import 'package:chess_paws/core/game/game_session.dart';
+import 'package:chess_paws/core/haptics/haptics_service.dart';
+import 'package:chess_paws/core/routing/app_routes.dart';
+import 'package:chess_paws/core/settings/age_mode.dart';
+import 'package:chess_paws/core/voice/voice_providers.dart';
+import 'package:chess_paws/core/widgets/board_top_bar.dart';
+import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
+import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
+import 'package:chess_paws/data/entitlements/entitlement_service.dart';
+import 'package:chess_paws/data/progress/profile.dart';
+import 'package:chess_paws/data/progress/progress_repository.dart';
+import 'package:chess_paws/data/progress/settings_repository.dart';
+import 'package:chess_paws/features/play_vs_ai/forest_opponent.dart';
+import 'package:chess_paws/features/play_vs_ai/widgets/opponent_face.dart';
+import 'package:chess_paws/l10n/generated/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+/// Shows [child] only in the 6–10 mode: younger children have mini-games
+/// instead of full games (PROJECT_BRIEF §3.3). Otherwise back to the map.
+class JuniorOnly extends ConsumerWidget {
+  const JuniorOnly({required this.child, super.key});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final settings = ref.watch(storedSettingsProvider).value;
+    if (settings?.ageMode == AgeMode.junior) return child;
+    return settings == null
+        ? const _Waiting()
+        : const _Redirect(to: AppRoutes.map);
+  }
+}
+
+class _Waiting extends StatelessWidget {
+  const _Waiting();
+
+  @override
+  Widget build(BuildContext context) => const Scaffold(
+    backgroundColor: ForestPalette.meadow,
+    body: Center(child: UhuView(size: 96, thinking: true)),
+  );
+}
+
+class _Redirect extends StatefulWidget {
+  const _Redirect({required this.to});
+
+  final String to;
+
+  @override
+  State<_Redirect> createState() => _RedirectState();
+}
+
+class _RedirectState extends State<_Redirect> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) context.go(widget.to);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => const _Waiting();
+}
+
+/// `/play/:opponent`: a full game. Unknown or locked opponents lead back to
+/// the list.
+class GameScreen extends ConsumerWidget {
+  const GameScreen({required this.opponentId, super.key});
+
+  final String opponentId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final opponent = ForestOpponent.byId(opponentId);
+    if (opponent == null ||
+        !ref.watch(entitlementServiceProvider).canAccess(opponent.tier)) {
+      return const _Redirect(to: AppRoutes.play);
+    }
+    return _GameView(opponent: opponent);
+  }
+}
+
+class _GameView extends ConsumerStatefulWidget {
+  const _GameView({required this.opponent});
+
+  final ForestOpponent opponent;
+
+  @override
+  ConsumerState<_GameView> createState() => _GameViewState();
+}
+
+class _GameViewState extends ConsumerState<_GameView> {
+  static const _hintKey = 'uhu.play.hint';
+  static const _checkKey = 'uhu.board.check';
+  static const _winKey = 'uhu.board.game_end.win';
+  static const _drawKey = 'uhu.board.game_end.draw';
+
+  late final VoiceService _voice = ref.read(voiceServiceProvider);
+  late final UnfinishedGames _games = ref.read(unfinishedGamesProvider);
+  late final GameSession _session;
+  late Game _seen;
+  Move? _seenHint;
+  var _left = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _session = GameSession(
+      opponent: ref.read(opponentFactoryProvider)(widget.opponent.level),
+      hintSource: ref.read(hintSourceProvider),
+      game: _games.resume(widget.opponent),
+    )..addListener(_onSession);
+    _seen = _session.game;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _introduce();
+    });
+  }
+
+  void _introduce() => unawaited(_voice.say([widget.opponent.introKey]));
+
+  void _onSession() {
+    if (!mounted) return;
+    final game = _session.game;
+    if (!identical(game, _seen)) {
+      final movePlayed = game.moves.length > _seen.moves.length;
+      _seen = game;
+      _games.save(widget.opponent, _session);
+      if (movePlayed) _react(game);
+    }
+    final hint = _session.hint;
+    if (hint != null && hint != _seenHint) {
+      // The board plays the hint sound when the glow appears.
+      _feedback(_hintKey);
+    }
+    _seenHint = hint;
+    setState(() {});
+  }
+
+  void _react(Game game) {
+    final outcome = game.outcome;
+    if (outcome != null) {
+      final winner = outcome.winner;
+      ref.read(sfxServiceProvider).play(winner == null ? Sfx.draw : Sfx.win);
+      ref.read(hapticsServiceProvider).play(Haptic.medium);
+      unawaited(
+        _voice.say(
+          [if (winner == null) _drawKey else _winKey],
+          kind: VoiceLineKind.praise,
+        ),
+      );
+      if (winner == _session.childSide) {
+        unawaited(
+          ref
+              .read(progressRepositoryProvider)
+              .recordCompletion(
+                profileId: kDefaultProfileId,
+                lessonId: widget.opponent.progressId,
+                stars: 3,
+              ),
+        );
+      }
+    } else if (game.position.isCheck &&
+        game.position.sideToMove == _session.childSide) {
+      _feedback(_checkKey);
+    }
+  }
+
+  void _feedback(String key) =>
+      unawaited(_voice.say([key], kind: VoiceLineKind.feedback));
+
+  /// Repeat: what matters now, not always the introduction.
+  void _repeat() {
+    final outcome = _session.game.outcome;
+    if (outcome != null) {
+      _feedback(outcome.winner == null ? _drawKey : _winKey);
+    } else if (_session.hint != null) {
+      _feedback(_hintKey);
+    } else if (_session.canMove) {
+      _session.game.position.isCheck ? _feedback(_checkKey) : _introduce();
+    }
+  }
+
+  /// Runs at once when the child leaves; [dispose] comes only after the
+  /// transition, and a late reply must not talk over the next screen. The
+  /// saved game asks for that reply again when resumed.
+  void _stopPlaying() {
+    if (_left) return;
+    _left = true;
+    _session.removeListener(_onSession);
+    _voice.stop();
+  }
+
+  void _leave() {
+    _stopPlaying();
+    context.go(AppRoutes.play);
+  }
+
+  @override
+  void dispose() {
+    _session
+      ..removeListener(_onSession)
+      ..dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final game = _session.game;
+    final outcome = game.outcome;
+    final hint = _session.hint;
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) _stopPlaying();
+      },
+      child: Scaffold(
+        backgroundColor: ForestPalette.meadow,
+        body: SafeArea(
+          child: Column(
+            children: [
+              BoardTopBar(
+                ageMode: AgeMode.junior,
+                onHome: _leave,
+                onRepeat: _repeat,
+              ),
+              _StatusRow(opponent: widget.opponent, session: _session),
+              Expanded(
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                        child: ChessBoard(
+                          position: game.position,
+                          lastMove: _session.lastMove,
+                          interactiveSides: InteractiveSides.sun,
+                          showCoordinates: true,
+                          glowSquares: {?hint?.from, ?hint?.to},
+                          enabled: _session.canMove,
+                          onMove: _session.play,
+                        ),
+                      ),
+                    ),
+                    if (outcome != null)
+                      Positioned.fill(
+                        child: GameEndOverlay(
+                          outcome: outcome,
+                          ageMode: AgeMode.junior,
+                          onRestart: _session.restart,
+                          onHome: _leave,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    _Tool(
+                      label: l10n.playUndo,
+                      icon: Icons.undo_rounded,
+                      onPressed: _session.canUndo ? _session.undo : null,
+                    ),
+                    Semantics(
+                      button: true,
+                      enabled: _session.canMove,
+                      label: l10n.playHint,
+                      excludeSemantics: true,
+                      onTap: _session.canMove ? _askHint : null,
+                      child: GestureDetector(
+                        onTap: _session.canMove ? _askHint : null,
+                        child: AnimatedOpacity(
+                          opacity: _session.canMove ? 1 : 0.4,
+                          duration: const Duration(milliseconds: 150),
+                          child: Container(
+                            width: 72,
+                            height: 72,
+                            alignment: Alignment.center,
+                            decoration: const BoxDecoration(
+                              color: ForestPalette.flowerYellow,
+                              shape: BoxShape.circle,
+                            ),
+                            child: UhuView(
+                              size: 52,
+                              thinking: _session.hintPending,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    RestartWithConfirm(size: 56, onRestart: _session.restart),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _askHint() {
+    if (_session.hint != null) return _feedback(_hintKey);
+    unawaited(_session.requestHint());
+  }
+}
+
+class _Tool extends StatelessWidget {
+  const _Tool({
+    required this.label,
+    required this.icon,
+    required this.onPressed,
+  });
+
+  final String label;
+  final IconData icon;
+  final VoidCallback? onPressed;
+
+  @override
+  Widget build(BuildContext context) => IconButton.filledTonal(
+    style: IconButton.styleFrom(fixedSize: const Size.square(56)),
+    iconSize: 30,
+    tooltip: label,
+    onPressed: onPressed,
+    icon: Icon(icon),
+  );
+}
+
+/// Opponent portrait and whose turn it is.
+class _StatusRow extends StatelessWidget {
+  const _StatusRow({required this.opponent, required this.session});
+
+  final ForestOpponent opponent;
+  final GameSession session;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final name = l10n.opponentName(opponent.name);
+    final text = Theme.of(context).textTheme;
+    final status = session.game.isOver
+        ? ''
+        : session.replyFailed
+        ? l10n.playNoReply
+        : session.thinking
+        ? l10n.playThinking
+        : l10n.playYourTurn;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      child: Row(
+        children: [
+          AnimatedScale(
+            scale: session.thinking ? 1.1 : 1,
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 250),
+            child: OpponentFace(opponent: opponent, size: 60),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  name,
+                  style: text.titleMedium?.copyWith(
+                    color: ForestPalette.ink,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                Semantics(
+                  liveRegion: true,
+                  child: Text(
+                    status,
+                    style: text.bodyLarge?.copyWith(color: ForestPalette.ink),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          if (session.replyFailed)
+            _Tool(
+              label: l10n.playRetry,
+              icon: Icons.refresh_rounded,
+              onPressed: session.retry,
+            ),
+        ],
+      ),
+    );
+  }
+}

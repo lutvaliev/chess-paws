@@ -7,6 +7,8 @@
 /// * `Game` — immutable start position + move history: undo, threefold
 ///   repetition, fifty-move rule, `GameOutcome`, UCI export/rebuild.
 /// * `RuleSet` — castling / en passant / pawn double step switches (D-004).
+/// * `ComputerPlayer` / `AiLevel` — the computer opponent and hints, built
+///   on `MoveSearch` (alpha-beta, node-limited, deterministic).
 /// * `MoveInfo` — what a move does (`Position.describe`), for the board UI.
 ///
 /// One-sided lessons and mini-games use `Position.playKeepingTurn` (the same
@@ -48,6 +50,7 @@
 /// 8×8 (when en passant is enabled), whether or not a capture is possible.
 library;
 
+export 'src/ai.dart';
 export 'src/exceptions.dart';
 export 'src/game.dart';
 export 'src/move.dart';

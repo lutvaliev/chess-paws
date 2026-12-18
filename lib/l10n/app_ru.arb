@@ -83,5 +83,17 @@
   "minigameComplete": "Уровень пройден!",
   "minigameBackToGames": "Назад к играм",
   "minigameLevel": "Уровень {number}",
-  "minigameCountOption": "Число {value}"
+  "minigameCountOption": "Число {value}",
+  "playOpen": "Сыграть с лесным другом",
+  "playChoose": "С кем хочешь сыграть?",
+  "opponentName": "{id, select, hedgehog{Ёжик} badger{Барсук} wolf{Волк} bear{Медведь} other{Медведь}}",
+  "playOpponentLabel": "{name}, сила {strength} из {max}",
+  "playBeaten": "Здесь уже есть победа",
+  "playThinking": "Думает…",
+  "playYourTurn": "Твой ход!",
+  "playUndo": "Вернуть ход",
+  "playHint": "Попросить подсказку у Уху",
+  "playRetry": "Попросить сходить ещё раз",
+  "playNoReply": "Попробуем ещё раз!",
+  "playNeedsGrownUp": "Открывается вместе со взрослым"
 }

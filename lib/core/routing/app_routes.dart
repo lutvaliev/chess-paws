@@ -31,4 +31,13 @@ abstract final class AppRoutes {
 
   static String minigame(String levelId) =>
       '/minigames/play/${Uri.encodeComponent(levelId)}';
+
+  /// Opponent list of the game against the computer (Stage 5).
+  static const play = '/play';
+
+  /// Path parameter: the opponent's id.
+  static const opponentIdParam = 'opponentId';
+
+  static String playAgainst(String opponentId) =>
+      '/play/${Uri.encodeComponent(opponentId)}';
 }
