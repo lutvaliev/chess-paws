@@ -36,4 +36,4 @@ Before Stage 8 switches purchases on, read the Stage 8 notes in D-026: rewards d
 - No recorded voice yet: the app uses the device's voice, or pictures when there is none.
 - Needs a real phone: VoiceOver / TalkBack, voice and sound, haptics, map scrolling on an old device, an app kill right after choosing a costume.
 - The map ignores taps while a page above it is closing (`lib/core/routing/leaving_pages.dart`), so a double tap does not open something else. Other lists, such as the mini-games hub, do not have this yet: wrap them in `CalmAfterLeaving`. A cancelled back swipe and the reduced-motion case have no test.
-- The last four fixes (counting levels, double tap on Map, long names, voice after leaving) passed the tests but were not looked at in the simulator.
+- The last QA fixes were looked at on an iPhone 17 simulator: a counting level, double tap on Map, the wardrobe in both modes. Only tests cover small phones and the voice after leaving with two buttons pressed at once.

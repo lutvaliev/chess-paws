@@ -92,6 +92,18 @@ void main() {
           problems.add('level: squares of only $size');
         }
 
+        if (level is CountThreatsLevel) {
+          // The whole label: a screen reader must not say the digit twice.
+          final label = switch (lang) {
+            'ru' => 'Число 4',
+            'az' => 'Rəqəm 4',
+            _ => 'Number 4',
+          };
+          if (find.bySemanticsLabel(label).evaluate().length != 1) {
+            problems.add('level: no button read as "$label"');
+          }
+        }
+
         ChessBoard widget() => tester.widget<ChessBoard>(board);
         var played = true;
         switch (level) {

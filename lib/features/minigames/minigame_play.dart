@@ -430,12 +430,15 @@ class _CountButton extends StatelessWidget {
           borderRadius: BorderRadius.circular(16),
         ),
         child: Center(
-          child: Text(
-            '$n',
-            textScaler: UhuBubble.scalerOf(context),
-            style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-              color: ForestPalette.ink,
-              fontWeight: FontWeight.w800,
+          // The label already says the number.
+          child: ExcludeSemantics(
+            child: Text(
+              '$n',
+              textScaler: UhuBubble.scalerOf(context),
+              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                color: ForestPalette.ink,
+                fontWeight: FontWeight.w800,
+              ),
             ),
           ),
         ),
