@@ -155,5 +155,17 @@
   "lessonUhuSays": "Uhu says: {text}",
   "@lessonUhuSays": {"description": "Screen reader announcement of what Uhu just said (his speech bubble).", "placeholders": {"text": {"type": "String", "example": "Bring the Beaver to the flag!"}}},
   "lessonBasket": "{count} of {total} carrots collected",
-  "@lessonBasket": {"description": "Screen reader label of the carrot basket above the board.", "placeholders": {"count": {"type": "int", "example": "2"}, "total": {"type": "int", "example": "3"}}}
+  "@lessonBasket": {"description": "Screen reader label of the carrot basket above the board.", "placeholders": {"count": {"type": "int", "example": "2"}, "total": {"type": "int", "example": "3"}}},
+  "minigamesTitle": "Mini-games",
+  "@minigamesTitle": {"description": "Title of the mini-games hub screen (6–10 mode)."},
+  "minigamesOpen": "Mini-games",
+  "@minigamesOpen": {"description": "Map button that opens the mini-games hub."},
+  "minigameComplete": "Level complete!",
+  "@minigameComplete": {"description": "Title under the stars after one mini-game level (6–10 mode only)."},
+  "minigameBackToGames": "Back to the games",
+  "@minigameBackToGames": {"description": "Screen reader label of the reward button that returns to the mini-games hub."},
+  "minigameLevel": "Level {number}",
+  "@minigameLevel": {"description": "Screen reader label of a mini-game level chip.", "placeholders": {"number": {"type": "int", "example": "2"}}},
+  "minigameCountOption": "Number {value}",
+  "@minigameCountOption": {"description": "Screen reader label of a count-threats number button.", "placeholders": {"value": {"type": "int", "example": "3"}}}
 }

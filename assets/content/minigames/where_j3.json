@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "id": "where_j3",
+  "gameId": "where_can_go",
+  "type": "whereCanGo",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.minigame.where.j3.title",
+  "intro": [
+    "uhu.minigame.where.j3.intro"
+  ],
+  "voice": {
+    "instruction": "uhu.minigame.where.j3.instruction",
+    "hint": "uhu.minigame.where.j3.hint",
+    "success": "uhu.minigame.where.j3.success"
+  },
+  "stars": {
+    "threeMaxHintPoints": 1,
+    "twoMaxHintPoints": 3
+  },
+  "outro": "uhu.minigame.where.j3.outro",
+  "position": {
+    "placement": "8/8/8/8/8/8/8/3Q4",
+    "sideToMove": "white"
+  },
+  "piece": "d1",
+  "solution": [
+    "d8",
+    "d7",
+    "d6",
+    "d5",
+    "h5",
+    "a4",
+    "d4",
+    "g4",
+    "b3",
+    "d3",
+    "f3",
+    "c2",
+    "d2",
+    "e2",
+    "a1",
+    "b1",
+    "c1",
+    "e1",
+    "f1",
+    "g1",
+    "h1"
+  ]
+}

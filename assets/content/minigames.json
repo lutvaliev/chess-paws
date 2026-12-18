@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "games": [
+    {
+      "id": "collect_carrots",
+      "type": "collectCarrots",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "tier": "free",
+      "titleVoiceKey": "uhu.minigame.collect_carrots.title",
+      "icon": "minigame.collect_carrots",
+      "levels": {
+        "toddler": [
+          "carrots_t1",
+          "carrots_t2",
+          "carrots_t3"
+        ],
+        "junior": [
+          "carrots_j1",
+          "carrots_j2",
+          "carrots_j3"
+        ]
+      }
+    },
+    {
+      "id": "hide_lion",
+      "type": "hideLion",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "tier": "free",
+      "titleVoiceKey": "uhu.minigame.hide_lion.title",
+      "icon": "minigame.hide_lion",
+      "levels": {
+        "toddler": [
+          "hide_t1",
+          "hide_t2",
+          "hide_t3"
+        ],
+        "junior": [
+          "hide_j1",
+          "hide_j2",
+          "hide_j3"
+        ]
+      }
+    },
+    {
+      "id": "bunny_battle",
+      "type": "bunnyBattle",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "tier": "premium",
+      "titleVoiceKey": "uhu.minigame.bunny_battle.title",
+      "icon": "minigame.bunny_battle",
+      "levels": {
+        "toddler": [
+          "battle_t1",
+          "battle_t2",
+          "battle_t3"
+        ],
+        "junior": [
+          "battle_j1",
+          "battle_j2",
+          "battle_j3"
+        ]
+      }
+    },
+    {
+      "id": "where_can_go",
+      "type": "whereCanGo",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "tier": "premium",
+      "titleVoiceKey": "uhu.minigame.where_can_go.title",
+      "icon": "minigame.where_can_go",
+      "levels": {
+        "toddler": [
+          "where_t1",
+          "where_t2",
+          "where_t3"
+        ],
+        "junior": [
+          "where_j1",
+          "where_j2",
+          "where_j3"
+        ]
+      }
+    },
+    {
+      "id": "count_threats",
+      "type": "countThreats",
+      "ageModes": [
+        "junior"
+      ],
+      "tier": "premium",
+      "titleVoiceKey": "uhu.minigame.count_threats.title",
+      "icon": "minigame.count_threats",
+      "levels": {
+        "junior": [
+          "threats_j1",
+          "threats_j2",
+          "threats_j3"
+        ]
+      }
+    },
+    {
+      "id": "mate_in_one",
+      "type": "mateInOne",
+      "ageModes": [
+        "junior"
+      ],
+      "tier": "premium",
+      "titleVoiceKey": "uhu.minigame.mate_in_one.title",
+      "icon": "minigame.mate_in_one",
+      "levels": {
+        "junior": [
+          "mate_j1",
+          "mate_j2",
+          "mate_j3"
+        ]
+      }
+    }
+  ]
+}

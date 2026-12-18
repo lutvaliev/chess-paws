@@ -452,7 +452,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
     final padding = MediaQuery.paddingOf(context);
     final ageMode = mode ?? AgeMode.junior;
     final topBarHeight = ageMode.minTapTarget + 8;
-    final padBottom = padding.bottom + (kShowPlayground ? 88 : 24);
+    final padBottom = padding.bottom + (kShowPlayground ? 88 : 72);
 
     final map = mapAsync?.value;
     final failed =
@@ -527,6 +527,14 @@ class _MapScreenState extends ConsumerState<MapScreen>
                       onRepeat: _repeat,
                     ),
                   ),
+                ),
+              ),
+              Positioned(
+                right: 16 + padding.right,
+                top: padding.top + topBarHeight + 8,
+                child: _MinigamesButton(
+                  label: l10n.minigamesOpen,
+                  onTap: () => context.go(AppRoutes.minigames),
                 ),
               ),
               if (kShowPlayground)
@@ -724,6 +732,40 @@ class _ErrorView extends StatelessWidget {
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _MinigamesButton extends StatelessWidget {
+  const _MinigamesButton({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    // Icon-first so toddler mode stays text-free; label is semantics-only.
+    return Semantics(
+      button: true,
+      label: label,
+      child: Material(
+        color: ForestPalette.playGreen,
+        elevation: 2,
+        shape: const CircleBorder(),
+        child: InkWell(
+          onTap: onTap,
+          customBorder: const CircleBorder(),
+          child: const SizedBox(
+            width: 72,
+            height: 72,
+            child: Icon(
+              Icons.sports_esports_rounded,
+              size: 36,
+              color: ForestPalette.bubble,
+            ),
+          ),
         ),
       ),
     );

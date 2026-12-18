@@ -77,5 +77,11 @@
   "lessonComplete": "Урок пройден!",
   "lessonStars": "{count, plural, one{{count} звезда} few{{count} звезды} many{{count} звёзд} other{{count} звезды}}",
   "lessonUhuSays": "Уху говорит: {text}",
-  "lessonBasket": "{count, plural, one{Собрана {count} морковка из {total}} few{Собрано {count} морковки из {total}} many{Собрано {count} морковок из {total}} other{Собрано {count} морковки из {total}}}"
+  "lessonBasket": "{count, plural, one{Собрана {count} морковка из {total}} few{Собрано {count} морковки из {total}} many{Собрано {count} морковок из {total}} other{Собрано {count} морковки из {total}}}",
+  "minigamesTitle": "Мини-игры",
+  "minigamesOpen": "Мини-игры",
+  "minigameComplete": "Уровень пройден!",
+  "minigameBackToGames": "Назад к играм",
+  "minigameLevel": "Уровень {number}",
+  "minigameCountOption": "Число {value}"
 }

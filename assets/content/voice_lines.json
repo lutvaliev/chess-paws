@@ -1478,6 +1478,1140 @@
       "az": "Bax, yeni daş səni gözləyir!",
       "notes": "Map, back from a lesson and the next stone is available. Both age modes; toddler-safe (max 10 words)."
     },
+    "uhu.minigame.battle.j1.hint": {
+      "en": "Hop forward!",
+      "ru": "Прыгай вперёд!",
+      "az": "İrəli tullan!",
+      "notes": "Bunny battle, level J1 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.battle.j1.instruction": {
+      "en": "Race your Bunny to the edge first!",
+      "ru": "Веди Зайчонка к краю! Чей Зайчонок будет первым?",
+      "az": "Dovşancığını hamıdan tez kənara çatdır!",
+      "notes": "Bunny battle, level J1 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.battle.j1.intro": {
+      "en": "Bunny race! Hop, hop!",
+      "ru": "Гонка зайчат! Прыг-прыг!",
+      "az": "Dovşancıq yarışı! Hop, hop!",
+      "notes": "Bunny battle, level J1 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.battle.j1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Bunny battle, level J1 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.battle.j1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Bunny battle, level J1 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.battle.j1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Bunny battle, level J1 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.battle.j2.hint": {
+      "en": "Hop forward!",
+      "ru": "Прыгай вперёд!",
+      "az": "İrəli tullan!",
+      "notes": "Bunny battle, level J2 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.battle.j2.instruction": {
+      "en": "Race your Bunny to the edge first!",
+      "ru": "Веди Зайчонка к краю! Чей Зайчонок будет первым?",
+      "az": "Dovşancığını hamıdan tez kənara çatdır!",
+      "notes": "Bunny battle, level J2 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.battle.j2.intro": {
+      "en": "Bunny race! Hop, hop!",
+      "ru": "Гонка зайчат! Прыг-прыг!",
+      "az": "Dovşancıq yarışı! Hop, hop!",
+      "notes": "Bunny battle, level J2 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.battle.j2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Bunny battle, level J2 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.battle.j2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Bunny battle, level J2 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.battle.j2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Bunny battle, level J2 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.battle.j3.hint": {
+      "en": "Hop forward!",
+      "ru": "Прыгай вперёд!",
+      "az": "İrəli tullan!",
+      "notes": "Bunny battle, level J3 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.battle.j3.instruction": {
+      "en": "Race your Bunny to the edge first!",
+      "ru": "Веди Зайчонка к краю! Чей Зайчонок будет первым?",
+      "az": "Dovşancığını hamıdan tez kənara çatdır!",
+      "notes": "Bunny battle, level J3 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.battle.j3.intro": {
+      "en": "Bunny race! Hop, hop!",
+      "ru": "Гонка зайчат! Прыг-прыг!",
+      "az": "Dovşancıq yarışı! Hop, hop!",
+      "notes": "Bunny battle, level J3 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.battle.j3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Bunny battle, level J3 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.battle.j3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Bunny battle, level J3 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.battle.j3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Bunny battle, level J3 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.battle.t1.hint": {
+      "en": "Hop forward!",
+      "ru": "Прыгай вперёд!",
+      "az": "İrəli tullan!",
+      "notes": "Bunny battle, level T1 (3-5 toddler). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.battle.t1.instruction": {
+      "en": "Race your Bunny to the edge first!",
+      "ru": "Веди Зайчонка к краю! Чей Зайчонок будет первым?",
+      "az": "Dovşancığını hamıdan tez kənara çatdır!",
+      "notes": "Bunny battle, level T1 (3-5 toddler). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.battle.t1.intro": {
+      "en": "Bunny race! Hop, hop!",
+      "ru": "Гонка зайчат! Прыг-прыг!",
+      "az": "Dovşancıq yarışı! Hop, hop!",
+      "notes": "Bunny battle, level T1 (3-5 toddler). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.battle.t1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Bunny battle, level T1 (3-5 toddler). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.battle.t1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Bunny battle, level T1 (3-5 toddler). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.battle.t1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Bunny battle, level T1 (3-5 toddler). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.battle.t2.hint": {
+      "en": "Hop forward!",
+      "ru": "Прыгай вперёд!",
+      "az": "İrəli tullan!",
+      "notes": "Bunny battle, level T2 (3-5 toddler). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.battle.t2.instruction": {
+      "en": "Race your Bunny to the edge first!",
+      "ru": "Веди Зайчонка к краю! Чей Зайчонок будет первым?",
+      "az": "Dovşancığını hamıdan tez kənara çatdır!",
+      "notes": "Bunny battle, level T2 (3-5 toddler). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.battle.t2.intro": {
+      "en": "Bunny race! Hop, hop!",
+      "ru": "Гонка зайчат! Прыг-прыг!",
+      "az": "Dovşancıq yarışı! Hop, hop!",
+      "notes": "Bunny battle, level T2 (3-5 toddler). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.battle.t2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Bunny battle, level T2 (3-5 toddler). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.battle.t2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Bunny battle, level T2 (3-5 toddler). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.battle.t2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Bunny battle, level T2 (3-5 toddler). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.battle.t3.hint": {
+      "en": "Hop forward!",
+      "ru": "Прыгай вперёд!",
+      "az": "İrəli tullan!",
+      "notes": "Bunny battle, level T3 (3-5 toddler). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.battle.t3.instruction": {
+      "en": "Race your Bunny to the edge first!",
+      "ru": "Веди Зайчонка к краю! Чей Зайчонок будет первым?",
+      "az": "Dovşancığını hamıdan tez kənara çatdır!",
+      "notes": "Bunny battle, level T3 (3-5 toddler). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.battle.t3.intro": {
+      "en": "Bunny race! Hop, hop!",
+      "ru": "Гонка зайчат! Прыг-прыг!",
+      "az": "Dovşancıq yarışı! Hop, hop!",
+      "notes": "Bunny battle, level T3 (3-5 toddler). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.battle.t3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Bunny battle, level T3 (3-5 toddler). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.battle.t3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Bunny battle, level T3 (3-5 toddler). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.battle.t3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Bunny battle, level T3 (3-5 toddler). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.bunny_battle.title": {
+      "en": "Bunny Battle!",
+      "ru": "Битва зайчат!",
+      "az": "Dovşancıqların döyüşü!",
+      "notes": "Hub card title of the Bunny battle game."
+    },
+    "uhu.minigame.carrots.j1.hint": {
+      "en": "Look where the animal can go.",
+      "ru": "Посмотри, куда может пойти зверёк.",
+      "az": "Bax, heyvan hara gedə bilər.",
+      "notes": "Collect the carrots, level J1 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.carrots.j1.instruction": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerkökünə apar!",
+      "notes": "Collect the carrots, level J1 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.carrots.j1.intro": {
+      "en": "This animal is hungry!",
+      "ru": "Зверёк проголодался!",
+      "az": "Heyvan acıb!",
+      "notes": "Collect the carrots, level J1 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.carrots.j1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Collect the carrots, level J1 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.carrots.j1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Collect the carrots, level J1 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.carrots.j1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Collect the carrots, level J1 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.carrots.j2.hint": {
+      "en": "Look where the animal can go.",
+      "ru": "Посмотри, куда может пойти зверёк.",
+      "az": "Bax, heyvan hara gedə bilər.",
+      "notes": "Collect the carrots, level J2 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.carrots.j2.instruction": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerkökünə apar!",
+      "notes": "Collect the carrots, level J2 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.carrots.j2.intro": {
+      "en": "This animal is hungry!",
+      "ru": "Зверёк проголодался!",
+      "az": "Heyvan acıb!",
+      "notes": "Collect the carrots, level J2 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.carrots.j2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Collect the carrots, level J2 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.carrots.j2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Collect the carrots, level J2 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.carrots.j2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Collect the carrots, level J2 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.carrots.j3.hint": {
+      "en": "Look where the animal can go.",
+      "ru": "Посмотри, куда может пойти зверёк.",
+      "az": "Bax, heyvan hara gedə bilər.",
+      "notes": "Collect the carrots, level J3 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.carrots.j3.instruction": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerkökünə apar!",
+      "notes": "Collect the carrots, level J3 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.carrots.j3.intro": {
+      "en": "This animal is hungry!",
+      "ru": "Зверёк проголодался!",
+      "az": "Heyvan acıb!",
+      "notes": "Collect the carrots, level J3 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.carrots.j3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Collect the carrots, level J3 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.carrots.j3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Collect the carrots, level J3 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.carrots.j3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Collect the carrots, level J3 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.carrots.t1.hint": {
+      "en": "Look where the animal can go.",
+      "ru": "Посмотри, куда может пойти зверёк.",
+      "az": "Bax, heyvan hara gedə bilər.",
+      "notes": "Collect the carrots, level T1 (3-5 toddler). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.carrots.t1.instruction": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerkökünə apar!",
+      "notes": "Collect the carrots, level T1 (3-5 toddler). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.carrots.t1.intro": {
+      "en": "This animal is hungry!",
+      "ru": "Зверёк проголодался!",
+      "az": "Heyvan acıb!",
+      "notes": "Collect the carrots, level T1 (3-5 toddler). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.carrots.t1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Collect the carrots, level T1 (3-5 toddler). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.carrots.t1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Collect the carrots, level T1 (3-5 toddler). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.carrots.t1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Collect the carrots, level T1 (3-5 toddler). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.carrots.t2.hint": {
+      "en": "Look where the animal can go.",
+      "ru": "Посмотри, куда может пойти зверёк.",
+      "az": "Bax, heyvan hara gedə bilər.",
+      "notes": "Collect the carrots, level T2 (3-5 toddler). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.carrots.t2.instruction": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerkökünə apar!",
+      "notes": "Collect the carrots, level T2 (3-5 toddler). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.carrots.t2.intro": {
+      "en": "This animal is hungry!",
+      "ru": "Зверёк проголодался!",
+      "az": "Heyvan acıb!",
+      "notes": "Collect the carrots, level T2 (3-5 toddler). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.carrots.t2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Collect the carrots, level T2 (3-5 toddler). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.carrots.t2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Collect the carrots, level T2 (3-5 toddler). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.carrots.t2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Collect the carrots, level T2 (3-5 toddler). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.carrots.t3.hint": {
+      "en": "Look where the animal can go.",
+      "ru": "Посмотри, куда может пойти зверёк.",
+      "az": "Bax, heyvan hara gedə bilər.",
+      "notes": "Collect the carrots, level T3 (3-5 toddler). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.carrots.t3.instruction": {
+      "en": "Bring the animal to every carrot!",
+      "ru": "Приведи зверька к каждой морковке!",
+      "az": "Heyvanı hər yerkökünə apar!",
+      "notes": "Collect the carrots, level T3 (3-5 toddler). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.carrots.t3.intro": {
+      "en": "This animal is hungry!",
+      "ru": "Зверёк проголодался!",
+      "az": "Heyvan acıb!",
+      "notes": "Collect the carrots, level T3 (3-5 toddler). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.carrots.t3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Collect the carrots, level T3 (3-5 toddler). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.carrots.t3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Collect the carrots, level T3 (3-5 toddler). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.carrots.t3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Collect the carrots, level T3 (3-5 toddler). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.collect_carrots.title": {
+      "en": "Collect the carrots!",
+      "ru": "Собери морковки!",
+      "az": "Yerköküləri yığ!",
+      "notes": "Hub card title of the Collect the carrots game."
+    },
+    "uhu.minigame.common.almost": {
+      "en": "Almost! Let's try again.",
+      "ru": "Почти! Давай ещё раз.",
+      "az": "Az qaldı! Gəl bir də sınayaq.",
+      "notes": "Bunny battle soft loss before the board resets. Encouraging, never \"you lost\"."
+    },
+    "uhu.minigame.common.locked": {
+      "en": "This game is still sleeping.",
+      "ru": "Эта игра ещё спит.",
+      "az": "Bu oyun hələ yatır.",
+      "notes": "Tap on a locked level or game in the hub. Soft, mysterious."
+    },
+    "uhu.minigame.count_threats.title": {
+      "en": "Count the dangers!",
+      "ru": "Сосчитай угрозы!",
+      "az": "Təhlükələri say!",
+      "notes": "Hub card title of the Count the dangers game (6-10 only)."
+    },
+    "uhu.minigame.hide.j1.hint": {
+      "en": "Find a square no Moon animal can reach.",
+      "ru": "Найди клетку, куда не дотянется ни один лунный зверёк.",
+      "az": "Heç bir Ay heyvanının çata bilmədiyi xananı tap.",
+      "notes": "Hide the Lion, level J1 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.hide.j1.instruction": {
+      "en": "Move the Lion to a safe square!",
+      "ru": "Уведи Льва на безопасную клетку!",
+      "az": "Şiri təhlükəsiz xanaya apar!",
+      "notes": "Hide the Lion, level J1 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.hide.j1.intro": {
+      "en": "Oh! The Lion is in danger!",
+      "ru": "Ой! Льву грозит опасность!",
+      "az": "Ups! Şir təhlükədədir!",
+      "notes": "Hide the Lion, level J1 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.hide.j1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Hide the Lion, level J1 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.hide.j1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Hide the Lion, level J1 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.hide.j1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Hide the Lion, level J1 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.hide.j2.hint": {
+      "en": "Find a square no Moon animal can reach.",
+      "ru": "Найди клетку, куда не дотянется ни один лунный зверёк.",
+      "az": "Heç bir Ay heyvanının çata bilmədiyi xananı tap.",
+      "notes": "Hide the Lion, level J2 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.hide.j2.instruction": {
+      "en": "Move the Lion to a safe square!",
+      "ru": "Уведи Льва на безопасную клетку!",
+      "az": "Şiri təhlükəsiz xanaya apar!",
+      "notes": "Hide the Lion, level J2 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.hide.j2.intro": {
+      "en": "Oh! The Lion is in danger!",
+      "ru": "Ой! Льву грозит опасность!",
+      "az": "Ups! Şir təhlükədədir!",
+      "notes": "Hide the Lion, level J2 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.hide.j2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Hide the Lion, level J2 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.hide.j2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Hide the Lion, level J2 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.hide.j2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Hide the Lion, level J2 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.hide.j3.hint": {
+      "en": "Find a square no Moon animal can reach.",
+      "ru": "Найди клетку, куда не дотянется ни один лунный зверёк.",
+      "az": "Heç bir Ay heyvanının çata bilmədiyi xananı tap.",
+      "notes": "Hide the Lion, level J3 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.hide.j3.instruction": {
+      "en": "Move the Lion to a safe square!",
+      "ru": "Уведи Льва на безопасную клетку!",
+      "az": "Şiri təhlükəsiz xanaya apar!",
+      "notes": "Hide the Lion, level J3 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.hide.j3.intro": {
+      "en": "Oh! The Lion is in danger!",
+      "ru": "Ой! Льву грозит опасность!",
+      "az": "Ups! Şir təhlükədədir!",
+      "notes": "Hide the Lion, level J3 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.hide.j3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Hide the Lion, level J3 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.hide.j3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Hide the Lion, level J3 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.hide.j3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Hide the Lion, level J3 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.hide.t1.hint": {
+      "en": "Find a square no Moon animal can reach.",
+      "ru": "Найди клетку, куда не дотянется ни один лунный зверёк.",
+      "az": "Heç bir Ay heyvanının çata bilmədiyi xananı tap.",
+      "notes": "Hide the Lion, level T1 (3-5 toddler). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.hide.t1.instruction": {
+      "en": "Move the Lion to a safe square!",
+      "ru": "Уведи Льва на безопасную клетку!",
+      "az": "Şiri təhlükəsiz xanaya apar!",
+      "notes": "Hide the Lion, level T1 (3-5 toddler). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.hide.t1.intro": {
+      "en": "Oh! The Lion is in danger!",
+      "ru": "Ой! Льву грозит опасность!",
+      "az": "Ups! Şir təhlükədədir!",
+      "notes": "Hide the Lion, level T1 (3-5 toddler). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.hide.t1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Hide the Lion, level T1 (3-5 toddler). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.hide.t1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Hide the Lion, level T1 (3-5 toddler). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.hide.t1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Hide the Lion, level T1 (3-5 toddler). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.hide.t2.hint": {
+      "en": "Find a square no Moon animal can reach.",
+      "ru": "Найди клетку, куда не дотянется ни один лунный зверёк.",
+      "az": "Heç bir Ay heyvanının çata bilmədiyi xananı tap.",
+      "notes": "Hide the Lion, level T2 (3-5 toddler). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.hide.t2.instruction": {
+      "en": "Move the Lion to a safe square!",
+      "ru": "Уведи Льва на безопасную клетку!",
+      "az": "Şiri təhlükəsiz xanaya apar!",
+      "notes": "Hide the Lion, level T2 (3-5 toddler). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.hide.t2.intro": {
+      "en": "Oh! The Lion is in danger!",
+      "ru": "Ой! Льву грозит опасность!",
+      "az": "Ups! Şir təhlükədədir!",
+      "notes": "Hide the Lion, level T2 (3-5 toddler). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.hide.t2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Hide the Lion, level T2 (3-5 toddler). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.hide.t2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Hide the Lion, level T2 (3-5 toddler). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.hide.t2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Hide the Lion, level T2 (3-5 toddler). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.hide.t3.hint": {
+      "en": "Find a square no Moon animal can reach.",
+      "ru": "Найди клетку, куда не дотянется ни один лунный зверёк.",
+      "az": "Heç bir Ay heyvanının çata bilmədiyi xananı tap.",
+      "notes": "Hide the Lion, level T3 (3-5 toddler). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.hide.t3.instruction": {
+      "en": "Move the Lion to a safe square!",
+      "ru": "Уведи Льва на безопасную клетку!",
+      "az": "Şiri təhlükəsiz xanaya apar!",
+      "notes": "Hide the Lion, level T3 (3-5 toddler). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.hide.t3.intro": {
+      "en": "Oh! The Lion is in danger!",
+      "ru": "Ой! Льву грозит опасность!",
+      "az": "Ups! Şir təhlükədədir!",
+      "notes": "Hide the Lion, level T3 (3-5 toddler). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.hide.t3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Hide the Lion, level T3 (3-5 toddler). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.hide.t3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Hide the Lion, level T3 (3-5 toddler). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.hide.t3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Hide the Lion, level T3 (3-5 toddler). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.hide_lion.title": {
+      "en": "Hide the Lion!",
+      "ru": "Спрячь Льва!",
+      "az": "Şiri gizlət!",
+      "notes": "Hub card title of the Hide the Lion game."
+    },
+    "uhu.minigame.hub.welcome": {
+      "en": "Pick a mini-game!",
+      "ru": "Выбери мини-игру!",
+      "az": "Mini-oyun seç!",
+      "notes": "Mini-games hub greeting and its repeat button. Inviting."
+    },
+    "uhu.minigame.mate.j1.hint": {
+      "en": "Look for a check the Lion can't escape.",
+      "ru": "Ищи шах, от которого Лев не убежит.",
+      "az": "Şirin qaça bilmədiyi şahı axtar.",
+      "notes": "Mate in one, level J1 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.mate.j1.instruction": {
+      "en": "Find the move that wins right away!",
+      "ru": "Найди ход, который сразу побеждает!",
+      "az": "Dərhal qələbə gətirən gedişi tap!",
+      "notes": "Mate in one, level J1 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.mate.j1.intro": {
+      "en": "Just one move to win!",
+      "ru": "Всего один ход до победы!",
+      "az": "Qələbəyə bir gediş qalıb!",
+      "notes": "Mate in one, level J1 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.mate.j1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Mate in one, level J1 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.mate.j1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Mate in one, level J1 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.mate.j1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Mate in one, level J1 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.mate.j2.hint": {
+      "en": "Look for a check the Lion can't escape.",
+      "ru": "Ищи шах, от которого Лев не убежит.",
+      "az": "Şirin qaça bilmədiyi şahı axtar.",
+      "notes": "Mate in one, level J2 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.mate.j2.instruction": {
+      "en": "Find the move that wins right away!",
+      "ru": "Найди ход, который сразу побеждает!",
+      "az": "Dərhal qələbə gətirən gedişi tap!",
+      "notes": "Mate in one, level J2 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.mate.j2.intro": {
+      "en": "Just one move to win!",
+      "ru": "Всего один ход до победы!",
+      "az": "Qələbəyə bir gediş qalıb!",
+      "notes": "Mate in one, level J2 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.mate.j2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Mate in one, level J2 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.mate.j2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Mate in one, level J2 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.mate.j2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Mate in one, level J2 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.mate.j3.hint": {
+      "en": "Look for a check the Lion can't escape.",
+      "ru": "Ищи шах, от которого Лев не убежит.",
+      "az": "Şirin qaça bilmədiyi şahı axtar.",
+      "notes": "Mate in one, level J3 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.mate.j3.instruction": {
+      "en": "Find the move that wins right away!",
+      "ru": "Найди ход, который сразу побеждает!",
+      "az": "Dərhal qələbə gətirən gedişi tap!",
+      "notes": "Mate in one, level J3 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.mate.j3.intro": {
+      "en": "Just one move to win!",
+      "ru": "Всего один ход до победы!",
+      "az": "Qələbəyə bir gediş qalıb!",
+      "notes": "Mate in one, level J3 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.mate.j3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Mate in one, level J3 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.mate.j3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Mate in one, level J3 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.mate.j3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Mate in one, level J3 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.mate_in_one.title": {
+      "en": "Mate in one move!",
+      "ru": "Мат в один ход!",
+      "az": "Bir gedişdə mat!",
+      "notes": "Hub card title of the Mate in one game (6-10 only)."
+    },
+    "uhu.minigame.threats.j1.hint": {
+      "en": "Check each Sun animal one by one.",
+      "ru": "Проверь каждого солнечного зверька по очереди.",
+      "az": "Hər Günəş heyvanına bir-bir bax.",
+      "notes": "Count the dangers, level J1 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.threats.j1.instruction": {
+      "en": "How many Sun animals attack this square?",
+      "ru": "Сколько солнечных зверят бьют эту клетку?",
+      "az": "Bu xanaya neçə Günəş heyvanı hücum edir?",
+      "notes": "Count the dangers, level J1 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.threats.j1.intro": {
+      "en": "Let's count the dangers!",
+      "ru": "Давай сосчитаем угрозы!",
+      "az": "Gəl təhlükələri sayaq!",
+      "notes": "Count the dangers, level J1 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.threats.j1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Count the dangers, level J1 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.threats.j1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Count the dangers, level J1 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.threats.j1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Count the dangers, level J1 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.threats.j2.hint": {
+      "en": "Check each Sun animal one by one.",
+      "ru": "Проверь каждого солнечного зверька по очереди.",
+      "az": "Hər Günəş heyvanına bir-bir bax.",
+      "notes": "Count the dangers, level J2 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.threats.j2.instruction": {
+      "en": "How many Sun animals attack this square?",
+      "ru": "Сколько солнечных зверят бьют эту клетку?",
+      "az": "Bu xanaya neçə Günəş heyvanı hücum edir?",
+      "notes": "Count the dangers, level J2 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.threats.j2.intro": {
+      "en": "Let's count the dangers!",
+      "ru": "Давай сосчитаем угрозы!",
+      "az": "Gəl təhlükələri sayaq!",
+      "notes": "Count the dangers, level J2 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.threats.j2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Count the dangers, level J2 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.threats.j2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Count the dangers, level J2 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.threats.j2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Count the dangers, level J2 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.threats.j3.hint": {
+      "en": "Check each Sun animal one by one.",
+      "ru": "Проверь каждого солнечного зверька по очереди.",
+      "az": "Hər Günəş heyvanına bir-bir bax.",
+      "notes": "Count the dangers, level J3 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.threats.j3.instruction": {
+      "en": "How many Sun animals attack this square?",
+      "ru": "Сколько солнечных зверят бьют эту клетку?",
+      "az": "Bu xanaya neçə Günəş heyvanı hücum edir?",
+      "notes": "Count the dangers, level J3 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.threats.j3.intro": {
+      "en": "Let's count the dangers!",
+      "ru": "Давай сосчитаем угрозы!",
+      "az": "Gəl təhlükələri sayaq!",
+      "notes": "Count the dangers, level J3 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.threats.j3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Count the dangers, level J3 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.threats.j3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Count the dangers, level J3 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.threats.j3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Count the dangers, level J3 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.where.j1.hint": {
+      "en": "Follow every line to the edge.",
+      "ru": "Пройди по каждой линии до края.",
+      "az": "Hər xətt boyunca kənara qədər get.",
+      "notes": "Where can it go, level J1 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.where.j1.instruction": {
+      "en": "Tap every square this animal can go to!",
+      "ru": "Нажми на все клетки, куда может пойти этот зверёк!",
+      "az": "Bu heyvanın gedə biləcəyi bütün xanalara toxun!",
+      "notes": "Where can it go, level J1 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.where.j1.intro": {
+      "en": "Where can this animal go?",
+      "ru": "Куда может пойти этот зверёк?",
+      "az": "Bu heyvan hara gedə bilər?",
+      "notes": "Where can it go, level J1 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.where.j1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Where can it go, level J1 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.where.j1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Where can it go, level J1 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.where.j1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Where can it go, level J1 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.where.j2.hint": {
+      "en": "Follow every line to the edge.",
+      "ru": "Пройди по каждой линии до края.",
+      "az": "Hər xətt boyunca kənara qədər get.",
+      "notes": "Where can it go, level J2 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.where.j2.instruction": {
+      "en": "Tap every square this animal can go to!",
+      "ru": "Нажми на все клетки, куда может пойти этот зверёк!",
+      "az": "Bu heyvanın gedə biləcəyi bütün xanalara toxun!",
+      "notes": "Where can it go, level J2 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.where.j2.intro": {
+      "en": "Where can this animal go?",
+      "ru": "Куда может пойти этот зверёк?",
+      "az": "Bu heyvan hara gedə bilər?",
+      "notes": "Where can it go, level J2 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.where.j2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Where can it go, level J2 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.where.j2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Where can it go, level J2 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.where.j2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Where can it go, level J2 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.where.j3.hint": {
+      "en": "Follow every line to the edge.",
+      "ru": "Пройди по каждой линии до края.",
+      "az": "Hər xətt boyunca kənara qədər get.",
+      "notes": "Where can it go, level J3 (6-10 junior). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.where.j3.instruction": {
+      "en": "Tap every square this animal can go to!",
+      "ru": "Нажми на все клетки, куда может пойти этот зверёк!",
+      "az": "Bu heyvanın gedə biləcəyi bütün xanalara toxun!",
+      "notes": "Where can it go, level J3 (6-10 junior). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.where.j3.intro": {
+      "en": "Where can this animal go?",
+      "ru": "Куда может пойти этот зверёк?",
+      "az": "Bu heyvan hara gedə bilər?",
+      "notes": "Where can it go, level J3 (6-10 junior). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.where.j3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Where can it go, level J3 (6-10 junior). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.where.j3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Where can it go, level J3 (6-10 junior). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.where.j3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Where can it go, level J3 (6-10 junior). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.where.t1.hint": {
+      "en": "Follow every line to the edge.",
+      "ru": "Пройди по каждой линии до края.",
+      "az": "Hər xətt boyunca kənara qədər get.",
+      "notes": "Where can it go, level T1 (3-5 toddler). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.where.t1.instruction": {
+      "en": "Tap every square this animal can go to!",
+      "ru": "Нажми на все клетки, куда может пойти этот зверёк!",
+      "az": "Bu heyvanın gedə biləcəyi bütün xanalara toxun!",
+      "notes": "Where can it go, level T1 (3-5 toddler). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.where.t1.intro": {
+      "en": "Where can this animal go?",
+      "ru": "Куда может пойти этот зверёк?",
+      "az": "Bu heyvan hara gedə bilər?",
+      "notes": "Where can it go, level T1 (3-5 toddler). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.where.t1.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Where can it go, level T1 (3-5 toddler). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.where.t1.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Where can it go, level T1 (3-5 toddler). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.where.t1.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Where can it go, level T1 (3-5 toddler). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.where.t2.hint": {
+      "en": "Follow every line to the edge.",
+      "ru": "Пройди по каждой линии до края.",
+      "az": "Hər xətt boyunca kənara qədər get.",
+      "notes": "Where can it go, level T2 (3-5 toddler). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.where.t2.instruction": {
+      "en": "Tap every square this animal can go to!",
+      "ru": "Нажми на все клетки, куда может пойти этот зверёк!",
+      "az": "Bu heyvanın gedə biləcəyi bütün xanalara toxun!",
+      "notes": "Where can it go, level T2 (3-5 toddler). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.where.t2.intro": {
+      "en": "Where can this animal go?",
+      "ru": "Куда может пойти этот зверёк?",
+      "az": "Bu heyvan hara gedə bilər?",
+      "notes": "Where can it go, level T2 (3-5 toddler). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.where.t2.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Where can it go, level T2 (3-5 toddler). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.where.t2.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Where can it go, level T2 (3-5 toddler). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.where.t2.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Where can it go, level T2 (3-5 toddler). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.where.t3.hint": {
+      "en": "Follow every line to the edge.",
+      "ru": "Пройди по каждой линии до края.",
+      "az": "Hər xətt boyunca kənara qədər get.",
+      "notes": "Where can it go, level T3 (3-5 toddler). After a wrong move or tap. Gentle nudge, never scolding."
+    },
+    "uhu.minigame.where.t3.instruction": {
+      "en": "Tap every square this animal can go to!",
+      "ru": "Нажми на все клетки, куда может пойти этот зверёк!",
+      "az": "Bu heyvanın gedə biləcəyi bütün xanalara toxun!",
+      "notes": "Where can it go, level T3 (3-5 toddler). Task line after the intro and after each step. Clear, calm."
+    },
+    "uhu.minigame.where.t3.intro": {
+      "en": "Where can this animal go?",
+      "ru": "Куда может пойти этот зверёк?",
+      "az": "Bu heyvan hara gedə bilər?",
+      "notes": "Where can it go, level T3 (3-5 toddler). Level start, before play. Sets the scene; warm and playful."
+    },
+    "uhu.minigame.where.t3.outro": {
+      "en": "Great game!",
+      "ru": "Отличная игра!",
+      "az": "Əla oyun!",
+      "notes": "Where can it go, level T3 (3-5 toddler). On the reward screen after the success line. Warm goodbye."
+    },
+    "uhu.minigame.where.t3.success": {
+      "en": "Yes! Well done!",
+      "ru": "Да! Молодец!",
+      "az": "Bəli! Afərin!",
+      "notes": "Where can it go, level T3 (3-5 toddler). Right when the level is solved. Happy, proud."
+    },
+    "uhu.minigame.where.t3.title": {
+      "en": "Let's play!",
+      "ru": "Давай сыграем!",
+      "az": "Gəl oynayaq!",
+      "notes": "Where can it go, level T3 (3-5 toddler). Level name read in the hub. Short and inviting."
+    },
+    "uhu.minigame.where_can_go.title": {
+      "en": "Where can it go?",
+      "ru": "Где может пройти?",
+      "az": "Hara gedə bilər?",
+      "notes": "Hub card title of the Where can it go game."
+    },
     "uhu.playground.intro": {
       "en": "Welcome to the playground! Pick a board and play!",
       "ru": "Добро пожаловать на игровую площадку! Выбери доску и играй!",
