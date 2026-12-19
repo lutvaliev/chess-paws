@@ -172,7 +172,7 @@ boards a Sun Bunny on rank 1 is fine.
 | `showCoordinates` | `"auto"\|"on"\|"off"` | `"auto"` | `auto` = user setting (junior) / never (toddler). `on` forces coordinates in junior (lessons that name squares). **Toddler mode never shows coordinates**, whatever the value |
 | `orientation` | `"sunAtBottom"\|"moonAtBottom"` | `sunAtBottom` | |
 | `movable` | square[] | all pieces of the side to move | → `ChessBoard.movableSquares`. Other own pieces are frozen (touch → friendly wiggle, never a mistake). The set follows the piece as it moves (engine replaces `from` with `to` after each accepted move) |
-| `promotion` | `"auto"\|"fox"\|"beaver"\|"elephant"\|"pony"` | `auto` | `auto` = `PromotionPolicy.forAge`. No v1 task promotes; field reserved for chapter 11 |
+| `promotion` | `"auto"\|"fox"\|"beaver"\|"elephant"\|"pony"` | `auto` | `auto` = `PromotionPolicy.forAge` (toddler: Fox; junior: the child picks). A promoting move in a solution must be one the board can make; with `auto` in junior, list every animal as an alternative (chapter 11, `special_j2`) |
 
 Interactivity is derived from the task type: move types → `interactiveSides` = side to move;
 tap types and `watch` → board in **tap mode** (§10) or disabled.
@@ -397,8 +397,8 @@ Found while designing against `lib/core/board/` (Stage 2). Items 1–2 are **req
 - Every voice key used exists in `voice_lines.json` with `en`; every `uhu.lesson.*` key is used.
 - Per type: `watch` moves legal in order; `tapSquares` solution ⊆ targets (`all`: equal sets);
   `whereCanGo` `reachableSquares == solution`; move types: replay `solution` and every alternative with
-  `playKeepingTurn` under the accept rules → goal reached exactly on the last move, no promotion unless
-  intended; `par` equals the BFS minimum; for `acceptPolicy: solution`, every shortest winning line is
+  `playKeepingTurn` under the accept rules → goal reached exactly on the last move, every promotion one
+  the board can make; `par` equals the BFS minimum; for `acceptPolicy: solution`, every shortest winning line is
   listed.
 
 A reference implementation of these checks was used to verify the v1 content (all 17 lessons, 69

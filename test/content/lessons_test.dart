@@ -196,12 +196,20 @@ void _checkTask(LessonTask task, {required bool toddler}) {
         );
       }
     case MoveTask():
-      _checkMoveTask(task);
+      _checkMoveTask(task, toddler: toddler);
   }
 }
 
-void _checkMoveTask(MoveTask task) {
+void _checkMoveTask(MoveTask task, {required bool toddler}) {
   final solver = TaskSolver(task);
+  // Toddler boards always promote to a Fox; junior boards let the child pick
+  // unless the task fixes the animal.
+  final fixedPromotion =
+      task.board.promotion.pieceType ?? (toddler ? PieceType.queen : null);
+  bool boardCanPlay(Move m) =>
+      m.promotion == null ||
+      fixedPromotion == null ||
+      m.promotion == fixedPromotion;
   final length = task.solutionMoves.length;
   for (final line in task.allLines) {
     expect(line, hasLength(length), reason: 'alternative of other length');
@@ -209,7 +217,7 @@ void _checkMoveTask(MoveTask task) {
     for (final (i, m) in line.indexed) {
       expect(runtime.isSolved, isFalse, reason: 'moves after success');
       expect(runtime.position.isLegal(m), isTrue, reason: 'illegal ${m.uci}');
-      expect(m.promotion, isNull, reason: 'no v1 task promotes');
+      expect(boardCanPlay(m), isTrue, reason: 'board promotes otherwise');
       expect(runtime.accepts(m), isTrue, reason: '${m.uci} rejected');
       final step = runtime.play(m);
       expect(step.solved, i == line.length - 1, reason: 'solved on last');
@@ -230,6 +238,7 @@ void _checkMoveTask(MoveTask task) {
   if (policy == AcceptPolicy.solution) {
     final listed = task.allLines.map((l) => l.map((m) => m.uci).join(' '));
     for (final line in solver.winningLines(start, length)) {
+      if (!line.every(boardCanPlay)) continue;
       expect(
         listed,
         contains(line.map((m) => m.uci).join(' ')),

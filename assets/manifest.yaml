@@ -214,6 +214,9 @@ assets:
   chapter.checkmate:
     kind: painted
     status: placeholder
+  chapter.special:
+    kind: painted
+    status: placeholder
 
   # Rewards (docs/ux/rewards.md §7), drawn in code (D-012): stickers by art
   # kind and id, costumes, board themes, and the glyphs that lead to them.
@@ -263,6 +266,9 @@ assets:
     kind: painted
     status: placeholder
   sticker.chapter.checkmate:
+    kind: painted
+    status: placeholder
+  sticker.chapter.special:
     kind: painted
     status: placeholder
   sticker.minigame.collect_carrots:

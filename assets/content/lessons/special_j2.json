@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "special_j2",
+  "chapterId": "special",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.special.j2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.special.j2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "grow_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/4P3/8/8/8/8/8",
+        "sideToMove": "white"
+      },
+      "board": {
+        "promotion": "fox"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.special.j2.grow_demo_1",
+          "move": "e6e7"
+        },
+        {
+          "voice": "uhu.lesson.special.j2.grow_demo_2",
+          "move": "e7e8q"
+        }
+      ],
+      "solution": [
+        "e6e7",
+        "e7e8q"
+      ]
+    },
+    {
+      "id": "grow_up",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/3P4/8/8/8/8/8/8",
+        "sideToMove": "white"
+      },
+      "piece": "d7",
+      "target": "d8",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.special.j2.grow_up",
+        "hint": "uhu.lesson.special.j2.grow_up_hint"
+      },
+      "solution": [
+        "d7d8q"
+      ],
+      "alternativeSolutions": [
+        [
+          "d7d8r"
+        ],
+        [
+          "d7d8b"
+        ],
+        [
+          "d7d8n"
+        ]
+      ]
+    },
+    {
+      "id": "take_and_grow",
+      "type": "capture",
+      "position": {
+        "placement": "r1n5/1P6/8/8/8/8/8/8",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "a8"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.special.j2.take_and_grow",
+        "hint": "uhu.lesson.special.j2.take_and_grow_hint"
+      },
+      "solution": [
+        "b7a8q"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.special.j2.outro"
+}

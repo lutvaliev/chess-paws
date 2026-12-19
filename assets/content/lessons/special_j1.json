@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "special_j1",
+  "chapterId": "special",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.special.j1.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.special.j1.intro",
+    "uhu.lesson.special.j1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "castle_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/8/8/5PPP/4K2R",
+        "sideToMove": "white",
+        "castling": "K"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.special.j1.castle_demo_1",
+          "highlight": [
+            "f1",
+            "g1"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.special.j1.castle_demo_2",
+          "move": "e1g1"
+        }
+      ],
+      "solution": [
+        "e1g1"
+      ]
+    },
+    {
+      "id": "castle_short",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/8/8/6PP/4K2R",
+        "sideToMove": "white",
+        "castling": "K"
+      },
+      "piece": "e1",
+      "target": "g1",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.special.j1.castle_short",
+        "hint": "uhu.lesson.special.j1.castle_short_hint"
+      },
+      "solution": [
+        "e1g1"
+      ]
+    },
+    {
+      "id": "castle_long",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/8/8/PPP5/R3K3",
+        "sideToMove": "white",
+        "castling": "Q"
+      },
+      "piece": "e1",
+      "target": "c1",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.special.j1.castle_long",
+        "hint": "uhu.lesson.special.j1.castle_long_hint"
+      },
+      "solution": [
+        "e1c1"
+      ]
+    },
+    {
+      "id": "no_castle",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "8/8/8/8/2b5/8/6PP/4K2R",
+        "sideToMove": "white",
+        "castling": "K"
+      },
+      "piece": "e1",
+      "voice": {
+        "instruction": "uhu.lesson.special.j1.no_castle",
+        "hint": "uhu.lesson.special.j1.no_castle_hint"
+      },
+      "solution": [
+        "d1",
+        "d2",
+        "f2"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.special.j1.outro"
+}

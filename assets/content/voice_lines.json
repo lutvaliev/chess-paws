@@ -3494,6 +3494,192 @@
       "az": "Poni üstündən tullanır",
       "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
     },
+    "uhu.lesson.special.j1.castle_demo_1": {
+      "en": "The squares between them must be empty.",
+      "ru": "Клетки между ними должны быть пустыми.",
+      "az": "Onların arasındakı xanalar boş olmalıdır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j1.castle_demo_2": {
+      "en": "Two steps for the Lion, one jump for the Beaver. Safe at home!",
+      "ru": "Два шага для Льва, прыжок для Бобра. Лев дома, в безопасности!",
+      "az": "Şirə iki addım, Qunduza bir atılma. Şir evdədir, təhlükəsizdir!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j1.castle_long": {
+      "en": "This Beaver lives farther away. Castle toward him!",
+      "ru": "Этот Бобёр живёт подальше. Сделай рокировку в его сторону!",
+      "az": "Bu Qunduz bir az uzaqda yaşayır. Onun tərəfə qalaqurma et!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j1.castle_long_hint": {
+      "en": "The Lion still steps just two squares.",
+      "ru": "Лев всё равно шагает только на две клетки.",
+      "az": "Şir yenə cəmi iki xana addım atır.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j1.castle_short": {
+      "en": "Your turn! Move the Lion two squares toward the Beaver.",
+      "ru": "Твоя очередь! Передвинь Льва на две клетки к Бобру.",
+      "az": "Növbə sənindir! Şiri Qunduza tərəf iki xana apar.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j1.castle_short_hint": {
+      "en": "Drag the Lion onto the flag. The Beaver will follow.",
+      "ru": "Перетащи Льва на флажок. Бобёр пойдёт сам.",
+      "az": "Şiri bayrağın üstünə sürüşdür. Qunduz özü gələcək.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j1.intro": {
+      "en": "Once in a game, the Lion and a Beaver can move together. It's called castling: the Lion hides in the Beaver's house.",
+      "ru": "Один раз за партию Лев и Бобёр могут пойти вместе. Это называется рокировка: Лев прячется в домик Бобра.",
+      "az": "Oyunda bir dəfə Şir və Qunduz birlikdə gedə bilər. Buna qalaqurma deyilir: Şir Qunduzun evində gizlənir.",
+      "notes": "Castling: ru рокировка, az qalaqurma (native speaker to confirm). junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j1.intro_2": {
+      "en": "The Lion steps two squares toward the Beaver, and the Beaver jumps over him.",
+      "ru": "Лев шагает на две клетки к Бобру, а Бобёр перепрыгивает через него.",
+      "az": "Şir Qunduza tərəf iki xana addım atır, Qunduz isə onun üstündən atlanır.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j1.no_castle": {
+      "en": "Can the Lion castle now? Tap every square he can go to.",
+      "ru": "А сейчас Лев может сделать рокировку? Нажми на все клетки, куда он может пойти.",
+      "az": "Bəs indi Şir qalaqurma edə bilər? Onun gedə biləcəyi bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j1.no_castle_hint": {
+      "en": "The Lion may not castle across a square a Moon animal attacks.",
+      "ru": "Лев не может делать рокировку через клетку, которую бьёт лунный зверёк.",
+      "az": "Şir Ay heyvanının hücum etdiyi xanadan keçərək qalaqurma edə bilməz.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j1.outro": {
+      "en": "Now the Lion knows how to hide at home!",
+      "ru": "Теперь Лев умеет прятаться в домике!",
+      "az": "İndi Şir evində gizlənməyi bacarır!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j1.title": {
+      "en": "The Lion hides in the Beaver's house",
+      "ru": "Лев прячется в домик Бобра",
+      "az": "Şir Qunduzun evində gizlənir",
+      "notes": "Castling (brief 3.1 wording). Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j2.grow_demo_1": {
+      "en": "Hop! The Bunny is almost there.",
+      "ru": "Прыг! Зайчонок почти у цели.",
+      "az": "Hop! Dovşancıq az qala çatıb.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j2.grow_demo_2": {
+      "en": "He reached the far edge and became a Fox, the strongest of all!",
+      "ru": "Он дошёл до дальнего края и стал Лисой, самой сильной из всех!",
+      "az": "O, uzaq kənara çatdı və hamıdan güclü Tülkü oldu!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j2.grow_up": {
+      "en": "Hop to the far edge and choose who the Bunny becomes!",
+      "ru": "Допрыгай до дальнего края и выбери, кем станет Зайчонок!",
+      "az": "Uzaq kənara hoppan və Dovşancığın kim olacağını seç!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j2.grow_up_hint": {
+      "en": "One hop forward, onto the top path.",
+      "ru": "Один прыжок вперёд, на верхнюю тропинку.",
+      "az": "İrəli bir hoppanma, yuxarı cığıra.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j2.intro": {
+      "en": "When a Bunny reaches the far edge, he grows up! He can become a Fox, a Beaver, a Little elephant or a Pony.",
+      "ru": "Когда Зайчонок доходит до дальнего края, он вырастает! Он может стать Лисой, Бобром, Слонёнком или Пони.",
+      "az": "Dovşancıq uzaq kənara çatanda böyüyür! O, Tülkü, Qunduz, Fil balası və ya Poni ola bilər.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j2.outro": {
+      "en": "Little Bunnies can grow up into heroes!",
+      "ru": "Маленькие Зайчата могут вырасти в героев!",
+      "az": "Balaca Dovşancıqlar böyüyüb qəhrəman ola bilər!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j2.take_and_grow": {
+      "en": "The way ahead is blocked. Take the Moon Beaver and grow up at the same time!",
+      "ru": "Впереди закрыто. Возьми Лунного Бобра и сразу вырасти!",
+      "az": "Qabaq bağlıdır. Ay Qunduzunu götür və elə o an böyü!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j2.take_and_grow_hint": {
+      "en": "Bunnies take diagonally. The Moon Beaver is on the corner.",
+      "ru": "Зайчата берут по диагонали. Лунный Бобёр стоит в углу.",
+      "az": "Dovşancıqlar çəpinə götürür. Ay Qunduzu küncdədir.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j2.title": {
+      "en": "The Bunny grows up",
+      "ru": "Зайчонок вырастает",
+      "az": "Dovşancıq böyüyür",
+      "notes": "Pawn promotion. Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j3.in_passing": {
+      "en": "The Moon Bunny just made a big jump. Take him in passing!",
+      "ru": "Лунный Зайчонок только что сделал большой прыжок. Возьми его на проходе!",
+      "az": "Ay Dovşancığı indicə böyük tullandı. Onu keçərkən götür!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j3.in_passing_hint": {
+      "en": "Hop diagonally onto the square he jumped over.",
+      "ru": "Прыгни по диагонали на клетку, которую он перепрыгнул.",
+      "az": "Onun üstündən tullandığı xanaya çəpinə hoppan.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j3.intro": {
+      "en": "A Bunny who makes a big jump past a Sun Bunny can be taken in passing, as if he hopped just one square.",
+      "ru": "Если Зайчонок большим прыжком проскочил мимо Солнечного Зайчонка, его можно взять на проходе, как будто он прыгнул на одну клетку.",
+      "az": "Dovşancıq böyük tullanma ilə Günəş Dovşancığının yanından keçibsə, onu keçərkən götürmək olar, sanki bir xana hoppanıb.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j3.intro_2": {
+      "en": "But only right away, on the very next move!",
+      "ru": "Но только сразу, на следующем же ходу!",
+      "az": "Amma yalnız dərhal, elə növbəti gedişdə!",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j3.other_side": {
+      "en": "Another big jump, on the other side. Take him in passing!",
+      "ru": "Ещё один большой прыжок, с другой стороны. Возьми на проходе!",
+      "az": "Daha bir böyük tullanma, o biri tərəfdə. Keçərkən götür!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j3.other_side_hint": {
+      "en": "Go diagonally, behind the Moon Bunny.",
+      "ru": "Иди по диагонали, за спину Лунного Зайчонка.",
+      "az": "Çəpinə, Ay Dovşancığının arxasına get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j3.outro": {
+      "en": "You know all the special moves now. Wow!",
+      "ru": "Теперь ты знаешь все особые ходы. Здорово!",
+      "az": "İndi sən bütün xüsusi gedişləri bilirsən. Əla!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j3.passing_demo_1": {
+      "en": "The Moon Bunny just made a big jump, right past the Sun Bunny.",
+      "ru": "Лунный Зайчонок только что сделал большой прыжок, прямо мимо Солнечного Зайчонка.",
+      "az": "Ay Dovşancığı indicə böyük tullandı, düz Günəş Dovşancığının yanından.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j3.passing_demo_2": {
+      "en": "The Sun Bunny takes him diagonally, as if he hopped one square.",
+      "ru": "Солнечный Зайчонок берёт его по диагонали, как будто тот прыгнул на одну клетку.",
+      "az": "Günəş Dovşancığı onu çəpinə götürür, sanki o, bir xana hoppanıb.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.special.j3.title": {
+      "en": "Taking in passing",
+      "ru": "Взятие на проходе",
+      "az": "Keçərkən götürmə",
+      "notes": "En passant. Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
     "uhu.lesson.values.j1.beaver_choice": {
       "en": "The Beaver can take three animals. Take the one worth the most!",
       "ru": "Бобёр может взять трёх зверят. Возьми самого ценного!",
@@ -3817,6 +4003,12 @@
       "ru": "Пони",
       "az": "Poni",
       "notes": "Chapter 6 title (knight = Pony, see glossary)."
+    },
+    "uhu.map.chapter.special": {
+      "en": "Special moves",
+      "ru": "Особые ходы",
+      "az": "Xüsusi gedişlər",
+      "notes": "Chapter 11 title (castling, promotion, en passant, see glossary)."
     },
     "uhu.map.chapter.values": {
       "en": "Who is worth more?",
@@ -5346,6 +5538,24 @@
       "en": "Pony's glade",
       "ru": "Полянка Пони",
       "az": "Poninin talası",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_special.fact": {
+      "en": "Real beavers build their houses from sticks and mud.",
+      "ru": "Настоящие бобры строят домики из веток и ила.",
+      "az": "Əsl qunduzlar evlərini budaqlardan və lildən tikir.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_special.hint": {
+      "en": "Play every stone on the Special moves glade!",
+      "ru": "Поиграй на всех камешках полянки «Особые ходы»!",
+      "az": "«Xüsusi gedişlər» talasındakı bütün daşlarda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_special.name": {
+      "en": "Beaver's house",
+      "ru": "Домик Бобра",
+      "az": "Qunduzun evi",
       "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
     },
     "uhu.sticker.chapter_values.fact": {

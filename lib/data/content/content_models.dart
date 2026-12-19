@@ -147,7 +147,8 @@ enum CoordinatesOption { auto, on, off }
 /// `orientation` (LESSON_SCHEMA §5.2).
 enum TaskOrientation { sunAtBottom, moonAtBottom }
 
-/// `promotion` (LESSON_SCHEMA §5.2). Reserved; no v1 task promotes.
+/// `promotion` (LESSON_SCHEMA §5.2): the animal a Bunny becomes on this
+/// task's board.
 enum PromotionOption {
   auto(null),
   fox(PieceType.queen),

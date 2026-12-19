@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "special_j3",
+  "chapterId": "special",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.special.j3.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.special.j3.intro",
+    "uhu.lesson.special.j3.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "passing_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/3pP3/8/8/8/8",
+        "sideToMove": "white",
+        "enPassant": "d6"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.special.j3.passing_demo_1",
+          "highlight": [
+            "d7",
+            "d6",
+            "d5"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.special.j3.passing_demo_2",
+          "move": "e5d6"
+        }
+      ],
+      "solution": [
+        "e5d6"
+      ]
+    },
+    {
+      "id": "in_passing",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/5Pp1/8/8/8/8",
+        "sideToMove": "white",
+        "enPassant": "g6"
+      },
+      "piece": "f5",
+      "target": "g6",
+      "targetDecoration": "none",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.special.j3.in_passing",
+        "hint": "uhu.lesson.special.j3.in_passing_hint"
+      },
+      "solution": [
+        "f5g6"
+      ]
+    },
+    {
+      "id": "other_side",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/1pP5/8/8/8/8",
+        "sideToMove": "white",
+        "enPassant": "b6"
+      },
+      "piece": "c5",
+      "target": "b6",
+      "targetDecoration": "none",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.special.j3.other_side",
+        "hint": "uhu.lesson.special.j3.other_side_hint"
+      },
+      "solution": [
+        "c5b6"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.special.j3.outro"
+}

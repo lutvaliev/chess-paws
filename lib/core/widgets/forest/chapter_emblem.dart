@@ -30,6 +30,7 @@ CustomPainter? chapterSymbol(String chapterId) => switch (chapterId) {
   ),
   'check' => const _ShieldPainter(),
   'checkmate' => const _CrownPainter(),
+  'special' => const _HousePainter(),
   _ => null,
 };
 
@@ -296,6 +297,49 @@ class _CrownPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_CrownPainter oldDelegate) => false;
+}
+
+/// The Beaver's log house, where the Lion hides when castling (chapter
+/// `special`).
+class _HousePainter extends CustomPainter {
+  const _HousePainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.shortestSide * 0.86;
+    final left = (size.width - w) / 2;
+    final top = (size.height - w * 0.9) / 2;
+    Offset at(double x, double y) => Offset(left + w * x, top + w * y);
+    final outline = Paint()
+      ..color = ForestPalette.stoneOutline
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1.5, w * 0.04)
+      ..strokeJoin = StrokeJoin.round;
+    final walls = Rect.fromPoints(at(0.14, 0.42), at(0.86, 0.9));
+    canvas
+      ..drawRect(walls, Paint()..color = ForestPalette.stumpTop)
+      ..drawRect(walls, outline);
+    final log = Paint()
+      ..color = ForestPalette.pathScuff
+      ..strokeWidth = math.max(1, w * 0.025);
+    for (final y in [0.54, 0.66, 0.78]) {
+      canvas.drawLine(at(0.14, y), at(0.86, y), log);
+    }
+    final roof = Path()
+      ..addPolygon([at(0.02, 0.46), at(0.5, 0.06), at(0.98, 0.46)], true);
+    canvas
+      ..drawPath(roof, Paint()..color = ForestPalette.trunk)
+      ..drawPath(roof, outline);
+    final door = RRect.fromRectAndCorners(
+      Rect.fromPoints(at(0.4, 0.6), at(0.6, 0.9)),
+      topLeft: Radius.circular(w * 0.1),
+      topRight: Radius.circular(w * 0.1),
+    );
+    canvas.drawRRect(door, Paint()..color = ForestPalette.ink);
+  }
+
+  @override
+  bool shouldRepaint(_HousePainter oldDelegate) => false;
 }
 
 /// Three small zigzag "z" strokes (sleeping), drawn lines, not a glyph.
