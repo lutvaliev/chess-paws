@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "check_j1",
+  "chapterId": "check",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.check.j1.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.check.j1.intro",
+    "uhu.lesson.check.j1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "check_demo",
+      "type": "watch",
+      "position": {
+        "placement": "2r2/5/5/5/2K2",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.check.j1.check_demo_1",
+          "highlight": [
+            "c2",
+            "c3",
+            "c4"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.check.j1.check_demo_2",
+          "move": "c1b1"
+        }
+      ],
+      "solution": [
+        "c1b1"
+      ]
+    },
+    {
+      "id": "who_checks",
+      "type": "tapSquares",
+      "position": {
+        "placement": "8/8/2n5/r7/7b/8/8/4K3",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "h4"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.check.j1.who_checks",
+        "hint": "uhu.lesson.check.j1.who_checks_hint"
+      },
+      "solution": [
+        "h4"
+      ]
+    },
+    {
+      "id": "pony_checks",
+      "type": "tapSquares",
+      "position": {
+        "placement": "b7/8/8/8/3K4/8/4n3/7r",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "e2"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.check.j1.pony_checks",
+        "hint": "uhu.lesson.check.j1.pony_checks_hint"
+      },
+      "solution": [
+        "e2"
+      ]
+    },
+    {
+      "id": "give_check",
+      "type": "reachSquare",
+      "position": {
+        "placement": "4k3/4p3/8/8/8/8/R7/8",
+        "sideToMove": "white"
+      },
+      "piece": "a2",
+      "target": "a8",
+      "targetDecoration": "none",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.check.j1.give_check",
+        "hint": "uhu.lesson.check.j1.give_check_hint"
+      },
+      "solution": [
+        "a2a8"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.check.j1.outro"
+}

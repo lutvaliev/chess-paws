@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "id": "check_j3",
+  "chapterId": "check",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.check.j3.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.check.j3.intro"
+  ],
+  "tasks": [
+    {
+      "id": "only_take",
+      "type": "capture",
+      "position": {
+        "placement": "8/8/8/4R3/8/8/6PP/4r2K",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "e1"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.check.j3.only_take",
+        "hint": "uhu.lesson.check.j3.only_take_hint"
+      },
+      "solution": [
+        "e5e1"
+      ]
+    },
+    {
+      "id": "only_block",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/2B5/8/5PPP/r5K1",
+        "sideToMove": "white"
+      },
+      "piece": "c4",
+      "target": "f1",
+      "targetDecoration": "none",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.check.j3.only_block",
+        "hint": "uhu.lesson.check.j3.only_block_hint"
+      },
+      "solution": [
+        "c4f1"
+      ]
+    },
+    {
+      "id": "only_step",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "8/8/8/8/8/4q3/8/4K3",
+        "sideToMove": "white"
+      },
+      "piece": "e1",
+      "voice": {
+        "instruction": "uhu.lesson.check.j3.only_step",
+        "hint": "uhu.lesson.check.j3.only_step_hint"
+      },
+      "solution": [
+        "d1",
+        "f1"
+      ]
+    },
+    {
+      "id": "lion_takes",
+      "type": "capture",
+      "position": {
+        "placement": "8/8/8/8/8/8/3q4/4K3",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "d2"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.check.j3.lion_takes",
+        "hint": "uhu.lesson.check.j3.lion_takes_hint"
+      },
+      "solution": [
+        "e1d2"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.check.j3.outro"
+}

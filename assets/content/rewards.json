@@ -378,6 +378,29 @@
       }
     },
     {
+      "id": "chapter_check",
+      "ageModes": [
+        "junior"
+      ],
+      "art": {
+        "kind": "chapter",
+        "id": "check"
+      },
+      "nameVoiceKey": "uhu.sticker.chapter_check.name",
+      "factVoiceKey": "uhu.sticker.chapter_check.fact",
+      "hintVoiceKey": "uhu.sticker.chapter_check.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "junior": [
+            "check_j1",
+            "check_j2",
+            "check_j3"
+          ]
+        }
+      }
+    },
+    {
       "id": "game_collect_carrots",
       "ageModes": [
         "toddler",

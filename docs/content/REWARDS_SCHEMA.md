@@ -89,8 +89,8 @@ assume that daily quests do not add stars; if they do, rewards only arrive earli
 
 ### Star thresholds
 
-The most stars available today: toddler 93 (31 results), junior 135 (41 results and 4 opponents).
-A junior who finishes all lessons and mini-games with two stars each has 82.
+The most stars available today: toddler 93 (31 results), junior 144 (44 results and 4 opponents).
+A junior who finishes all lessons and mini-games with two stars each has 88.
 
 | Stars | Reward |
 |---|---|
@@ -281,6 +281,9 @@ uses them: at most 10 words per language, no digits. "Slanted" is the toddler wo
 | `uhu.sticker.chapter_bunny.fact` | Every Bunny dreams of reaching the far edge. |
 | `uhu.sticker.chapter_bunny.hint` | Play every stone on the Bunny's glade! |
 | `uhu.sticker.chapter_bunny.name` | Bunny's glade |
+| `uhu.sticker.chapter_check.fact` | A good team always looks after its Lion. |
+| `uhu.sticker.chapter_check.hint` | Play every stone on the Check glade! |
+| `uhu.sticker.chapter_check.name` | Brave shield |
 | `uhu.sticker.chapter_elephant.fact` | Baby elephants hold their mother's tail with their trunks. |
 | `uhu.sticker.chapter_elephant.hint` | Play every stone on the Little elephant's glade! |
 | `uhu.sticker.chapter_elephant.name` | Little elephant's glade |

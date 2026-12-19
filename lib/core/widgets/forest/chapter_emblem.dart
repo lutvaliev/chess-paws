@@ -21,10 +21,14 @@ PieceType? chapterAnimal(String chapterId) => switch (chapterId) {
   _ => null,
 };
 
-/// The symbol of a chapter about a topic rather than an animal, drawn like
-/// the board decoration of the same kind. `null` = an animal or the board.
-DecorationKind? chapterSymbol(String chapterId) => switch (chapterId) {
-  'values' => DecorationKind.carrot,
+/// The placeholder picture of a chapter about a topic rather than an
+/// animal. `null` = an animal or the board.
+CustomPainter? chapterSymbol(String chapterId) => switch (chapterId) {
+  'values' => const DecorationPainter(
+    [DecorationKind.carrot],
+    pawColor: BoardDecoration.defaultPawColor,
+  ),
+  'check' => const _ShieldPainter(),
   _ => null,
 };
 
@@ -95,12 +99,7 @@ class _ChapterEmblemState extends State<ChapterEmblem>
           colors: colors,
         ),
       ),
-      (_, final DecorationKind symbol) => CustomPaint(
-        painter: DecorationPainter(
-          [symbol],
-          pawColor: BoardDecoration.defaultPawColor,
-        ),
-      ),
+      (_, final CustomPainter symbol) => CustomPaint(painter: symbol),
       _ => CustomPaint(painter: _CheckerPainter(colors)),
     };
     return ExcludeSemantics(
@@ -201,6 +200,53 @@ class _CheckerPainter extends CustomPainter {
   @override
   bool shouldRepaint(_CheckerPainter oldDelegate) =>
       oldDelegate.colors != colors;
+}
+
+/// A wooden shield with a golden paw: the team protects its Lion (chapter
+/// `check`).
+class _ShieldPainter extends CustomPainter {
+  const _ShieldPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.shortestSide * 0.8;
+    final left = (size.width - w) / 2;
+    final top = (size.height - w) / 2;
+    final shield = Path()
+      ..moveTo(left + w * 0.5, top)
+      ..quadraticBezierTo(
+        left + w * 0.78,
+        top + w * 0.1,
+        left + w,
+        top + w * 0.1,
+      )
+      ..quadraticBezierTo(left + w, top + w * 0.7, left + w * 0.5, top + w)
+      ..quadraticBezierTo(left, top + w * 0.7, left, top + w * 0.1)
+      ..quadraticBezierTo(left + w * 0.22, top + w * 0.1, left + w * 0.5, top)
+      ..close();
+    canvas
+      ..drawPath(shield, Paint()..color = ForestPalette.trunk)
+      ..drawPath(
+        shield,
+        Paint()
+          ..color = ForestPalette.stoneOutline
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = math.max(1.5, w * 0.05),
+      );
+    final gold = Paint()..color = ForestPalette.gold;
+    final c = Offset(left + w * 0.5, top + w * 0.55);
+    canvas.drawOval(
+      Rect.fromCenter(center: c, width: w * 0.3, height: w * 0.26),
+      gold,
+    );
+    for (final dx in [-0.17, -0.06, 0.06, 0.17]) {
+      final dy = dx.abs() > 0.1 ? -0.2 : -0.27;
+      canvas.drawCircle(c + Offset(w * dx, w * dy), w * 0.065, gold);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ShieldPainter oldDelegate) => false;
 }
 
 /// Three small zigzag "z" strokes (sleeping), drawn lines, not a glyph.

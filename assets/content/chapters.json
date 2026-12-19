@@ -186,6 +186,24 @@
           "values_j2"
         ]
       }
+    },
+    {
+      "id": "check",
+      "order": 9,
+      "ageModes": [
+        "junior"
+      ],
+      "titleVoiceKey": "uhu.map.chapter.check",
+      "icon": "chapter.check",
+      "tier": "premium",
+      "unlock": "previousLesson",
+      "lessons": {
+        "junior": [
+          "check_j1",
+          "check_j2",
+          "check_j3"
+        ]
+      }
     }
   ]
 }

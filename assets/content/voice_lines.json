@@ -1754,6 +1754,216 @@
       "az": "Yana hoppanma",
       "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
     },
+    "uhu.lesson.check.j1.check_demo_1": {
+      "en": "The Moon Beaver attacks the Lion along his street. Check!",
+      "ru": "Лунный Бобёр нападает на Льва по своей улице. Шах!",
+      "az": "Ay Qunduzu öz küçəsi ilə Şirə hücum edir. Şah!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j1.check_demo_2": {
+      "en": "The Lion steps off the street. Now he is safe.",
+      "ru": "Лев уходит с этой улицы. Теперь он в безопасности.",
+      "az": "Şir bu küçədən çıxır. İndi o, təhlükəsizdir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j1.give_check": {
+      "en": "Now you give check! Move the Sun Beaver so he attacks the Moon Lion.",
+      "ru": "Теперь шах объявляешь ты! Поставь Солнечного Бобра так, чтобы он нападал на Лунного Льва.",
+      "az": "İndi şahı sən elan et! Günəş Qunduzunu elə qoy ki, Ay Şirinə hücum etsin.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j1.give_check_hint": {
+      "en": "The Moon Bunny blocks the Lion's street. Try the top path.",
+      "ru": "Улицу Льва загораживает Лунный Зайчонок. Попробуй верхнюю тропинку.",
+      "az": "Şirin küçəsini Ay Dovşancığı tutub. Yuxarı cığırı sına.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j1.intro": {
+      "en": "When a Moon animal attacks the Sun Lion, the Lion is in danger. This is called check.",
+      "ru": "Когда лунный зверёк нападает на Солнечного Льва, Льву грозит опасность. Это называется шах.",
+      "az": "Ay heyvanı Günəş Şirinə hücum edəndə Şir təhlükədə olur. Buna şah deyilir.",
+      "notes": "Check = the Lion is in danger (glossary). junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j1.intro_2": {
+      "en": "In check, the Lion must be saved right away. No other move is allowed.",
+      "ru": "При шахе Льва нужно спасти сразу. Другие ходы нельзя.",
+      "az": "Şah olanda Şiri dərhal xilas etmək lazımdır. Başqa gediş olmaz.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j1.outro": {
+      "en": "Now you can spot a check!",
+      "ru": "Теперь ты умеешь замечать шах!",
+      "az": "İndi sən şahı görə bilirsən!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j1.pony_checks": {
+      "en": "Who puts the Lion in check this time? Tap it.",
+      "ru": "А сейчас кто объявил Льву шах? Нажми на него.",
+      "az": "Bəs indi Şirə kim şah elan edib? Ona toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j1.pony_checks_hint": {
+      "en": "Pony jumps can be tricky. Which animal could jump onto the Lion?",
+      "ru": "Прыжки Пони легко не заметить. Кто может прыгнуть на клетку Льва?",
+      "az": "Poninin tullanmasını görmək çətindir. Kim Şirin xanasına tullana bilər?",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j1.title": {
+      "en": "Check! The Lion is in danger",
+      "ru": "Шах! Льву грозит опасность",
+      "az": "Şah! Şir təhlükədədir",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j1.who_checks": {
+      "en": "Which Moon animal puts the Lion in check? Tap it.",
+      "ru": "Какой лунный зверёк объявил Льву шах? Нажми на него.",
+      "az": "Hansı Ay heyvanı Şirə şah elan edib? Ona toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j1.who_checks_hint": {
+      "en": "Follow the diagonals from the Lion.",
+      "ru": "Пройди по диагоналям от Льва.",
+      "az": "Şirdən çəpinə xətlər boyunca get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j2.block": {
+      "en": "Put a friend in the way! Move the Sun Beaver between the Lion and the attacker.",
+      "ru": "Закройся другом! Поставь Солнечного Бобра между Львом и нападающим.",
+      "az": "Arada dost qoy! Günəş Qunduzunu Şirlə hücum edənin arasına qoy.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j2.block_demo_1": {
+      "en": "The Moon Beaver gives check down the street.",
+      "ru": "Лунный Бобёр объявляет шах вдоль улицы.",
+      "az": "Ay Qunduzu küçə boyunca şah elan edir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j2.block_demo_2": {
+      "en": "The Pony jumps in the way. Now the Beaver can't reach the Lion!",
+      "ru": "Пони прыгает на пути. Теперь Бобёр не достанет Льва!",
+      "az": "Poni yolun üstünə tullanır. İndi Qunduz Şirə çata bilməz!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j2.block_hint": {
+      "en": "Slide along the path to the street of the Moon Beaver.",
+      "ru": "Проедь по тропинке до улицы Лунного Бобра.",
+      "az": "Cığırla Ay Qunduzunun küçəsinə qədər get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j2.intro": {
+      "en": "There are three ways out of check.",
+      "ru": "Из-под шаха есть три выхода.",
+      "az": "Şahdan çıxmağın üç yolu var.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j2.intro_2": {
+      "en": "Step away, put a friend in the way, or take the attacker.",
+      "ru": "Уйти, закрыться другом или взять нападающего.",
+      "az": "Kənara çəkilmək, arada dost qoymaq və ya hücum edəni götürmək.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j2.outro": {
+      "en": "Step away, block, or take. You know all three!",
+      "ru": "Уйти, закрыться или взять. Ты знаешь все три способа!",
+      "az": "Çəkilmək, bağlamaq və ya götürmək. Sən üç yolun hamısını bilirsən!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j2.step_away": {
+      "en": "Step away: tap every square where the Lion is safe.",
+      "ru": "Уйти: нажми на все клетки, где Лев будет в безопасности.",
+      "az": "Kənara çəkil: Şirin təhlükəsiz olacağı bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j2.step_away_hint": {
+      "en": "Stay off the Moon Beaver's street.",
+      "ru": "Не вставай на улицу Лунного Бобра.",
+      "az": "Ay Qunduzunun küçəsinə düşmə.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j2.take_attacker": {
+      "en": "Take the attacker! Which Sun animal can take the Moon Little elephant?",
+      "ru": "Возьми нападающего! Кто из солнечных зверят может взять Лунного Слонёнка?",
+      "az": "Hücum edəni götür! Hansı Günəş heyvanı Ay Fil balasını götürə bilər?",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j2.take_attacker_hint": {
+      "en": "The Sun Pony can jump right onto him.",
+      "ru": "Солнечный Пони может прыгнуть прямо на него.",
+      "az": "Günəş Ponisi düz onun üstünə tullana bilər.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j2.title": {
+      "en": "Three ways to save the Lion",
+      "ru": "Три способа спасти Льва",
+      "az": "Şiri xilas etməyin üç yolu",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j3.intro": {
+      "en": "Sometimes only one way out of check works. Look carefully before you move!",
+      "ru": "Иногда из-под шаха есть только один выход. Посмотри внимательно, прежде чем ходить!",
+      "az": "Bəzən şahdan yalnız bir çıxış yolu olur. Gediş etməzdən əvvəl diqqətlə bax!",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j3.lion_takes": {
+      "en": "Nobody protects the Moon Fox. The Lion can take her himself!",
+      "ru": "Лунную Лису никто не защищает. Лев может взять её сам!",
+      "az": "Ay Tülküsünü heç kim qorumur. Şir onu özü götürə bilər!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j3.lion_takes_hint": {
+      "en": "She is right next to the Lion.",
+      "ru": "Она совсем рядом со Львом.",
+      "az": "O, Şirin lap yanındadır.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j3.only_block": {
+      "en": "The Lion is stuck behind his Bunnies. Put a friend in the way!",
+      "ru": "Лев зажат за своими Зайчатами. Закройся другом!",
+      "az": "Şir öz Dovşancıqlarının arxasında sıxışıb. Arada dost qoy!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j3.only_block_hint": {
+      "en": "The Sun Little elephant can reach the bottom path diagonally.",
+      "ru": "Солнечный Слонёнок может дойти до нижней тропинки по диагонали.",
+      "az": "Günəş Fil balası çəpinə gedib aşağı cığıra çata bilər.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j3.only_step": {
+      "en": "No friend can help this time. Tap every square where the Lion is safe.",
+      "ru": "Сейчас никто из друзей не поможет. Нажми на все клетки, где Лев будет в безопасности.",
+      "az": "Bu dəfə heç bir dost kömək edə bilməz. Şirin təhlükəsiz olacağı bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j3.only_step_hint": {
+      "en": "The Moon Fox attacks straight and diagonally. Find what she misses.",
+      "ru": "Лунная Лиса бьёт по прямой и по диагонали. Найди, куда она не достаёт.",
+      "az": "Ay Tülküsü düz və çəpinə hücum edir. Onun çatmadığı xanaları tap.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j3.only_take": {
+      "en": "The Lion can't step away and nobody can block. Save him!",
+      "ru": "Льву некуда уйти, и закрыться нечем. Спаси его!",
+      "az": "Şirin çəkiləcəyi yer yoxdur, arada qoyacaq dost da yoxdur. Onu xilas et!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j3.only_take_hint": {
+      "en": "The Sun Beaver can slide down his street.",
+      "ru": "Солнечный Бобёр может проехать вниз по своей улице.",
+      "az": "Günəş Qunduzu öz küçəsi ilə aşağı gedə bilər.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j3.outro": {
+      "en": "You saved the Lion every time. What a great helper!",
+      "ru": "Ты каждый раз спасал Льва. Отличный помощник!",
+      "az": "Sən hər dəfə Şiri xilas etdin. Əla köməkçisən!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.check.j3.title": {
+      "en": "Which way works?",
+      "ru": "Какой способ подойдёт?",
+      "az": "Hansı yol işə yarayır?",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
     "uhu.lesson.elephant.j1.diag_demo_1": {
       "en": "The Little elephant slides along a diagonal, as far as he likes.",
       "ru": "Слонёнок скользит по диагонали, сколько захочет.",
@@ -3404,6 +3614,12 @@
       "az": "Dovşancıq",
       "notes": "Chapter 2 title (pawn = Bunny, see glossary)."
     },
+    "uhu.map.chapter.check": {
+      "en": "Check!",
+      "ru": "Шах!",
+      "az": "Şah!",
+      "notes": "Chapter 9 title (check = the Lion is in danger, see glossary)."
+    },
     "uhu.map.chapter.elephant": {
       "en": "The Little elephant",
       "ru": "Слонёнок",
@@ -4848,6 +5064,24 @@
       "en": "Bunny's glade",
       "ru": "Полянка Зайчонка",
       "az": "Dovşancığın talası",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_check.fact": {
+      "en": "A good team always looks after its Lion.",
+      "ru": "Хорошая команда всегда бережёт своего Льва.",
+      "az": "Yaxşı komanda həmişə öz Şirini qoruyur.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_check.hint": {
+      "en": "Play every stone on the Check glade!",
+      "ru": "Поиграй на всех камешках полянки «Шах»!",
+      "az": "«Şah» talasındakı bütün daşlarda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_check.name": {
+      "en": "Brave shield",
+      "ru": "Смелый щит",
+      "az": "Cəsur qalxan",
       "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
     },
     "uhu.sticker.chapter_elephant.fact": {

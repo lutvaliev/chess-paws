@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "check_j2",
+  "chapterId": "check",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.check.j2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.check.j2.intro",
+    "uhu.lesson.check.j2.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "block_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/4r3/2N5/8/8/4K3",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.check.j2.block_demo_1",
+          "highlight": [
+            "e2",
+            "e3",
+            "e4"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.check.j2.block_demo_2",
+          "move": "c4e3"
+        }
+      ],
+      "solution": [
+        "c4e3"
+      ]
+    },
+    {
+      "id": "step_away",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "3r1/5/5/5/3K1",
+        "sideToMove": "white"
+      },
+      "piece": "d1",
+      "voice": {
+        "instruction": "uhu.lesson.check.j2.step_away",
+        "hint": "uhu.lesson.check.j2.step_away_hint"
+      },
+      "solution": [
+        "c1",
+        "c2",
+        "e1",
+        "e2"
+      ]
+    },
+    {
+      "id": "block",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/4r3/8/8/R7/8/4K3",
+        "sideToMove": "white"
+      },
+      "piece": "a3",
+      "target": "e3",
+      "targetDecoration": "none",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.check.j2.block",
+        "hint": "uhu.lesson.check.j2.block_hint"
+      },
+      "solution": [
+        "a3e3"
+      ]
+    },
+    {
+      "id": "take_attacker",
+      "type": "capture",
+      "position": {
+        "placement": "8/8/8/8/1b6/8/2N5/4K3",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "b4"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.check.j2.take_attacker",
+        "hint": "uhu.lesson.check.j2.take_attacker_hint"
+      },
+      "solution": [
+        "c2b4"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.check.j2.outro"
+}
