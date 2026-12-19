@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "id": "elephant_j1",
+  "chapterId": "elephant",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.elephant.j1.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.elephant.j1.intro",
+    "uhu.lesson.elephant.j1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "diag_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/2B5",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.elephant.j1.diag_demo_1",
+          "move": "c1h6"
+        },
+        {
+          "voice": "uhu.lesson.elephant.j1.diag_demo_2",
+          "move": "h6f8"
+        }
+      ],
+      "solution": [
+        "c1h6",
+        "h6f8"
+      ]
+    },
+    {
+      "id": "where_elephant",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "5/5/2B2/5/5",
+        "sideToMove": "white"
+      },
+      "piece": "c3",
+      "voice": {
+        "instruction": "uhu.lesson.elephant.j1.where_elephant",
+        "hint": "uhu.lesson.elephant.j1.where_elephant_hint"
+      },
+      "solution": [
+        "b4",
+        "a5",
+        "d4",
+        "e5",
+        "b2",
+        "a1",
+        "d2",
+        "e1"
+      ]
+    },
+    {
+      "id": "long_slide",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/B7",
+        "sideToMove": "white"
+      },
+      "piece": "a1",
+      "target": "h8",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.elephant.j1.long_slide",
+        "hint": "uhu.lesson.elephant.j1.long_slide_hint"
+      },
+      "solution": [
+        "a1h8"
+      ]
+    },
+    {
+      "id": "two_moves",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/2B5",
+        "sideToMove": "white"
+      },
+      "piece": "c1",
+      "target": "c5",
+      "par": 2,
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.elephant.j1.two_moves",
+        "hint": "uhu.lesson.elephant.j1.two_moves_hint"
+      },
+      "solution": [
+        "c1a3",
+        "a3c5"
+      ],
+      "alternativeSolutions": [
+        [
+          "c1e3",
+          "e3c5"
+        ]
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.elephant.j1.outro"
+}

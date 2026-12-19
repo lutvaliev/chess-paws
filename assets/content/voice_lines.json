@@ -1754,6 +1754,390 @@
       "az": "Yana hoppanma",
       "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
     },
+    "uhu.lesson.elephant.j1.diag_demo_1": {
+      "en": "The Little elephant slides along a diagonal, as far as he likes.",
+      "ru": "Слонёнок скользит по диагонали, сколько захочет.",
+      "az": "Fil balası çəp xətlə istədiyi qədər gedir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j1.diag_demo_2": {
+      "en": "Then he turns onto another diagonal.",
+      "ru": "Потом он поворачивает на другую диагональ.",
+      "az": "Sonra başqa çəp xəttə dönür.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j1.intro": {
+      "en": "Meet the Little elephant. He moves only diagonally.",
+      "ru": "Знакомься: это Слонёнок. Он ходит только по диагонали.",
+      "az": "Tanış ol: bu, Fil balasıdır. O, yalnız çəpinə gedir.",
+      "notes": "Bishop = Little elephant. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j1.intro_2": {
+      "en": "He slides as far as he likes, but never straight.",
+      "ru": "Он скользит как угодно далеко, но никогда не ходит прямо.",
+      "az": "O, istədiyi qədər uzağa gedir, amma heç vaxt düz getmir.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j1.long_slide": {
+      "en": "Take the Little elephant to the flag in one move.",
+      "ru": "Проведи Слонёнка к флажку за один ход.",
+      "az": "Fil balasını bir gedişdə bayrağa apar.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j1.long_slide_hint": {
+      "en": "The flag is at the far end of his diagonal.",
+      "ru": "Флажок в самом конце его диагонали.",
+      "az": "Bayraq onun çəp xəttinin lap sonundadır.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j1.outro": {
+      "en": "Diagonals are the Little elephant's favorite roads!",
+      "ru": "Слонёнок больше всего любит диагонали!",
+      "az": "Çəp xətlər Fil balasının sevimli yollarıdır!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j1.title": {
+      "en": "The Little elephant moves diagonally",
+      "ru": "Слонёнок ходит по диагонали",
+      "az": "Fil balası çəpinə gedir",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j1.two_moves": {
+      "en": "The flag is not on his diagonal. Can you reach it in two moves?",
+      "ru": "Флажок не на его диагонали. Доберёшься до него за два хода?",
+      "az": "Bayraq onun çəp xəttində deyil. İki gedişdə ora çata bilərsən?",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j1.two_moves_hint": {
+      "en": "Find a square where his diagonal meets the flag's diagonal.",
+      "ru": "Найди клетку, где его диагональ встречается с диагональю флажка.",
+      "az": "Onun çəp xəttinin bayrağın çəp xətti ilə görüşdüyü xananı tap.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j1.where_elephant": {
+      "en": "Tap every square the Little elephant can go to.",
+      "ru": "Нажми на все клетки, куда может пойти Слонёнок.",
+      "az": "Fil balasının gedə biləcəyi bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j1.where_elephant_hint": {
+      "en": "Look along all four diagonals, all the way to the edges.",
+      "ru": "Посмотри вдоль всех четырёх диагоналей, до самых краёв.",
+      "az": "Dörd çəp xəttin hamısına lap kənarlara qədər bax.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j2.color_demo_1": {
+      "en": "This Little elephant walks only on dark squares.",
+      "ru": "Этот Слонёнок ходит только по тёмным клеткам.",
+      "az": "Bu Fil balası yalnız tünd xanalarla gedir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j2.color_demo_2": {
+      "en": "And this one walks only on light squares. They never swap.",
+      "ru": "А этот ходит только по светлым. Они никогда не меняются цветом.",
+      "az": "Bu isə yalnız açıq xanalarla gedir. Onlar heç vaxt rəng dəyişmir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j2.dark_carrots": {
+      "en": "All the carrots are on dark squares. Collect them in as few moves as you can.",
+      "ru": "Все морковки на тёмных клетках. Собери их за как можно меньше ходов.",
+      "az": "Bütün yerkökülər tünd xanalardadır. Onları mümkün qədər az gedişlə yığ.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j2.dark_carrots_hint": {
+      "en": "Each move, slide diagonally and stop on a carrot.",
+      "ru": "Каждым ходом иди по диагонали и останавливайся на морковке.",
+      "az": "Hər gedişdə çəpinə get və bir yerkökünün üstündə dayan.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j2.intro": {
+      "en": "Every Little elephant has his own color: light or dark.",
+      "ru": "У каждого Слонёнка свой цвет: светлый или тёмный.",
+      "az": "Hər Fil balasının öz rəngi var: açıq və ya tünd.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j2.outro": {
+      "en": "A light one and a dark one make the best team!",
+      "ru": "Светлый и тёмный Слонята: лучшая команда!",
+      "az": "Açıq və tünd Fil balaları ən yaxşı komandadır!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j2.title": {
+      "en": "Light and dark",
+      "ru": "Светлый и тёмный",
+      "az": "Açıq və tünd",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j2.which_elephant": {
+      "en": "Only one Little elephant can reach the flag. Get there in two moves!",
+      "ru": "До флажка может дойти только один Слонёнок. Доберись за два хода!",
+      "az": "Bayrağa yalnız bir Fil balası çata bilər. İki gedişdə ora çat!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j2.which_elephant_hint": {
+      "en": "What color is the flag's square? Pick the Little elephant of that color.",
+      "ru": "Какого цвета клетка с флажком? Выбери Слонёнка этого цвета.",
+      "az": "Bayraqlı xana hansı rəngdədir? O rəngdə olan Fil balasını seç.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j3.block_demo_1": {
+      "en": "The Bunny blocks this diagonal. The Little elephant can't pass.",
+      "ru": "Зайчонок загородил эту диагональ. Слонёнку не пройти.",
+      "az": "Dovşancıq bu çəp xətti kəsib. Fil balası keçə bilməz.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j3.block_demo_2": {
+      "en": "A Moon animal on his diagonal can be taken!",
+      "ru": "Лунного зверька на диагонали можно взять!",
+      "az": "Çəp xətdəki Ay heyvanını götürmək olar!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j3.blocked_where": {
+      "en": "Tap every square the Little elephant can go to now.",
+      "ru": "Нажми на все клетки, куда Слонёнок может пойти сейчас.",
+      "az": "Fil balasının indi gedə biləcəyi bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j3.blocked_where_hint": {
+      "en": "He can't pass the Bunny, but he can take the Moon Bunny.",
+      "ru": "Через Зайчонка ему не пройти, но Лунного Зайчонка можно взять.",
+      "az": "O, Dovşancığın üstündən keçə bilməz, amma Ay Dovşancığını götürə bilər.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j3.capture_chain": {
+      "en": "Take all three Moon animals, one after another!",
+      "ru": "Возьми всех трёх лунных зверят, одного за другим!",
+      "az": "Hər üç Ay heyvanını bir-bir götür!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j3.capture_chain_hint": {
+      "en": "Take the one the Little elephant can reach right now.",
+      "ru": "Возьми того, до кого Слонёнок может дойти прямо сейчас.",
+      "az": "Fil balasının indi çata biləcəyi heyvanı götür.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j3.intro": {
+      "en": "The Little elephant can't jump over animals. But he can take Moon animals on his diagonal.",
+      "ru": "Слонёнок не перепрыгивает через зверят. Но лунных зверят на своей диагонали он может взять.",
+      "az": "Fil balası heyvanların üstündən atlaya bilməz. Amma öz çəp xəttindəki Ay heyvanlarını götürə bilər.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j3.outro": {
+      "en": "Brilliant! You know all of the Little elephant's moves.",
+      "ru": "Блестяще! Ты знаешь все ходы Слонёнка.",
+      "az": "Möhtəşəm! Sən Fil balasının bütün gedişlərini bilirsən.",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j3.title": {
+      "en": "Who is in the way?",
+      "ru": "Кто на пути?",
+      "az": "Yolda kim var?",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j3.which_one": {
+      "en": "Only one Moon animal can be taken. Find it and take it!",
+      "ru": "Взять можно только одного лунного зверька. Найди и возьми его!",
+      "az": "Yalnız bir Ay heyvanını götürmək olar. Onu tap və götür!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.j3.which_one_hint": {
+      "en": "Look along all four diagonals. Is anything in the way?",
+      "ru": "Посмотри вдоль всех четырёх диагоналей. Что-то мешает?",
+      "az": "Dörd çəp xəttin hamısına bax. Yolda nəsə var?",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.elephant.t1.flag_corner": {
+      "en": "Help the Little elephant walk to the flag!",
+      "ru": "Помоги Слонёнку дойти до флажка!",
+      "az": "Fil balasına bayrağa çatmağa kömək et!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t1.flag_corner_hint": {
+      "en": "Walk along the slanted line to the flag.",
+      "ru": "Иди по косой линии к флажку.",
+      "az": "Çəp xətlə bayrağa tərəf get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t1.flag_other": {
+      "en": "Now the flag is over there. Go slanted!",
+      "ru": "Теперь флажок вон там. Иди наискосок!",
+      "az": "İndi bayraq oradadır. Çəp get!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t1.flag_other_hint": {
+      "en": "The flag is on a slanted line. Follow it.",
+      "ru": "Флажок на косой линии. Иди по ней.",
+      "az": "Bayraq çəp xəttin üstündədir. O xətlə get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t1.intro": {
+      "en": "Meet the Little elephant!",
+      "ru": "Знакомься, это Слонёнок!",
+      "az": "Tanış ol, bu Fil balasıdır!",
+      "notes": "Bishop = Little elephant. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t1.intro_2": {
+      "en": "He walks along slanted lines, as far as he likes.",
+      "ru": "Он ходит по косым линиям, сколько захочет.",
+      "az": "O, çəp xətlərlə istədiyi qədər gedir.",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t1.outro": {
+      "en": "Slanted, slanted! The Little elephant can do it!",
+      "ru": "Наискосок, наискосок! Слонёнок умеет!",
+      "az": "Çəp, çəp! Fil balası bacarır!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t1.slant_demo_1": {
+      "en": "Look! A slanted line, all the way to the corner.",
+      "ru": "Смотри! По косой линии, до самого угла.",
+      "az": "Bax! Çəp xətlə, lap küncə qədər.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t1.slant_demo_2": {
+      "en": "And back again. Always slanted!",
+      "ru": "И обратно. Всегда наискосок!",
+      "az": "Və geri. Həmişə çəp!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t1.title": {
+      "en": "Little elephant walks slanted",
+      "ru": "Слонёнок ходит наискосок",
+      "az": "Fil balası çəp gedir",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t1.two_carrots": {
+      "en": "Collect both carrots with the Little elephant!",
+      "ru": "Помоги Слонёнку собрать обе морковки!",
+      "az": "Fil balası ilə hər iki yerkökünü yığ!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t1.two_carrots_hint": {
+      "en": "Go slanted to a carrot, then to the next one.",
+      "ru": "Иди наискосок к морковке, потом к следующей.",
+      "az": "Çəp xətlə yerkökünə get, sonra o birinə.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t2.color_demo_1": {
+      "en": "He stands on a dark square, like grass.",
+      "ru": "Он стоит на тёмной клетке, как травка.",
+      "az": "O, ot kimi tünd xanada durur.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t2.color_demo_2": {
+      "en": "A slanted step. Dark again!",
+      "ru": "Шаг наискосок. Снова тёмная!",
+      "az": "Çəp addım. Yenə tünd xana!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t2.color_demo_3": {
+      "en": "Dark, dark, dark. He loves his color!",
+      "ru": "Тёмная, тёмная, тёмная. Он любит свой цвет!",
+      "az": "Tünd, tünd, tünd. O, öz rəngini sevir!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t2.intro": {
+      "en": "The Little elephant always stays on one color.",
+      "ru": "Слонёнок всегда остаётся на одном цвете.",
+      "az": "Fil balası həmişə bir rəngdə qalır.",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t2.outro": {
+      "en": "The Little elephant never changes his color!",
+      "ru": "Слонёнок никогда не меняет свой цвет!",
+      "az": "Fil balası heç vaxt rəngini dəyişmir!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t2.three_carrots": {
+      "en": "Three carrots, all on dark squares! Collect them!",
+      "ru": "Три морковки, и все на тёмных клетках! Собери их!",
+      "az": "Üç yerkökü, hamısı tünd xanalarda! Onları yığ!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t2.three_carrots_hint": {
+      "en": "Go slanted and stop on a carrot.",
+      "ru": "Иди наискосок и остановись на морковке.",
+      "az": "Çəp get və yerkökünün üstündə dayan.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t2.title": {
+      "en": "The Little elephant's color",
+      "ru": "Цвет Слонёнка",
+      "az": "Fil balasının rəngi",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t2.where_corners": {
+      "en": "Tap every square the Little elephant can go to!",
+      "ru": "Нажми на все клетки, куда может пойти Слонёнок!",
+      "az": "Fil balasının gedə biləcəyi bütün xanalara toxun!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t2.where_corners_hint": {
+      "en": "Look at the corners. They are on slanted lines.",
+      "ru": "Посмотри на уголки. Они на косых линиях.",
+      "az": "Künclərə bax. Onlar çəp xətlərdədir.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t3.intro": {
+      "en": "The Little elephant can't jump over friends.",
+      "ru": "Слонёнок не перепрыгивает через друзей.",
+      "az": "Fil balası dostların üstündən atlaya bilməz.",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t3.intro_2": {
+      "en": "But he can take Moon animals.",
+      "ru": "Но лунных зверят он может взять.",
+      "az": "Amma Ay heyvanlarını götürə bilər.",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t3.no_jump_demo_1": {
+      "en": "The Bunny stays put. The way is blocked.",
+      "ru": "Зайчонок стоит на месте. Путь закрыт.",
+      "az": "Dovşancıq yerində durur. Yol bağlıdır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t3.no_jump_demo_2": {
+      "en": "So the Little elephant stops before his friend.",
+      "ru": "Слонёнок останавливается перед другом.",
+      "az": "Fil balası dostunun qarşısında dayanır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t3.outro": {
+      "en": "Hooray! The Little elephant knows all his tricks!",
+      "ru": "Ура! Слонёнок знает все свои ходы!",
+      "az": "Ura! Fil balası bütün gedişlərini bilir!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t3.take_bunny": {
+      "en": "Take the Moon Bunny with the Little elephant!",
+      "ru": "Возьми Лунного Зайчонка Слонёнком!",
+      "az": "Fil balası ilə Ay Dovşancığını götür!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t3.take_bunny_hint": {
+      "en": "The Moon Bunny is on a slanted line.",
+      "ru": "Лунный Зайчонок стоит на косой линии.",
+      "az": "Ay Dovşancığı çəp xəttin üstündədir.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t3.take_two": {
+      "en": "Take both Moon Bunnies, one after another!",
+      "ru": "Возьми обоих Лунных Зайчат, одного за другим!",
+      "az": "Hər iki Ay Dovşancığını bir-bir götür!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t3.take_two_hint": {
+      "en": "Take the one you can reach right now.",
+      "ru": "Возьми того, до кого можно дойти сейчас.",
+      "az": "İndi çata biləcəyin heyvanı götür.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.elephant.t3.title": {
+      "en": "The Little elephant takes",
+      "ru": "Слонёнок берёт",
+      "az": "Fil balası götürür",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
     "uhu.map.all_done": {
       "en": "You walked the whole forest path! Play any stone again!",
       "ru": "Весь лесной путь пройден! Играй на любом камешке снова!",
@@ -1783,6 +2167,12 @@
       "ru": "Зайчонок",
       "az": "Dovşancıq",
       "notes": "Chapter 2 title (pawn = Bunny, see glossary)."
+    },
+    "uhu.map.chapter.elephant": {
+      "en": "The Little elephant",
+      "ru": "Слонёнок",
+      "az": "Fil balası",
+      "notes": "Chapter 4 title (bishop = Little elephant, see glossary)."
     },
     "uhu.map.chapter_open": {
       "en": "Wow! A new glade just woke up!",
@@ -3198,6 +3588,24 @@
       "en": "Bunny's glade",
       "ru": "Полянка Зайчонка",
       "az": "Dovşancığın talası",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_elephant.fact": {
+      "en": "Baby elephants hold their mother's tail with their trunks.",
+      "ru": "Слонята держатся хоботом за мамин хвост.",
+      "az": "Fil balaları xortumları ilə analarının quyruğundan tutur.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_elephant.hint": {
+      "en": "Play every stone on the Little elephant's glade!",
+      "ru": "Поиграй на всех камешках полянки Слонёнка!",
+      "az": "Fil balasının talasındakı bütün daşlarda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_elephant.name": {
+      "en": "Little elephant's glade",
+      "ru": "Полянка Слонёнка",
+      "az": "Fil balasının talası",
       "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
     },
     "uhu.sticker.elephant.fact": {

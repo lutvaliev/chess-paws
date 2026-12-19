@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "id": "elephant_j3",
+  "chapterId": "elephant",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.elephant.j3.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.elephant.j3.intro"
+  ],
+  "tasks": [
+    {
+      "id": "block_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/8/n3P3/8/2B5",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.elephant.j3.block_demo_1",
+          "highlight": [
+            "e3"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.elephant.j3.block_demo_2",
+          "move": "c1a3"
+        }
+      ],
+      "solution": [
+        "c1a3"
+      ]
+    },
+    {
+      "id": "blocked_where",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "5/3P1/2B2/1p3/5",
+        "sideToMove": "white"
+      },
+      "piece": "c3",
+      "voice": {
+        "instruction": "uhu.lesson.elephant.j3.blocked_where",
+        "hint": "uhu.lesson.elephant.j3.blocked_where_hint"
+      },
+      "solution": [
+        "b4",
+        "a5",
+        "b2",
+        "d2",
+        "e1"
+      ]
+    },
+    {
+      "id": "which_one",
+      "type": "capture",
+      "position": {
+        "placement": "8/3n2n1/1r6/2P5/3B4/8/8/8",
+        "sideToMove": "white"
+      },
+      "board": {
+        "movable": [
+          "d4"
+        ]
+      },
+      "targets": [
+        "g7"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.elephant.j3.which_one",
+        "hint": "uhu.lesson.elephant.j3.which_one_hint"
+      },
+      "solution": [
+        "d4g7"
+      ]
+    },
+    {
+      "id": "capture_chain",
+      "type": "capture",
+      "position": {
+        "placement": "8/8/8/8/7r/2p5/8/B3n3",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "c3",
+        "e1",
+        "h4"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.elephant.j3.capture_chain",
+        "hint": "uhu.lesson.elephant.j3.capture_chain_hint"
+      },
+      "solution": [
+        "a1c3",
+        "c3e1",
+        "e1h4"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.elephant.j3.outro"
+}

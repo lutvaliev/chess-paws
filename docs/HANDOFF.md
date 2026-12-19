@@ -28,7 +28,7 @@ The owner changed the order (D-028): **go straight to Stage 10. Do not start Sta
 
 What Stage 10 contains (brief §3.1, §5, §6, §9):
 
-1. **The remaining chapters, 4–13.** Chapters 1–3 (board, Bunny, Beaver) exist. Missing: Elephant, Fox, Pony, Lion, captures and piece values, check, checkmate, special moves (6–10 only), stalemate and draw (6–10 only), starting position and first full game. Ages 3–5 get a subset of chapters 1–8 on small boards.
+1. **The remaining chapters, 5–13.** Chapters 1–4 (board, Bunny, Beaver, Little elephant) exist. Missing: Fox, Pony, Lion, captures and piece values, check, checkmate, special moves (6–10 only), stalemate and draw (6–10 only), starting position and first full game. Ages 3–5 get a subset of chapters 1–8 on small boards.
 2. **`docs/ASSET_PROMPTS.md`:** every picture and voice the app needs, with ready prompts, marked MVP or later.
 3. **Voice-line export in `tools/`:** a CSV of all keys and texts in az, ru and en, and a check of which recordings are missing (D-008).
 4. **Asset check in `tools/`:** everything in `assets/manifest.yaml` exists.
@@ -38,6 +38,8 @@ How to begin:
 - Read `docs/content/LESSON_SCHEMA.md`, `docs/ux/lesson.md`, `docs/ux/map.md` and D-018. Use the lessons in `assets/content/lessons/` as examples; chapters are listed in `assets/content/chapters.json`.
 - Lessons are data. If a new chapter needs a task type the engine does not have (check, castling and promotion are likely), extend the engine and the schema first.
 - Suggested order: one chapter from start to finish (Elephant) for both age modes, shown to the owner, then the rest.
+- **Chapter 4, Little elephant, is built** (branch `cursor/stage-10-elephant-chapter-5581`, waiting for the owner's OK): `elephant_t1`–`t3` (slanted lines, one color, friends block and Moon animals can be taken) and `elephant_j1`–`j3` (diagonals, light and dark, blocked and taken). It needed no engine change. It adds the `chapter_elephant` sticker. The `elephant` animal sticker keeps its mini-game rule, so no child loses a sticker already earned. No daily quest requires an Elephant lesson yet.
+- The Azerbaijani lines of chapter 4 use "çəp xətt" (toddler) and "çəpinə" (junior). They need the native speaker's check, as do GLOSSARY items 2 and 27.
 - New chapters bring their stickers with them: `docs/content/REWARDS_SCHEMA.md`, D-026.
 - Every lesson must be solvable (there is a test), and every line needs az, ru and en.
 - Work on a branch, for example `stage-10-content`. `tools/ci.sh` must be green, and the owner gives the OK before it goes to `main`.
@@ -56,6 +58,7 @@ Every new database table must be covered by "Delete all data"; a test fails if o
 - Needs a real phone: VoiceOver / TalkBack, voice and sound, haptics, map scrolling on an old device, an app kill right after choosing a costume.
 - The map ignores taps while a page above it is closing (`lib/core/routing/leaving_pages.dart`), so a double tap does not open something else. Other lists, such as the mini-games hub, do not have this yet: wrap them in `CalmAfterLeaving`. A cancelled back swipe and the reduced-motion case have no test.
 - The last QA fixes were looked at on an iPhone 17 simulator: a counting level, double tap on Map, the wardrobe in both modes. Only tests cover small phones and the voice after leaving with two buttons pressed at once.
+- Golden images differ by machine. On the MacBook that built chapter 4 (macOS 14.6, Flutter 3.41.3), 11 goldens fail by 0.01–0.33 % on a clean `main` too. `album_junior.png`, `album_nickname_junior.png` and `stickers.png` were made there for the new sticker. Run `flutter test --update-goldens` again on the usual machine if those three show small differences.
 - Stage 7 on Android has never been compiled: `MainActivity.kt` (recents picture), the backup rules and `values-v28`.
 - Stage 7 on a real phone: VoiceOver / TalkBack on bedtime and in the parent zone, the app-switcher cover, the nickname with az and ru keyboards.
 - Azerbaijani words of Stage 7 for a native speaker: `docs/l10n/GLOSSARY.md`, items 32–38.

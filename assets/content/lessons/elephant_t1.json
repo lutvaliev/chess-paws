@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "id": "elephant_t1",
+  "chapterId": "elephant",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.elephant.t1.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.elephant.t1.intro",
+    "uhu.lesson.elephant.t1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "slant_demo",
+      "type": "watch",
+      "position": {
+        "placement": "4/4/4/B3",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.elephant.t1.slant_demo_1",
+          "move": "a1d4"
+        },
+        {
+          "voice": "uhu.lesson.elephant.t1.slant_demo_2",
+          "move": "d4b2"
+        }
+      ],
+      "solution": [
+        "a1d4",
+        "d4b2"
+      ]
+    },
+    {
+      "id": "flag_corner",
+      "type": "reachSquare",
+      "position": {
+        "placement": "4/4/4/B3",
+        "sideToMove": "white"
+      },
+      "piece": "a1",
+      "target": "d4",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.elephant.t1.flag_corner",
+        "hint": "uhu.lesson.elephant.t1.flag_corner_hint"
+      },
+      "solution": [
+        "a1d4"
+      ]
+    },
+    {
+      "id": "flag_other",
+      "type": "reachSquare",
+      "position": {
+        "placement": "4/4/4/3B",
+        "sideToMove": "white"
+      },
+      "piece": "d1",
+      "target": "a4",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.elephant.t1.flag_other",
+        "hint": "uhu.lesson.elephant.t1.flag_other_hint"
+      },
+      "solution": [
+        "d1a4"
+      ]
+    },
+    {
+      "id": "two_carrots",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "5/5/5/5/2B2",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "a3",
+        "c5"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.elephant.t1.two_carrots",
+        "hint": "uhu.lesson.elephant.t1.two_carrots_hint"
+      },
+      "solution": [
+        "c1a3",
+        "a3c5"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.elephant.t1.outro"
+}

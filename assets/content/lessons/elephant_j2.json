@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "id": "elephant_j2",
+  "chapterId": "elephant",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.elephant.j2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.elephant.j2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "color_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/2B2B2",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.elephant.j2.color_demo_1",
+          "move": "c1g5",
+          "highlight": [
+            "c1"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.elephant.j2.color_demo_2",
+          "move": "f1b5",
+          "highlight": [
+            "f1"
+          ]
+        }
+      ],
+      "solution": [
+        "c1g5",
+        "f1b5"
+      ]
+    },
+    {
+      "id": "which_elephant",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/2B2B2",
+        "sideToMove": "white"
+      },
+      "piece": "f1",
+      "target": "e6",
+      "par": 2,
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.elephant.j2.which_elephant",
+        "hint": "uhu.lesson.elephant.j2.which_elephant_hint"
+      },
+      "solution": [
+        "f1c4",
+        "c4e6"
+      ],
+      "alternativeSolutions": [
+        [
+          "f1h3",
+          "h3e6"
+        ]
+      ]
+    },
+    {
+      "id": "dark_carrots",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "6/6/6/6/6/B5",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "d4",
+        "f2",
+        "b6"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.elephant.j2.dark_carrots",
+        "hint": "uhu.lesson.elephant.j2.dark_carrots_hint"
+      },
+      "solution": [
+        "a1d4",
+        "d4f2",
+        "f2b6"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.elephant.j2.outro"
+}

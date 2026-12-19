@@ -238,6 +238,35 @@
       }
     },
     {
+      "id": "chapter_elephant",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "chapter",
+        "id": "elephant"
+      },
+      "nameVoiceKey": "uhu.sticker.chapter_elephant.name",
+      "factVoiceKey": "uhu.sticker.chapter_elephant.fact",
+      "hintVoiceKey": "uhu.sticker.chapter_elephant.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "elephant_t1",
+            "elephant_t2",
+            "elephant_t3"
+          ],
+          "junior": [
+            "elephant_j1",
+            "elephant_j2",
+            "elephant_j3"
+          ]
+        }
+      }
+    },
+    {
       "id": "game_collect_carrots",
       "ageModes": [
         "toddler",

@@ -71,6 +71,30 @@
           "beaver_j3"
         ]
       }
+    },
+    {
+      "id": "elephant",
+      "order": 4,
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "titleVoiceKey": "uhu.map.chapter.elephant",
+      "icon": "chapter.elephant",
+      "tier": "free",
+      "unlock": "previousLesson",
+      "lessons": {
+        "toddler": [
+          "elephant_t1",
+          "elephant_t2",
+          "elephant_t3"
+        ],
+        "junior": [
+          "elephant_j1",
+          "elephant_j2",
+          "elephant_j3"
+        ]
+      }
     }
   ]
 }

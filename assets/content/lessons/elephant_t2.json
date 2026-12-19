@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "id": "elephant_t2",
+  "chapterId": "elephant",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.elephant.t2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.elephant.t2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "color_demo",
+      "type": "watch",
+      "position": {
+        "placement": "5/5/5/5/B4",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.elephant.t2.color_demo_1",
+          "highlight": [
+            "a1"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.elephant.t2.color_demo_2",
+          "move": "a1c3"
+        },
+        {
+          "voice": "uhu.lesson.elephant.t2.color_demo_3",
+          "move": "c3e1"
+        }
+      ],
+      "solution": [
+        "a1c3",
+        "c3e1"
+      ]
+    },
+    {
+      "id": "where_corners",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "3/1B1/3",
+        "sideToMove": "white"
+      },
+      "piece": "b2",
+      "voice": {
+        "instruction": "uhu.lesson.elephant.t2.where_corners",
+        "hint": "uhu.lesson.elephant.t2.where_corners_hint"
+      },
+      "solution": [
+        "a1",
+        "c1",
+        "a3",
+        "c3"
+      ]
+    },
+    {
+      "id": "three_carrots",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "5/5/5/5/B4",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "c3",
+        "a5",
+        "e1"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.elephant.t2.three_carrots",
+        "hint": "uhu.lesson.elephant.t2.three_carrots_hint"
+      },
+      "solution": [
+        "a1c3",
+        "c3a5",
+        "a5e1"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.elephant.t2.outro"
+}

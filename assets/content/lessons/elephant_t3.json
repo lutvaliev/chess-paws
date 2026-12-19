@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "elephant_t3",
+  "chapterId": "elephant",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.elephant.t3.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.elephant.t3.intro",
+    "uhu.lesson.elephant.t3.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "no_jump_demo",
+      "type": "watch",
+      "position": {
+        "placement": "5/5/2P2/5/B4",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.elephant.t3.no_jump_demo_1",
+          "highlight": [
+            "c3"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.elephant.t3.no_jump_demo_2",
+          "move": "a1b2"
+        }
+      ],
+      "solution": [
+        "a1b2"
+      ]
+    },
+    {
+      "id": "take_bunny",
+      "type": "capture",
+      "position": {
+        "placement": "4/2p1/4/B3",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "c3"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.elephant.t3.take_bunny",
+        "hint": "uhu.lesson.elephant.t3.take_bunny_hint"
+      },
+      "solution": [
+        "a1c3"
+      ]
+    },
+    {
+      "id": "take_two",
+      "type": "capture",
+      "position": {
+        "placement": "2p2/5/p4/5/2B2",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "a3",
+        "c5"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.elephant.t3.take_two",
+        "hint": "uhu.lesson.elephant.t3.take_two_hint"
+      },
+      "solution": [
+        "c1a3",
+        "a3c5"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.elephant.t3.outro"
+}
