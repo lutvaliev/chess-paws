@@ -118,6 +118,29 @@
           "fox_j3"
         ]
       }
+    },
+    {
+      "id": "pony",
+      "order": 6,
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "titleVoiceKey": "uhu.map.chapter.pony",
+      "icon": "chapter.pony",
+      "tier": "premium",
+      "unlock": "previousLesson",
+      "lessons": {
+        "toddler": [
+          "pony_t1",
+          "pony_t2"
+        ],
+        "junior": [
+          "pony_j1",
+          "pony_j2",
+          "pony_j3"
+        ]
+      }
     }
   ]
 }

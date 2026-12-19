@@ -28,7 +28,7 @@ The owner changed the order (D-028): **go straight to Stage 10. Do not start Sta
 
 What Stage 10 contains (brief §3.1, §5, §6, §9):
 
-1. **The remaining chapters, 6–13.** Chapters 1–5 (board, Bunny, Beaver, Little elephant, Fox) exist. Missing: Pony, Lion, captures and piece values, check, checkmate, special moves (6–10 only), stalemate and draw (6–10 only), starting position and first full game. Ages 3–5 get a subset of chapters 1–8 on small boards.
+1. **The remaining chapters, 7–13.** Chapters 1–6 (board, Bunny, Beaver, Little elephant, Fox, Pony) exist. Missing: Lion, captures and piece values, check, checkmate, special moves (6–10 only), stalemate and draw (6–10 only), starting position and first full game. Ages 3–5 get a subset of chapters 1–8 on small boards.
 2. **`docs/ASSET_PROMPTS.md`:** every picture and voice the app needs, with ready prompts, marked MVP or later.
 3. **Voice-line export in `tools/`:** a CSV of all keys and texts in az, ru and en, and a check of which recordings are missing (D-008).
 4. **Asset check in `tools/`:** everything in `assets/manifest.yaml` exists.
@@ -40,6 +40,7 @@ How to begin:
 - Suggested order: one chapter from start to finish (Elephant) for both age modes, shown to the owner, then the rest.
 - **Chapter 4, Little elephant, is built** (branch `cursor/stage-10-elephant-chapter-5581`, waiting for the owner's OK): `elephant_t1`–`t3` (slanted lines, one color, friends block and Moon animals can be taken) and `elephant_j1`–`j3` (diagonals, light and dark, blocked and taken). It needed no engine change. It adds the `chapter_elephant` sticker. The `elephant` animal sticker keeps its mini-game rule, so no child loses a sticker already earned. No daily quest requires an Elephant lesson yet. Chapters 4 and onward carry `"tier": "premium"` (D-005); nothing is locked while `kUnlockAll` is true.
 - **Chapter 5, Fox, is built** (branch `cursor/stage-10-fox-chapter-5581`, on top of chapter 4): `fox_t1`–`t2` (straight and slanted, taking near and far) and `fox_j1`–`j3` (queen moves, carrot routes, blocked and taken), plus the `chapter_fox` sticker. Toddler boards hold at most 3 pieces (content test).
+- **Chapter 6, Pony, is built** (branch `cursor/stage-10-pony-chapter-5581`, on top of chapter 5): `pony_t1`–`t2` (the jump, jumping over friends) and `pony_j1`–`j3` (the L, carrot jumps, over the wall), plus the `chapter_pony` sticker. The ru lines say "буквой Г", en and az say "L".
 - The Azerbaijani lines of chapter 4 use "çəp xətt" (toddler) and "çəpinə" (junior). They need the native speaker's check, as do GLOSSARY items 2 and 27.
 - New chapters bring their stickers with them: `docs/content/REWARDS_SCHEMA.md`, D-026.
 - Every lesson must be solvable (there is a test), and every line needs az, ru and en.

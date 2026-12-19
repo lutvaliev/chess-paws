@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "id": "pony_j2",
+  "chapterId": "pony",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.pony.j2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.pony.j2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "hop_demo",
+      "type": "watch",
+      "position": {
+        "placement": "5/5/5/5/1N3",
+        "sideToMove": "white"
+      },
+      "decorations": [
+        {
+          "kind": "carrot",
+          "squares": [
+            "c3"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "voice": "uhu.lesson.pony.j2.hop_demo_1",
+          "move": "b1c3"
+        }
+      ],
+      "solution": [
+        "b1c3"
+      ]
+    },
+    {
+      "id": "four_carrots",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "5/5/5/5/N4",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "b3",
+        "c5",
+        "d3",
+        "e1"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.pony.j2.four_carrots",
+        "hint": "uhu.lesson.pony.j2.four_carrots_hint"
+      },
+      "solution": [
+        "a1b3",
+        "b3c5",
+        "c5d3",
+        "d3e1"
+      ]
+    },
+    {
+      "id": "over_friends",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "6/6/6/6/1PPP2/2N3",
+        "sideToMove": "white"
+      },
+      "board": {
+        "movable": [
+          "c1"
+        ]
+      },
+      "carrots": [
+        "d3",
+        "f4",
+        "e6"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.pony.j2.over_friends",
+        "hint": "uhu.lesson.pony.j2.over_friends_hint"
+      },
+      "solution": [
+        "c1d3",
+        "d3f4",
+        "f4e6"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.pony.j2.outro"
+}

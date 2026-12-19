@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "pony_j1",
+  "chapterId": "pony",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.pony.j1.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.pony.j1.intro",
+    "uhu.lesson.pony.j1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "jump_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/3N4/8/8/8",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.pony.j1.jump_demo_1",
+          "move": "d4e6"
+        },
+        {
+          "voice": "uhu.lesson.pony.j1.jump_demo_2",
+          "move": "e6g5"
+        }
+      ],
+      "solution": [
+        "d4e6",
+        "e6g5"
+      ]
+    },
+    {
+      "id": "where_pony",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "5/5/2N2/5/5",
+        "sideToMove": "white"
+      },
+      "piece": "c3",
+      "voice": {
+        "instruction": "uhu.lesson.pony.j1.where_pony",
+        "hint": "uhu.lesson.pony.j1.where_pony_hint"
+      },
+      "solution": [
+        "a2",
+        "a4",
+        "b1",
+        "b5",
+        "d1",
+        "d5",
+        "e2",
+        "e4"
+      ]
+    },
+    {
+      "id": "one_jump",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/6N1",
+        "sideToMove": "white"
+      },
+      "piece": "g1",
+      "target": "f3",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.pony.j1.one_jump",
+        "hint": "uhu.lesson.pony.j1.one_jump_hint"
+      },
+      "solution": [
+        "g1f3"
+      ]
+    },
+    {
+      "id": "two_jumps",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/1N6",
+        "sideToMove": "white"
+      },
+      "piece": "b1",
+      "target": "b3",
+      "par": 2,
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.pony.j1.two_jumps",
+        "hint": "uhu.lesson.pony.j1.two_jumps_hint"
+      },
+      "solution": [
+        "b1d2",
+        "d2b3"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.pony.j1.outro"
+}

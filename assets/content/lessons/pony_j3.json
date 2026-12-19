@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "pony_j3",
+  "chapterId": "pony",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.pony.j3.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.pony.j3.intro"
+  ],
+  "tasks": [
+    {
+      "id": "wall_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/8/2n5/PPP5/1N6",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.pony.j3.wall_demo_1",
+          "highlight": [
+            "a2",
+            "b2",
+            "c2"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.pony.j3.wall_demo_2",
+          "move": "b1c3"
+        }
+      ],
+      "solution": [
+        "b1c3"
+      ]
+    },
+    {
+      "id": "blocked_where",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "3p1/2P2/2N2/5/1P3",
+        "sideToMove": "white"
+      },
+      "piece": "c3",
+      "voice": {
+        "instruction": "uhu.lesson.pony.j3.blocked_where",
+        "hint": "uhu.lesson.pony.j3.blocked_where_hint"
+      },
+      "solution": [
+        "a2",
+        "a4",
+        "b5",
+        "d1",
+        "d5",
+        "e2",
+        "e4"
+      ]
+    },
+    {
+      "id": "which_one",
+      "type": "capture",
+      "position": {
+        "placement": "8/8/3nr3/8/3N1b2/8/8/8",
+        "sideToMove": "white"
+      },
+      "board": {
+        "movable": [
+          "d4"
+        ]
+      },
+      "targets": [
+        "e6"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.pony.j3.which_one",
+        "hint": "uhu.lesson.pony.j3.which_one_hint"
+      },
+      "solution": [
+        "d4e6"
+      ]
+    },
+    {
+      "id": "capture_chain",
+      "type": "capture",
+      "position": {
+        "placement": "8/8/8/5r2/3n4/1p6/8/N7",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "b3",
+        "d4",
+        "f5"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.pony.j3.capture_chain",
+        "hint": "uhu.lesson.pony.j3.capture_chain_hint"
+      },
+      "solution": [
+        "a1b3",
+        "b3d4",
+        "d4f5"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.pony.j3.outro"
+}

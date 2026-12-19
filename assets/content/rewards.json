@@ -295,6 +295,34 @@
       }
     },
     {
+      "id": "chapter_pony",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "chapter",
+        "id": "pony"
+      },
+      "nameVoiceKey": "uhu.sticker.chapter_pony.name",
+      "factVoiceKey": "uhu.sticker.chapter_pony.fact",
+      "hintVoiceKey": "uhu.sticker.chapter_pony.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "pony_t1",
+            "pony_t2"
+          ],
+          "junior": [
+            "pony_j1",
+            "pony_j2",
+            "pony_j3"
+          ]
+        }
+      }
+    },
+    {
       "id": "game_collect_carrots",
       "ageModes": [
         "toddler",

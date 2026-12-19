@@ -2462,6 +2462,318 @@
       "az": "Tülkü götürür",
       "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
     },
+    "uhu.lesson.pony.j1.intro": {
+      "en": "Meet the Pony. He jumps in an L shape.",
+      "ru": "Знакомься: это Пони. Он прыгает буквой Г.",
+      "az": "Tanış ol: bu, Ponidir. O, L hərfi kimi tullanır.",
+      "notes": "Knight = Pony. ru uses the letter Г, en and az the letter L. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j1.intro_2": {
+      "en": "Two squares straight, then one to the side. He can jump over anyone!",
+      "ru": "Две клетки прямо, потом одна вбок. Он может перепрыгнуть кого угодно!",
+      "az": "İki xana düz, sonra bir xana yana. O, hər kəsin üstündən tullana bilər!",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j1.jump_demo_1": {
+      "en": "Two up and one to the right. An L!",
+      "ru": "Две вверх и одна вправо. Буква Г!",
+      "az": "İki yuxarı və bir sağa. L hərfi!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j1.jump_demo_2": {
+      "en": "Two to the right and one down. Another L!",
+      "ru": "Две вправо и одна вниз. Снова Г!",
+      "az": "İki sağa və bir aşağı. Yenə L!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j1.one_jump": {
+      "en": "Jump the Pony to the flag in one move.",
+      "ru": "Допрыгни Пони до флажка за один ход.",
+      "az": "Poni ilə bir gedişdə bayrağa tullan.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j1.one_jump_hint": {
+      "en": "Two up, then one to the left.",
+      "ru": "Две вверх, потом одна влево.",
+      "az": "İki yuxarı, sonra bir sola.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j1.outro": {
+      "en": "L after L, the Pony jumps everywhere!",
+      "ru": "Буква Г за буквой Г, Пони прыгает везде!",
+      "az": "L ardınca L, Poni hər yerə tullanır!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j1.title": {
+      "en": "The Pony jumps in an L",
+      "ru": "Пони прыгает буквой Г",
+      "az": "Poni L hərfi kimi tullanır",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j1.two_jumps": {
+      "en": "The flag is just two squares up, but the Pony never walks straight. Can you get there in two jumps?",
+      "ru": "Флажок всего в двух клетках, но Пони не ходит прямо. Доберёшься за два прыжка?",
+      "az": "Bayraq cəmi iki xana yuxarıdadır, amma Poni düz getmir. İki tullanmada çata bilərsən?",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j1.two_jumps_hint": {
+      "en": "Jump to the side first, then jump back toward the flag.",
+      "ru": "Сначала прыгни в сторону, потом обратно к флажку.",
+      "az": "Əvvəl yana tullan, sonra geri, bayrağa tərəf.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j1.where_pony": {
+      "en": "Tap every square the Pony can jump to.",
+      "ru": "Нажми на все клетки, куда может прыгнуть Пони.",
+      "az": "Poninin tullana biləcəyi bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j1.where_pony_hint": {
+      "en": "Try every L: up, down, left and right.",
+      "ru": "Попробуй каждую букву Г: вверх, вниз, влево и вправо.",
+      "az": "Hər L-i sına: yuxarı, aşağı, sola və sağa.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j2.four_carrots": {
+      "en": "Four carrots! Collect them in four jumps.",
+      "ru": "Четыре морковки! Собери их за четыре прыжка.",
+      "az": "Dörd yerkökü! Onları dörd tullanmada yığ.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j2.four_carrots_hint": {
+      "en": "Every jump should land on a carrot.",
+      "ru": "Каждый прыжок должен заканчиваться на морковке.",
+      "az": "Hər tullanma yerkökünün üstündə bitməlidir.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j2.hop_demo_1": {
+      "en": "The Pony lands on a carrot and picks it up.",
+      "ru": "Пони приземляется на морковку и подбирает её.",
+      "az": "Poni yerkökünün üstünə düşür və onu yığır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j2.intro": {
+      "en": "The Pony is collecting carrots. Let's plan his jumps!",
+      "ru": "Пони собирает морковки. Давай спланируем его прыжки!",
+      "az": "Poni yerkökü yığır. Gəl onun tullanmalarını planlaşdıraq!",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j2.outro": {
+      "en": "What a jumpy harvest!",
+      "ru": "Вот это прыгучий урожай!",
+      "az": "Tullana-tullana nə gözəl məhsul!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j2.over_friends": {
+      "en": "The Bunnies stay put. Jump over them for the carrots!",
+      "ru": "Зайчата стоят на месте. Перепрыгни через них за морковками!",
+      "az": "Dovşancıqlar yerində durur. Yerkökülər üçün onların üstündən tullan!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j2.over_friends_hint": {
+      "en": "The Bunnies are no problem. The Pony jumps over them.",
+      "ru": "Зайчата не мешают. Пони их перепрыгивает.",
+      "az": "Dovşancıqlar mane olmur. Poni onların üstündən tullanır.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j2.title": {
+      "en": "Carrot jumps",
+      "ru": "Морковные прыжки",
+      "az": "Yerkökü tullanmaları",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j3.blocked_where": {
+      "en": "Tap every square the Pony can jump to now.",
+      "ru": "Нажми на все клетки, куда Пони может прыгнуть сейчас.",
+      "az": "Poninin indi tullana biləcəyi bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j3.blocked_where_hint": {
+      "en": "He cannot land on a friend, but he can land on a Moon animal.",
+      "ru": "На друга приземлиться нельзя, а на лунного зверька можно.",
+      "az": "Dostun üstünə düşmək olmaz, Ay heyvanının üstünə isə olar.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j3.capture_chain": {
+      "en": "Take all three Moon animals, one after another!",
+      "ru": "Возьми всех трёх лунных зверят, одного за другим!",
+      "az": "Hər üç Ay heyvanını bir-bir götür!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j3.capture_chain_hint": {
+      "en": "Take the one the Pony can reach right now.",
+      "ru": "Возьми того, до кого Пони может допрыгнуть прямо сейчас.",
+      "az": "Poninin indi çata biləcəyi heyvanı götür.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j3.intro": {
+      "en": "The Pony takes a Moon animal by landing on its square, even behind a wall of animals.",
+      "ru": "Пони берёт лунного зверька, приземляясь на его клетку, даже за стеной из зверят.",
+      "az": "Poni Ay heyvanını onun xanasına düşərək götürür, hətta heyvanlardan divarın arxasında olsa belə.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j3.outro": {
+      "en": "Brilliant! You know all of the Pony's jumps.",
+      "ru": "Блестяще! Ты знаешь все прыжки Пони.",
+      "az": "Möhtəşəm! Sən Poninin bütün tullanmalarını bilirsən.",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j3.title": {
+      "en": "Over the wall",
+      "ru": "Через стену",
+      "az": "Divarın üstündən",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j3.wall_demo_1": {
+      "en": "The Bunnies make a wall.",
+      "ru": "Зайчата построили стену.",
+      "az": "Dovşancıqlar divar qurub.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j3.wall_demo_2": {
+      "en": "He jumps over it and takes the Moon Pony!",
+      "ru": "Он перепрыгивает её и берёт Лунного Пони!",
+      "az": "O, divarın üstündən tullanır və Ay Ponisini götürür!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j3.which_one": {
+      "en": "Only one Moon animal is an L away. Find it and take it!",
+      "ru": "Только один лунный зверёк на расстоянии буквы Г. Найди и возьми его!",
+      "az": "Yalnız bir Ay heyvanı L uzaqlığındadır. Onu tap və götür!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.j3.which_one_hint": {
+      "en": "Try each L from the Pony. Where does it land?",
+      "ru": "Попробуй каждую букву Г от Пони. Куда он попадает?",
+      "az": "Ponidən hər L-i sına. Harada düşür?",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.pony.t1.flag_one": {
+      "en": "Help the Pony jump to the flag!",
+      "ru": "Помоги Пони допрыгнуть до флажка!",
+      "az": "Poniyə bayrağa tullanmağa kömək et!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t1.flag_one_hint": {
+      "en": "Two squares to the side, then one up.",
+      "ru": "Две клетки вбок, потом одна вверх.",
+      "az": "İki xana yana, sonra bir xana yuxarı.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t1.flag_two": {
+      "en": "This flag is far. Two jumps!",
+      "ru": "Этот флажок далеко. Два прыжка!",
+      "az": "Bu bayraq uzaqdadır. İki tullanma!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t1.flag_two_hint": {
+      "en": "Jump once, then jump again toward the flag.",
+      "ru": "Прыгни один раз, потом ещё раз к флажку.",
+      "az": "Bir dəfə tullan, sonra yenə bayrağa tərəf.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t1.intro": {
+      "en": "Meet the Pony! He loves to jump.",
+      "ru": "Знакомься, это Пони! Он любит прыгать.",
+      "az": "Tanış ol, bu Ponidir! O, tullanmağı sevir.",
+      "notes": "Knight = Pony. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t1.intro_2": {
+      "en": "Two squares straight, then one to the side. Jump!",
+      "ru": "Две клетки прямо, потом одна вбок. Прыг!",
+      "az": "İki xana düz, sonra bir xana yana. Tullan!",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t1.jump_demo_1": {
+      "en": "Two up, one to the side. Jump!",
+      "ru": "Две вверх, одна вбок. Прыг!",
+      "az": "İki yuxarı, bir yana. Tullan!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t1.jump_demo_2": {
+      "en": "Two to the side, one up. Jump again!",
+      "ru": "Две вбок, одна вверх. Ещё прыжок!",
+      "az": "İki yana, bir yuxarı. Yenə tullan!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t1.outro": {
+      "en": "Jump, jump! The Pony is so bouncy!",
+      "ru": "Прыг, прыг! Пони такой прыгучий!",
+      "az": "Hop, hop! Poni necə də yaxşı tullanır!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t1.title": {
+      "en": "The Pony jumps",
+      "ru": "Пони прыгает",
+      "az": "Poni tullanır",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t1.two_carrots": {
+      "en": "Collect both carrots with the Pony!",
+      "ru": "Помоги Пони собрать обе морковки!",
+      "az": "Poni ilə hər iki yerkökünü yığ!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t1.two_carrots_hint": {
+      "en": "Two straight, one to the side. Land on a carrot.",
+      "ru": "Две прямо, одна вбок. Приземлись на морковку.",
+      "az": "İki düz, bir yana. Yerkökünün üstünə düş.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t2.intro": {
+      "en": "The Pony can jump over animals! Nobody else can.",
+      "ru": "Пони умеет перепрыгивать через зверят! Больше никто не умеет.",
+      "az": "Poni heyvanların üstündən tullana bilir! Başqa heç kim bacarmır.",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t2.outro": {
+      "en": "Hop over, hop over! What a jumper!",
+      "ru": "Прыг через, прыг через! Вот это прыгун!",
+      "az": "Üstündən hop, hop! Nə gözəl tullanır!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t2.over_demo_1": {
+      "en": "Friends all around the Pony!",
+      "ru": "Вокруг Пони друзья!",
+      "az": "Poninin ətrafında dostlar var!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t2.over_demo_2": {
+      "en": "Jump! The Pony hops right over them.",
+      "ru": "Прыг! Пони перепрыгивает прямо через них.",
+      "az": "Tullan! Poni onların üstündən keçir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t2.take_bunny": {
+      "en": "Take the Moon Bunny with the Pony!",
+      "ru": "Возьми Лунного Зайчонка Пони!",
+      "az": "Poni ilə Ay Dovşancığını götür!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t2.take_bunny_hint": {
+      "en": "Two up, one to the side, onto the Moon Bunny.",
+      "ru": "Две вверх, одна вбок, прямо на Лунного Зайчонка.",
+      "az": "İki yuxarı, bir yana, Ay Dovşancığının üstünə.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t2.take_over": {
+      "en": "A friend is in the way. Jump over and take!",
+      "ru": "Друг на пути. Перепрыгни и возьми!",
+      "az": "Yolda dost var. Üstündən tullan və götür!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t2.take_over_hint": {
+      "en": "The Pony can jump over his friend.",
+      "ru": "Пони может перепрыгнуть через друга.",
+      "az": "Poni dostunun üstündən tullana bilər.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.pony.t2.title": {
+      "en": "The Pony jumps over",
+      "ru": "Пони перепрыгивает",
+      "az": "Poni üstündən tullanır",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
     "uhu.map.all_done": {
       "en": "You walked the whole forest path! Play any stone again!",
       "ru": "Весь лесной путь пройден! Играй на любом камешке снова!",
@@ -2503,6 +2815,12 @@
       "ru": "Лиса",
       "az": "Tülkü",
       "notes": "Chapter 5 title (queen = Fox, see glossary)."
+    },
+    "uhu.map.chapter.pony": {
+      "en": "The Pony",
+      "ru": "Пони",
+      "az": "Poni",
+      "notes": "Chapter 6 title (knight = Pony, see glossary)."
     },
     "uhu.map.chapter_open": {
       "en": "Wow! A new glade just woke up!",
@@ -3954,6 +4272,24 @@
       "en": "Fox's glade",
       "ru": "Полянка Лисы",
       "az": "Tülkünün talası",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_pony.fact": {
+      "en": "Ponies grow thick, fluffy coats for cold winters.",
+      "ru": "К зиме у пони вырастает густая пушистая шёрстка.",
+      "az": "Qışa qədər ponilərin qalın, yumşaq tükü uzanır.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_pony.hint": {
+      "en": "Play every stone on the Pony's glade!",
+      "ru": "Поиграй на всех камешках полянки Пони!",
+      "az": "Poninin talasındakı bütün daşlarda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_pony.name": {
+      "en": "Pony's glade",
+      "ru": "Полянка Пони",
+      "az": "Poninin talası",
       "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
     },
     "uhu.sticker.elephant.fact": {

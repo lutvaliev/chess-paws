@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "pony_t1",
+  "chapterId": "pony",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.pony.t1.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.pony.t1.intro",
+    "uhu.lesson.pony.t1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "jump_demo",
+      "type": "watch",
+      "position": {
+        "placement": "4/4/4/N3",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.pony.t1.jump_demo_1",
+          "move": "a1b3"
+        },
+        {
+          "voice": "uhu.lesson.pony.t1.jump_demo_2",
+          "move": "b3d4"
+        }
+      ],
+      "solution": [
+        "a1b3",
+        "b3d4"
+      ]
+    },
+    {
+      "id": "flag_one",
+      "type": "reachSquare",
+      "position": {
+        "placement": "4/4/4/N3",
+        "sideToMove": "white"
+      },
+      "piece": "a1",
+      "target": "c2",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.pony.t1.flag_one",
+        "hint": "uhu.lesson.pony.t1.flag_one_hint"
+      },
+      "solution": [
+        "a1c2"
+      ]
+    },
+    {
+      "id": "flag_two",
+      "type": "reachSquare",
+      "position": {
+        "placement": "4/4/4/N3",
+        "sideToMove": "white"
+      },
+      "piece": "a1",
+      "target": "d4",
+      "par": 2,
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.pony.t1.flag_two",
+        "hint": "uhu.lesson.pony.t1.flag_two_hint"
+      },
+      "solution": [
+        "a1b3",
+        "b3d4"
+      ]
+    },
+    {
+      "id": "two_carrots",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "4/4/4/N3",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "b3",
+        "d4"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.pony.t1.two_carrots",
+        "hint": "uhu.lesson.pony.t1.two_carrots_hint"
+      },
+      "solution": [
+        "a1b3",
+        "b3d4"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.pony.t1.outro"
+}

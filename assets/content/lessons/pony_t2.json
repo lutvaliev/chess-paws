@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "pony_t2",
+  "chapterId": "pony",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.pony.t2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.pony.t2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "over_demo",
+      "type": "watch",
+      "position": {
+        "placement": "3/PP1/N2",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.pony.t2.over_demo_1",
+          "highlight": [
+            "a2",
+            "b2"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.pony.t2.over_demo_2",
+          "move": "a1b3"
+        }
+      ],
+      "solution": [
+        "a1b3"
+      ]
+    },
+    {
+      "id": "take_bunny",
+      "type": "capture",
+      "position": {
+        "placement": "4/2p1/4/1N2",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "c3"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.pony.t2.take_bunny",
+        "hint": "uhu.lesson.pony.t2.take_bunny_hint"
+      },
+      "solution": [
+        "b1c3"
+      ]
+    },
+    {
+      "id": "take_over",
+      "type": "capture",
+      "position": {
+        "placement": "4/1p2/1P2/N3",
+        "sideToMove": "white"
+      },
+      "board": {
+        "movable": [
+          "a1"
+        ]
+      },
+      "targets": [
+        "b3"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.pony.t2.take_over",
+        "hint": "uhu.lesson.pony.t2.take_over_hint"
+      },
+      "solution": [
+        "a1b3"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.pony.t2.outro"
+}

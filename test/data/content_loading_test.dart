@@ -269,7 +269,7 @@ void main() {
       };
       final catalog = await ContentRepository(_Bundle(files)).load();
       expect(catalog.problems, isEmpty);
-      expect(catalog.lessons, hasLength(28));
+      expect(catalog.lessons, hasLength(33));
     });
   });
 
