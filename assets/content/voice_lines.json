@@ -2132,6 +2132,126 @@
       "az": "Günəş Şiri aşağıdakı sıranı qoruyur. Yuxarı cığırda şah elan et.",
       "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
     },
+    "uhu.lesson.draw.j1.beaver_mate": {
+      "en": "Now with the Beaver. Checkmate, not stalemate!",
+      "ru": "А теперь Бобром. Мат, а не пат!",
+      "az": "İndi Qunduzla. Pat yox, mat!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j1.beaver_mate_hint": {
+      "en": "The Sun Lion guards the row below. Give check on the top path.",
+      "ru": "Солнечный Лев сторожит ряд пониже. Объяви шах на верхней тропинке.",
+      "az": "Günəş Şiri aşağıdakı sıranı qoruyur. Yuxarı cığırda şah elan et.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j1.fox_mate": {
+      "en": "Give checkmate with the Fox, not stalemate!",
+      "ru": "Поставь Лисой мат, а не пат!",
+      "az": "Tülkü ilə pat yox, mat qoy!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j1.fox_mate_hint": {
+      "en": "Attack the Moon Lion from far away, along his street.",
+      "ru": "Напади на Лунного Льва издалека, по его улице.",
+      "az": "Ay Şirinə uzaqdan, onun küçəsi boyunca hücum et.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j1.intro": {
+      "en": "If it's your turn, your Lion is not in danger, but you have no move at all, it's stalemate.",
+      "ru": "Если твой ход, твоему Льву ничего не грозит, но ходить совсем некуда, это пат.",
+      "az": "Növbə səndədirsə, Şirin təhlükədə deyil, amma heç bir gedişin yoxdursa, bu, patdır.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j1.intro_2": {
+      "en": "Stalemate is a draw: nobody wins. So when you are winning, watch out for it!",
+      "ru": "Пат, это ничья: никто не выиграл. Поэтому, когда выигрываешь, будь осторожен!",
+      "az": "Pat heç-heçədir: heç kim qalib gəlmir. Ona görə qalib gələndə ehtiyatlı ol!",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j1.outro": {
+      "en": "Checkmate wins, stalemate is a draw. Now you know the difference!",
+      "ru": "Мат, это победа, пат, это ничья. Теперь ты знаешь разницу!",
+      "az": "Mat qələbədir, pat heç-heçədir. İndi sən fərqi bilirsən!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j1.stalemate_demo_1": {
+      "en": "The Fox steps closer to the Moon Lion.",
+      "ru": "Лиса подходит ближе к Лунному Льву.",
+      "az": "Tülkü Ay Şirinə yaxınlaşır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j1.stalemate_demo_2": {
+      "en": "He isn't in danger, but every square around him is guarded. He can't move: stalemate!",
+      "ru": "Ему ничего не грозит, но все клетки вокруг под охраной. Ходить некуда: пат!",
+      "az": "Ona heç nə təhlükə yaratmır, amma ətrafdakı bütün xanalar qorunur. Gedəcək yeri yoxdur: pat!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j1.title": {
+      "en": "Stalemate: nobody wins",
+      "ru": "Пат: никто не выиграл",
+      "az": "Pat: heç kim qalib gəlmir",
+      "notes": "Stalemate: ru пат, az pat. Draw: ru ничья, az heç-heçə. Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j2.intro": {
+      "en": "When only the two Lions are left, nobody can give checkmate. The game is a draw.",
+      "ru": "Когда на доске остались только два Льва, мат поставить нельзя. Партия заканчивается вничью.",
+      "az": "Taxtada yalnız iki Şir qalanda mat qoymaq olmur. Oyun heç-heçə bitir.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j2.intro_2": {
+      "en": "If you are behind, a draw is a great rescue!",
+      "ru": "Если ты проигрываешь, ничья, это отличное спасение!",
+      "az": "Uduzursansa, heç-heçə əla xilasdır!",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j2.lions_demo_1": {
+      "en": "The Sun Lion takes the last Moon animal.",
+      "ru": "Солнечный Лев берёт последнего лунного зверька.",
+      "az": "Günəş Şiri sonuncu Ay heyvanını götürür.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j2.lions_demo_2": {
+      "en": "Only two Lions are left. Nobody can win now: a draw!",
+      "ru": "Остались только два Льва. Теперь никто не выиграет: ничья!",
+      "az": "Yalnız iki Şir qaldı. İndi heç kim qalib gələ bilməz: heç-heçə!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j2.outro": {
+      "en": "A draw can be a happy ending too!",
+      "ru": "Ничья тоже может быть счастливым концом!",
+      "az": "Heç-heçə də xoşbəxt sonluq ola bilər!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j2.rescue": {
+      "en": "You only have your Lion. Take the Moon Fox, and the game is a draw!",
+      "ru": "У тебя остался только Лев. Возьми Лунную Лису, и будет ничья!",
+      "az": "Səndə yalnız Şir qalıb. Ay Tülküsünü götür, oyun heç-heçə olacaq!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j2.rescue_beaver": {
+      "en": "The Moon Beaver is all alone. Take him and save a draw!",
+      "ru": "Лунный Бобёр совсем один. Возьми его и спаси ничью!",
+      "az": "Ay Qunduzu tamam təkdir. Onu götür və heç-heçəni xilas et!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j2.rescue_beaver_hint": {
+      "en": "He is right in front of your Lion.",
+      "ru": "Он прямо перед твоим Львом.",
+      "az": "O, düz Şirinin qabağındadır.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j2.rescue_hint": {
+      "en": "Nobody protects her, and she is right next to your Lion.",
+      "ru": "Её никто не защищает, и она совсем рядом с твоим Львом.",
+      "az": "Onu heç kim qorumur və o, Şirinin lap yanındadır.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.draw.j2.title": {
+      "en": "Two Lions alone",
+      "ru": "Два Льва одни",
+      "az": "İki Şir tək",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
     "uhu.lesson.elephant.j1.diag_demo_1": {
       "en": "The Little elephant slides along a diagonal, as far as he likes.",
       "ru": "Слонёнок скользит по диагонали, сколько захочет.",
@@ -3980,6 +4100,12 @@
       "az": "Mat!",
       "notes": "Chapter 10 title (checkmate = the Lion cannot escape, see glossary)."
     },
+    "uhu.map.chapter.draw": {
+      "en": "Stalemate and draw",
+      "ru": "Пат и ничья",
+      "az": "Pat və heç-heçə",
+      "notes": "Chapter 12 title (stalemate and draw, see glossary)."
+    },
     "uhu.map.chapter.elephant": {
       "en": "The Little elephant",
       "ru": "Слонёнок",
@@ -5466,6 +5592,24 @@
       "en": "Golden crown",
       "ru": "Золотая корона",
       "az": "Qızıl tac",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_draw.fact": {
+      "en": "After a game, good friends shake paws.",
+      "ru": "После партии хорошие друзья пожимают друг другу лапы.",
+      "az": "Oyundan sonra yaxşı dostlar bir-birinin pəncəsini sıxır.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_draw.hint": {
+      "en": "Play every stone on the Stalemate and draw glade!",
+      "ru": "Поиграй на всех камешках полянки «Пат и ничья»!",
+      "az": "«Pat və heç-heçə» talasındakı bütün daşlarda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_draw.name": {
+      "en": "Friendly handshake",
+      "ru": "Дружеское рукопожатие",
+      "az": "Dostcasına əl sıxma",
       "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
     },
     "uhu.sticker.chapter_elephant.fact": {

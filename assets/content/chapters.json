@@ -240,6 +240,23 @@
           "special_j3"
         ]
       }
+    },
+    {
+      "id": "draw",
+      "order": 12,
+      "ageModes": [
+        "junior"
+      ],
+      "titleVoiceKey": "uhu.map.chapter.draw",
+      "icon": "chapter.draw",
+      "tier": "premium",
+      "unlock": "previousLesson",
+      "lessons": {
+        "junior": [
+          "draw_j1",
+          "draw_j2"
+        ]
+      }
     }
   ]
 }

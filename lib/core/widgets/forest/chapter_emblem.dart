@@ -31,6 +31,7 @@ CustomPainter? chapterSymbol(String chapterId) => switch (chapterId) {
   'check' => const _ShieldPainter(),
   'checkmate' => const _CrownPainter(),
   'special' => const _HousePainter(),
+  'draw' => const _TwoPawsPainter(),
   _ => null,
 };
 
@@ -340,6 +341,57 @@ class _HousePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_HousePainter oldDelegate) => false;
+}
+
+/// A Sun paw and a Moon paw side by side: a friendly draw (chapter `draw`).
+class _TwoPawsPainter extends CustomPainter {
+  const _TwoPawsPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.shortestSide * 1.3;
+    final outline = Paint()
+      ..color = ForestPalette.stoneOutline
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1, w * 0.025);
+    void paw(Offset c, Color color, double tilt) {
+      canvas
+        ..save()
+        ..translate(c.dx, c.dy)
+        ..rotate(tilt);
+      final fill = Paint()..color = color;
+      final pad = Rect.fromCenter(
+        center: Offset(0, w * 0.08),
+        width: w * 0.28,
+        height: w * 0.24,
+      );
+      canvas
+        ..drawOval(pad, fill)
+        ..drawOval(pad, outline);
+      for (final (dx, dy) in [
+        (-0.13, -0.08),
+        (-0.05, -0.15),
+        (0.05, -0.15),
+        (0.13, -0.08),
+      ]) {
+        final toe = Offset(w * dx, w * dy);
+        canvas
+          ..drawCircle(toe, w * 0.05, fill)
+          ..drawCircle(toe, w * 0.05, outline);
+      }
+      canvas.restore();
+    }
+
+    paw(Offset(size.width * 0.28, size.height * 0.6), ForestPalette.gold, -0.3);
+    paw(
+      Offset(size.width * 0.72, size.height * 0.45),
+      ForestPalette.flowerLilac,
+      0.3,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_TwoPawsPainter oldDelegate) => false;
 }
 
 /// Three small zigzag "z" strokes (sleeping), drawn lines, not a glyph.

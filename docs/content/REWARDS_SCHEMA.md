@@ -89,8 +89,8 @@ assume that daily quests do not add stars; if they do, rewards only arrive earli
 
 ### Star thresholds
 
-The most stars available today: toddler 93 (31 results), junior 162 (50 results and 4 opponents).
-A junior who finishes all lessons and mini-games with two stars each has 100.
+The most stars available today: toddler 93 (31 results), junior 168 (52 results and 4 opponents).
+A junior who finishes all lessons and mini-games with two stars each has 104.
 
 | Stars | Reward |
 |---|---|
@@ -287,6 +287,9 @@ uses them: at most 10 words per language, no digits. "Slanted" is the toddler wo
 | `uhu.sticker.chapter_checkmate.fact` | Every game ends with a smile and a thank you. |
 | `uhu.sticker.chapter_checkmate.hint` | Play every stone on the Checkmate glade! |
 | `uhu.sticker.chapter_checkmate.name` | Golden crown |
+| `uhu.sticker.chapter_draw.fact` | After a game, good friends shake paws. |
+| `uhu.sticker.chapter_draw.hint` | Play every stone on the Stalemate and draw glade! |
+| `uhu.sticker.chapter_draw.name` | Friendly handshake |
 | `uhu.sticker.chapter_elephant.fact` | Baby elephants hold their mother's tail with their trunks. |
 | `uhu.sticker.chapter_elephant.hint` | Play every stone on the Little elephant's glade! |
 | `uhu.sticker.chapter_elephant.name` | Little elephant's glade |

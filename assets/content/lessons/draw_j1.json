@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "draw_j1",
+  "chapterId": "draw",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.draw.j1.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.draw.j1.intro",
+    "uhu.lesson.draw.j1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "stalemate_demo",
+      "type": "watch",
+      "position": {
+        "placement": "7k/5K2/8/6Q1/8/8/8/8",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.draw.j1.stalemate_demo_1",
+          "move": "g5g6"
+        },
+        {
+          "voice": "uhu.lesson.draw.j1.stalemate_demo_2",
+          "highlight": [
+            "g8",
+            "g7",
+            "h7"
+          ]
+        }
+      ],
+      "solution": [
+        "g5g6"
+      ]
+    },
+    {
+      "id": "fox_mate",
+      "type": "reachSquare",
+      "position": {
+        "placement": "7k/5K2/8/8/8/8/8/1Q6",
+        "sideToMove": "white"
+      },
+      "piece": "b1",
+      "target": "h1",
+      "targetDecoration": "none",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.draw.j1.fox_mate",
+        "hint": "uhu.lesson.draw.j1.fox_mate_hint"
+      },
+      "solution": [
+        "b1h1"
+      ]
+    },
+    {
+      "id": "beaver_mate",
+      "type": "reachSquare",
+      "position": {
+        "placement": "k7/7R/1K6/8/8/8/8/8",
+        "sideToMove": "white"
+      },
+      "piece": "h7",
+      "target": "h8",
+      "targetDecoration": "none",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.draw.j1.beaver_mate",
+        "hint": "uhu.lesson.draw.j1.beaver_mate_hint"
+      },
+      "solution": [
+        "h7h8"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.draw.j1.outro"
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "draw_j2",
+  "chapterId": "draw",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.draw.j2.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.draw.j2.intro",
+    "uhu.lesson.draw.j2.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "lions_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/4k3/8/8/3pK3/8/8/8",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.draw.j2.lions_demo_1",
+          "move": "e4d4"
+        },
+        {
+          "voice": "uhu.lesson.draw.j2.lions_demo_2",
+          "highlight": [
+            "d4",
+            "e7"
+          ]
+        }
+      ],
+      "solution": [
+        "e4d4"
+      ]
+    },
+    {
+      "id": "rescue",
+      "type": "capture",
+      "position": {
+        "placement": "7k/8/8/4q3/3K4/8/8/8",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "e5"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.draw.j2.rescue",
+        "hint": "uhu.lesson.draw.j2.rescue_hint"
+      },
+      "solution": [
+        "d4e5"
+      ]
+    },
+    {
+      "id": "rescue_beaver",
+      "type": "capture",
+      "position": {
+        "placement": "7k/8/8/8/8/8/4r3/4K3",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "e2"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.draw.j2.rescue_beaver",
+        "hint": "uhu.lesson.draw.j2.rescue_beaver_hint"
+      },
+      "solution": [
+        "e1e2"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.draw.j2.outro"
+}
