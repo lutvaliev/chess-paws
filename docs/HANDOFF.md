@@ -28,7 +28,7 @@ The owner changed the order (D-028): **go straight to Stage 10. Do not start Sta
 
 What Stage 10 contains (brief §3.1, §5, §6, §9):
 
-1. **The remaining chapters, 8–13.** Chapters 1–7 (board, Bunny, Beaver, Little elephant, Fox, Pony, Lion) exist. Missing: captures and piece values, check, checkmate, special moves (6–10 only), stalemate and draw (6–10 only), starting position and first full game. Ages 3–5 get a subset of chapters 1–8 on small boards.
+1. **The remaining chapters, 9–13.** Chapters 1–8 (board, Bunny, Beaver, Little elephant, Fox, Pony, Lion, piece values) exist; the toddler subset is complete. Missing: check, checkmate, special moves (6–10 only), stalemate and draw (6–10 only), starting position and first full game. Ages 3–5 get a subset of chapters 1–8 on small boards.
 2. **`docs/ASSET_PROMPTS.md`:** every picture and voice the app needs, with ready prompts, marked MVP or later.
 3. **Voice-line export in `tools/`:** a CSV of all keys and texts in az, ru and en, and a check of which recordings are missing (D-008).
 4. **Asset check in `tools/`:** everything in `assets/manifest.yaml` exists.
@@ -42,6 +42,7 @@ How to begin:
 - **Chapter 5, Fox, is built** (branch `cursor/stage-10-fox-chapter-5581`, on top of chapter 4): `fox_t1`–`t2` (straight and slanted, taking near and far) and `fox_j1`–`j3` (queen moves, carrot routes, blocked and taken), plus the `chapter_fox` sticker. Toddler boards hold at most 3 pieces (content test).
 - **Chapter 6, Pony, is built** (branch `cursor/stage-10-pony-chapter-5581`, on top of chapter 5): `pony_t1`–`t2` (the jump, jumping over friends) and `pony_j1`–`j3` (the L, carrot jumps, over the wall), plus the `chapter_pony` sticker. The ru lines say "буквой Г", en and az say "L".
 - **Chapter 7, Lion, is built** (branch `cursor/stage-10-lion-chapter-5581`, on top of chapter 6): `lion_t1`–`t2` (small steps, staying safe) and `lion_j1`–`j3` (king moves, never into danger, two Lions never meet), plus the `chapter_lion` sticker. No engine change: `reachableSquares` and the accept rules already leave out attacked squares when the Sun side has a Lion. No lesson starts with the Sun Lion in check.
+- **Chapter 8, piece values, is built** (branch `cursor/stage-10-values-chapter-5581`, on top of chapter 7): id `values`, `values_t1`–`t2` (bigger animals are worth more carrots, take the best prize; toddler lines use no numbers) and `values_j1`–`j2` (Bunny 1, Pony and Little elephant 3, Beaver 5, Fox 9, Lion priceless; take only what nobody guards), plus the `chapter_values` sticker. Topic chapters have no animal: `chapterSymbol` in `chapter_emblem.dart` draws a board decoration instead (`values` = carrot), on the map and on the sticker. Chapters 9–13 need their own symbols.
 - The Azerbaijani lines of chapter 4 use "çəp xətt" (toddler) and "çəpinə" (junior). They need the native speaker's check, as do GLOSSARY items 2 and 27.
 - New chapters bring their stickers with them: `docs/content/REWARDS_SCHEMA.md`, D-026.
 - Every lesson must be solvable (there is a test), and every line needs az, ru and en.

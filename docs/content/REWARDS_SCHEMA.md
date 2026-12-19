@@ -89,8 +89,8 @@ assume that daily quests do not add stars; if they do, rewards only arrive earli
 
 ### Star thresholds
 
-The most stars available today: toddler 87 (29 results), junior 129 (39 results and 4 opponents).
-A junior who finishes all lessons and mini-games with two stars each has 78.
+The most stars available today: toddler 93 (31 results), junior 135 (41 results and 4 opponents).
+A junior who finishes all lessons and mini-games with two stars each has 82.
 
 | Stars | Reward |
 |---|---|
@@ -276,6 +276,9 @@ uses them: at most 10 words per language, no digits. "Slanted" is the toddler wo
 | `uhu.sticker.chapter_pony.fact` | Ponies grow thick, fluffy coats for cold winters. |
 | `uhu.sticker.chapter_pony.hint` | Play every stone on the Pony's glade! |
 | `uhu.sticker.chapter_pony.name` | Pony's glade |
+| `uhu.sticker.chapter_values.fact` | Carrots grow under the ground. Only the leaves peek out. |
+| `uhu.sticker.chapter_values.hint` | Play every stone on the Carrot glade! |
+| `uhu.sticker.chapter_values.name` | Carrot glade |
 | `uhu.sticker.elephant.fact` | Elephants say hello with their trunks. |
 | `uhu.sticker.elephant.hint` | Look for the Little elephant in the mini-games! |
 | `uhu.sticker.elephant.name` | Little elephant |

@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "values_t1",
+  "chapterId": "values",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.values.t1.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.values.t1.intro",
+    "uhu.lesson.values.t1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "value_demo",
+      "type": "watch",
+      "position": {
+        "placement": "q1p/3/3",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.values.t1.value_demo_1",
+          "highlight": [
+            "a3"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.values.t1.value_demo_2",
+          "highlight": [
+            "c3"
+          ]
+        }
+      ],
+      "solution": []
+    },
+    {
+      "id": "big_one",
+      "type": "tapSquares",
+      "position": {
+        "placement": "r1p/3/3",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "a3"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.values.t1.big_one",
+        "hint": "uhu.lesson.values.t1.big_one_hint"
+      },
+      "solution": [
+        "a3"
+      ]
+    },
+    {
+      "id": "take_best",
+      "type": "capture",
+      "position": {
+        "placement": "p3/4/4/R2q",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "d1"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.values.t1.take_best",
+        "hint": "uhu.lesson.values.t1.take_best_hint"
+      },
+      "solution": [
+        "a1d1"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.values.t1.outro"
+}

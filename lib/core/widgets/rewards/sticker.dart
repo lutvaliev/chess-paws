@@ -46,7 +46,8 @@ class Sticker extends StatelessWidget {
   /// Whether there is a drawing for this art; otherwise the paw is shown.
   static bool knows(String kind, String id) => switch (kind) {
     'animal' => ForestAnimal.values.asNameMap().containsKey(id),
-    'chapter' => id == 'board' || chapterAnimal(id) != null,
+    'chapter' =>
+      id == 'board' || chapterAnimal(id) != null || chapterSymbol(id) != null,
     'minigame' => GamePicture.gameIds.contains(id),
     'opponent' => OpponentFace.ids.contains(id),
     'leaf' => GoldenLeaf.ids.contains(id),

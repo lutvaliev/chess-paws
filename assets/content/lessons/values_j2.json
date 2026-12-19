@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "values_j2",
+  "chapterId": "values",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.values.j2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.values.j2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "guard_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/1p6/n7/8/8/8/R7",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.values.j2.guard_demo_1",
+          "highlight": [
+            "a5",
+            "b6"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.values.j2.guard_demo_2",
+          "highlight": [
+            "a1"
+          ]
+        }
+      ],
+      "solution": []
+    },
+    {
+      "id": "free_one",
+      "type": "capture",
+      "position": {
+        "placement": "8/8/4p3/3n4/8/8/8/3R3b",
+        "sideToMove": "white"
+      },
+      "board": {
+        "movable": [
+          "d1"
+        ]
+      },
+      "targets": [
+        "h1"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.values.j2.free_one",
+        "hint": "uhu.lesson.values.j2.free_one_hint"
+      },
+      "solution": [
+        "d1h1"
+      ]
+    },
+    {
+      "id": "best_and_free",
+      "type": "capture",
+      "position": {
+        "placement": "1n5b/3r4/8/8/p2Q4/8/8/8",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "h8"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.values.j2.best_and_free",
+        "hint": "uhu.lesson.values.j2.best_and_free_hint"
+      },
+      "solution": [
+        "d4h8"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.values.j2.outro"
+}

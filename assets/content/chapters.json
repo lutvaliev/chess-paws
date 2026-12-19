@@ -164,6 +164,28 @@
           "lion_j3"
         ]
       }
+    },
+    {
+      "id": "values",
+      "order": 8,
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "titleVoiceKey": "uhu.map.chapter.values",
+      "icon": "chapter.values",
+      "tier": "premium",
+      "unlock": "previousLesson",
+      "lessons": {
+        "toddler": [
+          "values_t1",
+          "values_t2"
+        ],
+        "junior": [
+          "values_j1",
+          "values_j2"
+        ]
+      }
     }
   ]
 }

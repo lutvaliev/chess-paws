@@ -1,7 +1,9 @@
 import 'dart:math' as math;
 
 import 'package:chess_paws/chess/chess.dart';
+import 'package:chess_paws/core/board/board_decoration_kind.dart';
 import 'package:chess_paws/core/board/painters/animal_piece_painter.dart';
+import 'package:chess_paws/core/board/widgets/board_decoration.dart';
 import 'package:chess_paws/core/theme/chess_paws_colors.dart';
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/forest/motion.dart';
@@ -16,6 +18,13 @@ PieceType? chapterAnimal(String chapterId) => switch (chapterId) {
   'pony' => PieceType.knight,
   'fox' => PieceType.queen,
   'lion' => PieceType.king,
+  _ => null,
+};
+
+/// The symbol of a chapter about a topic rather than an animal, drawn like
+/// the board decoration of the same kind. `null` = an animal or the board.
+DecorationKind? chapterSymbol(String chapterId) => switch (chapterId) {
+  'values' => DecorationKind.carrot,
   _ => null,
 };
 
@@ -77,15 +86,23 @@ class _ChapterEmblemState extends State<ChapterEmblem>
   Widget build(BuildContext context) {
     final colors = ChessPawsColors.of(context);
     final animal = chapterAnimal(widget.chapterId);
+    final symbol = chapterSymbol(widget.chapterId);
     final s = widget.size;
-    final figure = animal == null
-        ? CustomPaint(painter: _CheckerPainter(colors))
-        : CustomPaint(
-            painter: AnimalPiecePainter(
-              piece: Piece(Side.white, animal),
-              colors: colors,
-            ),
-          );
+    final figure = switch ((animal, symbol)) {
+      (final PieceType animal, _) => CustomPaint(
+        painter: AnimalPiecePainter(
+          piece: Piece(Side.white, animal),
+          colors: colors,
+        ),
+      ),
+      (_, final DecorationKind symbol) => CustomPaint(
+        painter: DecorationPainter(
+          [symbol],
+          pawColor: BoardDecoration.defaultPawColor,
+        ),
+      ),
+      _ => CustomPaint(painter: _CheckerPainter(colors)),
+    };
     return ExcludeSemantics(
       child: SizedBox.square(
         dimension: s,

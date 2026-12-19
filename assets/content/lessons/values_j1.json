@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "id": "values_j1",
+  "chapterId": "values",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.values.j1.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.values.j1.intro",
+    "uhu.lesson.values.j1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "values_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/PNBRQK2/8/8/8",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.values.j1.values_demo_1",
+          "highlight": [
+            "a4"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.values.j1.values_demo_2",
+          "highlight": [
+            "b4",
+            "c4"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.values.j1.values_demo_3",
+          "highlight": [
+            "d4"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.values.j1.values_demo_4",
+          "highlight": [
+            "e4"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.values.j1.values_demo_5",
+          "highlight": [
+            "f4"
+          ]
+        }
+      ],
+      "solution": []
+    },
+    {
+      "id": "most_valuable",
+      "type": "tapSquares",
+      "position": {
+        "placement": "8/1n4p1/8/3r4/8/5b2/8/8",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "d5"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.values.j1.most_valuable",
+        "hint": "uhu.lesson.values.j1.most_valuable_hint"
+      },
+      "solution": [
+        "d5"
+      ]
+    },
+    {
+      "id": "beaver_choice",
+      "type": "capture",
+      "position": {
+        "placement": "8/8/8/3p4/8/8/8/n2R3q",
+        "sideToMove": "white"
+      },
+      "board": {
+        "movable": [
+          "d1"
+        ]
+      },
+      "targets": [
+        "h1"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.values.j1.beaver_choice",
+        "hint": "uhu.lesson.values.j1.beaver_choice_hint"
+      },
+      "solution": [
+        "d1h1"
+      ]
+    },
+    {
+      "id": "pony_choice",
+      "type": "capture",
+      "position": {
+        "placement": "8/8/3r1b2/8/4N3/2p5/8/8",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "d6"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.values.j1.pony_choice",
+        "hint": "uhu.lesson.values.j1.pony_choice_hint"
+      },
+      "solution": [
+        "e4d6"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.values.j1.outro"
+}

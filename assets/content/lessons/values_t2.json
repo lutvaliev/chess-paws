@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "id": "values_t2",
+  "chapterId": "values",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.values.t2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.values.t2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "pony_demo",
+      "type": "watch",
+      "position": {
+        "placement": "p1r/3/1N1",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.values.t2.pony_demo_1",
+          "highlight": [
+            "a3",
+            "c3"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.values.t2.pony_demo_2",
+          "move": "b1c3"
+        }
+      ],
+      "solution": [
+        "b1c3"
+      ]
+    },
+    {
+      "id": "elephant_choice",
+      "type": "capture",
+      "position": {
+        "placement": "4/q3/3p/2B1",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "a3"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.values.t2.elephant_choice",
+        "hint": "uhu.lesson.values.t2.elephant_choice_hint"
+      },
+      "solution": [
+        "c1a3"
+      ]
+    },
+    {
+      "id": "fox_choice",
+      "type": "capture",
+      "position": {
+        "placement": "n4/5/2Q1r/5/5",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "e3"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.values.t2.fox_choice",
+        "hint": "uhu.lesson.values.t2.fox_choice_hint"
+      },
+      "solution": [
+        "c3e3"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.values.t2.outro"
+}

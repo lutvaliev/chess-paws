@@ -3116,6 +3116,264 @@
       "az": "Poni üstündən tullanır",
       "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
     },
+    "uhu.lesson.values.j1.beaver_choice": {
+      "en": "The Beaver can take three animals. Take the one worth the most!",
+      "ru": "Бобёр может взять трёх зверят. Возьми самого ценного!",
+      "az": "Qunduz üç heyvanı götürə bilər. Ən qiymətlisini götür!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j1.beaver_choice_hint": {
+      "en": "Nine carrots is the biggest prize.",
+      "ru": "Девять морковок, вот самая большая добыча.",
+      "az": "Doqquz yerkökü ən böyük qənimətdir.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j1.intro": {
+      "en": "In chess, every animal has a value. We count it in carrots.",
+      "ru": "В шахматах у каждого зверька есть ценность. Мы считаем её в морковках.",
+      "az": "Şahmatda hər heyvanın dəyəri var. Biz onu yerkökü ilə sayırıq.",
+      "notes": "Piece value is counted in carrots (glossary). Counts as words. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j1.intro_2": {
+      "en": "The more an animal can do, the more carrots it is worth.",
+      "ru": "Чем больше умеет зверёк, тем больше морковок он стоит.",
+      "az": "Heyvan nə qədər çox bacarırsa, bir o qədər çox yerkökü dəyərindədir.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j1.most_valuable": {
+      "en": "Tap the Moon animal worth the most carrots.",
+      "ru": "Нажми на лунного зверька, который стоит больше всего морковок.",
+      "az": "Ən çox yerkökü dəyərində olan Ay heyvanına toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j1.most_valuable_hint": {
+      "en": "Five carrots is more than three.",
+      "ru": "Пять морковок больше, чем три.",
+      "az": "Beş yerkökü üçdən çoxdur.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j1.outro": {
+      "en": "Now you know what every animal is worth!",
+      "ru": "Теперь ты знаешь, сколько стоит каждый зверёк!",
+      "az": "İndi sən hər heyvanın dəyərini bilirsən!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j1.pony_choice": {
+      "en": "Which Moon animal should the Pony take?",
+      "ru": "Кого из лунных зверят лучше взять Пони?",
+      "az": "Poni hansı Ay heyvanını götürsün?",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j1.pony_choice_hint": {
+      "en": "The Beaver is worth five carrots.",
+      "ru": "Бобёр стоит пять морковок.",
+      "az": "Qunduz beş yerkökü dəyərindədir.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j1.title": {
+      "en": "How many carrots?",
+      "ru": "Сколько морковок?",
+      "az": "Neçə yerkökü?",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j1.values_demo_1": {
+      "en": "The Bunny is worth one carrot.",
+      "ru": "Зайчонок стоит одну морковку.",
+      "az": "Dovşancıq bir yerkökü dəyərindədir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j1.values_demo_2": {
+      "en": "The Pony and the Little elephant are worth three carrots each.",
+      "ru": "Пони и Слонёнок стоят по три морковки.",
+      "az": "Poni və Fil balası hərəsi üç yerkökü dəyərindədir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j1.values_demo_3": {
+      "en": "The Beaver is worth five carrots.",
+      "ru": "Бобёр стоит пять морковок.",
+      "az": "Qunduz beş yerkökü dəyərindədir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j1.values_demo_4": {
+      "en": "The Fox is worth nine carrots!",
+      "ru": "Лиса стоит девять морковок!",
+      "az": "Tülkü doqquz yerkökü dəyərindədir!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j1.values_demo_5": {
+      "en": "And the Lion is priceless. He is never taken.",
+      "ru": "А Лев бесценен. Его никогда не берут.",
+      "az": "Şir isə qiymətsizdir. Onu heç vaxt götürmürlər.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j2.best_and_free": {
+      "en": "Find the best capture: the most carrots, and nobody can take back.",
+      "ru": "Найди лучшее взятие: больше всего морковок, и никто не возьмёт в ответ.",
+      "az": "Ən yaxşı götürməni tap: ən çox yerkökü, cavab götürmə yoxdur.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j2.best_and_free_hint": {
+      "en": "The Moon Beaver is guarded by the Moon Pony.",
+      "ru": "Лунного Бобра охраняет Лунный Пони.",
+      "az": "Ay Qunduzunu Ay Ponisi qoruyur.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j2.free_one": {
+      "en": "Take the Moon animal that nobody guards.",
+      "ru": "Возьми лунного зверька, которого никто не охраняет.",
+      "az": "Heç kimin qorumadığı Ay heyvanını götür.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j2.free_one_hint": {
+      "en": "The Moon Bunny guards the Moon Pony. Look for the other one.",
+      "ru": "Лунный Зайчонок охраняет Лунного Пони. Поищи другого.",
+      "az": "Ay Dovşancığı Ay Ponisini qoruyur. O birini axtar.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j2.guard_demo_1": {
+      "en": "The Moon Bunny guards the Moon Pony. It could take back.",
+      "ru": "Лунный Зайчонок охраняет Лунного Пони. Он может взять в ответ.",
+      "az": "Ay Dovşancığı Ay Ponisini qoruyur. O, cavabında götürə bilər.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j2.guard_demo_2": {
+      "en": "Beaver for Pony? Five carrots for three is not a good trade.",
+      "ru": "Бобра за Пони? Пять морковок за три, это невыгодный обмен.",
+      "az": "Poniyə görə Qunduz? Üç yerkökünə görə beş, sərfəli dəyişmə deyil.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j2.intro": {
+      "en": "Before you take, look: is that Moon animal guarded?",
+      "ru": "Прежде чем брать, посмотри: охраняют ли этого лунного зверька?",
+      "az": "Götürməzdən əvvəl bax: o Ay heyvanını qoruyan var?",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j2.outro": {
+      "en": "A smart hunter always looks twice!",
+      "ru": "Умный охотник всегда смотрит дважды!",
+      "az": "Ağıllı ovçu həmişə iki dəfə baxır!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.j2.title": {
+      "en": "Safe captures",
+      "ru": "Безопасное взятие",
+      "az": "Təhlükəsiz götürmə",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.values.t1.big_one": {
+      "en": "Tap the animal worth more carrots!",
+      "ru": "Нажми на зверька, который стоит больше морковок!",
+      "az": "Daha çox yerkökü dəyərində olan heyvana toxun!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t1.big_one_hint": {
+      "en": "The Beaver is bigger and stronger than the Bunny.",
+      "ru": "Бобёр больше и сильнее Зайчонка.",
+      "az": "Qunduz Dovşancıqdan böyük və güclüdür.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t1.intro": {
+      "en": "Every animal is worth some carrots.",
+      "ru": "Каждый зверёк стоит сколько-то морковок.",
+      "az": "Hər heyvan bir neçə yerkökü dəyərindədir.",
+      "notes": "Piece value is counted in carrots (glossary). toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t1.intro_2": {
+      "en": "Big, strong animals are worth more carrots.",
+      "ru": "Большие и сильные зверята стоят больше морковок.",
+      "az": "Böyük, güclü heyvanlar daha çox yerkökü dəyərindədir.",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t1.outro": {
+      "en": "Hooray! A big basket of carrots!",
+      "ru": "Ура! Полная корзинка морковок!",
+      "az": "Ura! Dolu səbət yerkökü!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t1.take_best": {
+      "en": "Take the animal worth the most carrots!",
+      "ru": "Возьми зверька, который стоит больше всех морковок!",
+      "az": "Ən çox yerkökü dəyərində olan heyvanı götür!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t1.take_best_hint": {
+      "en": "The Fox is worth more than the Bunny.",
+      "ru": "Лиса стоит больше, чем Зайчонок.",
+      "az": "Tülkü Dovşancıqdan qiymətlidir.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t1.title": {
+      "en": "Who is worth more?",
+      "ru": "Кто дороже?",
+      "az": "Kim daha qiymətlidir?",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t1.value_demo_1": {
+      "en": "The Fox is worth lots of carrots!",
+      "ru": "Лиса стоит много-много морковок!",
+      "az": "Tülkü çox-çox yerkökü dəyərindədir!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t1.value_demo_2": {
+      "en": "The Bunny is worth just one carrot.",
+      "ru": "Зайчонок стоит всего одну морковку.",
+      "az": "Dovşancıq cəmi bir yerkökü dəyərindədir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t2.elephant_choice": {
+      "en": "Which one should the Little elephant take?",
+      "ru": "Кого лучше взять Слонёнку?",
+      "az": "Fil balası hansını götürsün?",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t2.elephant_choice_hint": {
+      "en": "The Fox is worth the most carrots.",
+      "ru": "Лиса стоит больше всех морковок.",
+      "az": "Tülkü ən çox yerkökü dəyərindədir.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t2.fox_choice": {
+      "en": "Which one should the Fox take?",
+      "ru": "Кого лучше взять Лисе?",
+      "az": "Tülkü hansını götürsün?",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t2.fox_choice_hint": {
+      "en": "The Beaver is worth more than the Pony.",
+      "ru": "Бобёр стоит больше, чем Пони.",
+      "az": "Qunduz Ponidən qiymətlidir.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t2.intro": {
+      "en": "Two Moon animals? Take the one worth more!",
+      "ru": "Два лунных зверька? Возьми того, кто дороже!",
+      "az": "İki Ay heyvanı? Daha qiymətlisini götür!",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t2.outro": {
+      "en": "Clever choices! Uhu is proud of you!",
+      "ru": "Умный выбор! Уху тобой гордится!",
+      "az": "Ağıllı seçim! Uhu səninlə fəxr edir!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t2.pony_demo_1": {
+      "en": "The Pony can take the Bunny or the Beaver.",
+      "ru": "Пони может взять Зайчонка или Бобра.",
+      "az": "Poni Dovşancığı və ya Qunduzu götürə bilər.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t2.pony_demo_2": {
+      "en": "He takes the Beaver. More carrots!",
+      "ru": "Он берёт Бобра. Больше морковок!",
+      "az": "O, Qunduzu götürür. Daha çox yerkökü!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.values.t2.title": {
+      "en": "The best prize",
+      "ru": "Самая лучшая добыча",
+      "az": "Ən yaxşı qənimət",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
     "uhu.map.all_done": {
       "en": "You walked the whole forest path! Play any stone again!",
       "ru": "Весь лесной путь пройден! Играй на любом камешке снова!",
@@ -3169,6 +3427,12 @@
       "ru": "Пони",
       "az": "Poni",
       "notes": "Chapter 6 title (knight = Pony, see glossary)."
+    },
+    "uhu.map.chapter.values": {
+      "en": "Who is worth more?",
+      "ru": "Кто сколько стоит?",
+      "az": "Kim neçəyə dəyər?",
+      "notes": "Chapter 8 title (captures and piece values in carrots, see glossary)."
     },
     "uhu.map.chapter_open": {
       "en": "Wow! A new glade just woke up!",
@@ -4656,6 +4920,24 @@
       "en": "Pony's glade",
       "ru": "Полянка Пони",
       "az": "Poninin talası",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_values.fact": {
+      "en": "Carrots grow under the ground. Only the leaves peek out.",
+      "ru": "Морковка растёт под землёй. Наружу видны только листики.",
+      "az": "Yerkökü torpağın altında bitir. Yalnız yarpaqları görünür.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_values.hint": {
+      "en": "Play every stone on the Carrot glade!",
+      "ru": "Поиграй на всех камешках Морковной полянки!",
+      "az": "Yerkökü talasındakı bütün daşlarda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_values.name": {
+      "en": "Carrot glade",
+      "ru": "Морковная полянка",
+      "az": "Yerkökü talası",
       "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
     },
     "uhu.sticker.elephant.fact": {
