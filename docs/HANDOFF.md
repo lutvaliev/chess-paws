@@ -1,4 +1,4 @@
-# Handoff: after Stage 7, before Stage 8
+# Handoff: after Stage 7, next is Stage 10
 
 Short notes for the developer who takes over. Rules: `CLAUDE.md`. What to build: `docs/PROJECT_BRIEF.md` (§9, stages). Why things are as they are: `docs/DECISIONS.md`.
 
@@ -22,15 +22,32 @@ Stages 0–7 are built. Stage 7 (D-027) added the parent zone behind the gate, t
 - Generated localizations are not committed. `app_database.g.dart` is.
 - Only iOS builds have been verified; there was no Android SDK on the build machine.
 
-## Next: Stage 8
+## Next: Stage 10 (skip 8 and 9)
 
-Subscription and paywall with a test store (brief §4, D-005, D-006). Before `kUnlockAll` becomes false:
+The owner changed the order (D-028): **go straight to Stage 10. Do not start Stage 8 (subscription) or Stage 9 (cloud).** `kUnlockAll` stays `true`.
+
+What Stage 10 contains (brief §3.1, §5, §6, §9):
+
+1. **The remaining chapters, 4–13.** Chapters 1–3 (board, Bunny, Beaver) exist. Missing: Elephant, Fox, Pony, Lion, captures and piece values, check, checkmate, special moves (6–10 only), stalemate and draw (6–10 only), starting position and first full game. Ages 3–5 get a subset of chapters 1–8 on small boards.
+2. **`docs/ASSET_PROMPTS.md`:** every picture and voice the app needs, with ready prompts, marked MVP or later.
+3. **Voice-line export in `tools/`:** a CSV of all keys and texts in az, ru and en, and a check of which recordings are missing (D-008).
+4. **Asset check in `tools/`:** everything in `assets/manifest.yaml` exists.
+
+How to begin:
+
+- Read `docs/content/LESSON_SCHEMA.md`, `docs/ux/lesson.md`, `docs/ux/map.md` and D-018. Use the lessons in `assets/content/lessons/` as examples; chapters are listed in `assets/content/chapters.json`.
+- Lessons are data. If a new chapter needs a task type the engine does not have (check, castling and promotion are likely), extend the engine and the schema first.
+- Suggested order: one chapter from start to finish (Elephant) for both age modes, shown to the owner, then the rest.
+- New chapters bring their stickers with them: `docs/content/REWARDS_SCHEMA.md`, D-026.
+- Every lesson must be solvable (there is a test), and every line needs az, ru and en.
+- Work on a branch, for example `stage-10-content`. `tools/ci.sh` must be green, and the owner gives the OK before it goes to `main`.
+
+Every new database table must be covered by "Delete all data"; a test fails if one is forgotten.
+
+## Later: Stage 8, only when the owner says so
 
 - Rewards do not respect paid access yet: see the Stage 8 notes at the end of D-026.
 - The gate question can be answered by a child who reads. Purchases, links and sign-in need a harder one (D-027).
-- Only the first three chapters exist, and they are free. Until Stage 10 there is little to sell.
-
-Every new table must be covered by "Delete all data"; a test fails if one is forgotten.
 
 ## Still open
 

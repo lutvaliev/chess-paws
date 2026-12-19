@@ -4,6 +4,8 @@ A Flutter app (iOS + Android) that teaches chess to children aged 3–10 through
 
 **Source of truth for product requirements:** `docs/PROJECT_BRIEF.md` (in Russian). If this file and the brief disagree, the brief wins on *what* to build; this file wins on *how* to work.
 
+**Current stage: 10** (remaining lessons and asset lists). Stages 8 (subscription) and 9 (cloud) are skipped until the owner says otherwise: do not start them (D-028). Where to begin: `docs/HANDOFF.md`.
+
 ---
 
 ## 1. Tech stack (fixed unless changed in `docs/DECISIONS.md`)

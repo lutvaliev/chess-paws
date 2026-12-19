@@ -238,3 +238,10 @@ The project is versioned with git and hosted in a **private** GitHub repository 
 - **Android backup:** on Android below 9 encrypted-only backup cannot be guaranteed, so there is no backup at all there. A direct transfer from phone to phone is allowed from Android 9.
 - **App switcher:** the picture the system keeps of the app is covered, because it could show the parent zone or the nickname. On Android below 13 it cannot be covered without also forbidding screenshots; accepted.
 - **Before Stage 8:** the gate question (a number in words) can be answered by a child who reads. Purchases, links and sign-in need a harder one.
+
+## D-028 Stage order: Stage 10 next, Stages 8 and 9 postponed
+
+- **Owner's decision (2026-12-19):** after Stage 7 comes **Stage 10** (the remaining lessons, `docs/ASSET_PROMPTS.md`, voice-line export, asset checks). **Stage 8** (subscription) and **Stage 9** (cloud) are skipped for now. Do not start them, not even in part, until the owner says so.
+- **Why:** children need the lessons in any case, and with three free chapters there is nothing to sell yet. Stage 9 was already postponed by D-002.
+- **Until Stage 8:** `kUnlockAll` stays `true`. New content still gets its planned `tier` (D-005), but no lock, price or paywall is shown.
+- The order in PROJECT_BRIEF §9 is replaced by this one; what each stage contains is unchanged.
