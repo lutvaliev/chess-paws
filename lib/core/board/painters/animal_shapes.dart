@@ -61,7 +61,8 @@ class DetailPart {
   final bool outlined;
 }
 
-/// Geometry of an animal in a 100×100 unit box (docs/ux/board.md §3.2).
+/// Geometry of a hybrid piece, a classic chess silhouette with the
+/// animal's details (D-030), in a 100×100 unit box (docs/ux/board.md §3.2).
 class AnimalShape {
   const AnimalShape({
     required this.silhouette,
@@ -110,44 +111,6 @@ Path _rotatedRRect(Offset c, double w, double h, double radius, double deg) {
   return (Path()..addRRect(rect)).transform(m);
 }
 
-/// Bean body, scarf band + tail. [top] is the body's top edge.
-List<ShapePart> _bodyAndScarf(
-  PiecePalette p, {
-  double top = 60,
-  double left = 22,
-  double right = 78,
-  bool boxy = false,
-  bool rightStripe = true,
-}) {
-  final hangingTail = _poly([
-    Offset(right - 10, top + 4),
-    Offset(right - 2, top + 4),
-    Offset(right + 2, top + 20),
-    Offset(right - 6, top + 21),
-  ]);
-  return [
-    ShapePart(
-      boxy
-          ? _rrect(left, top, right, 94, 10)
-          : (Path()..addOval(Rect.fromLTRB(left, top, right, 94))),
-      p.fur,
-    ),
-    ShapePart(_rrect(left - 2, top, right + 2, top + 10, 5), p.band),
-    ShapePart(hangingTail, p.band),
-    if (p.bandStripes case final stripes?)
-      ShapePart(
-        _scarfStripes(
-          hangingTail,
-          top: top,
-          left: left,
-          right: right,
-          rightStripe: rightStripe,
-        ),
-        stripes,
-      ),
-  ];
-}
-
 /// Red scarf stripes (docs/ux/rewards.md §7.4). Part of the silhouette list,
 /// so heads, manes and trunks cover them like the band itself; they never
 /// leave the band, so the outline stays the same. [rightStripe] is off where
@@ -179,9 +142,6 @@ Path _scarfStripes(
   return stripes;
 }
 
-ShapePart _neck(PiecePalette p, double headY, double bodyTop) =>
-    ShapePart(_rrect(40, headY, 60, bodyTop + 4, 6), p.fur);
-
 /// The shape of [type] in [palette] colors.
 AnimalShape animalShape(PieceType type, PiecePalette palette) => switch (type) {
   PieceType.king => _lion(palette),
@@ -192,211 +152,333 @@ AnimalShape animalShape(PieceType type, PiecePalette palette) => switch (type) {
   PieceType.pawn => _bunny(palette),
 };
 
-/// Lion: scalloped mane of 10 bumps, gold crown. Tallest (92).
+/// Shared chess-piece body (D-030): a wide foot, a stem that narrows at the
+/// waist, and the team scarf as the collar, with its tail hanging right.
+/// The badge sits on the collar at (50, 77).
+List<ShapePart> _chessBody(
+  PiecePalette p, {
+  double footHalf = 28,
+  double waistHalf = 15,
+  double collarTop = 70,
+  bool rightStripe = true,
+}) {
+  const footTop = 84.0;
+  final stem = Path()
+    ..moveTo(50 - waistHalf - 3, collarTop + 6)
+    ..quadraticBezierTo(50 - waistHalf, 76, 50 - footHalf + 6, footTop + 1)
+    ..lineTo(50 + footHalf - 6, footTop + 1)
+    ..quadraticBezierTo(50 + waistHalf, 76, 50 + waistHalf + 3, collarTop + 6)
+    ..close();
+  final collarRight = 50 + waistHalf + 6;
+  final hangingTail = _poly([
+    Offset(collarRight - 8, collarTop + 3),
+    Offset(collarRight, collarTop + 3),
+    Offset(collarRight + 3, collarTop + 17),
+    Offset(collarRight - 5, collarTop + 18),
+  ]);
+  return [
+    ShapePart(stem, p.fur),
+    ShapePart(_rrect(50 - footHalf, footTop, 50 + footHalf, 94, 4), p.fur),
+    ShapePart(
+      _rrect(50 - waistHalf - 6, collarTop, collarRight, collarTop + 8, 4),
+      p.band,
+    ),
+    ShapePart(hangingTail, p.band),
+    if (p.bandStripes case final stripes?)
+      ShapePart(
+        _scarfStripes(
+          hangingTail,
+          top: collarTop,
+          left: 50 - waistHalf - 6,
+          right: collarRight,
+          rightStripe: rightStripe,
+        ),
+        stripes,
+      ),
+  ];
+}
+
+/// King: the tallest piece. A cross on a crown band, the lion's mane as a
+/// ring of bumps behind the face. 94.
 AnimalShape _lion(PiecePalette p) {
-  const head = Offset(50, 40);
+  const head = Offset(50, 44);
   return AnimalShape(
     silhouette: [
-      ..._bodyAndScarf(p),
-      _neck(p, head.dy, 60),
-      for (var i = 0; i < 10; i++)
+      ..._chessBody(p, footHalf: 30, waistHalf: 16),
+      for (var i = 0; i < 12; i++)
         ShapePart(
           _circle(
-            head.dx + 21 * math.cos(i * math.pi / 5),
-            head.dy + 21 * math.sin(i * math.pi / 5),
-            8,
+            head.dx + 19 * math.cos(i * math.pi / 6),
+            head.dy + 19 * math.sin(i * math.pi / 6),
+            7,
           ),
           p.mane,
         ),
-      ShapePart(_circle(head.dx, head.dy, 18), p.fur),
       ShapePart(
         _poly(const [
-          Offset(39, 15),
-          Offset(39, 4),
-          Offset(44.5, 9),
-          Offset(50, 2),
-          Offset(55.5, 9),
-          Offset(61, 4),
-          Offset(61, 15),
+          Offset(33, 30),
+          Offset(33, 20),
+          Offset(41, 26),
+          Offset(50, 17),
+          Offset(59, 26),
+          Offset(67, 20),
+          Offset(67, 30),
         ]),
         p.crown,
       ),
+      ShapePart(_rrect(47.5, 3, 52.5, 18, 1.5), p.crown),
+      ShapePart(_rrect(42.5, 7.5, 57.5, 12.5, 1.5), p.crown),
+      ShapePart(_circle(head.dx, head.dy, 16), p.fur),
     ],
     details: [
-      DetailPart(_oval(50, 47, 18, 11), p.muzzle),
+      DetailPart(_rrect(33, 28, 67, 31.5, 1.5), p.outline),
+      DetailPart(_oval(50, 50, 16, 10), p.muzzle),
       DetailPart(
-        _poly(const [Offset(47, 42.5), Offset(53, 42.5), Offset(50, 45.5)]),
+        _poly(const [Offset(47, 46), Offset(53, 46), Offset(50, 49)]),
         p.outline,
       ),
     ],
-    eyes: const [Offset(43, 36), Offset(57, 36)],
-    badgeCenter: const Offset(50, 74),
+    eyes: const [Offset(44, 41), Offset(56, 41)],
+    badgeCenter: const Offset(50, 77),
   );
 }
 
-/// Fox: two tall pointed ears, bushy tail curling up the right side. 88.
+/// Queen: a crown of five points with round tips, the fox's pointed ears
+/// rising beside it and its bushy tail curling up the right side. 92.
 AnimalShape _fox(PiecePalette p) {
-  final head = Path()
-    ..moveTo(50, 64)
-    ..cubicTo(37, 60, 29, 50, 30, 41)
-    ..arcToPoint(const Offset(70, 41), radius: const Radius.circular(20))
-    ..cubicTo(71, 50, 63, 60, 50, 64)
-    ..close();
   final tail = Path()
-    ..moveTo(66, 92)
-    ..cubicTo(96, 94, 100, 58, 86, 38)
-    ..cubicTo(80, 52, 80, 70, 66, 78)
+    ..moveTo(68, 92)
+    ..cubicTo(94, 94, 99, 64, 88, 46)
+    ..cubicTo(83, 58, 82, 72, 68, 80)
     ..close();
   return AnimalShape(
     silhouette: [
       ShapePart(tail, p.fur),
-      ..._bodyAndScarf(p),
-      _neck(p, 46, 60),
+      ..._chessBody(p, footHalf: 29),
       ShapePart(
-        _poly(const [Offset(33, 36), Offset(30, 6), Offset(47, 27)]),
+        _poly(const [Offset(35, 36), Offset(31, 12), Offset(46, 28)]),
         p.fur,
       ),
       ShapePart(
-        _poly(const [Offset(67, 36), Offset(70, 6), Offset(53, 27)]),
+        _poly(const [Offset(65, 36), Offset(69, 12), Offset(54, 28)]),
         p.fur,
       ),
-      ShapePart(head, p.fur),
+      ShapePart(
+        _poly(const [
+          Offset(35, 34),
+          Offset(33, 18),
+          Offset(41, 26),
+          Offset(43, 14),
+          Offset(50, 24),
+          Offset(57, 14),
+          Offset(59, 26),
+          Offset(67, 18),
+          Offset(65, 34),
+        ]),
+        p.crown,
+      ),
+      for (final c in const [
+        Offset(33, 17),
+        Offset(43, 13),
+        Offset(57, 13),
+        Offset(67, 17),
+      ])
+        ShapePart(_circle(c.dx, c.dy, 3), p.crown),
+      ShapePart(_circle(50, 46, 16), p.fur),
     ],
     details: [
       DetailPart(
-        Path.combine(PathOperation.intersect, tail, _circle(87, 42, 8)),
+        Path.combine(PathOperation.intersect, tail, _circle(89, 50, 8)),
         p.muzzle,
       ),
       DetailPart(
-        _poly(const [Offset(35, 31), Offset(33, 14), Offset(42, 27)]),
+        _poly(const [Offset(37, 31), Offset(34.5, 18), Offset(43, 28)]),
         p.muzzle,
       ),
       DetailPart(
-        _poly(const [Offset(65, 31), Offset(67, 14), Offset(58, 27)]),
+        _poly(const [Offset(63, 31), Offset(65.5, 18), Offset(57, 28)]),
         p.muzzle,
       ),
-      DetailPart(_oval(40, 52, 12, 9), p.muzzle),
-      DetailPart(_oval(60, 52, 12, 9), p.muzzle),
-      DetailPart(_circle(50, 60, 2.5), p.outline),
+      DetailPart(_oval(42, 52, 11, 8), p.muzzle),
+      DetailPart(_oval(58, 52, 11, 8), p.muzzle),
+      DetailPart(_circle(50, 50, 2.5), p.outline),
     ],
-    eyes: const [Offset(42, 43), Offset(58, 43)],
-    badgeCenter: const Offset(50, 75),
+    eyes: const [Offset(44, 43), Offset(56, 43)],
+    badgeCenter: const Offset(50, 77),
   );
 }
 
-/// Beaver: boxy body, flat paddle tail to the left, white teeth. 78.
+/// Rook: a tower with three battlements, the beaver's flat paddle tail to
+/// the left, small round ears and two white teeth. 80.
 AnimalShape _beaver(PiecePalette p) {
+  final tower = Path()
+    ..moveTo(28, 80)
+    ..lineTo(31, 40)
+    ..lineTo(28, 36)
+    ..lineTo(28, 22)
+    ..lineTo(37, 22)
+    ..lineTo(37, 29)
+    ..lineTo(44, 29)
+    ..lineTo(44, 22)
+    ..lineTo(56, 22)
+    ..lineTo(56, 29)
+    ..lineTo(63, 29)
+    ..lineTo(63, 22)
+    ..lineTo(72, 22)
+    ..lineTo(72, 36)
+    ..lineTo(69, 40)
+    ..lineTo(72, 80)
+    ..lineTo(78, 84)
+    ..lineTo(78, 94)
+    ..lineTo(22, 94)
+    ..lineTo(22, 84)
+    ..close();
+  final hangingTail = _poly(const [
+    Offset(64, 73),
+    Offset(72, 73),
+    Offset(75, 87),
+    Offset(67, 88),
+  ]);
   return AnimalShape(
     silhouette: [
-      ShapePart(_oval(20, 87, 40, 14), p.scarf),
-      ..._bodyAndScarf(p, top: 56, left: 19, right: 81, boxy: true),
-      ShapePart(_circle(34, 24, 6), p.fur),
-      ShapePart(_circle(66, 24, 6), p.fur),
-      ShapePart(_circle(50, 40, 20), p.fur),
+      ShapePart(_oval(16, 88, 30, 11), p.scarf),
+      ShapePart(tower, p.fur),
+      ShapePart(_circle(33, 21, 5.5), p.fur),
+      ShapePart(_circle(67, 21, 5.5), p.fur),
+      ShapePart(_rrect(28, 70, 72, 78, 4), p.band),
+      ShapePart(hangingTail, p.band),
+      if (p.bandStripes case final stripes?)
+        ShapePart(
+          _scarfStripes(
+            hangingTail,
+            top: 70,
+            left: 28,
+            right: 72,
+            rightStripe: true,
+          ),
+          stripes,
+        ),
     ],
     details: [
-      DetailPart(_circle(34, 24, 3), p.muzzle),
-      DetailPart(_circle(66, 24, 3), p.muzzle),
-      DetailPart(_oval(50, 48, 24, 14), p.muzzle),
-      DetailPart(_oval(50, 44.5, 9, 5.5), p.outline),
+      DetailPart(_circle(33, 21, 2.8), p.muzzle),
+      DetailPart(_circle(67, 21, 2.8), p.muzzle),
+      DetailPart(_rrect(30, 38, 70, 41, 1.5), p.scarf),
+      DetailPart(_oval(50, 55, 24, 14), p.muzzle),
+      DetailPart(_oval(50, 51, 9, 5.5), p.outline),
       DetailPart(
-        _rrect(45, 51, 55, 59, 1.5),
+        _rrect(45, 57.5, 55, 65, 1.5),
         const Color(0xFFFFFFFF),
         outlined: true,
       ),
     ],
-    eyes: const [Offset(42, 36), Offset(58, 36)],
-    badgeCenter: const Offset(50, 72),
+    eyes: const [Offset(42, 46), Offset(58, 46)],
+    badgeCenter: const Offset(50, 77),
   );
 }
 
-/// Little elephant: two big round ears, curled trunk to the right. 82.
+/// Bishop: a pointed mitre with the slit, the elephant's big round ears on
+/// both sides and its trunk curling out to the right. 90.
 AnimalShape _elephant(PiecePalette p) {
+  final mitre = Path()
+    ..moveTo(50, 8)
+    ..cubicTo(64, 18, 68, 34, 64, 50)
+    ..lineTo(36, 50)
+    ..cubicTo(32, 34, 36, 18, 50, 8)
+    ..close();
   final trunk = Path()
-    ..moveTo(50, 42)
-    ..cubicTo(50, 56, 58, 62, 66, 57)
-    ..quadraticBezierTo(70, 53, 66, 50);
+    ..moveTo(50, 46)
+    ..cubicTo(50, 58, 57, 63, 64, 58)
+    ..quadraticBezierTo(68, 54, 64, 51);
   return AnimalShape(
     silhouette: [
-      ..._bodyAndScarf(p),
-      _neck(p, 34, 60),
-      ShapePart(_circle(27, 36, 15), p.fur),
-      ShapePart(_circle(73, 36, 15), p.fur),
-      ShapePart(_circle(50, 34, 20), p.fur),
-      ShapePart(trunk, p.fur, strokeWidth: 9),
+      ..._chessBody(p, collarTop: 68),
+      ShapePart(_circle(27, 36, 14), p.fur),
+      ShapePart(_circle(73, 36, 14), p.fur),
+      ShapePart(mitre, p.fur),
+      ShapePart(trunk, p.fur, strokeWidth: 8),
     ],
     details: [
-      DetailPart(_circle(26, 37, 9), p.muzzle),
-      DetailPart(_circle(74, 37, 9), p.muzzle),
+      DetailPart(_circle(26, 37, 8.5), p.muzzle),
+      DetailPart(_circle(74, 37, 8.5), p.muzzle),
+      DetailPart(
+        Path()
+          ..moveTo(50, 14)
+          ..lineTo(50, 27),
+        p.outline,
+        outlined: true,
+      ),
     ],
-    eyes: const [Offset(43, 31), Offset(57, 31)],
-    badgeCenter: const Offset(50, 76),
+    eyes: const [Offset(43, 36), Offset(57, 36)],
+    badgeCenter: const Offset(50, 77),
   );
 }
 
-/// Pony: horse head in profile facing left, mane tufts, one ear. 86.
+/// Knight: a pony's head and neck in profile facing left, on the chess
+/// foot, with mane tufts and one ear. 88.
 AnimalShape _pony(PiecePalette p) {
   final headNeck = Path()
-    ..moveTo(36, 66)
-    ..lineTo(36, 51)
-    ..quadraticBezierTo(30, 46, 20, 48)
-    ..quadraticBezierTo(11, 47, 12, 38)
-    ..quadraticBezierTo(15, 28, 28, 22)
-    ..quadraticBezierTo(36, 15, 46, 15)
-    ..quadraticBezierTo(62, 17, 66, 30)
-    ..quadraticBezierTo(70, 48, 66, 66)
+    ..moveTo(34, 72)
+    ..lineTo(34, 52)
+    ..quadraticBezierTo(28, 47, 19, 49)
+    ..quadraticBezierTo(10, 48, 11, 39)
+    ..quadraticBezierTo(14, 29, 27, 23)
+    ..quadraticBezierTo(35, 16, 45, 16)
+    ..quadraticBezierTo(61, 18, 65, 31)
+    ..quadraticBezierTo(69, 50, 66, 72)
     ..close();
   return AnimalShape(
     silhouette: [
-      ..._bodyAndScarf(p, rightStripe: false),
+      ..._chessBody(p, footHalf: 29, rightStripe: false),
       for (final c in const [
-        Offset(57, 15),
-        Offset(66, 24),
-        Offset(70, 36),
-        Offset(71, 49),
+        Offset(56, 16),
+        Offset(65, 25),
+        Offset(69, 37),
+        Offset(70, 50),
+        Offset(70, 62),
       ])
         ShapePart(_circle(c.dx, c.dy, 6.5), p.scarf),
       ShapePart(
-        _poly(const [Offset(41, 19), Offset(45, 8), Offset(52, 17)]),
+        _poly(const [Offset(40, 20), Offset(44, 9), Offset(51, 18)]),
         p.fur,
       ),
       ShapePart(headNeck, p.fur),
     ],
     details: [
-      DetailPart(_oval(19, 41, 15, 12), p.muzzle),
-      DetailPart(_circle(15, 39.5, 1.6), p.outline),
+      DetailPart(_oval(18, 42, 15, 12), p.muzzle),
+      DetailPart(_circle(14, 40.5, 1.6), p.outline),
     ],
-    eyes: const [Offset(34, 29)],
-    badgeCenter: const Offset(50, 76),
+    eyes: const [Offset(33, 30)],
+    badgeCenter: const Offset(50, 77),
   );
 }
 
-/// Bunny: two long upright rounded ears, small head, cotton tail. 74.
+/// Pawn: the smallest piece, a round head on the chess foot, with the
+/// bunny's two long ears and cotton tail. 78.
 AnimalShape _bunny(PiecePalette p) {
   return AnimalShape(
     silhouette: [
-      ShapePart(_circle(25, 84, 7), p.muzzle),
-      ..._bodyAndScarf(p, top: 64, left: 27, right: 73),
+      ShapePart(_circle(24, 86, 6.5), p.muzzle),
+      ..._chessBody(p, footHalf: 25, waistHalf: 13, collarTop: 72),
       ShapePart(
-        _rotatedRRect(const Offset(43, 34), 10, 28, 5, -10),
+        _rotatedRRect(const Offset(43, 22), 10, 28, 5, -10),
         p.fur,
       ),
-      ShapePart(_rotatedRRect(const Offset(57, 34), 10, 28, 5, 10), p.fur),
-      ShapePart(_circle(50, 50, 16), p.fur),
+      ShapePart(_rotatedRRect(const Offset(57, 22), 10, 28, 5, 10), p.fur),
+      ShapePart(_circle(50, 46, 16), p.fur),
     ],
     details: [
       DetailPart(
-        _rotatedRRect(const Offset(43, 34), 4.5, 18, 2.25, -10),
+        _rotatedRRect(const Offset(43, 22), 4.5, 18, 2.25, -10),
         p.muzzle,
       ),
       DetailPart(
-        _rotatedRRect(const Offset(57, 34), 4.5, 18, 2.25, 10),
+        _rotatedRRect(const Offset(57, 22), 4.5, 18, 2.25, 10),
         p.muzzle,
       ),
-      DetailPart(_oval(50, 56, 14, 9), p.muzzle),
-      DetailPart(_circle(50, 53, 2), p.outline),
+      DetailPart(_oval(50, 53, 14, 9), p.muzzle),
+      DetailPart(_circle(50, 50, 2), p.outline),
     ],
-    eyes: const [Offset(44, 47), Offset(56, 47)],
-    badgeCenter: const Offset(50, 79),
+    eyes: const [Offset(44, 43), Offset(56, 43)],
+    badgeCenter: const Offset(50, 77),
   );
 }

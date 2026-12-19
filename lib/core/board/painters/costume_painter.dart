@@ -16,36 +16,34 @@ HatPlacement? hatPlacement(Costume costume, PieceType type) {
   if (costume == Costume.scarfRed) return null;
   final flowers = costume == Costume.crownFlowers;
   return switch (type) {
+    // The king's cross and the queen's crown tips leave no room on top, so
+    // their hats sit tilted beside the crown (D-030).
     PieceType.king =>
       flowers
-          ? (at: const Offset(50, 20), degrees: 0, scale: 0.9)
-          : (at: const Offset(67, 22), degrees: 24, scale: 0.9),
+          ? (at: const Offset(50, 24), degrees: 0, scale: 0.8)
+          : (at: const Offset(68, 27), degrees: 24, scale: 0.8),
     PieceType.queen =>
       flowers
-          ? (at: const Offset(50, 28), degrees: 0, scale: 0.95)
-          : (
-              at: const Offset(50, 25),
-              degrees: 0,
-              scale: costume == Costume.hatWizard ? 0.8 : 0.9,
-            ),
+          ? (at: const Offset(50, 24), degrees: 0, scale: 0.8)
+          : (at: const Offset(68, 28), degrees: 24, scale: 0.75),
     PieceType.rook => (
-      at: Offset(50, flowers ? 25 : 23),
+      at: Offset(50, flowers ? 22 : 20),
       degrees: 0,
       scale: 0.85,
     ),
     PieceType.bishop =>
       flowers
-          ? (at: const Offset(50, 20), degrees: 0, scale: 0.8)
-          : (at: const Offset(50, 18), degrees: 0, scale: 0.75),
+          ? (at: const Offset(50, 18), degrees: 0, scale: 0.75)
+          : (at: const Offset(50, 16), degrees: 0, scale: 0.7),
     PieceType.knight => (
-      at: flowers ? const Offset(33, 22) : const Offset(32, 21),
+      at: flowers ? const Offset(33, 20) : const Offset(32, 19),
       degrees: -22,
       scale: 0.75,
     ),
     PieceType.pawn =>
       flowers
-          ? (at: const Offset(50, 39), degrees: 0, scale: 0.85)
-          : (at: const Offset(62, 40), degrees: 28, scale: 0.65),
+          ? (at: const Offset(50, 33), degrees: 0, scale: 0.8)
+          : (at: const Offset(63, 35), degrees: 28, scale: 0.6),
   };
 }
 

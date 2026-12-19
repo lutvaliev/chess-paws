@@ -252,3 +252,10 @@ The project is versioned with git and hosted in a **private** GitHub repository 
   - **Voice:** Uhu's Azerbaijani lines are recorded by a **human voice actor**; Russian and English lines are generated with **TTS**. System and many TTS voices for az are missing or poor (D-008), so az gets a person.
   - **App icon:** **Uhu over a checkerboard**, the concept in `docs/ASSET_PROMPTS.md` §3.5.
 - **Consequences:** Uhu cannot be the same voice in all three languages. The az actor and the ru/en TTS voices are matched on character instead: age, pitch, a smile in the voice (ASSET_PROMPTS §6.1). Each TTS voice needs a commercial licence that allows use in a children's app, and TTS scripts carry no child data (the nickname is never spoken, D-027). Recordings and generated files go to the same place, `assets/audio/{lang}/{key}.m4a`; `tools/voice_lines.dart` exports the script and lists what is still missing.
+
+## D-030 Hybrid pieces: classic chess silhouettes with animal faces
+
+- **Owner's decision (2026-12-19):** pieces become **hybrid**. Each piece keeps the **classic chess silhouette** of its kind (pawn, rook, knight, bishop, queen, king) with the animal's face and details on it, so a child recognises the piece on a real board at home. The animal names (Bunny, Beaver, Pony, Little elephant, Fox, Lion) and the Sun/Moon team cues stay.
+- **Why:** with animal-shaped pieces a child learns the forest characters but not the shapes of the pieces on a real board.
+- **What changes:** the code-painted placeholders (`animal_shapes.dart`), hat positions for costumes (`costume_painter.dart`: the king's and queen's hats sit beside the crown), board.md §3.2 and the piece prompts in `docs/ASSET_PROMPTS.md`. Manifest keys (`piece.sun.*`, `piece.moon.*`) are unchanged.
+- **Still to do:** lesson lines, voice lines and sticker facts that describe the animals by their old body shapes (ears, tails, mane as the way to tell pieces apart) need a content pass; the animal names themselves stay.
