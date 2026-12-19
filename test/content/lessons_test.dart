@@ -8,6 +8,7 @@ import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/voice/voice_lines.dart';
 import 'package:chess_paws/data/content/content_models.dart';
 import 'package:chess_paws/data/content/content_parser.dart';
+import 'package:chess_paws/data/play/forest_opponent.dart';
 import 'package:chess_paws/features/lessons/engine/task_runtime.dart';
 import 'package:chess_paws/features/lessons/engine/task_solver.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -141,7 +142,19 @@ void main() {
         expect(lesson.id, id);
         expect(chapters.chapter(lesson.chapterId), isNotNull);
         expect(lesson.ageModes, hasLength(1));
-        expect(lesson.tasks.length, inInclusiveRange(3, 5));
+        if (lesson.game case final game?) {
+          expect(lesson.tasks, isEmpty);
+          expect(lesson.isToddler, isFalse);
+          expect(ForestOpponent.byId(game.opponent), isNotNull);
+          // The game lesson is free whenever its chapter is: the opponent
+          // must not ask for more than the chapter does.
+          final chapter = chapters.chapter(lesson.chapterId)!;
+          if (chapter.tier == ContentTier.free) {
+            expect(ForestOpponent.byId(game.opponent)!.tier, ContentTier.free);
+          }
+        } else {
+          expect(lesson.tasks.length, inInclusiveRange(3, 5));
+        }
       });
 
       for (final task in lesson.tasks) {

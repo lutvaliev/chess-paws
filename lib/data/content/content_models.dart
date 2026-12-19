@@ -103,6 +103,14 @@ final class StarThresholds {
   }
 }
 
+/// The game of a `"type": "game"` lesson (LESSON_SCHEMA §4.1).
+final class LessonGame {
+  const LessonGame({required this.opponent});
+
+  /// A `ForestOpponent` name, e.g. `hedgehog`.
+  final String opponent;
+}
+
 /// One lesson file.
 final class Lesson {
   const Lesson({
@@ -115,6 +123,7 @@ final class Lesson {
     required this.tasks,
     required this.stars,
     required this.outro,
+    this.game,
   });
 
   final String id;
@@ -128,6 +137,11 @@ final class Lesson {
   final List<LessonTask> tasks;
   final StarThresholds stars;
   final String outro;
+
+  /// Set for a game lesson: a whole game instead of [tasks] (which is
+  /// empty). It counts as completed, with 3 stars, when the game ends,
+  /// whatever the result.
+  final LessonGame? game;
 
   /// Whether this is a toddler (3–5) lesson.
   bool get isToddler => ageModes.contains(AgeMode.toddler);

@@ -49,11 +49,19 @@ class LessonScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: ForestPalette.cream,
       body: switch (launch) {
+        AsyncData(value: LaunchReady(:final lesson)) when lesson.game != null =>
+          _Redirect(
+            mode: mode,
+            to: AppRoutes.playAgainst(
+              lesson.game!.opponent,
+              lessonId: lesson.id,
+            ),
+          ),
         AsyncData(value: final LaunchReady ready) => _LessonRun(
           key: ValueKey('run-$lessonId'),
           launch: ready,
         ),
-        AsyncData(value: LaunchUnknown()) => _BackToMap(mode: mode),
+        AsyncData(value: LaunchUnknown()) => _Redirect(mode: mode),
         AsyncData(value: LaunchBroken()) || AsyncError() => _LessonError(
           mode: mode,
         ),
@@ -90,22 +98,24 @@ class _LessonLoading extends ConsumerWidget {
   }
 }
 
-/// Bad deep link: straight back to the map.
-class _BackToMap extends StatefulWidget {
-  const _BackToMap({required this.mode});
+/// Leaves for [to] at once: the map after a bad deep link, the game of a
+/// game lesson.
+class _Redirect extends StatefulWidget {
+  const _Redirect({required this.mode, this.to = AppRoutes.map});
 
   final AgeMode mode;
+  final String to;
 
   @override
-  State<_BackToMap> createState() => _BackToMapState();
+  State<_Redirect> createState() => _RedirectState();
 }
 
-class _BackToMapState extends State<_BackToMap> {
+class _RedirectState extends State<_Redirect> {
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _goToMap(context);
+      if (mounted) context.go(widget.to);
     });
   }
 

@@ -4028,6 +4028,24 @@
       "az": "Sənin ilk oyunun",
       "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
     },
+    "uhu.lesson.start.j4.intro": {
+      "en": "A real game with the Hedgehog! You play the Sun animals.",
+      "ru": "Настоящая партия с Ёжиком! Ты играешь за Солнце.",
+      "az": "Kirpi ilə əsl oyun! Sən Günəş heyvanları ilə oynayırsan.",
+      "notes": "Said when the game of the game lesson starts, instead of uhu.play.hedgehog.intro; also Repeat. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j4.outro": {
+      "en": "You played a whole game! Now you are a real chess player.",
+      "ru": "Ты сыграл целую партию! Теперь ты настоящий шахматист.",
+      "az": "Sən bütöv oyun oynadın! İndi sən əsl şahmatçısan.",
+      "notes": "After the game ends, any result (after uhu.board.game_end.*). Never mentions losing. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j4.title": {
+      "en": "A real game",
+      "ru": "Настоящая партия",
+      "az": "Əsl oyun",
+      "notes": "Game lesson: a whole game against the Hedgehog. Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
     "uhu.lesson.values.j1.beaver_choice": {
       "en": "The Beaver can take three animals. Take the one worth the most!",
       "ru": "Бобёр может взять трёх зверят. Возьми самого ценного!",

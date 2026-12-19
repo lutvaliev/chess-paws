@@ -120,6 +120,40 @@ ids are mode-specific).
 | `tasks` | Task[] (3–5) | ✓ | Played in order. Pedagogy: first task is usually `watch`, then "try with help", then "do alone" |
 | `reward.stars` | object | ✓ | Thresholds, §8 |
 | `outro` | voice key | ✓ | Goodbye line after the stars appear |
+| `type` | `tasks` \| `game` | — | Default `tasks`. `game`: §4.1 |
+
+### 4.1 Game lessons (`"type": "game"`)
+
+A whole game against a forest opponent instead of tasks: the last step of the `start` chapter
+(`start_j4`, the Hedgehog).
+
+```json
+{
+  "schemaVersion": 1,
+  "id": "start_j4",
+  "chapterId": "start",
+  "ageModes": ["junior"],
+  "titleVoiceKey": "uhu.lesson.start.j4.title",
+  "estimatedMinutes": 10,
+  "type": "game",
+  "intro": ["uhu.lesson.start.j4.intro"],
+  "game": { "opponent": "hedgehog" },
+  "outro": "uhu.lesson.start.j4.outro"
+}
+```
+
+- `game.opponent` (required) is a `ForestOpponent` name: `hedgehog`, `badger`, `wolf` or `bear`. In a
+  free chapter it must be a free opponent (only the Hedgehog).
+- Junior only: younger children have mini-games instead of whole games (PROJECT_BRIEF §3.3).
+- `tasks` and `reward` are not allowed. `estimatedMinutes` may be 1–15.
+- On the map it is a stone like any other and follows the same unlock rules. Opening it goes to
+  `/play/<opponent>?lesson=<id>`: the ordinary game screen, where Uhu says `intro` instead of the
+  opponent's introduction, Home and Back lead to the map, and an unfinished game waits there as usual
+  (it is the same stored game as the one from the opponent list).
+- **Completed when the game ends, whatever the result** (win, loss or draw), always with **3 stars**:
+  losing is never punished. After the end line (`uhu.board.game_end.*`) Uhu says `outro`, then any new
+  rewards. A win also counts as beating the opponent (`play_<opponent>`), as in a game from the list.
+  Leaving before the end completes nothing.
 
 ## 5. Task — common fields
 
@@ -390,7 +424,7 @@ Found while designing against `lib/core/board/` (Stage 2). Items 1–2 are **req
 ## 11. Content test (to be written by the developer)
 
 `test/content/lessons_test.dart` must, for every file:
-- Parse against this schema (required fields, enums, 3–5 tasks, unique ids, every lesson referenced by
+- Parse against this schema (required fields, enums, 3–5 tasks (none in a game lesson), unique ids, every lesson referenced by
   exactly one chapter for each of its modes, every chapter lesson file exists).
 - Build each `position` with `Position.fromFen` (no `FenException`); toddler boards ≤ 5×5,
   junior ≥ 5×5; all squares in targets/decorations/highlights on the board.
@@ -400,6 +434,7 @@ Found while designing against `lib/core/board/` (Stage 2). Items 1–2 are **req
   `playKeepingTurn` under the accept rules → goal reached exactly on the last move, every promotion one
   the board can make; `par` equals the BFS minimum; for `acceptPolicy: solution`, every shortest winning line is
   listed.
+- Game lessons: no tasks, junior only, a known opponent that is free when the chapter is.
 
 A reference implementation of these checks was used to verify the v1 content (all 17 lessons, 69
 tasks pass).

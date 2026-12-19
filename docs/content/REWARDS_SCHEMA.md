@@ -89,8 +89,8 @@ assume that daily quests do not add stars; if they do, rewards only arrive earli
 
 ### Star thresholds
 
-The most stars available today: toddler 93 (31 results), junior 177 (55 results and 4 opponents).
-A junior who finishes all lessons and mini-games with two stars each has 110.
+The most stars available today: toddler 93 (31 results), junior 180 (56 results, the game lesson included, and 4 opponents).
+A junior who finishes all lessons and mini-games with two stars each has 113 (the game lesson always gives 3).
 
 | Stars | Reward |
 |---|---|

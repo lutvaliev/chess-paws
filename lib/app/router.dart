@@ -164,6 +164,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                   child: GameScreen(
                     opponentId:
                         state.pathParameters[AppRoutes.opponentIdParam] ?? '',
+                    lessonId:
+                        state.uri.queryParameters[AppRoutes.gameLessonParam],
                   ),
                 ),
               ),

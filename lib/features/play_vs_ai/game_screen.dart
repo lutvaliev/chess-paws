@@ -16,6 +16,7 @@ import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
 import 'package:chess_paws/core/widgets/opponent_face.dart';
 import 'package:chess_paws/core/widgets/reward_strip.dart';
 import 'package:chess_paws/core/widgets/waiting_uhu.dart';
+import 'package:chess_paws/data/content/content_repository.dart';
 import 'package:chess_paws/data/entitlements/entitlement_service.dart';
 import 'package:chess_paws/data/progress/profile.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
@@ -80,10 +81,16 @@ class _RedirectState extends State<_Redirect> {
 
 /// `/play/:opponent`: a full game. Unknown or locked opponents lead back to
 /// the list.
+///
+/// With [lessonId] naming a game lesson against this opponent
+/// (LESSON_SCHEMA §4.1), the game is that lesson: Uhu says its intro and
+/// outro, the end of the game completes it and home is the map. Any other
+/// [lessonId] is ignored.
 class GameScreen extends ConsumerWidget {
-  const GameScreen({required this.opponentId, super.key});
+  const GameScreen({required this.opponentId, this.lessonId, super.key});
 
   final String opponentId;
+  final String? lessonId;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -92,15 +99,27 @@ class GameScreen extends ConsumerWidget {
         !ref.watch(entitlementServiceProvider).canAccess(opponent.tier)) {
       return const _Redirect(to: AppRoutes.play);
     }
-    return _GameLoader(key: ValueKey(opponent), opponent: opponent);
+    Lesson? lesson;
+    if (lessonId case final id?) {
+      final catalog = ref.watch(contentCatalogProvider);
+      if (catalog.isLoading) return const _Waiting();
+      final found = catalog.value?.lesson(id);
+      if (found?.game?.opponent == opponent.name) lesson = found;
+    }
+    return _GameLoader(
+      key: ValueKey((opponent, lesson?.id)),
+      opponent: opponent,
+      lesson: lesson,
+    );
   }
 }
 
 /// Reads the unfinished game first, so no new game is seen before it.
 class _GameLoader extends ConsumerStatefulWidget {
-  const _GameLoader({required this.opponent, super.key});
+  const _GameLoader({required this.opponent, this.lesson, super.key});
 
   final ForestOpponent opponent;
+  final Lesson? lesson;
 
   @override
   ConsumerState<_GameLoader> createState() => _GameLoaderState();
@@ -126,7 +145,13 @@ class _GameLoaderState extends ConsumerState<_GameLoader> {
   @override
   Widget build(BuildContext context) {
     final game = _game;
-    if (game != null) return _GameView(opponent: widget.opponent, game: game);
+    if (game != null) {
+      return _GameView(
+        opponent: widget.opponent,
+        lesson: widget.lesson,
+        game: game,
+      );
+    }
     return Scaffold(
       backgroundColor: ForestPalette.cream,
       body: SafeArea(
@@ -134,7 +159,9 @@ class _GameLoaderState extends ConsumerState<_GameLoader> {
           children: [
             BoardTopBar(
               ageMode: AgeMode.junior,
-              onHome: () => context.go(AppRoutes.play),
+              onHome: () => context.go(
+                widget.lesson == null ? AppRoutes.play : AppRoutes.map,
+              ),
               onRepeat: () {},
             ),
             const Expanded(child: WaitingUhu(emptyAtFirst: true)),
@@ -146,9 +173,12 @@ class _GameLoaderState extends ConsumerState<_GameLoader> {
 }
 
 class _GameView extends ConsumerStatefulWidget {
-  const _GameView({required this.opponent, required this.game});
+  const _GameView({required this.opponent, required this.game, this.lesson});
 
   final ForestOpponent opponent;
+
+  /// The game lesson this game plays, if any.
+  final Lesson? lesson;
 
   /// The game to begin with.
   final Game game;
@@ -191,7 +221,12 @@ class _GameViewState extends ConsumerState<_GameView> {
     });
   }
 
-  void _introduce() => unawaited(_voice.say([widget.opponent.introKey]));
+  void _introduce() => unawaited(
+    _voice.say(widget.lesson?.intro ?? [widget.opponent.introKey]),
+  );
+
+  /// Said after the end of the game.
+  List<String> get _outro => [?widget.lesson?.outro];
 
   void _onSession() {
     if (!mounted) return;
@@ -225,8 +260,9 @@ class _GameViewState extends ConsumerState<_GameView> {
         kind: VoiceLineKind.praise,
       );
       _homeOnly = _events.limitReached;
+      final won = winner == _session.childSide;
       _events.finished(
-        winner == _session.childSide ? _won(game, praise) : praise,
+        won || widget.lesson != null ? _ended(game, praise, won: won) : praise,
       );
     } else if (game.position.isCheck &&
         game.position.sideToMove == _session.childSide) {
@@ -234,24 +270,38 @@ class _GameViewState extends ConsumerState<_GameView> {
     }
   }
 
-  /// Saves the win (also when the child leaves at once) and then tells
-  /// about new rewards, if this game is still on the screen.
-  Future<void> _won(Game game, Future<VoiceOutcome> praise) async {
+  /// Saves a win and the completed game lesson, any result (also when the
+  /// child leaves at once), and then tells about the lesson and new
+  /// rewards, if this game is still on the screen.
+  Future<void> _ended(
+    Game game,
+    Future<VoiceOutcome> praise, {
+    required bool won,
+  }) async {
     final progress = ref.read(progressRepositoryProvider);
-    final news = await ref
-        .read(rewardLedgerProvider)
-        .record(
-          () => progress.recordCompletion(
-            profileId: kDefaultProfileId,
-            lessonId: widget.opponent.progressId,
-            stars: 3,
-          ),
+    final lesson = widget.lesson;
+    final news = await ref.read(rewardLedgerProvider).record(() async {
+      if (won) {
+        await progress.recordCompletion(
+          profileId: kDefaultProfileId,
+          lessonId: widget.opponent.progressId,
+          stars: 3,
         );
+      }
+      if (lesson != null) {
+        await progress.recordCompletion(
+          profileId: kDefaultProfileId,
+          lessonId: lesson.id,
+          stars: 3,
+        );
+      }
+    });
     bool gone() => _left || !mounted || !identical(game, _session.game);
     if (!gone() && news.isNotEmpty) setState(() => _news = news);
     final outcome = await praise;
-    if (news.isEmpty || outcome == VoiceOutcome.interrupted || gone()) return;
-    await _voice.say(newRewardLines(news), kind: VoiceLineKind.praise);
+    final lines = [..._outro, ...newRewardLines(news)];
+    if (lines.isEmpty || outcome == VoiceOutcome.interrupted || gone()) return;
+    await _voice.say(lines, kind: VoiceLineKind.praise);
   }
 
   void _feedback(String key) =>
@@ -264,6 +314,7 @@ class _GameViewState extends ConsumerState<_GameView> {
       unawaited(
         _voice.say([
           if (outcome.winner == null) _drawKey else _winKey,
+          ..._outro,
           ...newRewardLines(_news),
         ], kind: VoiceLineKind.feedback),
       );
@@ -286,7 +337,7 @@ class _GameViewState extends ConsumerState<_GameView> {
 
   void _leave() {
     _stopPlaying();
-    context.go(AppRoutes.play);
+    context.go(widget.lesson == null ? AppRoutes.play : AppRoutes.map);
   }
 
   /// A confirmed restart, or the one after the end.
@@ -316,8 +367,10 @@ class _GameViewState extends ConsumerState<_GameView> {
     final outcome = game.outcome;
     final hint = _session.hint;
     return PopScope(
+      // A game lesson came from the map, not from the opponent list.
+      canPop: widget.lesson == null,
       onPopInvokedWithResult: (didPop, _) {
-        if (didPop) _stopPlaying();
+        didPop ? _stopPlaying() : _leave();
       },
       child: ActivityLimit(
         events: _events,

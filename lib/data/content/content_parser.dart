@@ -12,6 +12,7 @@ import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/board/board_decoration_kind.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/data/content/content_models.dart';
+import 'package:chess_paws/data/play/forest_opponent.dart';
 
 /// Highest content `schemaVersion` this build understands.
 const int contentSchemaVersion = 1;
@@ -85,6 +86,12 @@ Lesson parseLesson(String json, {required String source}) {
     for (final (i, v) in l.list('intro').indexed) v.voiceKey('intro[$i]'),
   ];
   if (intro.isEmpty || intro.length > 3) l.fail('intro', 'needs 1–3 lines');
+  if (l.has('type') && l.string('type') != 'tasks') {
+    if (l.string('type') != 'game') {
+      l.fail('type', 'must be "tasks" or "game"');
+    }
+    return _parseGameLesson(l, id, modes, intro);
+  }
   final taskList = l.list('tasks');
   if (taskList.length < 3 || taskList.length > 5) {
     l.fail('tasks', 'needs 3–5 tasks, found ${taskList.length}');
@@ -116,6 +123,39 @@ Lesson parseLesson(String json, {required String source}) {
     tasks: List.unmodifiable(tasks),
     stars: StarThresholds(threeMaxHintPoints: three, twoMaxHintPoints: two),
     outro: l.voiceKey('outro'),
+  );
+}
+
+/// A `"type": "game"` lesson (LESSON_SCHEMA §4.1).
+Lesson _parseGameLesson(
+  _Obj l,
+  String id,
+  Set<AgeMode> modes,
+  List<String> intro,
+) {
+  // Toddlers have mini-games instead of whole games (PROJECT_BRIEF §3.3).
+  if (modes.contains(AgeMode.toddler)) {
+    l.fail('ageModes', 'game lessons are junior only');
+  }
+  for (final key in const ['tasks', 'reward']) {
+    if (l.has(key)) l.fail(key, 'not allowed in a game lesson');
+  }
+  final game = l.obj('game');
+  final opponent = game.string('opponent');
+  if (ForestOpponent.byId(opponent) == null) {
+    game.fail('opponent', 'unknown opponent "$opponent"');
+  }
+  return Lesson(
+    id: id,
+    chapterId: l.id('chapterId'),
+    ageModes: modes,
+    titleVoiceKey: l.voiceKey('titleVoiceKey'),
+    estimatedMinutes: l.integer('estimatedMinutes', min: 1, max: 15),
+    intro: List.unmodifiable(intro),
+    tasks: const [],
+    stars: const StarThresholds(threeMaxHintPoints: 0, twoMaxHintPoints: 0),
+    outro: l.voiceKey('outro'),
+    game: LessonGame(opponent: opponent),
   );
 }
 
@@ -389,7 +429,8 @@ class _Val {
     '${rel.isEmpty ? path : (path.isEmpty ? rel : '$path.$rel')}: $message',
   );
 
-  String _join(String rel) => path.isEmpty ? rel : '$path.$rel';
+  String _join(String rel) =>
+      rel.isEmpty ? path : (path.isEmpty ? rel : '$path.$rel');
 
   _Obj obj(String rel) {
     final v = value;

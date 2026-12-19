@@ -6,6 +6,7 @@ import 'package:chess_paws/core/board/chess_board.dart';
 import 'package:chess_paws/core/board/widgets/game_end_overlay.dart';
 import 'package:chess_paws/core/game/opponent.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
+import 'package:chess_paws/data/content/content_repository.dart';
 import 'package:chess_paws/data/entitlements/entitlement_service.dart';
 import 'package:chess_paws/data/progress/profile.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
@@ -192,6 +193,92 @@ void main() {
       await container.read(progressRepositoryProvider).load(kDefaultProfileId),
       isEmpty,
     );
+  });
+
+  group('the game lesson', () {
+    const lessonId = 'start_j4';
+
+    /// Everything before the game lesson is completed, so its stone is
+    /// the current one.
+    Future<void> reachGameLesson() async {
+      final catalog = await container.read(contentCatalogProvider.future);
+      final before = catalog
+          .lessonSequence(AgeMode.junior)
+          .takeWhile(
+            (id) => id != lessonId,
+          );
+      await container
+          .read(progressRepositoryProvider)
+          .completeAll(kDefaultProfileId, before);
+    }
+
+    Future<LessonProgress?> stored(String id) async => (await container
+        .read(progressRepositoryProvider)
+        .load(kDefaultProfileId))[id];
+
+    testWidgets('opens the Hedgehog; a loss completes it too', (tester) async {
+      await boot(tester, replies: ['e7e5', 'd8h4']);
+      await reachGameLesson();
+      await go(tester, AppRoutes.lesson(lessonId));
+      expect(find.byType(GameScreen), findsOneWidget);
+      expect(find.text('Hedgehog'), findsOneWidget);
+      expect(voice.keys.last, 'uhu.lesson.start.j4.intro');
+
+      await play(tester, 'f2f3');
+      await play(tester, 'g2g4');
+      await advance(tester, 2);
+      expect(find.byType(GameEndOverlay), findsOneWidget);
+      final keys = voice.keys;
+      expect(
+        keys.indexOf('uhu.lesson.start.j4.outro'),
+        greaterThan(keys.indexOf('uhu.board.game_end.win')),
+      );
+      expect((await stored(lessonId))?.bestStars, 3);
+      expect(await stored(ForestOpponent.hedgehog.progressId), isNull);
+
+      await tester.tap(find.byTooltip('Home').first);
+      await advance(tester, 1);
+      expect(find.byType(MapScreen), findsOneWidget);
+      expect(find.byType(OpponentsScreen), findsNothing);
+    });
+
+    testWidgets('a win completes it and beats the Hedgehog', (tester) async {
+      await boot(tester, replies: ['e7e5', 'b8c6', 'g8f6']);
+      await reachGameLesson();
+      await go(tester, AppRoutes.lesson(lessonId));
+      for (final m in ['e2e4', 'd1h5', 'f1c4', 'h5f7']) {
+        await play(tester, m);
+      }
+      expect(find.byType(GameEndOverlay), findsOneWidget);
+      expect((await stored(lessonId))?.bestStars, 3);
+      expect(await stored(ForestOpponent.hedgehog.progressId), isNotNull);
+    });
+
+    testWidgets('a game left unfinished is not completed', (tester) async {
+      await boot(tester, replies: ['e7e5']);
+      await reachGameLesson();
+      await go(tester, AppRoutes.lesson(lessonId));
+      await play(tester, 'e2e4');
+      await tester.tap(find.byTooltip('Home'));
+      await advance(tester, 1);
+      expect(find.byType(MapScreen), findsOneWidget);
+      expect(await stored(lessonId), isNull);
+    });
+
+    testWidgets('a sleeping game lesson does not open', (tester) async {
+      await boot(tester);
+      await go(tester, AppRoutes.lesson(lessonId));
+      expect(find.byType(GameScreen), findsNothing);
+    });
+
+    testWidgets('a lesson id of another opponent is ignored', (tester) async {
+      await boot(tester);
+      await go(tester, AppRoutes.playAgainst('bear', lessonId: lessonId));
+      expect(voice.keys.last, ForestOpponent.bear.introKey);
+      await tester.tap(find.byTooltip('Home'));
+      await advance(tester, 1);
+      expect(find.byType(OpponentsScreen), findsOneWidget);
+    });
   });
 
   testWidgets('a check on the child is announced', (tester) async {

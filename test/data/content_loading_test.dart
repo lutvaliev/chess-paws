@@ -211,6 +211,72 @@ void main() {
     });
   });
 
+  group('game lessons', () {
+    Map<String, Object?> game() => {
+      'schemaVersion': 1,
+      'id': 'x_j9',
+      'chapterId': 'x',
+      'ageModes': ['junior'],
+      'titleVoiceKey': 'uhu.t',
+      'estimatedMinutes': 10,
+      'type': 'game',
+      'intro': ['uhu.i'],
+      'game': {'opponent': 'hedgehog'},
+      'outro': 'uhu.o',
+    };
+
+    test('parse with no tasks and the opponent', () {
+      final l = parseLesson(jsonEncode(game()), source: 'x');
+      expect(l.game?.opponent, 'hedgehog');
+      expect(l.tasks, isEmpty);
+      expect(l.stars.starsFor(0), 3);
+      expect(l.voiceKeys, {'uhu.t', 'uhu.i', 'uhu.o'});
+    });
+
+    test('"type": "tasks" is an ordinary lesson', () {
+      final l = _lesson('x_t1', 'x', 'toddler')..['type'] = 'tasks';
+      expect(parseLesson(jsonEncode(l), source: 'x').game, isNull);
+    });
+
+    final cases = <String, (void Function(Map<String, Object?>), String)>{
+      'unknown lesson type': ((l) => l['type'] = 'quiz', 'type: must be'),
+      'unknown opponent': (
+        (l) => l['game'] = {'opponent': 'dragon'},
+        'game.opponent: unknown opponent',
+      ),
+      'no game': ((l) => l.remove('game'), 'game: is required'),
+      'toddler': (
+        (l) => l['ageModes'] = ['toddler'],
+        'junior only',
+      ),
+      'tasks too': (
+        (l) => l['tasks'] = <Object>[],
+        'tasks: not allowed',
+      ),
+      'stars too': (
+        (l) => l['reward'] = <String, Object>{},
+        'reward: not allowed',
+      ),
+      'no outro': ((l) => l.remove('outro'), 'outro: is required'),
+    };
+    for (final MapEntry(key: name, value: (edit, message)) in cases.entries) {
+      test('rejects: $name', () {
+        final l = game();
+        edit(l);
+        expect(
+          () => parseLesson(jsonEncode(l), source: 'x'),
+          throwsA(
+            isA<ContentException>().having(
+              (e) => e.message,
+              'message',
+              contains(message),
+            ),
+          ),
+        );
+      });
+    }
+  });
+
   group('ContentRepository', () {
     test('loads chapters and lessons', () async {
       final catalog = await ContentRepository(_Bundle(_files())).load();
@@ -269,7 +335,7 @@ void main() {
       };
       final catalog = await ContentRepository(_Bundle(files)).load();
       expect(catalog.problems, isEmpty);
-      expect(catalog.lessons, hasLength(56));
+      expect(catalog.lessons, hasLength(57));
     });
   });
 

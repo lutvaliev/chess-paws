@@ -59,8 +59,15 @@ abstract final class AppRoutes {
   /// Path parameter: the opponent's id.
   static const opponentIdParam = 'opponentId';
 
-  static String playAgainst(String opponentId) =>
-      '/play/${Uri.encodeComponent(opponentId)}';
+  /// Query parameter of [playAgainst]: the game lesson this game plays.
+  static const gameLessonParam = 'lesson';
+
+  /// A game against [opponentId]; with [lessonId], the game of that game
+  /// lesson (LESSON_SCHEMA §4.1), which leads back to the map.
+  static String playAgainst(String opponentId, {String? lessonId}) => Uri(
+    path: '/play/$opponentId',
+    queryParameters: lessonId == null ? null : {gameLessonParam: lessonId},
+  ).toString();
 
   /// Sticker album (docs/ux/rewards.md §4).
   static const album = '/album';

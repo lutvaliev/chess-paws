@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "start_j4",
+  "chapterId": "start",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.start.j4.title",
+  "estimatedMinutes": 10,
+  "type": "game",
+  "intro": [
+    "uhu.lesson.start.j4.intro"
+  ],
+  "game": {
+    "opponent": "hedgehog"
+  },
+  "outro": "uhu.lesson.start.j4.outro"
+}
