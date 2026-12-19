@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "daily_t27",
+  "gameId": "daily",
+  "type": "hideLion",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.daily.title",
+  "intro": [
+    "uhu.board.check",
+    "uhu.daily.intro.lion"
+  ],
+  "position": {
+    "placement": "3b/4/1K2/4",
+    "sideToMove": "white"
+  },
+  "piece": "b2",
+  "par": 1,
+  "voice": {
+    "instruction": "uhu.daily.hide.instruction",
+    "hint": "uhu.daily.hint.hide",
+    "glowHint": "uhu.common.hint.glow",
+    "success": "uhu.common.praise.3"
+  },
+  "stars": {
+    "threeMaxHintPoints": 0,
+    "twoMaxHintPoints": 2
+  },
+  "outro": "uhu.daily.outro.3",
+  "solution": [
+    "b2a2"
+  ]
+}

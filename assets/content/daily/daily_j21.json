@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "daily_j21",
+  "gameId": "daily",
+  "type": "collectCarrots",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.daily.title",
+  "intro": [
+    "uhu.daily.intro.pony"
+  ],
+  "position": {
+    "placement": "8/8/8/8/8/8/8/1N6",
+    "sideToMove": "white"
+  },
+  "carrots": [
+    "c3",
+    "d5",
+    "f4"
+  ],
+  "par": 3,
+  "voice": {
+    "instruction": "uhu.daily.collect.instruction",
+    "hint": "uhu.daily.hint.pony",
+    "success": "uhu.common.praise.4"
+  },
+  "stars": {
+    "threeMaxHintPoints": 1,
+    "twoMaxHintPoints": 3
+  },
+  "outro": "uhu.daily.outro.1",
+  "solution": [
+    "b1c3",
+    "c3d5",
+    "d5f4"
+  ]
+}

@@ -38,7 +38,7 @@ void main() {
   setUpAll(loadRealFont);
 
   final levels = _levels();
-  test('37 levels', () => expect(levels, hasLength(37)));
+  test('52 levels', () => expect(levels, hasLength(52)));
 
   for (final level in levels) {
     final mode = level.ageModes.single;

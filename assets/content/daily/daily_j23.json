@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "daily_j23",
+  "gameId": "daily",
+  "type": "whereCanGo",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.daily.title",
+  "intro": [
+    "uhu.daily.intro.lion"
+  ],
+  "position": {
+    "placement": "8/8/2r5/8/3K4/8/8/8",
+    "sideToMove": "white"
+  },
+  "piece": "d4",
+  "voice": {
+    "instruction": "uhu.daily.where.instruction",
+    "hint": "uhu.daily.hint.hide",
+    "success": "uhu.common.praise.1"
+  },
+  "stars": {
+    "threeMaxHintPoints": 1,
+    "twoMaxHintPoints": 3
+  },
+  "outro": "uhu.daily.outro.3",
+  "solution": [
+    "d5",
+    "e5",
+    "e4",
+    "e3",
+    "d3"
+  ]
+}

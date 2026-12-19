@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "daily_j22",
+  "gameId": "daily",
+  "type": "whereCanGo",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.daily.title",
+  "intro": [
+    "uhu.daily.intro.pony"
+  ],
+  "position": {
+    "placement": "8/8/8/2P5/4N3/8/3p4/8",
+    "sideToMove": "white"
+  },
+  "piece": "e4",
+  "voice": {
+    "instruction": "uhu.daily.where.instruction",
+    "hint": "uhu.daily.hint.where_blocked",
+    "success": "uhu.common.praise.5"
+  },
+  "stars": {
+    "threeMaxHintPoints": 1,
+    "twoMaxHintPoints": 3
+  },
+  "outro": "uhu.daily.outro.2",
+  "solution": [
+    "d6",
+    "f6",
+    "g5",
+    "c3",
+    "g3",
+    "d2",
+    "f2"
+  ]
+}

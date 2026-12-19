@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "daily_t20",
+  "gameId": "daily",
+  "type": "whereCanGo",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.daily.title",
+  "intro": [
+    "uhu.daily.intro.elephant"
+  ],
+  "position": {
+    "placement": "4/4/1B2/4",
+    "sideToMove": "white"
+  },
+  "piece": "b2",
+  "voice": {
+    "instruction": "uhu.daily.where.instruction",
+    "hint": "uhu.daily.hint.elephant",
+    "glowHint": "uhu.common.hint.glow",
+    "success": "uhu.common.praise.1"
+  },
+  "stars": {
+    "threeMaxHintPoints": 0,
+    "twoMaxHintPoints": 2
+  },
+  "outro": "uhu.daily.outro.2",
+  "solution": [
+    "a1",
+    "c1",
+    "a3",
+    "c3",
+    "d4"
+  ]
+}

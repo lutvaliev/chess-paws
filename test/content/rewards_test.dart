@@ -244,6 +244,31 @@ void main() {
         }
       }
     });
+
+    test('7. collect carrots: no move leaves a carrot out of reach', () {
+      for (final l in levels.values.whereType<CollectCarrotsLevel>()) {
+        expect(_deadEnds(l), isEmpty, reason: l.id);
+      }
+    });
+
+    test('7. toddlers: a carrot is one move away at every step', () {
+      for (final l in levels.values.whereType<CollectCarrotsLevel>().where(
+        (l) => l.isToddler,
+      )) {
+        var state = _CarrotState(l.position, l.carrots, l.movable);
+        for (final move in l.solutionMoves) {
+          expect(
+            _steps(
+              l,
+              state,
+            ).any((s) => s.$2.carrots.length < state.carrots.length),
+            isTrue,
+            reason: '${l.id} before ${move.uci}',
+          );
+          state = _steps(l, state).firstWhere((s) => s.$1.uci == move.uci).$2;
+        }
+      }
+    });
   });
 
   test('every voice key exists in az, ru and en', () {
@@ -292,4 +317,80 @@ int? _shortest(CollectCarrotsLevel level) {
     frontier = next;
   }
   return null;
+}
+
+/// What a collect carrots board looks like between moves.
+final class _CarrotState {
+  _CarrotState(this.position, this.carrots, this.movable);
+
+  final Position position;
+  final Set<Square> carrots;
+  final Set<Square>? movable;
+
+  String get key {
+    String names(Set<Square> s) =>
+        (s.map((q) => q.name).toList()..sort()).join();
+    return '${position.toFen().split(' ').first} ${names(carrots)} '
+        '${movable == null ? '' : names(movable!)}';
+  }
+}
+
+/// Every move the child may make from [state], with the state it leads to.
+List<(Move, _CarrotState)> _steps(
+  CollectCarrotsLevel level,
+  _CarrotState state,
+) => [
+  for (final move in state.position.legalMoves)
+    if ((state.movable?.contains(move.from) ?? true) &&
+        (level.allowCaptures || state.position.pieceAt(move.to) == null))
+      (
+        move,
+        _CarrotState(
+          state.position.playKeepingTurn(move),
+          {...state.carrots}..remove(move.to),
+          state.movable == null
+              ? null
+              : ({...state.movable!}
+                  ..remove(move.from)
+                  ..add(move.to)),
+        ),
+      ),
+];
+
+/// States the child can reach from which the remaining carrots can no longer
+/// all be collected; the level has no reset button, so this must be empty.
+List<String> _deadEnds(CollectCarrotsLevel level) {
+  final start = _CarrotState(level.position, level.carrots, level.movable);
+  final next = <String, List<String>>{};
+  final finished = <String>{};
+  final queue = [start];
+  next[start.key] = [];
+  while (queue.isNotEmpty) {
+    final state = queue.removeLast();
+    for (final (_, after) in _steps(level, state)) {
+      if (after.carrots.isEmpty) {
+        finished.add(state.key);
+        continue;
+      }
+      next[state.key]!.add(after.key);
+      if (!next.containsKey(after.key)) {
+        next[after.key] = [];
+        queue.add(after);
+      }
+    }
+    expect(next.length, lessThan(200000), reason: level.id);
+  }
+  var grew = true;
+  while (grew) {
+    grew = false;
+    for (final MapEntry(:key, :value) in next.entries) {
+      if (!finished.contains(key) && value.any(finished.contains)) {
+        grew = finished.add(key) || grew;
+      }
+    }
+  }
+  return [
+    for (final key in next.keys)
+      if (!finished.contains(key)) key,
+  ];
 }

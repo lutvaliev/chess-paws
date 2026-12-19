@@ -138,6 +138,14 @@ Level files follow MINIGAME_SCHEMA.md unchanged, with `"gameId": "daily"` (not a
 | `daily_t17` | whereCanGo | beaver_t3 |
 | `daily_t18` | collectCarrots | beaver_t3 |
 | `daily_t19` | collectCarrots | beaver_t3 |
+| `daily_t20` | whereCanGo | elephant_t3 |
+| `daily_t21` | collectCarrots | elephant_t3 |
+| `daily_t22` | whereCanGo | fox_t2 |
+| `daily_t23` | collectCarrots | fox_t2 |
+| `daily_t24` | whereCanGo | pony_t2 |
+| `daily_t25` | collectCarrots | pony_t2 |
+| `daily_t26` | collectCarrots | lion_t2 |
+| `daily_t27` | hideLion | lion_t2 |
 | `daily_j1` | collectCarrots | none |
 | `daily_j2` | whereCanGo | none |
 | `daily_j3` | collectCarrots | none |
@@ -156,6 +164,13 @@ Level files follow MINIGAME_SCHEMA.md unchanged, with `"gameId": "daily"` (not a
 | `daily_j16` | mateInOne | beaver_j3 |
 | `daily_j17` | countThreats | beaver_j3 |
 | `daily_j18` | whereCanGo | beaver_j3 |
+| `daily_j19` | whereCanGo | elephant_j3 |
+| `daily_j20` | collectCarrots | fox_j3 |
+| `daily_j21` | collectCarrots | pony_j3 |
+| `daily_j22` | whereCanGo | pony_j3 |
+| `daily_j23` | whereCanGo | lion_j3 |
+| `daily_j24` | hideLion | lion_j3 |
+| `daily_j25` | mateInOne | lion_j3 |
 
 ### Writing a quest
 
@@ -183,6 +198,8 @@ Daily quests:
 4. Every level parses, its solution wins, and its position is not used by another level.
 5. Toddler boards are at most 5×5; `countThreats` and `mateInOne` are junior only.
 6. `mateInOne` has one mating move; `par` is the shortest solution.
+7. `collectCarrots`: from every state the child can reach, all carrots can still be collected;
+   for toddlers, some carrot is one move away before every move of the solution.
 
 Every voice key exists in `voice_lines.json` in az, ru and en.
 

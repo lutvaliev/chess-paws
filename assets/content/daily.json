@@ -163,6 +163,78 @@
       ]
     },
     {
+      "levelId": "daily_t20",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "elephant_t3"
+      ]
+    },
+    {
+      "levelId": "daily_t21",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "elephant_t3"
+      ]
+    },
+    {
+      "levelId": "daily_t22",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "fox_t2"
+      ]
+    },
+    {
+      "levelId": "daily_t23",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "fox_t2"
+      ]
+    },
+    {
+      "levelId": "daily_t24",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "pony_t2"
+      ]
+    },
+    {
+      "levelId": "daily_t25",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "pony_t2"
+      ]
+    },
+    {
+      "levelId": "daily_t26",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "lion_t2"
+      ]
+    },
+    {
+      "levelId": "daily_t27",
+      "ageModes": [
+        "toddler"
+      ],
+      "requires": [
+        "lion_t2"
+      ]
+    },
+    {
       "levelId": "daily_j1",
       "ageModes": [
         "junior"
@@ -312,6 +384,69 @@
       ],
       "requires": [
         "beaver_j3"
+      ]
+    },
+    {
+      "levelId": "daily_j19",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "elephant_j3"
+      ]
+    },
+    {
+      "levelId": "daily_j20",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "fox_j3"
+      ]
+    },
+    {
+      "levelId": "daily_j21",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "pony_j3"
+      ]
+    },
+    {
+      "levelId": "daily_j22",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "pony_j3"
+      ]
+    },
+    {
+      "levelId": "daily_j23",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "lion_j3"
+      ]
+    },
+    {
+      "levelId": "daily_j24",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "lion_j3"
+      ]
+    },
+    {
+      "levelId": "daily_j25",
+      "ageModes": [
+        "junior"
+      ],
+      "requires": [
+        "lion_j3"
       ]
     }
   ]
