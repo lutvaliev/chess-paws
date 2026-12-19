@@ -19,6 +19,7 @@ class MinigameController extends ChangeNotifier {
     required SfxService sfx,
     required HapticsService haptics,
     this.onWon,
+    this.onNaturalPause,
   }) : _voice = voice,
        _sfx = sfx,
        _haptics = haptics,
@@ -34,6 +35,14 @@ class MinigameController extends ChangeNotifier {
 
   /// The level was won; called once per run, before anything is said.
   final void Function(int stars)? onWon;
+
+  /// A soft retry is about to begin. Returns whether the activity ends here
+  /// instead (the daily limit).
+  final bool Function()? onNaturalPause;
+
+  /// Completes when the reward and all its lines are done.
+  Future<void> get told => _told.future;
+  final _told = Completer<void>();
 
   /// Lines about new rewards, said after the outro. [onWon] sets it; it must
   /// never throw.
@@ -119,7 +128,7 @@ class MinigameController extends ChangeNotifier {
   }
 
   void softRetry() {
-    if (_disposed) return;
+    if (_disposed || (onNaturalPause?.call() ?? false)) return;
     _opponentTimer?.cancel();
     _session.softReset();
     _push();
@@ -155,20 +164,8 @@ class MinigameController extends ChangeNotifier {
       _news = (rewardLines ?? Future.value(const <String>[])).then(
         (lines) => _extraLines = lines,
       );
-      // A line the child asks for meanwhile (Repeat, a reward card) ends this
-      // sequence instead of being talked over.
-      if (praise != null &&
-          await _say(praise, kind: VoiceLineKind.praise) ==
-              VoiceOutcome.interrupted) {
-        return;
-      }
-      // A Repeat tapped during the praise has the outro already.
-      if (_disposed || _repeatsHeard > 0) return;
-      final outro = await _say(level.outro);
-      if (_cutShort(outro)) return;
-      final extra = await _news;
-      if (_disposed || _repeatsHeard > 0) return;
-      if (extra.isNotEmpty) await _voice.say(extra);
+      await _celebrate(praise);
+      _told.complete();
       return;
     }
     _push();
@@ -178,6 +175,23 @@ class MinigameController extends ChangeNotifier {
     if (key != null && (result.softLost || result.cue == MinigameCue.miss)) {
       await _say(key, kind: VoiceLineKind.feedback);
     }
+  }
+
+  /// A line the child asks for meanwhile (Repeat, a reward card) ends this
+  /// sequence instead of being talked over.
+  Future<void> _celebrate(String? praise) async {
+    if (praise != null &&
+        await _say(praise, kind: VoiceLineKind.praise) ==
+            VoiceOutcome.interrupted) {
+      return;
+    }
+    // A Repeat tapped during the praise has the outro already.
+    if (_disposed || _repeatsHeard > 0) return;
+    final outro = await _say(level.outro);
+    if (_cutShort(outro)) return;
+    final extra = await _news;
+    if (_disposed || _repeatsHeard > 0) return;
+    if (extra.isNotEmpty) await _voice.say(extra);
   }
 
   void _cue(MinigameCue? cue) {

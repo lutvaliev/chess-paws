@@ -1,24 +1,34 @@
-import 'dart:async';
-
 import 'package:chess_paws/core/routing/app_routes.dart';
-import 'package:chess_paws/core/theme/tap_targets.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
-import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
-import 'package:chess_paws/core/widgets/setup_choices.dart';
-import 'package:chess_paws/data/progress/profile.dart';
-import 'package:chess_paws/data/progress/settings_repository.dart';
+import 'package:chess_paws/data/progress/progress_repository.dart';
+import 'package:chess_paws/data/screen_time/screen_time.dart';
+import 'package:chess_paws/features/parent_zone/data_deletion.dart';
 import 'package:chess_paws/features/parent_zone/gate_challenge.dart';
 import 'package:chess_paws/features/parent_zone/parental_gate.dart';
+import 'package:chess_paws/features/parent_zone/widgets/zone_scaffold.dart';
+import 'package:chess_paws/features/parent_zone/zone_visit.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-/// The parent area behind the parental gate: language, age mode and the
-/// child's animal for now (D-024); it grows into the full one in Stage 7.
-/// Leaving the screen or the app closes the gate again.
+/// The parent zone behind the parental gate (docs/ux/parent_zone.md §2).
+/// It stands around the navigator of the zone, so a closed gate hides every
+/// sub-screen, dialog and the license page at once, without a transition.
+/// Leaving the zone or the app closes the gate.
 class GrownUpsScreen extends ConsumerStatefulWidget {
-  const GrownUpsScreen({this.challenge, super.key});
+  const GrownUpsScreen({
+    required this.location,
+    required this.child,
+    this.challenge,
+    super.key,
+  });
+
+  /// Path of the zone screen in [child].
+  final String location;
+
+  /// The navigator with the zone's screens.
+  final Widget child;
 
   /// Fixed gate question for tests.
   final GateChallenge? challenge;
@@ -32,14 +42,24 @@ class _GrownUpsScreenState extends ConsumerState<GrownUpsScreen> {
   late final AppLifecycleListener _lifecycle;
   var _open = false;
 
+  /// The bedtime screen is where the zone was opened from.
+  late final bool _fromBedtime;
+
+  /// Picked at the gate, for this visit; `null` = the app's language.
+  String? _language;
+
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(
-      onHide: () {
-        if (_open) setState(() => _open = false);
-      },
-    );
+    _fromBedtime = ref.read(screenTimeProvider).limitReached;
+    _lifecycle = AppLifecycleListener(onHide: _hidden);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      // The map below was paused, and the day may have changed.
+      ref.invalidate(lessonProgressProvider);
+      ref.read(screenTimeProvider.notifier).refresh();
+      _backToHome();
+    });
   }
 
   @override
@@ -48,113 +68,79 @@ class _GrownUpsScreenState extends ConsumerState<GrownUpsScreen> {
     super.dispose();
   }
 
+  void _hidden() {
+    // The deletion goes on; its dialog does not come back.
+    ref.read(dataDeletionProvider.notifier).unwatch();
+    if (!_open) return;
+    FocusManager.instance.primaryFocus?.unfocus();
+    setState(() => _open = false);
+    _backToHome();
+  }
+
+  /// Behind a closed gate there is always the zone home.
+  void _backToHome() {
+    if (!_open && widget.location != AppRoutes.grownUps) {
+      context.go(AppRoutes.grownUps);
+    }
+  }
+
   void _leave() {
     _voice.stop();
-    context.go(AppRoutes.map);
+    // Nothing is counted here, so a new day has not been noticed yet.
+    ref.read(screenTimeProvider.notifier).refresh();
+    final reached = ref.read(screenTimeProvider).limitReached;
+    context.go(
+      !reached
+          ? AppRoutes.map
+          : AppRoutes.bedtimeAfter(
+              _fromBedtime ? BedtimeEntry.quiet : BedtimeEntry.usual,
+            ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
+    final appLanguage = Localizations.localeOf(context).languageCode;
+    final language = _language;
+    final reached = ref.watch(screenTimeProvider.select((s) => s.limitReached));
     return PopScope(
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop) _voice.stop();
-      },
-      child: Scaffold(
-        backgroundColor: ForestPalette.cream,
-        body: SafeArea(
-          child: Column(
+      canPop: !reached,
+      onPopInvokedWithResult: (didPop, _) => didPop ? _voice.stop() : _leave(),
+      child: Localizations.override(
+        context: context,
+        locale: language == null ? null : Locale(language),
+        child: ZoneVisit(
+          appLanguage: appLanguage,
+          useAppLanguage: () => setState(() => _language = null),
+          leave: _leave,
+          child: Stack(
+            fit: StackFit.expand,
             children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-                child: Row(
-                  children: [
-                    IconButton.filledTonal(
-                      style: IconButton.styleFrom(
-                        fixedSize: const Size.square(TapTargets.toddler),
-                      ),
-                      iconSize: 36,
-                      tooltip: l10n.lessonBackToMap,
-                      onPressed: _leave,
-                      icon: const Icon(Icons.home_rounded),
-                    ),
-                    Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: Text(
-                          l10n.grownUpsTitle,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.w800,
-                            color: ForestPalette.ink,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: TapTargets.toddler),
-                  ],
-                ),
+              Offstage(
+                offstage: !_open,
+                child: ExcludeFocus(excluding: !_open, child: widget.child),
               ),
-              Expanded(
-                child: Center(
-                  child: SingleChildScrollView(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 460),
-                      child: _open
-                          ? const _Settings()
-                          : ParentalGate(
-                              challenge: widget.challenge,
-                              onPassed: () {
-                                _voice.stop();
-                                setState(() => _open = true);
-                              },
-                            ),
+              if (!_open)
+                Builder(
+                  builder: (context) => ZoneScaffold(
+                    title: AppLocalizations.of(context).grownUpsTitle,
+                    onHome: _leave,
+                    centered: true,
+                    child: ParentalGate(
+                      challenge: widget.challenge,
+                      language: language ?? appLanguage,
+                      onLanguage: (code) => setState(() => _language = code),
+                      onPassed: () {
+                        _voice.stop();
+                        setState(() => _open = true);
+                      },
                     ),
                   ),
                 ),
-              ),
             ],
           ),
         ),
       ),
-    );
-  }
-}
-
-class _Settings extends ConsumerWidget {
-  const _Settings();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
-    final settings =
-        ref.watch(storedSettingsProvider).value ?? StoredSettings.defaults;
-    final repo = ref.read(settingsRepositoryProvider);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        ChoiceHeading(l10n.setupLanguage),
-        LanguageChoice(
-          selected: Localizations.localeOf(context).languageCode,
-          onSelected: (code) =>
-              unawaited(repo.setLanguage(kDefaultProfileId, code)),
-        ),
-        ChoiceHeading(l10n.setupAge),
-        AgeChoice(
-          selected: settings.ageMode,
-          onSelected: (mode) =>
-              unawaited(repo.setAgeMode(kDefaultProfileId, mode)),
-        ),
-        ChoiceHeading(l10n.grownUpsAnimal),
-        AnimalChoice(
-          selected: settings.animal,
-          showNames: true,
-          onSelected: (animal) =>
-              unawaited(repo.setAnimal(kDefaultProfileId, animal)),
-        ),
-      ],
     );
   }
 }

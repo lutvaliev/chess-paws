@@ -36,13 +36,15 @@ class RewardView extends StatefulWidget {
   final ValueChanged<int> onStarShown;
   final VoidCallback onStarsDone;
   final VoidCallback onMap;
-  final VoidCallback onReplay;
+
+  /// `null` hides the Replay button.
+  final VoidCallback? onReplay;
   final int replayKick;
 
   /// `null` hides the Next button.
   final VoidCallback? onNext;
 
-  /// Only Map (and Replay) are shown; Map is bigger and bounces.
+  /// No Next button; Map is bigger and bounces.
   final bool completesChapter;
 
   /// New rewards (docs/ux/rewards.md §6), shown together with the buttons.
@@ -265,34 +267,44 @@ class _RewardViewState extends State<RewardView> with TickerProviderStateMixin {
     required double next,
   }) {
     final onNext = widget.onNext;
+    final onReplay = widget.onReplay;
+    // The only button is the main one.
+    final alone = onNext == null && onReplay == null;
     Widget mapButton = RoundButton(
       key: const ValueKey('reward-map'),
       diameter: map,
       label: l10n.lessonBackToMap,
+      fill: alone ? ForestPalette.playGreen : ForestPalette.stone,
       onPressed: widget.onMap,
-      child: const Icon(Icons.home_rounded, color: ForestPalette.ink, size: 36),
+      child: Icon(
+        Icons.home_rounded,
+        color: alone ? Colors.white : ForestPalette.ink,
+        size: alone ? 44 : 36,
+      ),
     );
     if (widget.completesChapter) mapButton = IdleBounce(child: mapButton);
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         mapButton,
-        const SizedBox(width: 16),
-        IdleBounce(
-          enabled: false,
-          kick: widget.replayKick,
-          child: RoundButton(
-            key: const ValueKey('reward-replay'),
-            diameter: replay,
-            label: l10n.lessonReplay,
-            onPressed: widget.onReplay,
-            child: const Icon(
-              Icons.replay_rounded,
-              color: ForestPalette.ink,
-              size: 36,
+        if (onReplay != null) ...[
+          const SizedBox(width: 16),
+          IdleBounce(
+            enabled: false,
+            kick: widget.replayKick,
+            child: RoundButton(
+              key: const ValueKey('reward-replay'),
+              diameter: replay,
+              label: l10n.lessonReplay,
+              onPressed: onReplay,
+              child: const Icon(
+                Icons.replay_rounded,
+                color: ForestPalette.ink,
+                size: 36,
+              ),
             ),
           ),
-        ),
+        ],
         if (onNext != null) ...[
           const SizedBox(width: 16),
           IdleBounce(

@@ -6,13 +6,14 @@
         android:label="Chess Paws"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
-        android:allowBackup="true"
+        android:allowBackup="@bool/allow_backup"
         android:fullBackupContent="@xml/backup_rules"
         android:dataExtractionRules="@xml/data_extraction_rules"
         tools:targetApi="31">
-        <!-- Backups (D-020): only chess_paws.sqlite (progress, daily quest
-             days and choices; no name), encrypted backups only. The full
-             list is in res/xml/data_extraction_rules.xml. -->
+        <!-- Backups (D-020, D-027): only chess_paws.sqlite, which may hold the
+             child's nickname, and only encrypted. Android 8.1 and older
+             cannot promise that, so there allow_backup is false
+             (res/values and res/values-v28). -->
         <activity
             android:name=".MainActivity"
             android:exported="true"

@@ -2,6 +2,24 @@
   "schemaVersion": 1,
   "sourceLanguage": "en",
   "lines": {
+    "uhu.bedtime.game_waits": {
+      "en": "The animals are sleepy. Our game will wait for you!",
+      "ru": "Зверята хотят спать. Наша игра тебя подождёт!",
+      "az": "Heyvanların yuxusu gəlir. Oyunumuz səni gözləyəcək!",
+      "notes": "parent_zone.md §10.3: a game against the computer was interrupted. True only because the unfinished game is stored on the device. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.bedtime.played": {
+      "en": "We played so well! Now the animals are sleepy.",
+      "ru": "Как здорово играть вместе! А теперь зверята хотят спать.",
+      "az": "Nə gözəl oynadıq! İndi heyvanların yuxusu gəlir.",
+      "notes": "parent_zone.md §10.3: a lesson, mini-game or quest was interrupted at the latest end. Looks back at the play, names no rule. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.bedtime.sleepy": {
+      "en": "Hoo-hoo! Our animals are sleepy. Sweet dreams! See you soon!",
+      "ru": "Ух-ух! Наши зверята хотят спать. Сладких снов! До скорой встречи!",
+      "az": "Hu-hu! Heyvanlarımızın yuxusu gəlir. Şirin yuxular! Tezliklə görüşərik!",
+      "notes": "parent_zone.md §9: bedtime screen opens normally. Soft and slow. Heard at any hour: never \"night\", \"tomorrow\" or \"time is up\". Both age modes; toddler-safe (max 10 words)."
+    },
     "uhu.board.check": {
       "en": "Oh! The Lion is in danger. Let's help him!",
       "ru": "Ой! Льву грозит опасность. Давай ему поможем!",

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 8.1 (API 27) and older cannot require an encrypted backup, and
+         the database may hold the child's nickname: no backup there (D-027). -->
+    <bool name="allow_backup">false</bool>
+</resources>

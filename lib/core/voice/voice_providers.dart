@@ -1,5 +1,6 @@
 import 'package:chess_paws/core/audio/audio_session.dart';
 import 'package:chess_paws/core/audio/sfx_service.dart';
+import 'package:chess_paws/core/settings/feedback_settings.dart';
 import 'package:chess_paws/core/voice/default_voice_service.dart';
 import 'package:chess_paws/core/voice/voice_backends.dart';
 import 'package:chess_paws/core/voice/voice_lines.dart';
@@ -63,11 +64,17 @@ final voiceServiceProvider = Provider<VoiceService>((ref) {
     bundledAssets: loadBundledAssets,
     sfx: ref.watch(sfxServiceProvider),
     session: session,
-    simulateNoVoice: () => ref.read(simulateNoVoiceProvider),
+    simulateNoVoice: () =>
+        ref.read(simulateNoVoiceProvider) || ref.read(voiceMutedProvider),
     warn: (m) {
       if (kDebugMode) debugPrint(m);
     },
   );
+  // Listened to through the container: screens only read this provider, and
+  // Riverpod pauses `ref.listen` in a provider nobody listens to.
+  final muted = ref.container.listen(voiceMutedProvider, (_, muted) {
+    if (muted) service.stop();
+  });
   // Voice never plays in the background (D-020): stop it and return the
   // audio session to ambient as soon as the app is hidden or paused.
   final lifecycle = AppLifecycleListener(
@@ -77,6 +84,7 @@ final voiceServiceProvider = Provider<VoiceService>((ref) {
     onResume: service.resumeFromBackground,
   );
   ref.onDispose(() {
+    muted.close();
     lifecycle.dispose();
     service.dispose();
     audio.dispose().ignore();

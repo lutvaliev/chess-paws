@@ -23,7 +23,9 @@ class MinigameReward extends StatelessWidget {
   final int stars;
   final AgeMode mode;
   final VoidCallback onHub;
-  final VoidCallback onReplay;
+
+  /// `null`: the house is the only button.
+  final VoidCallback? onReplay;
   final VoidCallback onRepeat;
   final List<RewardCard> news;
 
@@ -31,6 +33,7 @@ class MinigameReward extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final toddler = mode == AgeMode.toddler;
+    final onReplay = this.onReplay;
     final content = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -91,13 +94,16 @@ class MinigameReward extends StatelessWidget {
                 icon: Icons.home_rounded,
                 label: l10n.minigameBackToGames,
                 onTap: onHub,
+                size: onReplay == null ? (toddler ? 96 : 72) : 64,
               ),
-              const SizedBox(width: 20),
-              _RoundAction(
-                icon: Icons.replay_rounded,
-                label: l10n.lessonReplay,
-                onTap: onReplay,
-              ),
+              if (onReplay != null) ...[
+                const SizedBox(width: 20),
+                _RoundAction(
+                  icon: Icons.replay_rounded,
+                  label: l10n.lessonReplay,
+                  onTap: onReplay,
+                ),
+              ],
             ],
           ),
         ),
@@ -111,11 +117,13 @@ class _RoundAction extends StatelessWidget {
     required this.icon,
     required this.label,
     required this.onTap,
+    this.size = 64,
   });
 
   final IconData icon;
   final String label;
   final VoidCallback onTap;
+  final double size;
 
   @override
   Widget build(BuildContext context) {
@@ -129,9 +137,9 @@ class _RoundAction extends StatelessWidget {
           customBorder: const CircleBorder(),
           onTap: onTap,
           child: SizedBox(
-            width: 64,
-            height: 64,
-            child: Icon(icon, color: ForestPalette.bubble, size: 32),
+            width: size,
+            height: size,
+            child: Icon(icon, color: ForestPalette.bubble, size: size / 2),
           ),
         ),
       ),

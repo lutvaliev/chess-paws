@@ -22,6 +22,16 @@ import java.util.Locale
 class MainActivity : FlutterActivity() {
     private var tts: ChessPawsTts? = null
 
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        // No picture of the app in the recents list: it could show the parent
+        // zone or the nickname (D-027). Before Android 13 only FLAG_SECURE
+        // could do this, and it would forbid screenshots too.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            setRecentsScreenshotEnabled(false)
+        }
+    }
+
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         tts = ChessPawsTts(applicationContext, flutterEngine.dartExecutor.binaryMessenger)

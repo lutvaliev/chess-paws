@@ -15,12 +15,14 @@ import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
 import 'package:chess_paws/core/widgets/opponent_face.dart';
 import 'package:chess_paws/core/widgets/reward_strip.dart';
+import 'package:chess_paws/core/widgets/waiting_uhu.dart';
 import 'package:chess_paws/data/entitlements/entitlement_service.dart';
 import 'package:chess_paws/data/progress/profile.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
 import 'package:chess_paws/data/rewards/reward_reveal.dart';
 import 'package:chess_paws/data/rewards/rewards_repository.dart';
+import 'package:chess_paws/data/screen_time/activity_limit.dart';
 import 'package:chess_paws/features/play_vs_ai/forest_opponent.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -90,14 +92,66 @@ class GameScreen extends ConsumerWidget {
         !ref.watch(entitlementServiceProvider).canAccess(opponent.tier)) {
       return const _Redirect(to: AppRoutes.play);
     }
-    return _GameView(opponent: opponent);
+    return _GameLoader(key: ValueKey(opponent), opponent: opponent);
+  }
+}
+
+/// Reads the unfinished game first, so no new game is seen before it.
+class _GameLoader extends ConsumerStatefulWidget {
+  const _GameLoader({required this.opponent, super.key});
+
+  final ForestOpponent opponent;
+
+  @override
+  ConsumerState<_GameLoader> createState() => _GameLoaderState();
+}
+
+class _GameLoaderState extends ConsumerState<_GameLoader> {
+  Game? _game;
+
+  @override
+  void initState() {
+    super.initState();
+    final games = ref.read(unfinishedGamesProvider);
+    _game = games.known(widget.opponent);
+    if (_game == null) {
+      unawaited(
+        games.resume(widget.opponent).then((game) {
+          if (mounted) setState(() => _game = game);
+        }),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final game = _game;
+    if (game != null) return _GameView(opponent: widget.opponent, game: game);
+    return Scaffold(
+      backgroundColor: ForestPalette.cream,
+      body: SafeArea(
+        child: Column(
+          children: [
+            BoardTopBar(
+              ageMode: AgeMode.junior,
+              onHome: () => context.go(AppRoutes.play),
+              onRepeat: () {},
+            ),
+            const Expanded(child: WaitingUhu(emptyAtFirst: true)),
+          ],
+        ),
+      ),
+    );
   }
 }
 
 class _GameView extends ConsumerStatefulWidget {
-  const _GameView({required this.opponent});
+  const _GameView({required this.opponent, required this.game});
 
   final ForestOpponent opponent;
+
+  /// The game to begin with.
+  final Game game;
 
   @override
   ConsumerState<_GameView> createState() => _GameViewState();
@@ -112,9 +166,13 @@ class _GameViewState extends ConsumerState<_GameView> {
   late final VoiceService _voice = ref.read(voiceServiceProvider);
   late final UnfinishedGames _games = ref.read(unfinishedGamesProvider);
   late final GameSession _session;
+  final _events = ActivityEvents();
   late Game _seen;
   Move? _seenHint;
   var _left = false;
+
+  /// The limit was reached before the game ended: no new game is offered.
+  var _homeOnly = false;
 
   /// What the win on the screen has earned.
   List<Reward> _news = const [];
@@ -125,7 +183,7 @@ class _GameViewState extends ConsumerState<_GameView> {
     _session = GameSession(
       opponent: ref.read(opponentFactoryProvider)(widget.opponent.level),
       hintSource: ref.read(hintSourceProvider),
-      game: _games.resume(widget.opponent),
+      game: widget.game,
     )..addListener(_onSession);
     _seen = _session.game;
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -142,7 +200,9 @@ class _GameViewState extends ConsumerState<_GameView> {
       final movePlayed = game.moves.length > _seen.moves.length;
       _seen = game;
       _news = const [];
-      _games.save(widget.opponent, _session);
+      unawaited(_games.save(widget.opponent, game));
+      if (!game.isOver) _events.resumed();
+      _events.moved();
       if (movePlayed) _react(game);
     }
     final hint = _session.hint;
@@ -164,7 +224,10 @@ class _GameViewState extends ConsumerState<_GameView> {
         [if (winner == null) _drawKey else _winKey],
         kind: VoiceLineKind.praise,
       );
-      if (winner == _session.childSide) unawaited(_won(game, praise));
+      _homeOnly = _events.limitReached;
+      _events.finished(
+        winner == _session.childSide ? _won(game, praise) : praise,
+      );
     } else if (game.position.isCheck &&
         game.position.sideToMove == _session.childSide) {
       _feedback(_checkKey);
@@ -185,9 +248,9 @@ class _GameViewState extends ConsumerState<_GameView> {
           ),
         );
     bool gone() => _left || !mounted || !identical(game, _session.game);
-    if (news.isEmpty || gone()) return;
-    setState(() => _news = news);
-    if (await praise == VoiceOutcome.interrupted || gone()) return;
+    if (!gone() && news.isNotEmpty) setState(() => _news = news);
+    final outcome = await praise;
+    if (news.isEmpty || outcome == VoiceOutcome.interrupted || gone()) return;
     await _voice.say(newRewardLines(news), kind: VoiceLineKind.praise);
   }
 
@@ -226,6 +289,18 @@ class _GameViewState extends ConsumerState<_GameView> {
     context.go(AppRoutes.play);
   }
 
+  /// A confirmed restart, or the one after the end.
+  void _restart() {
+    if (!_events.limitReached) return _session.restart();
+    unawaited(_games.save(widget.opponent, Game()));
+    _events.endsInsteadOfAnotherRun();
+  }
+
+  /// The reply has been made and nothing moves any more.
+  void _moveEnded(Move move) {
+    if (!_left && _session.canMove) _events.naturalPause();
+  }
+
   @override
   void dispose() {
     _session
@@ -244,97 +319,112 @@ class _GameViewState extends ConsumerState<_GameView> {
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) _stopPlaying();
       },
-      child: Scaffold(
-        backgroundColor: ForestPalette.cream,
-        body: SafeArea(
-          child: Column(
-            children: [
-              BoardTopBar(
-                ageMode: AgeMode.junior,
-                onHome: _leave,
-                onRepeat: _repeat,
-              ),
-              _StatusRow(opponent: widget.opponent, session: _session),
-              Expanded(
-                child: Stack(
-                  children: [
-                    Positioned.fill(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: BoardThemeScope(
-                          themeId: ref.watch(boardThemeProvider),
-                          child: ChessBoard(
-                            position: game.position,
-                            lastMove: _session.lastMove,
-                            interactiveSides: InteractiveSides.sun,
-                            showCoordinates: true,
-                            glowSquares: {?hint?.from, ?hint?.to},
-                            enabled: _session.canMove,
-                            onMove: _session.play,
-                          ),
-                        ),
-                      ),
-                    ),
-                    if (outcome != null)
+      child: ActivityLimit(
+        events: _events,
+        isQuiet: () => _session.canMove,
+        onStop: _stopPlaying,
+        interruptedEntry: () =>
+            game.moves.isEmpty ? BedtimeEntry.played : BedtimeEntry.gameWaits,
+        child: Scaffold(
+          backgroundColor: ForestPalette.cream,
+          body: SafeArea(
+            child: Column(
+              children: [
+                BoardTopBar(
+                  ageMode: AgeMode.junior,
+                  onHome: _leave,
+                  onRepeat: _repeat,
+                ),
+                _StatusRow(opponent: widget.opponent, session: _session),
+                Expanded(
+                  child: Stack(
+                    children: [
                       Positioned.fill(
-                        child: GameEndOverlay(
-                          outcome: outcome,
-                          ageMode: AgeMode.junior,
-                          onRestart: _session.restart,
-                          onHome: _leave,
-                          rewards: _news.isEmpty
-                              ? null
-                              : RewardStrip(
-                                  cards: rewardCards(_news),
-                                  cardSize: 80,
-                                ),
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    _Tool(
-                      label: l10n.playUndo,
-                      icon: Icons.undo_rounded,
-                      onPressed: _session.canUndo ? _session.undo : null,
-                    ),
-                    Semantics(
-                      button: true,
-                      enabled: _session.canMove,
-                      label: l10n.playHint,
-                      excludeSemantics: true,
-                      onTap: _session.canMove ? _askHint : null,
-                      child: GestureDetector(
-                        onTap: _session.canMove ? _askHint : null,
-                        child: AnimatedOpacity(
-                          opacity: _session.canMove ? 1 : 0.4,
-                          duration: const Duration(milliseconds: 150),
-                          child: Container(
-                            width: 72,
-                            height: 72,
-                            alignment: Alignment.center,
-                            decoration: const BoxDecoration(
-                              color: ForestPalette.flowerYellow,
-                              shape: BoxShape.circle,
-                            ),
-                            child: UhuView(
-                              size: 52,
-                              thinking: _session.hintPending,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                          child: BoardThemeScope(
+                            themeId: ref.watch(boardThemeProvider),
+                            child: ChessBoard(
+                              position: game.position,
+                              lastMove: _session.lastMove,
+                              interactiveSides: InteractiveSides.sun,
+                              showCoordinates: true,
+                              glowSquares: {?hint?.from, ?hint?.to},
+                              enabled: _session.canMove,
+                              onMove: _session.play,
+                              onMoveAnimationEnd: _moveEnded,
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    RestartWithConfirm(size: 56, onRestart: _session.restart),
-                  ],
+                      if (outcome != null)
+                        Positioned.fill(
+                          child: GameEndOverlay(
+                            outcome: outcome,
+                            ageMode: AgeMode.junior,
+                            onRestart: _homeOnly ? null : _restart,
+                            onHome: _leave,
+                            rewards: _news.isEmpty
+                                ? null
+                                : RewardStrip(
+                                    cards: rewardCards(_news),
+                                    cardSize: 80,
+                                  ),
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+                // With only the house offered, nothing else is left to press.
+                Visibility(
+                  maintainSize: true,
+                  maintainState: true,
+                  maintainAnimation: true,
+                  visible: outcome == null || !_homeOnly,
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        _Tool(
+                          label: l10n.playUndo,
+                          icon: Icons.undo_rounded,
+                          onPressed: _session.canUndo ? _session.undo : null,
+                        ),
+                        Semantics(
+                          button: true,
+                          enabled: _session.canMove,
+                          label: l10n.playHint,
+                          excludeSemantics: true,
+                          onTap: _session.canMove ? _askHint : null,
+                          child: GestureDetector(
+                            onTap: _session.canMove ? _askHint : null,
+                            child: AnimatedOpacity(
+                              opacity: _session.canMove ? 1 : 0.4,
+                              duration: const Duration(milliseconds: 150),
+                              child: Container(
+                                width: 72,
+                                height: 72,
+                                alignment: Alignment.center,
+                                decoration: const BoxDecoration(
+                                  color: ForestPalette.flowerYellow,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: UhuView(
+                                  size: 52,
+                                  thinking: _session.hintPending,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                        RestartWithConfirm(size: 56, onRestart: _restart),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),

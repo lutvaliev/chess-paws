@@ -14,6 +14,7 @@ import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
 import 'package:chess_paws/data/rewards/reward_reveal.dart';
+import 'package:chess_paws/data/screen_time/activity_limit.dart';
 import 'package:chess_paws/features/lessons/engine/lesson_engine.dart';
 import 'package:chess_paws/features/lessons/engine/lesson_voice_keys.dart';
 import 'package:chess_paws/features/lessons/lesson_controller.dart';
@@ -131,53 +132,58 @@ class _LessonErrorState extends ConsumerState<_LessonError> {
     unawaited(_voice.say(const [LessonVoiceKeys.oopsMap]));
   }
 
-  @override
-  void dispose() {
+  /// At once, not in [dispose]: the next screen may be speaking by then.
+  void _leave() {
     _voice.stop();
-    super.dispose();
+    _goToMap(context);
   }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final toddler = widget.mode == AgeMode.toddler;
-    return SafeArea(
-      child: Column(
-        children: [
-          BoardTopBar(
-            ageMode: widget.mode,
-            onHome: () => _goToMap(context),
-            onRepeat: () => unawaited(_voice.repeatLast()),
-          ),
-          Expanded(
-            child: Center(
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    UhuView(
-                      size: 128,
-                      label: l10n.repeatButtonLabel,
-                      onTap: () => unawaited(_voice.repeatLast()),
-                    ),
-                    const SizedBox(height: 24),
-                    RoundButton(
-                      key: const ValueKey('lesson-error-map'),
-                      diameter: toddler ? 96 : 72,
-                      label: l10n.lessonBackToMap,
-                      onPressed: () => _goToMap(context),
-                      child: const Icon(
-                        Icons.home_rounded,
-                        color: ForestPalette.ink,
-                        size: 40,
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) _voice.stop();
+      },
+      child: SafeArea(
+        child: Column(
+          children: [
+            BoardTopBar(
+              ageMode: widget.mode,
+              onHome: _leave,
+              onRepeat: () => unawaited(_voice.repeatLast()),
+            ),
+            Expanded(
+              child: Center(
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      UhuView(
+                        size: 128,
+                        label: l10n.repeatButtonLabel,
+                        onTap: () => unawaited(_voice.repeatLast()),
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 24),
+                      RoundButton(
+                        key: const ValueKey('lesson-error-map'),
+                        diameter: toddler ? 96 : 72,
+                        label: l10n.lessonBackToMap,
+                        onPressed: _leave,
+                        child: const Icon(
+                          Icons.home_rounded,
+                          color: ForestPalette.ink,
+                          size: 40,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -196,6 +202,7 @@ class _LessonRun extends ConsumerStatefulWidget {
 class _LessonRunState extends ConsumerState<_LessonRun>
     with WidgetsBindingObserver {
   late final LessonController _c;
+  final _events = ActivityEvents();
 
   @override
   void initState() {
@@ -207,6 +214,7 @@ class _LessonRunState extends ConsumerState<_LessonRun>
       haptics: ref.read(hapticsServiceProvider),
       progress: ref.read(progressRepositoryProvider),
       ledger: ref.read(rewardLedgerProvider),
+      limit: _events,
       timings: ref.read(lessonTimingsProvider),
     );
     WidgetsBinding.instance.addObserver(this);
@@ -238,9 +246,18 @@ class _LessonRunState extends ConsumerState<_LessonRun>
 
   @override
   Widget build(BuildContext context) {
-    return ListenableBuilder(
-      listenable: _c,
-      builder: (context, _) => _LessonLayout(controller: _c),
+    return ActivityLimit(
+      events: _events,
+      onStop: _c.stop,
+      child: PopScope(
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop) _c.stop();
+        },
+        child: ListenableBuilder(
+          listenable: _c,
+          builder: (context, _) => _LessonLayout(controller: _c),
+        ),
+      ),
     );
   }
 }
@@ -253,6 +270,12 @@ class _LessonLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = controller;
+    // Uhu stops talking first: the next screen speaks at once.
+    void leave(String route) {
+      c.stop();
+      context.go(route);
+    }
+
     final l10n = AppLocalizations.of(context);
     final launch = c.launch;
     final mode = launch.mode;
@@ -350,11 +373,13 @@ class _LessonLayout extends StatelessWidget {
         news: rewardCards(c.news),
         onStarShown: c.onStarShown,
         onStarsDone: c.onStarsDone,
-        onMap: () => _goToMap(context),
-        onReplay: c.replay,
+        onMap: () => leave(AppRoutes.map),
+        onReplay: c.homeOnly ? null : c.replay,
         replayKick: c.replayKick,
-        onNext: next == null ? null : () => context.go(AppRoutes.lesson(next)),
-        completesChapter: launch.after.completesChapter,
+        onNext: next == null || c.homeOnly
+            ? null
+            : () => leave(AppRoutes.lesson(next)),
+        completesChapter: launch.after.completesChapter || c.homeOnly,
       ),
     };
 
@@ -371,7 +396,7 @@ class _LessonLayout extends StatelessWidget {
                   height: toddler ? 72 : 56,
                   child: BoardTopBar(
                     ageMode: mode,
-                    onHome: () => _goToMap(context),
+                    onHome: () => leave(AppRoutes.map),
                     onRepeat: c.repeat,
                     // The reward has its own Map / Replay / Next buttons.
                     showHome: !reward,

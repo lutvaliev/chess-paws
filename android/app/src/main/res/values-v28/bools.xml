@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 9+: the rules in res/xml allow encrypted backups only. -->
+    <bool name="allow_backup">true</bool>
+</resources>

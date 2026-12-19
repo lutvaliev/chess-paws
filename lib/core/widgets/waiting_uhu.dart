@@ -6,7 +6,10 @@ import 'package:flutter/widgets.dart';
 /// Content is loading: Uhu is there at once and "thinks" if it takes longer
 /// than 300 ms. No spinner.
 class WaitingUhu extends StatefulWidget {
-  const WaitingUhu({super.key});
+  const WaitingUhu({this.emptyAtFirst = false, super.key});
+
+  /// Nothing at all during the first 300 ms.
+  final bool emptyAtFirst;
 
   @override
   State<WaitingUhu> createState() => _WaitingUhuState();
@@ -31,6 +34,7 @@ class _WaitingUhuState extends State<WaitingUhu> {
   }
 
   @override
-  Widget build(BuildContext context) =>
-      Center(child: UhuView(size: 96, thinking: _thinking));
+  Widget build(BuildContext context) => widget.emptyAtFirst && !_thinking
+      ? const SizedBox(height: 96)
+      : Center(child: UhuView(size: 96, thinking: _thinking));
 }

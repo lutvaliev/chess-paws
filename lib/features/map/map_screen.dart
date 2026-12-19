@@ -22,6 +22,7 @@ import 'package:chess_paws/data/progress/profile.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
 import 'package:chess_paws/data/rewards/rewards_repository.dart';
+import 'package:chess_paws/data/screen_time/screen_time.dart';
 import 'package:chess_paws/features/map/debug_menu.dart';
 import 'package:chess_paws/features/map/map_guide.dart';
 import 'package:chess_paws/features/map/map_layout.dart';
@@ -34,6 +35,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+
+/// What a map that is gone last showed.
+class MapMemory {
+  MapSnapshot? seen;
+}
+
+final mapMemoryProvider = Provider<MapMemory>((ref) => MapMemory());
 
 /// The forest map, the app's home (docs/ux/map.md). Renders the
 /// [LessonMap] for the stored age mode; Uhu's voice lives in [MapGuide].
@@ -51,6 +59,9 @@ class _MapScreenState extends ConsumerState<MapScreen>
     with WidgetsBindingObserver {
   late final MapGuide _guide;
   late final VoiceService _voice;
+  late final MapMemory _memory;
+  late final ProviderSubscription<bool> _limitSub;
+  var _limitReached = false;
   final _scroll = ScrollController();
   StreamSubscription<bool>? _speakingSub;
 
@@ -82,6 +93,13 @@ class _MapScreenState extends ConsumerState<MapScreen>
   void initState() {
     super.initState();
     final voice = _voice = ref.read(voiceServiceProvider);
+    _memory = ref.read(mapMemoryProvider);
+    // Not `ref.listen`: that one sleeps while the map is covered.
+    _limitSub = ref.container.listen(
+      screenTimeProvider.select((s) => s.limitReached),
+      (_, reached) => _limitReached = reached,
+      fireImmediately: true,
+    );
     _guide = MapGuide(
       voice: voice,
       onIdlePrompt: () => _update(() => _kick++),
@@ -168,6 +186,7 @@ class _MapScreenState extends ConsumerState<MapScreen>
 
   @override
   void dispose() {
+    if (_covered) _memory.seen = _seen;
     WidgetsBinding.instance.removeObserver(this);
     _arrivalGen++;
     _cancelWaits();
@@ -176,7 +195,10 @@ class _MapScreenState extends ConsumerState<MapScreen>
     unawaited(_speakingSub?.cancel());
     _speakingSub = null;
     _guide.dispose();
-    _voice.stop();
+    // At the limit, bedtime replaces this covered map and may be speaking
+    // already while the map only fades out.
+    _limitSub.close();
+    if (!(_covered && _limitReached)) _voice.stop();
     _slowTimer?.cancel();
     _scroll.dispose();
     super.dispose();
@@ -234,8 +256,15 @@ class _MapScreenState extends ConsumerState<MapScreen>
     final layout = map.mode == built.mode
         ? builtLayout
         : MapLayout.build(map, MapMetrics.forMode(map.mode));
-    final arrival = MapArrival.between(_seen, map);
+    var arrival = MapArrival.between(_seen, map);
     _seen = null;
+    // Bedtime came between the last result and this map: the stars fly now.
+    final before = _memory.seen;
+    _memory.seen = null;
+    if (arrival.kind == MapArrivalKind.coldStart && before != null) {
+      final late = MapArrival.between(before, map);
+      if (late.kind == MapArrivalKind.progressed) arrival = late;
+    }
     final lines = arrival.lines(greeted: settings.mapGreeted, map: map);
     final target = map.currentLessonId ?? _lastLesson(map);
 

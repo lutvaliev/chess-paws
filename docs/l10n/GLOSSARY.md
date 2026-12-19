@@ -134,6 +134,34 @@ suzanbağı * · chestnut = каштан = şabalıd · ginkgo = гинкго = 
 
 \* For a native speaker to confirm, see §6.
 
+## 3c. Parent zone and bedtime (Stage 7)
+
+Grown-ups are addressed formally (вы / siz). Button labels are commands to the app: ru infinitive
+("Добавить 15 минут"), az short imperative ("əlavə et"), as in "Davam et". Sentences and instructions to
+the grown-up use "siz" ("cəhd edin").
+
+| Concept | en | ru | az | Notes |
+|---|---|---|---|---|
+| Progress | Progress | Прогресс | İrəliləyiş | No grades, "weak", "behind" or "only" |
+| Level | level | уровень | səviyyə | Grown-ups only: a lesson, a mini-game level or an opponent |
+| Topic | topic | тема | mövzu | A chapter or a mini-game |
+| Good to practice | good to practice | полезно повторить | təkrarlamaq faydalıdır * | |
+| Age mode | age mode | возрастной режим | yaş rejimi | |
+| Nickname | nickname | прозвище | ləqəb * | Shown, never spoken. Cannot be inflected: use it alone or as an address ("…, {name}!") |
+| Play time | play time | время игры | oyun vaxtı | |
+| Time limit | time limit | лимит времени | vaxt limiti | Grown-ups only. The child never hears or sees it |
+| Lift for today (action / state) | turn off the limit today / no limit today | снять лимит на сегодня / сегодня без лимита | limiti bu gün söndür * / bu gün limit yoxdur | Take back: вернуть лимит на сегодня / limiti bu gün qaytar * |
+| Short durations | 25 min; 1 h 5 min | 25 мин; 1 ч 5 мин | 25 dəq; 1 saat 5 dəq * | Not inflected. Zero for screen readers: no play time / без игры / oyunsuz * |
+| Device backup | your own device backup | ваша резервная копия устройства | cihazınızın ehtiyat nüsxəsi | |
+| Unfinished game | unfinished game | неоконченная партия | yarımçıq qalmış oyun | Stored on the device |
+| Settings | settings | настройки | ayarlar | |
+| Forest at bedtime | the forest is resting | лес отдыхает | meşə dincəlir | Only for the forest; an animal that "rests" was captured |
+| Sleepy | the animals are sleepy | зверята хотят спать | heyvanların yuxusu gəlir | |
+| See you soon | see you soon | до скорой встречи | tezliklə görüşərik * | |
+
+Bedtime copy for the child never says: time is up, enough, no more, you must, night, tomorrow, "ask a grown-up for more"
+(ru: время вышло, хватит, больше нельзя, пора; az: vaxt bitdi, bəsdir, daha olmaz).
+
 ## 4. Words to avoid
 
 - "Ay!" as an interjection in az — collides with the Moon team name (Ay). Use "Vay!" / "Ups!".
@@ -192,6 +220,18 @@ suzanbağı * · chestnut = каштан = şabalıd · ginkgo = гинкго = 
     **ginkqo** (spelling), and **qoza** for "acorn" ("Palıd ağacında qozalar bitir").
 30. **Porsuqla / Ayı ilə oyunda qalib gəl** for "win a game with …".
 31. **Kirpi yumrulanıb tikanlı topa çevrilə bilir** ("curls up into a prickly ball") and **ulayır** (wolves "sing").
+32. **ləqəb** for nickname: neutral, or does it sound like a teasing name? Alternative: "əzizləmə adı".
+    Also "(istəyə görə)" for "(optional)".
+33. **Limiti bu gün söndür / qaytar** for "turn off the limit today / turn it back on" and **Limit dolanda**
+    ("when the limit is reached").
+34. **dəq** as the short form of "dəqiqə" (without a period), and **oyunsuz** for "no play time"
+    ("Bazar ertəsi, oyunsuz").
+35. **Təkrarlamaq faydalıdır** for "Good to practice": calm, not a judgement?
+36. **Tezliklə görüşərik!** for "See you soon!" and **Heyvanların yuxusu gəlir** for "The animals are sleepy".
+37. **yarımçıq qalmış oyunlar** (unfinished games), **ehtiyat nüsxəsi** (backup), **izləmə** (tracking),
+    **ayarlar** (settings; alternative "parametrlər").
+38. **Uhu heyvanları yatızdırır** for "Uhu puts the animals to sleep" (alternative "yatırır"), and
+    **Həmişə açıqdır** / **sönülü olanda** for a voice that is on / off.
 
 ## 7. Screen reader / UI notes (Stage 3)
 

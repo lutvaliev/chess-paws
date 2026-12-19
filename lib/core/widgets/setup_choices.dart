@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:chess_paws/core/audio/sfx.dart';
 import 'package:chess_paws/core/audio/sfx_service.dart';
 import 'package:chess_paws/core/board/board_semantics.dart';
@@ -22,7 +24,9 @@ class ChoiceCard extends ConsumerWidget {
     required this.label,
     required this.onTap,
     required this.child,
-    this.padding = const EdgeInsets.all(12),
+    this.words = const [],
+    this.minHeight = 0,
+    this.padding = const EdgeInsets.symmetric(horizontal: 32, vertical: 12),
     super.key,
   });
 
@@ -33,6 +37,19 @@ class ChoiceCard extends ConsumerWidget {
   final VoidCallback onTap;
   final Widget child;
   final EdgeInsets padding;
+
+  /// The texts in [child]. If one of their words is too long for the space
+  /// beside the check mark, they all stand below it, and no word is broken.
+  final List<(String, TextStyle)> words;
+  final double minHeight;
+
+  EdgeInsets _paddingFor(BuildContext context, double width) {
+    final room = width - padding.horizontal;
+    final fits = words.every(
+      (w) => longestWordWidth(context, w.$1, w.$2) <= room,
+    );
+    return fits ? padding : const EdgeInsets.fromLTRB(8, 28, 8, 12);
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -64,7 +81,20 @@ class ChoiceCard extends ConsumerWidget {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              Padding(padding: padding, child: child),
+              ConstrainedBox(
+                constraints: BoxConstraints(minHeight: minHeight),
+                child: Center(
+                  heightFactor: 1,
+                  child: words.isEmpty
+                      ? Padding(padding: padding, child: child)
+                      : LayoutBuilder(
+                          builder: (context, c) => Padding(
+                            padding: _paddingFor(context, c.maxWidth),
+                            child: child,
+                          ),
+                        ),
+                ),
+              ),
               if (selected)
                 const Positioned(
                   right: 6,
@@ -125,6 +155,12 @@ class LanguageChoice extends StatelessWidget {
   final String selected;
   final ValueChanged<String> onSelected;
 
+  static const _style = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w700,
+    color: ForestPalette.ink,
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -139,14 +175,8 @@ class LanguageChoice extends StatelessWidget {
               selected: selected == code,
               label: name,
               onTap: () => onSelected(code),
-              child: Text(
-                name,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w700,
-                  color: ForestPalette.ink,
-                ),
-              ),
+              words: [(name, _style)],
+              child: Text(name, textAlign: TextAlign.center, style: _style),
             ),
           ),
       ],
@@ -165,6 +195,17 @@ class AgeChoice extends StatelessWidget {
   /// `null`: nothing picked yet.
   final AgeMode? selected;
   final ValueChanged<AgeMode> onSelected;
+
+  static const _titleStyle = TextStyle(
+    fontSize: 18,
+    fontWeight: FontWeight.w800,
+    color: ForestPalette.ink,
+  );
+  static const _hintStyle = TextStyle(
+    fontSize: 15,
+    fontWeight: FontWeight.w600,
+    color: ForestPalette.inkSoft,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -187,24 +228,18 @@ class AgeChoice extends StatelessWidget {
               selected: selected == mode,
               label: '$title. $hint',
               onTap: () => onSelected(mode),
+              words: [(title, _titleStyle), (hint, _hintStyle)],
               child: Column(
                 children: [
                   Text(
                     title,
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w800,
-                      color: ForestPalette.ink,
-                    ),
+                    textAlign: TextAlign.center,
+                    style: _titleStyle,
                   ),
                   Text(
                     hint,
                     textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: ForestPalette.inkSoft,
-                    ),
+                    style: _hintStyle,
                   ),
                 ],
               ),
@@ -215,7 +250,8 @@ class AgeChoice extends StatelessWidget {
   }
 }
 
-/// Six animals, two per row; names only where reading is expected.
+/// Six animals, two per row; names only where reading is expected. One per
+/// row when a name would break inside a word.
 class AnimalChoice extends StatelessWidget {
   const AnimalChoice({
     required this.selected,
@@ -228,6 +264,13 @@ class AnimalChoice extends StatelessWidget {
   final ValueChanged<ForestAnimal> onSelected;
   final bool showNames;
 
+  static const double _cardPadding = 4;
+  static const _nameStyle = TextStyle(
+    fontSize: 16,
+    fontWeight: FontWeight.w700,
+    color: ForestPalette.ink,
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -238,27 +281,33 @@ class AnimalChoice extends StatelessWidget {
         selected: selected == animal,
         label: name,
         onTap: () => onSelected(animal),
-        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+        // The check mark sits beside the picture, the name below it.
+        padding: const EdgeInsets.symmetric(
+          horizontal: _cardPadding,
+          vertical: 10,
+        ),
         child: Column(
           children: [
             AnimalPiece(piece: animal.piece, size: showNames ? 64 : 80),
             if (showNames)
-              Text(
-                name,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                  color: ForestPalette.ink,
-                ),
-              ),
+              Text(name, textAlign: TextAlign.center, style: _nameStyle),
           ],
         ),
       );
     }
 
     const all = ForestAnimal.values;
-    return Column(
+    Widget column() => Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final animal in all)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: card(animal),
+          ),
+      ],
+    );
+    Widget pairs() => Column(
       children: [
         for (var i = 0; i < all.length; i += 2)
           Padding(
@@ -273,5 +322,38 @@ class AnimalChoice extends StatelessWidget {
           ),
       ],
     );
+    if (!showNames) return pairs();
+    return LayoutBuilder(
+      builder: (context, c) {
+        final room = (c.maxWidth - 10) / 2 - 2 * _cardPadding;
+        final fits = all.every(
+          (a) =>
+              longestWordWidth(
+                context,
+                animalName(l10n, a.piece.type),
+                _nameStyle,
+              ) <=
+              room,
+        );
+        return fits ? pairs() : column();
+      },
+    );
   }
+}
+
+/// Width of the longest word of [text] as shown in [context].
+double longestWordWidth(BuildContext context, String text, TextStyle style) {
+  final full = DefaultTextStyle.of(context).style.merge(style);
+  final scaler = MediaQuery.textScalerOf(context);
+  var longest = 0.0;
+  for (final word in text.split(' ')) {
+    final painter = TextPainter(
+      text: TextSpan(text: word, style: full),
+      textDirection: TextDirection.ltr,
+      textScaler: scaler,
+    )..layout();
+    longest = math.max(longest, painter.width);
+    painter.dispose();
+  }
+  return longest;
 }

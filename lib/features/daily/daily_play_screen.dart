@@ -36,8 +36,9 @@ typedef DailyLevelBuilder =
       required Widget Function(
         int stars,
         void Function(VoidCallback navigate) leave,
-        VoidCallback repeat,
-      )
+        VoidCallback repeat, {
+        required bool homeOnly,
+      })
       reward,
       Key? key,
     });
@@ -124,16 +125,18 @@ class _DailyPlayScreenState extends ConsumerState<DailyPlayScreen> {
               mode: mode,
               onWon: (_) => _won(quest),
               onHome: toMap,
-              reward: (stars, leave, repeat) => DailyReward(
-                stars: stars,
-                mode: mode,
-                win: _win,
-                news: rewardCards(_news),
-                onRepeat: repeat,
-                onMap: () => leave(toMap),
-                onReplay: () => leave(_replay),
-                onAlbum: () => leave(() => context.go(AppRoutes.album)),
-              ),
+              reward: (stars, leave, repeat, {required homeOnly}) =>
+                  DailyReward(
+                    stars: stars,
+                    mode: mode,
+                    win: _win,
+                    news: rewardCards(_news),
+                    homeOnly: homeOnly,
+                    onRepeat: repeat,
+                    onMap: () => leave(toMap),
+                    onReplay: () => leave(_replay),
+                    onAlbum: () => leave(() => context.go(AppRoutes.album)),
+                  ),
             )
           : SafeArea(
               child: failed
@@ -170,6 +173,7 @@ class DailyReward extends ConsumerWidget {
     required this.onMap,
     required this.onReplay,
     required this.onAlbum,
+    this.homeOnly = false,
     super.key,
   });
 
@@ -183,6 +187,9 @@ class DailyReward extends ConsumerWidget {
   final VoidCallback onMap;
   final VoidCallback onReplay;
   final VoidCallback onAlbum;
+
+  /// The map button alone, because the daily limit is reached.
+  final bool homeOnly;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -285,7 +292,8 @@ class DailyReward extends ConsumerWidget {
       ],
     );
 
-    final hasNews = news.isNotEmpty;
+    // With new rewards the album is the main button.
+    final hasNews = news.isNotEmpty && !homeOnly;
     final big = toddler ? 96.0 : 72.0;
     final small = toddler ? 80.0 : 56.0;
     final map = RoundButton(
@@ -325,19 +333,21 @@ class DailyReward extends ConsumerWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   if (hasNews) map else IdleBounce(amplitude: 6, child: map),
-                  const SizedBox(width: 16),
-                  RoundButton(
-                    key: const ValueKey('daily-replay'),
-                    diameter: small,
-                    label: l10n.lessonReplay,
-                    fill: ForestPalette.cream,
-                    onPressed: onReplay,
-                    child: const Icon(
-                      Icons.replay_rounded,
-                      color: ForestPalette.ink,
-                      size: 36,
+                  if (!homeOnly) ...[
+                    const SizedBox(width: 16),
+                    RoundButton(
+                      key: const ValueKey('daily-replay'),
+                      diameter: small,
+                      label: l10n.lessonReplay,
+                      fill: ForestPalette.cream,
+                      onPressed: onReplay,
+                      child: const Icon(
+                        Icons.replay_rounded,
+                        color: ForestPalette.ink,
+                        size: 36,
+                      ),
                     ),
-                  ),
+                  ],
                   if (hasNews) ...[
                     const SizedBox(width: 16),
                     IdleBounce(

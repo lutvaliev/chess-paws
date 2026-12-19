@@ -15,6 +15,12 @@ int calendarDayNumber(String day) =>
     DateTime.parse('${day}T00:00:00Z').millisecondsSinceEpoch ~/
     Duration.millisecondsPerDay;
 
+/// The inverse of [calendarDayNumber].
+String calendarDayFromNumber(int number) => DateTime.fromMillisecondsSinceEpoch(
+  number * Duration.millisecondsPerDay,
+  isUtc: true,
+).toIso8601String().substring(0, 10);
+
 /// The device clock; replaced in tests.
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 

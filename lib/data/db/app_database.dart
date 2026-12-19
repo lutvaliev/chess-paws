@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/settings/forest_animal.dart';
+import 'package:chess_paws/data/db/write_seal.dart';
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:path_provider/path_provider.dart';
@@ -63,6 +64,19 @@ class ProfileSettings extends Table {
 
   /// Id of the board theme; null = the default one (since v3).
   TextColumn get boardTheme => text().nullable()();
+
+  /// The child's nickname; null = none (since v4, D-027). Shown only: never
+  /// logged, never spoken.
+  TextColumn get nickname => text().nullable()();
+
+  /// Sound effects and haptics (since v4).
+  BoolColumn get sounds => boolean().withDefault(const Constant(true))();
+
+  /// Uhu's voice; ignored in the 3-5 mode (since v4).
+  BoolColumn get voice => boolean().withDefault(const Constant(true))();
+
+  /// Daily screen-time limit; null = off (since v4).
+  IntColumn get dailyLimitMinutes => integer().nullable()();
   DateTimeColumn get updatedAt => dateTime()();
 
   @override
@@ -100,12 +114,54 @@ class SeenRewards extends Table {
   Set<Column<Object>> get primaryKey => {profileId, rewardId};
 }
 
+/// Time in the app per local calendar day (D-027, since v4).
+@DataClassName('ScreenTimeDayRow')
+class ScreenTimeDays extends Table {
+  TextColumn get profileId => text()();
+
+  /// Local calendar day, `YYYY-MM-DD`.
+  TextColumn get day => text()();
+  IntColumn get secondsUsed => integer().withDefault(const Constant(0))();
+
+  /// Minutes a grown-up added to the limit for this day.
+  IntColumn get extraMinutes => integer().withDefault(const Constant(0))();
+
+  /// A grown-up lifted the limit for this day.
+  BoolColumn get limitLifted => boolean().withDefault(const Constant(false))();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {profileId, day};
+}
+
+/// Interrupted games against the computer, one per opponent (since v4).
+@DataClassName('SavedGameRow')
+class SavedGames extends Table {
+  TextColumn get profileId => text()();
+  TextColumn get opponentId => text()();
+
+  /// UCI moves from the initial position, separated by spaces. The child is
+  /// always White.
+  TextColumn get moves => text()();
+  DateTimeColumn get updatedAt => dateTime()();
+
+  @override
+  Set<Column<Object>> get primaryKey => {profileId, opponentId};
+}
+
 /// The app's local database (Drift on SQLite, D-001). Offline only.
 @DriftDatabase(
-  tables: [LessonResults, ProfileSettings, DailyQuests, SeenRewards],
+  tables: [
+    LessonResults,
+    ProfileSettings,
+    DailyQuests,
+    SeenRewards,
+    ScreenTimeDays,
+    SavedGames,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
-  AppDatabase(super.e);
+  AppDatabase(QueryExecutor e) : this._(e, WriteSeal());
 
   /// In-memory database for tests.
   factory AppDatabase.inMemory() => AppDatabase(NativeDatabase.memory());
@@ -121,9 +177,13 @@ class AppDatabase extends _$AppDatabase {
     }),
   );
 
+  AppDatabase._(QueryExecutor e, this._seal) : super(e.interceptWith(_seal));
+
+  final WriteSeal _seal;
+
   /// Bump together with a new step in [migration].
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -149,11 +209,64 @@ class AppDatabase extends _$AppDatabase {
           profileSettings.boardTheme,
         ]);
       }
+      if (from < 4) {
+        await m.createTable(screenTimeDays);
+        await m.createTable(savedGames);
+        await _addMissingSettingsColumns(m, [
+          profileSettings.nickname,
+          profileSettings.sounds,
+          profileSettings.voice,
+          profileSettings.dailyLimitMinutes,
+        ]);
+      }
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
+      // Changed or deleted values are overwritten in the file, so an old
+      // nickname does not stay behind in free space.
+      await customStatement('PRAGMA secure_delete = ON');
     },
   );
+
+  /// Deletes every row of every table and leaves nothing recoverable in the
+  /// database file or its journals (D-027).
+  ///
+  /// From the call on, every other write is refused. After success that is
+  /// final, so nothing still running can store old data again: close this
+  /// database and open a new one. After a failure the database can be used
+  /// again and the call repeated.
+  ///
+  /// Throws a [DataEraseException], which never contains stored values.
+  Future<void> eraseAllData() async {
+    try {
+      await _seal.seal();
+      await _seal.bypass(() async {
+        // Asks the file itself, so no table can be forgotten.
+        final tables = await customSelect(
+          "SELECT name FROM sqlite_master WHERE type = 'table' "
+          r"AND name NOT LIKE 'sqlite\_%' ESCAPE '\'",
+        ).map((r) => r.read<String>('name')).get();
+        await transaction(() async {
+          for (final table in tables) {
+            await customStatement('DELETE FROM "$table"');
+          }
+        });
+        // Rebuilds the file without the free pages of earlier versions.
+        await customStatement('VACUUM');
+        final checkpoint = await customSelect(
+          'PRAGMA wal_checkpoint(TRUNCATE)',
+        ).getSingle();
+        if (checkpoint.data.values.first != 0) {
+          throw StateError('The write-ahead log is busy');
+        }
+      });
+    } on Object catch (e, stack) {
+      _seal.unseal();
+      // The rows may be gone already: screens must show what is there.
+      markTablesUpdated(allTables);
+      Error.throwWithStackTrace(DataEraseException(e.runtimeType), stack);
+    }
+  }
 
   Future<void> _addMissingSettingsColumns(
     Migrator m,

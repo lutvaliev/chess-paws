@@ -94,6 +94,10 @@ class LessonEngine {
     this.coordinatesSetting = false,
     bool Function()? nextLessonAvailable,
     List<String> Function()? rewardLines,
+    bool Function()? limitReached,
+    bool Function()? wantsBreak,
+    bool Function()? onTaskBreak,
+    void Function()? onRewardTold,
     this.timings = const LessonTimings(),
     Random? random,
     LessonTimerFactory? timer,
@@ -102,6 +106,10 @@ class LessonEngine {
        _onCue = onCue,
        _nextLessonAvailable = nextLessonAvailable ?? _no,
        _rewardLines = rewardLines ?? _none,
+       _limitReached = limitReached ?? _no,
+       _wantsBreak = wantsBreak ?? _no,
+       _onTaskBreak = onTaskBreak ?? _no,
+       _onRewardTold = onRewardTold,
        _random = random ?? Random(),
        _timer = timer ?? Timer.new,
        _state = LessonState(
@@ -131,6 +139,19 @@ class LessonEngine {
 
   /// Lines about new rewards, said between the outro and the choice.
   final List<String> Function() _rewardLines;
+
+  /// The daily limit is reached: the reward offers nothing to play next.
+  final bool Function() _limitReached;
+
+  /// The next pause between tasks should be reported to [_onTaskBreak].
+  final bool Function() _wantsBreak;
+
+  /// A task is solved, its praise has ended and another task would follow.
+  /// `true` = the lesson ends here instead (parent_zone.md §10.3).
+  final bool Function() _onTaskBreak;
+
+  /// Stars, new rewards and praise are done.
+  final void Function()? _onRewardTold;
   final Random _random;
   final LessonTimerFactory _timer;
 
@@ -163,6 +184,9 @@ class LessonEngine {
   int? _lastPraise;
   LessonResult? _result;
   var _rewardVoiceStarted = false;
+
+  /// No line about what to play next; decided when the reward opens.
+  var _homeOnly = false;
 
   // Per task.
   Position? _position;
@@ -210,6 +234,8 @@ class LessonEngine {
       case LessonPhase.task when _task is WatchTask:
         _voice.stop();
         _startTask(_taskIndex);
+      case LessonPhase.reward when _homeOnly:
+        unawaited(_voice.say(_praiseLines(), kind: VoiceLineKind.praise));
       case LessonPhase.intro || LessonPhase.task || LessonPhase.reward:
         unawaited(_voice.repeatLast());
       case LessonPhase.celebrating:
@@ -338,7 +364,7 @@ class LessonEngine {
         // The stars / outro / choice lines were cut by the pause: play
         // them now if they never started, else replay the choice line.
         if (_rewardVoiceStarted) {
-          unawaited(_replayAfterResume(gen));
+          if (!_homeOnly) unawaited(_replayAfterResume(gen));
         } else {
           unawaited(_rewardVoice(gen));
         }
@@ -638,12 +664,19 @@ class LessonEngine {
     _completed++;
     _emit();
     _onCue(CueTaskSolved(squares, actor));
-    unawaited(_voice.say(_praiseKeys(), kind: VoiceLineKind.praise));
-    unawaited(_advanceAfterSuccess(gen));
+    final praise = _voice.say(_praiseKeys(), kind: VoiceLineKind.praise);
+    unawaited(_advanceAfterSuccess(gen, praise));
   }
 
-  Future<void> _advanceAfterSuccess(int gen) async {
+  Future<void> _advanceAfterSuccess(
+    int gen,
+    Future<VoiceOutcome> praise,
+  ) async {
     if (!await _sleep(timings.successHold, gen)) return;
+    if (_wantsBreak() && _taskIndex + 1 < lesson.tasks.length) {
+      await praise;
+      if (gen != _gen || _disposed || _onTaskBreak()) return;
+    }
     _startTask(_taskIndex + 1);
   }
 
@@ -673,6 +706,7 @@ class LessonEngine {
       hintPoints: _hintPoints,
     );
     _phase = LessonPhase.reward;
+    _homeOnly = _limitReached();
     _position = null;
     _lastMove = null;
     _enabled = false;
@@ -689,12 +723,11 @@ class LessonEngine {
     if (!await _sleep(timings.rewardVoiceDelay, gen)) return;
     _rewardVoiceStarted = true;
     unawaited(
-      _voice.say([
-        LessonVoiceKeys.lessonStars,
-        lesson.outro,
-        ..._rewardLines(),
-      ], kind: VoiceLineKind.praise),
+      _voice
+          .say(_praiseLines(), kind: VoiceLineKind.praise)
+          .then((_) => _onRewardTold?.call()),
     );
+    if (_homeOnly) return;
     // Queued behind the praise by the voice contract.
     unawaited(
       _voice.say([
@@ -705,6 +738,12 @@ class LessonEngine {
       ]),
     );
   }
+
+  List<String> _praiseLines() => [
+    LessonVoiceKeys.lessonStars,
+    lesson.outro,
+    ..._rewardLines(),
+  ];
 
   // ---------------------------------------------------------------------
   // Plumbing

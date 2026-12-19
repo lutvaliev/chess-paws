@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Backup and device-transfer rules for Android 12+ (D-020). Only the
-  progress database is allow-listed: results with stars, daily quest days,
-  seen rewards, costume, board theme, language, age band and chosen animal;
-  no name. Cloud backup is used only when it is end-to-end encrypted.
-  Revisit in Stage 7 when the child's name is stored.
+  Backup and device-transfer rules for Android 12+ (D-020, D-027). Only the
+  database is allow-listed: the optional nickname, results with stars, daily
+  quest days, seen rewards, costume, board theme, language, age band, chosen
+  animal, sound switches, the daily limit, the time used per day and
+  unfinished games. Cloud backup is used only when it is end-to-end encrypted.
 -->
 <data-extraction-rules>
     <cloud-backup disableIfNoEncryptionCapabilities="true">

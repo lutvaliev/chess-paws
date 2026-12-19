@@ -57,4 +57,11 @@ abstract final class ForestPalette {
   static const playGreen = Color(0xFF31583F);
   static const bubble = Color(0xFFFFFDF5);
   static const neutralPaw = Color(0xFFC9A86A);
+
+  /// Deleting data; nothing else is red.
+  static const danger = Color(0xFF9B2F23);
+
+  /// Bedtime screen.
+  static const duskSky = Color(0xFF35506A);
+  static const duskHill = Color(0xFF47684F);
 }

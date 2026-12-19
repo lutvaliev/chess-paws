@@ -4,11 +4,13 @@ import 'package:chess_paws/app/app.dart';
 import 'package:chess_paws/app/locale.dart';
 import 'package:chess_paws/app/router.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
+import 'package:chess_paws/core/utils/monotonic_clock.dart';
 import 'package:chess_paws/data/progress/profile.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
 import 'package:chess_paws/features/lessons/lesson_screen.dart';
 import 'package:chess_paws/features/map/map_screen.dart';
 import 'package:chess_paws/features/parent_zone/gate_challenge.dart';
+import 'package:chess_paws/features/parent_zone/gate_guard.dart';
 import 'package:chess_paws/features/parent_zone/parental_gate.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -66,7 +68,14 @@ void main() {
     usePhoneScreen(tester);
     tester.platformDispatcher.localesTestValue = const [Locale('en')];
     addTearDown(tester.platformDispatcher.clearLocalesTestValue);
-    container = ProviderContainer(overrides: feedback.overrides);
+    container = ProviderContainer(
+      overrides: [
+        ...feedback.overrides,
+        monotonicClockProvider.overrideWithValue(
+          () => tester.binding.clock.now().difference(DateTime(2020)),
+        ),
+      ],
+    );
     addTearDown(container.dispose);
     await container
         .read(settingsRepositoryProvider)
@@ -141,12 +150,14 @@ void main() {
     expect(shown(tester), isNot(first));
 
     await type(tester, shown(tester));
+    await tester.tap(find.byKey(const ValueKey('zone-settings')));
+    await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('language-az')), findsOneWidget);
 
     // Language changes at once and is saved.
     await tester.tap(find.byKey(const ValueKey('language-az')));
     await tester.pumpAndSettle();
-    expect(find.text('Böyüklər üçün'), findsOneWidget);
+    expect(find.text('Dil və səs'), findsOneWidget);
     final s = await container
         .read(settingsRepositoryProvider)
         .load(kDefaultProfileId);
@@ -166,7 +177,7 @@ void main() {
     await tester.pump(const Duration(seconds: 5));
   });
 
-  testWidgets('gate: own language links, three misses start over', (
+  testWidgets('gate: own language links, three misses bring a pause', (
     tester,
   ) async {
     await pumpApp(tester);
@@ -182,11 +193,16 @@ void main() {
     await tester.pumpAndSettle();
 
     await hold(tester, const Duration(milliseconds: 3100));
-    for (var i = 0; i < ParentalGate.maxMisses; i++) {
+    for (var i = 0; i < GateGuard.missesUntilPause; i++) {
       final n = shown(tester);
       await type(tester, n == 99 ? 98 : n + 1);
     }
     expect(find.byKey(const ValueKey('gate-words')), findsNothing);
+    expect(find.byKey(const ValueKey('gate-pause')), findsOneWidget);
+    expect(find.byKey(const ValueKey('gate-hold')), findsNothing);
+    await tester.pump(GateGuard.pause);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('gate-pause')), findsNothing);
     expect(find.byKey(const ValueKey('gate-hold')), findsOneWidget);
     await tester.pump(const Duration(seconds: 5));
   });

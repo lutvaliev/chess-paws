@@ -127,15 +127,18 @@ class _MinigameRunState extends ConsumerState<_MinigameRun> {
     mode: widget.mode,
     onWon: _won,
     onHome: () => context.go(AppRoutes.minigames),
-    reward: (stars, leave, repeat) => MinigameReward(
+    reward: (stars, leave, repeat, {required homeOnly}) => MinigameReward(
       stars: stars,
       mode: widget.mode,
       news: rewardCards(_news),
       onRepeat: repeat,
       onHub: () => leave(() => context.go(AppRoutes.minigames)),
-      onReplay: () => leave(
-        () => context.pushReplacement(AppRoutes.minigame(widget.level.id)),
-      ),
+      onReplay: homeOnly
+          ? null
+          : () => leave(
+              () =>
+                  context.pushReplacement(AppRoutes.minigame(widget.level.id)),
+            ),
     ),
   );
 }

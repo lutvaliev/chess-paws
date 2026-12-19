@@ -11,6 +11,7 @@ import 'package:chess_paws/core/widgets/uhu_bubble.dart';
 import 'package:chess_paws/core/widgets/uhu_voice_builder.dart';
 import 'package:chess_paws/data/content/content_repository.dart';
 import 'package:chess_paws/data/content/minigame_repository.dart';
+import 'package:chess_paws/data/progress/settings_repository.dart';
 import 'package:chess_paws/data/rewards/reward_place.dart';
 import 'package:chess_paws/data/rewards/rewards_repository.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
@@ -48,6 +49,7 @@ class RewardsUhuRow extends ConsumerWidget {
     final toddler = mode == AgeMode.toddler;
     final lines = ref.watch(voiceLinesProvider).value;
     final lang = Localizations.localeOf(context).languageCode;
+    final nickname = ref.watch(currentSettingsProvider).nickname;
     final size = toddler ? 72.0 : 56.0;
     final height = toddler
         ? size + 8
@@ -96,20 +98,40 @@ class RewardsUhuRow extends ConsumerWidget {
                   UhuBubble(maxHeight: size, picture: picture)
                 else if (!toddler)
                   Expanded(
-                    child: Semantics(
-                      header: true,
-                      child: Text(
-                        title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        textScaler: UhuBubble.scalerOf(context),
-                        style: const TextStyle(
-                          fontSize: 24,
-                          height: 1.2,
-                          fontWeight: FontWeight.w800,
-                          color: ForestPalette.ink,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Semantics(
+                          header: true,
+                          child: Text(
+                            title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            textScaler: UhuBubble.scalerOf(context),
+                            style: const TextStyle(
+                              fontSize: 24,
+                              height: 1.2,
+                              fontWeight: FontWeight.w800,
+                              color: ForestPalette.ink,
+                            ),
+                          ),
                         ),
-                      ),
+                        // Alone, because names cannot be inflected.
+                        if (nickname != null)
+                          Text(
+                            nickname,
+                            key: const ValueKey('rewards-nickname'),
+                            maxLines: 1,
+                            textScaler: UhuBubble.scalerOf(context),
+                            style: const TextStyle(
+                              fontSize: 16,
+                              height: 1.15,
+                              fontWeight: FontWeight.w700,
+                              color: ForestPalette.inkSoft,
+                            ),
+                          ),
+                      ],
                     ),
                   ),
               ],

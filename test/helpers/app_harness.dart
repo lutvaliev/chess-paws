@@ -6,6 +6,7 @@ import 'package:chess_paws/app/router.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/settings/forest_animal.dart';
 import 'package:chess_paws/core/utils/calendar_day.dart';
+import 'package:chess_paws/core/utils/monotonic_clock.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/data/content/daily_content.dart';
 import 'package:chess_paws/data/content/minigame_parser.dart';
@@ -13,6 +14,8 @@ import 'package:chess_paws/data/daily/daily_quest_repository.dart';
 import 'package:chess_paws/data/progress/profile.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
+import 'package:chess_paws/data/screen_time/screen_time_repository.dart';
+import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -67,6 +70,9 @@ class AppHarness {
     String? costume,
     String? theme,
     DailyContent? daily,
+    String? nickname,
+    int? limit,
+    int playedSeconds = 0,
     List<Override> overrides = const [],
   }) async {
     usePhoneScreen(tester, size: size);
@@ -77,6 +83,10 @@ class AppHarness {
       overrides: [
         ...feedback.overrides,
         clockProvider.overrideWithValue(() => now),
+        // Goes with the test's own time.
+        monotonicClockProvider.overrideWithValue(
+          () => tester.binding.clock.now().difference(DateTime(2020)),
+        ),
         dailyContentProvider.overrideWith((ref) async => daily ?? easyDaily),
         ...overrides,
       ],
@@ -88,6 +98,16 @@ class AppHarness {
     if (animal != null) await settings.setAnimal(kDefaultProfileId, animal);
     if (costume != null) await settings.setCostume(kDefaultProfileId, costume);
     if (theme != null) await settings.setBoardTheme(kDefaultProfileId, theme);
+    if (nickname != null) {
+      await settings.setNickname(kDefaultProfileId, nickname);
+    }
+    final time = container.read(screenTimeRepositoryProvider);
+    if (limit != null) {
+      await time.setLimit(kDefaultProfileId, calendarDay(now), limit);
+    }
+    if (playedSeconds > 0) {
+      await time.addSeconds(kDefaultProfileId, calendarDay(now), playedSeconds);
+    }
     for (final MapEntry(:key, :value) in done.entries) {
       await container
           .read(progressRepositoryProvider)
@@ -135,8 +155,91 @@ class AppHarness {
 
   String get location => container.read(routerProvider).state.uri.toString();
 
+  String get path => container.read(routerProvider).state.uri.path;
+
+  /// Today's play time goes on by [minutes] at once.
+  Future<void> play({required int minutes}) async {
+    await tester.pump(Duration(minutes: minutes));
+    await advance(0.1);
+  }
+
+  /// The app goes to the background and comes back; [whileHidden] happens in
+  /// between. Draws no frame after the return.
+  Future<void> hideAndReturn([Future<void> Function()? whileHidden]) async {
+    await hide();
+    await whileHidden?.call();
+    show();
+  }
+
+  Future<void> hide() async {
+    [
+      AppLifecycleState.inactive,
+      AppLifecycleState.hidden,
+      AppLifecycleState.paused,
+    ].forEach(tester.binding.handleAppLifecycleStateChanged);
+    await tester.pump();
+  }
+
+  void show() => [
+    AppLifecycleState.hidden,
+    AppLifecycleState.inactive,
+    AppLifecycleState.resumed,
+  ].forEach(tester.binding.handleAppLifecycleStateChanged);
+
+  /// The number the gate asks for, read from its words.
+  int get gateNumber {
+    final words = tester
+        .widget<Text>(find.byKey(const ValueKey('gate-words')))
+        .data;
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = lookupAppLocalizations(locale);
+      for (var t = 2; t <= 9; t++) {
+        for (var o = 1; o <= 9; o++) {
+          final number = l10n.numberTwoDigit(
+            l10n.numberTens('n$t'),
+            l10n.numberOnes('n$o'),
+          );
+          if (number == words) return t * 10 + o;
+        }
+      }
+    }
+    fail('unknown words: $words');
+  }
+
+  Future<void> holdGate() async {
+    final hold = find.byKey(const ValueKey('gate-hold'));
+    await tester.ensureVisible(hold);
+    final gesture = await tester.startGesture(tester.getCenter(hold));
+    await advance(3.3);
+    await gesture.up();
+    await advance(0.3);
+  }
+
+  Future<void> typeAtGate(int number) async {
+    for (final digit in '$number'.split('')) {
+      final key = find.byKey(ValueKey('gate-$digit'));
+      await tester.ensureVisible(key);
+      await tester.tap(key);
+      await tester.pump();
+    }
+    await advance(0.5);
+  }
+
+  /// From any screen into the open parent zone.
+  Future<void> openZone([String? then]) async {
+    await go(AppRoutes.grownUps);
+    await holdGate();
+    await typeAtGate(gateNumber);
+    if (then != null) await go(then);
+  }
+
   Future<void> tap(String key, {double wait = 0.6}) async {
-    await tester.tap(find.byKey(ValueKey(key)).last);
+    final target = find.byKey(ValueKey(key)).last;
+    if (target.hitTestable().evaluate().isEmpty) {
+      await tester.ensureVisible(target);
+      await tester.pump();
+    }
+    await tester.tap(target);
     await advance(wait);
   }
 

@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Auto Backup rules for Android 6–11 (D-020). Only the progress database is
-  backed up, and only when the backup is end-to-end encrypted. Everything
-  else (caches, TTS, shared preferences of plugins) stays on the device.
-  Revisit in Stage 7 when the child's name is stored.
+  Auto Backup rules for Android 9-11 (D-020, D-027). Only the database is
+  backed up, and only when the backup is encrypted with a client-side secret
+  or goes directly from phone to phone.
+  Everything else (caches, TTS, shared preferences of plugins) stays on the
+  device. requireFlags exists since Android 9 (API 28); on older versions
+  backups are off altogether, see allow_backup in res/values.
 -->
 <full-backup-content>
     <include domain="file" path="chess_paws.sqlite" requireFlags="clientSideEncryption" />
+    <include domain="file" path="chess_paws.sqlite" requireFlags="deviceToDeviceTransfer" />
 </full-backup-content>

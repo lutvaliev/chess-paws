@@ -15,6 +15,7 @@ import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
 import 'package:chess_paws/core/widgets/uhu_bubble.dart';
 import 'package:chess_paws/data/content/minigame_models.dart';
 import 'package:chess_paws/data/rewards/rewards_repository.dart';
+import 'package:chess_paws/data/screen_time/activity_limit.dart';
 import 'package:chess_paws/features/minigames/engine/minigame_session.dart';
 import 'package:chess_paws/features/minigames/minigame_controller.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
@@ -44,12 +45,15 @@ class MinigamePlay extends ConsumerStatefulWidget {
   /// The Home button during the level; Uhu is already quiet.
   final VoidCallback onHome;
 
-  /// Builds the reward. `leave` silences Uhu and then navigates.
+  /// Builds the reward. `leave` silences Uhu and then navigates; with
+  /// `homeOnly` the house is its only button, because the daily limit is
+  /// reached.
   final Widget Function(
     int stars,
     void Function(VoidCallback navigate) leave,
-    VoidCallback repeat,
-  )
+    VoidCallback repeat, {
+    required bool homeOnly,
+  })
   reward;
 
   @override
@@ -58,7 +62,13 @@ class MinigamePlay extends ConsumerStatefulWidget {
 
 class _MinigamePlayState extends ConsumerState<MinigamePlay> {
   late final MinigameController _controller;
+  final _events = ActivityEvents();
   var _rewardStars = 0;
+
+  /// The limit was reached before the reward appeared; decided once, so no
+  /// button disappears under a finger.
+  var _homeOnly = false;
+  Position? _position;
 
   /// The child has left; a second tap on the way out changes nothing.
   var _left = false;
@@ -74,8 +84,11 @@ class _MinigamePlayState extends ConsumerState<MinigamePlay> {
       haptics: ref.read(hapticsServiceProvider),
       onWon: (stars) {
         _rewardStars = stars;
+        _homeOnly = _events.limitReached;
+        _events.finished(_controller.told);
         _controller.rewardLines = widget.onWon(stars);
       },
+      onNaturalPause: _events.naturalPause,
     )..addListener(_onChange);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       unawaited(_controller.start());
@@ -86,11 +99,17 @@ class _MinigamePlayState extends ConsumerState<MinigamePlay> {
     if (_left) return;
     _left = true;
     _controller.leave();
-    navigate();
+    if (!_events.endsInsteadOfAnotherRun()) navigate();
   }
 
   void _onChange() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    final position = _controller.state.position;
+    if (position != _position) {
+      _position = position;
+      _events.moved();
+    }
+    setState(() {});
   }
 
   @override
@@ -109,7 +128,15 @@ class _MinigamePlayState extends ConsumerState<MinigamePlay> {
       _left = true;
       _controller.leave();
     },
-    child: _content(context),
+    child: ActivityLimit(
+      events: _events,
+      isQuiet: () => true,
+      onStop: () {
+        _left = true;
+        _controller.leave();
+      },
+      child: _content(context),
+    ),
   );
 
   Widget _content(BuildContext context) {
@@ -127,6 +154,7 @@ class _MinigamePlayState extends ConsumerState<MinigamePlay> {
           _rewardStars == 0 ? state.stars : _rewardStars,
           _leaveTo,
           _controller.repeat,
+          homeOnly: _homeOnly,
         ),
       );
     }

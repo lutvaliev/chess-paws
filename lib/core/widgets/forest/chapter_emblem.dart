@@ -188,12 +188,15 @@ class _CheckerPainter extends CustomPainter {
 
 /// Three small zigzag "z" strokes (sleeping), drawn lines, not a glyph.
 class ZzzPainter extends CustomPainter {
-  const ZzzPainter();
+  const ZzzPainter({this.color = const Color(0xB3243E30)});
+
+  /// By default `ink` at 70 %.
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = ForestPalette.ink.withValues(alpha: 0.7)
+      ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = math.max(1.5, size.width * 0.06)
       ..strokeCap = StrokeCap.round
@@ -214,5 +217,5 @@ class ZzzPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(ZzzPainter oldDelegate) => false;
+  bool shouldRepaint(ZzzPainter oldDelegate) => oldDelegate.color != color;
 }

@@ -11,6 +11,7 @@ import 'package:chess_paws/data/progress/profile.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/data/rewards/reward_reveal.dart';
 import 'package:chess_paws/data/rewards/rewards_repository.dart';
+import 'package:chess_paws/data/screen_time/activity_limit.dart';
 import 'package:chess_paws/features/lessons/engine/lesson_engine.dart';
 import 'package:chess_paws/features/lessons/lesson_launch.dart';
 import 'package:flutter/foundation.dart';
@@ -66,6 +67,7 @@ class LessonController extends ChangeNotifier {
     required HapticsService haptics,
     required ProgressRepository progress,
     RewardLedger? ledger,
+    ActivityEvents? limit,
     this.timings = const LessonTimings(),
     LessonTimerFactory? timer,
   }) : _voice = voice,
@@ -73,6 +75,7 @@ class LessonController extends ChangeNotifier {
        _haptics = haptics,
        _progress = progress,
        _ledger = ledger,
+       _limit = limit ?? ActivityEvents(),
        _timer = timer ?? Timer.new,
        _isReplay = launch.isReplay {
     _engine = _newEngine();
@@ -94,6 +97,10 @@ class LessonController extends ChangeNotifier {
   final HapticsService _haptics;
   final ProgressRepository _progress;
   final RewardLedger? _ledger;
+  final ActivityEvents _limit;
+
+  /// Completes when the reward of this run has been told.
+  var _told = Completer<void>();
   final LessonTimerFactory _timer;
 
   /// Board effects (miss ripple, found sparkle, invite hop, celebrate).
@@ -107,6 +114,7 @@ class LessonController extends ChangeNotifier {
   var _started = false;
   var _paused = false;
   var _disposed = false;
+  var _stopped = false;
   Timer? _bubbleTimer;
   Timer? _rewardIdleTimer;
   var _rewardIdleDone = false;
@@ -118,6 +126,7 @@ class LessonController extends ChangeNotifier {
   var _run = 0;
   LessonResult? _saved;
   List<Reward> _news = const [];
+  var _homeOnly = false;
 
   Lesson get lesson => launch.lesson;
 
@@ -142,6 +151,10 @@ class LessonController extends ChangeNotifier {
   /// The saved result of this run (reward screen).
   LessonResult? get saved => _saved;
 
+  /// The reward shows only the house: the daily limit was reached before it
+  /// appeared.
+  bool get homeOnly => _homeOnly;
+
   /// Rewards this run earned; empty until the result is saved.
   List<Reward> get news => _news;
 
@@ -154,8 +167,10 @@ class LessonController extends ChangeNotifier {
     isReplay: _isReplay,
     nextLessonAvailable: () => launch.after.nextLessonId != null,
     rewardLines: () => newRewardLines(_news),
-    // TODO(stage-7): pass the junior "show coordinates" setting from the
-    // Parent Zone (`coordinatesSetting`); until then `auto` means off.
+    limitReached: () => _homeOnly = _limit.limitReached,
+    wantsBreak: () => _limit.wantsPause,
+    onTaskBreak: _limit.naturalPause,
+    onRewardTold: _told.isCompleted ? null : _told.complete,
     timings: timings,
     timer: _timer,
   );
@@ -217,9 +232,12 @@ class LessonController extends ChangeNotifier {
 
   /// The reward's replay button: the same lesson from its intro.
   void replay() {
-    if (_disposed) return;
+    if (_disposed || _stopped || _limit.endsInsteadOfAnotherRun()) return;
+    _limit.resumed();
     _engine.dispose();
     _isReplay = true;
+    _homeOnly = false;
+    _told = Completer();
     _rewardIdleTimer?.cancel();
     _rewardIdleDone = false;
     _bubbleTimer?.cancel();
@@ -231,6 +249,17 @@ class LessonController extends ChangeNotifier {
     _state = _engine.state;
     notifyListeners();
     _engine.start();
+  }
+
+  /// The lesson ends where it is, because the child leaves it or at the
+  /// latest end of the daily limit: nothing is heard or saved any more. Call
+  /// it before the next screen opens, whose first line [dispose] would cut.
+  void stop() {
+    if (_disposed || _stopped) return;
+    _stopped = true;
+    _rewardIdleTimer?.cancel();
+    _rewardIdleDone = true;
+    _engine.dispose();
   }
 
   /// One reward star landed in its slot.
@@ -278,6 +307,9 @@ class LessonController extends ChangeNotifier {
         _sfx.play(Sfx.lessonCarrot);
         _haptics.play(Haptic.light);
       case CueTaskSolved(:final squares):
+        if (_state.completedTasks == _state.taskCount) {
+          _limit.finished(_told.future);
+        }
         signals.celebrate(squares);
         _sfx.play(Sfx.lessonTaskDone);
         _haptics.play(Haptic.medium);
@@ -289,6 +321,7 @@ class LessonController extends ChangeNotifier {
         notifyListeners();
       case CueLessonCompleted(:final result):
         _saved = result;
+        _limit.finished(_told.future);
         // Saved when the reward opens, before any animation (lesson.md §2).
         unawaited(_save(result, _run));
         notifyListeners();
@@ -363,7 +396,10 @@ class LessonController extends ChangeNotifier {
 
   // Reward: one gentle "want to play it again?" if the child waits.
   void _armRewardIdle() {
-    if (_paused || _rewardIdleDone || _state.phase != LessonPhase.reward) {
+    if (_paused ||
+        _homeOnly ||
+        _rewardIdleDone ||
+        _state.phase != LessonPhase.reward) {
       return;
     }
     final last = _voice.lastInstruction;

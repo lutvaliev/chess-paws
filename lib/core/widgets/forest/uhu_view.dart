@@ -18,6 +18,7 @@ class UhuView extends StatefulWidget {
     this.thinking = false,
     this.onTap,
     this.label,
+    this.arcColor = const Color(0x99243E30),
     super.key,
   });
 
@@ -30,6 +31,9 @@ class UhuView extends StatefulWidget {
 
   /// Screen-reader label when tappable ("Listen again").
   final String? label;
+
+  /// Color of the sound arcs; by default `ink` at 60 %.
+  final Color arcColor;
 
   @override
   State<UhuView> createState() => _UhuViewState();
@@ -113,7 +117,7 @@ class _UhuViewState extends State<UhuView> with SingleTickerProviderStateMixin {
               top: s * 0.18,
               width: s * 0.28,
               height: s * 0.36,
-              child: const CustomPaint(painter: _ArcsPainter()),
+              child: CustomPaint(painter: _ArcsPainter(widget.arcColor)),
             ),
           if (widget.pointing)
             Positioned(
@@ -143,12 +147,14 @@ class _UhuViewState extends State<UhuView> with SingleTickerProviderStateMixin {
 }
 
 class _ArcsPainter extends CustomPainter {
-  const _ArcsPainter();
+  const _ArcsPainter(this.color);
+
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
     final paint = Paint()
-      ..color = ForestPalette.ink.withValues(alpha: 0.6)
+      ..color = color
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = math.max(2, size.width * 0.08);
@@ -166,7 +172,7 @@ class _ArcsPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_ArcsPainter oldDelegate) => false;
+  bool shouldRepaint(_ArcsPainter oldDelegate) => oldDelegate.color != color;
 }
 
 class _WingPainter extends CustomPainter {

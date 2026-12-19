@@ -61,10 +61,12 @@ class FakeVoice implements VoiceService {
     );
     _lines.add(_currentLine);
     _set(speaking: true);
+    final heard = audible;
     _timer = Timer(lineDuration * keys.length, () {
       _current = null;
       _set(speaking: false);
-      c.complete(VoiceOutcome.played);
+      // As the real service: nothing was heard.
+      c.complete(heard ? VoiceOutcome.played : VoiceOutcome.unavailable);
     });
     return c.future;
   }

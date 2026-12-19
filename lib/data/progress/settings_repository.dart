@@ -5,7 +5,61 @@ import 'package:chess_paws/data/db/database_provider.dart';
 import 'package:chess_paws/data/progress/profile.dart';
 import 'package:drift/drift.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart' show StringCharacters;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+/// Minutes a grown-up can choose as the daily limit (D-027).
+const dailyLimitChoices = [15, 30, 45, 60];
+
+/// Longest nickname, in characters as people count them.
+const maxNicknameLength = 12;
+
+// Letters of every alphabet with their marks, space, hyphen, apostrophes
+// (docs/ux/parent_zone.md §5.2).
+//
+// Marks count only on a letter. Whatever else goes takes its own marks with
+// it, and the signs that only choose the look of an emoji or draw a key
+// around a digit always go.
+final _notInNickname = RegExp(
+  r"[^\p{L}\p{M} \-'’]\p{M}*"
+  r'|[\u{FE00}-\u{FE0F}\u{E0100}-\u{E01EF}\u{20D0}-\u{20FF}]'
+  r"|(?<=^|[ \-'’])\p{M}+",
+  unicode: true,
+);
+final _letter = RegExp(r'\p{L}', unicode: true);
+
+/// What may stay in the nickname field while typing: allowed characters
+/// only, at most [maxNicknameLength] of them. Spaces are not tidied yet.
+String filterNicknameInput(String input) => input
+    .replaceAll(RegExp(r'\s'), ' ')
+    .replaceAll(_notInNickname, '')
+    .characters
+    .take(maxNicknameLength)
+    .toString();
+
+/// The nickname as it is stored; `null` if it has no letter.
+String? normalizeNickname(String? input) {
+  if (input == null) return null;
+  final clean = filterNicknameInput(
+    input
+        .replaceAll(RegExp(r'\s'), ' ')
+        .replaceAll(_notInNickname, '')
+        .replaceAll(RegExp(' +'), ' ')
+        .trim(),
+  ).trimRight();
+  return _letter.hasMatch(clean) ? clean : null;
+}
+
+/// Saving a setting failed. Holds only the type of the cause: the text of a
+/// database error can contain the value.
+class SettingsSaveException implements Exception {
+  const SettingsSaveException(this.cause);
+
+  final Type cause;
+
+  @override
+  String toString() => 'SettingsSaveException($cause)';
+}
 
 /// Stored settings of one profile.
 @immutable
@@ -19,6 +73,10 @@ class StoredSettings {
     this.onboarded = false,
     this.costumeId,
     this.boardThemeId,
+    this.nickname,
+    this.sounds = true,
+    this.voice = true,
+    this.dailyLimitMinutes,
   });
 
   factory StoredSettings._fromRow(ProfileSettingsRow row) => StoredSettings(
@@ -30,6 +88,13 @@ class StoredSettings {
     onboarded: row.onboarded,
     costumeId: row.costume,
     boardThemeId: row.boardTheme,
+    nickname: row.nickname,
+    sounds: row.sounds,
+    voice: row.voice,
+    // Anything else counts as "off": a bad value must not lock a child out.
+    dailyLimitMinutes: dailyLimitChoices.contains(row.dailyLimitMinutes)
+        ? row.dailyLimitMinutes
+        : null,
   );
 
   /// Defaults before anything was saved (D-017: age mode 6–10).
@@ -56,6 +121,20 @@ class StoredSettings {
   /// longer exists: screens use `boardThemeProvider` instead.
   final String? boardThemeId;
 
+  /// The child's nickname, `null` = none. Shown only: never log it and never
+  /// pass it to the voice service (D-027).
+  final String? nickname;
+
+  /// Sound effects and haptics. Screens use `soundsEnabledProvider`.
+  final bool sounds;
+
+  /// The stored voice switch. It has no effect in the 3-5 mode: see
+  /// `voiceMutedProvider`.
+  final bool voice;
+
+  /// Daily screen-time limit, one of [dailyLimitChoices]; `null` = off.
+  final int? dailyLimitMinutes;
+
   @override
   bool operator ==(Object other) =>
       other is StoredSettings &&
@@ -66,7 +145,11 @@ class StoredSettings {
       other.animal == animal &&
       other.onboarded == onboarded &&
       other.costumeId == costumeId &&
-      other.boardThemeId == boardThemeId;
+      other.boardThemeId == boardThemeId &&
+      other.nickname == nickname &&
+      other.sounds == sounds &&
+      other.voice == voice &&
+      other.dailyLimitMinutes == dailyLimitMinutes;
 
   @override
   int get hashCode => Object.hash(
@@ -78,14 +161,20 @@ class StoredSettings {
     onboarded,
     costumeId,
     boardThemeId,
+    nickname,
+    sounds,
+    voice,
+    dailyLimitMinutes,
   );
 
+  /// Without the nickname, so it cannot get into a log.
   @override
   String toString() =>
       'StoredSettings(${ageMode.name}, subtitles: $subtitles, '
       'mapGreeted: $mapGreeted, language: $languageCode, '
       'animal: ${animal?.name}, onboarded: $onboarded, '
-      'costume: $costumeId, theme: $boardThemeId)';
+      'costume: $costumeId, theme: $boardThemeId, '
+      'sounds: $sounds, voice: $voice, limit: $dailyLimitMinutes)';
 }
 
 /// Per-profile settings (age mode, subtitles, first map greeting).
@@ -146,6 +235,38 @@ class SettingsRepository {
   Future<void> setBoardTheme(String profileId, String? themeId) =>
       _upsert(profileId, ProfileSettingsCompanion(boardTheme: Value(themeId)));
 
+  /// Stores [normalizeNickname] of [nickname]; `null` or empty removes it.
+  /// Throws a [SettingsSaveException], which never contains the nickname.
+  Future<void> setNickname(String profileId, String? nickname) async {
+    final value = normalizeNickname(nickname);
+    try {
+      await _upsert(
+        profileId,
+        ProfileSettingsCompanion(nickname: Value(value)),
+      );
+    } on Object catch (e, stack) {
+      Error.throwWithStackTrace(SettingsSaveException(e.runtimeType), stack);
+    }
+  }
+
+  Future<void> setSounds(String profileId, {required bool enabled}) =>
+      _upsert(profileId, ProfileSettingsCompanion(sounds: Value(enabled)));
+
+  Future<void> setVoice(String profileId, {required bool enabled}) =>
+      _upsert(profileId, ProfileSettingsCompanion(voice: Value(enabled)));
+
+  /// Sets the daily limit: one of [dailyLimitChoices], or `null` = off.
+  /// Screens call `ScreenTime.setLimit`, which also clears today's extras.
+  Future<void> setDailyLimit(String profileId, int? minutes) {
+    if (minutes != null && !dailyLimitChoices.contains(minutes)) {
+      throw ArgumentError.value(minutes, 'minutes', 'Not a daily limit');
+    }
+    return _upsert(
+      profileId,
+      ProfileSettingsCompanion(dailyLimitMinutes: Value(minutes)),
+    );
+  }
+
   Future<void> _upsert(String profileId, ProfileSettingsCompanion change) {
     final row = change.copyWith(
       profileId: Value(profileId),
@@ -176,3 +297,12 @@ final storedSettingsProvider = StreamProvider<StoredSettings>(
 /// in the right language and on the right screen without a flash. `null` in
 /// tests or when the database could not be read: the app then opens the map.
 final bootSettingsProvider = Provider<StoredSettings?>((ref) => null);
+
+/// The settings in force right now: the stored ones, before they are loaded
+/// (or if they cannot be) those read at the start, else the defaults.
+final currentSettingsProvider = Provider<StoredSettings>(
+  (ref) =>
+      ref.watch(storedSettingsProvider).value ??
+      ref.watch(bootSettingsProvider) ??
+      StoredSettings.defaults,
+);

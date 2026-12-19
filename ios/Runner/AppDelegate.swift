@@ -18,6 +18,9 @@ import UIKit
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "ChessPawsTts") {
       tts = ChessPawsTts(messenger: registrar.messenger())
     }
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "ChessPawsCover") {
+      ScreenCover.shared.listen(on: registrar.messenger())
+    }
   }
 }
 

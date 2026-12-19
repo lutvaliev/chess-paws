@@ -1,9 +1,13 @@
+import 'package:chess_paws/app/app_cover.dart';
+import 'package:chess_paws/app/bedtime_watch.dart';
 import 'package:chess_paws/app/locale.dart';
 import 'package:chess_paws/app/router.dart';
 import 'package:chess_paws/app/theme.dart';
 import 'package:chess_paws/core/board/costume.dart';
+import 'package:chess_paws/core/theme/status_bar.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/data/rewards/rewards_repository.dart';
+import 'package:chess_paws/data/screen_time/screen_time.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,14 +29,25 @@ class ChessPawsApp extends ConsumerWidget {
       localeListResolutionCallback: (preferred, _) =>
           resolveAppLocale(preferred),
       // Uhu speaks the app's language (never another one, D-017).
-      builder: (context, child) => VoiceLanguageSync(
-        // The child's costume is worn on every board (D-026).
-        child: Consumer(
-          builder: (context, ref, child) => CostumeScope(
-            costumeId: ref.watch(wornCostumeProvider)?.id,
-            child: child!,
+      builder: (context, child) => AppCover(
+        child: AnnotatedRegion(
+          // Dark signs on the light screens; bedtime sets its own.
+          value: StatusBar.onLight,
+          child: VoiceLanguageSync(
+            // Screen time is measured everywhere except in ScreenTimeExempt.
+            child: ScreenTimeHost(
+              // The child's costume is worn on every board (D-026).
+              child: BedtimeWatch(
+                child: Consumer(
+                  builder: (context, ref, child) => CostumeScope(
+                    costumeId: ref.watch(wornCostumeProvider)?.id,
+                    child: child!,
+                  ),
+                  child: child ?? const SizedBox.shrink(),
+                ),
+              ),
+            ),
           ),
-          child: child ?? const SizedBox.shrink(),
         ),
       ),
     );

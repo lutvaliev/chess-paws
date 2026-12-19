@@ -42,7 +42,9 @@ class AnimalPiecePainter extends CustomPainter {
     required this.colors,
     this.lift = 0,
     this.outlineFlash = 0,
+    this.outline,
     this.costume,
+    this.asleep = false,
   });
 
   final Piece piece;
@@ -54,8 +56,14 @@ class AnimalPiecePainter extends CustomPainter {
   /// 0..1: outline tinted towards `hint` (reduced-motion cue).
   final double outlineFlash;
 
+  /// Replaces the outline color, e.g. on a dark background.
+  final Color? outline;
+
   /// Worn by Sun pieces only; ignored for Moon.
   final Costume? costume;
+
+  /// Closed eyes (bedtime screen).
+  final bool asleep;
 
   /// Eye glints are omitted below this square size (§3.2).
   static const double glintMinSize = 44;
@@ -67,11 +75,13 @@ class AnimalPiecePainter extends CustomPainter {
     final worn = piece.side == Side.white ? costume : null;
     final palette = piecePalette(colors, piece.side, costume: worn);
     final shape = animalShape(piece.type, palette);
-    final outlineColor = Color.lerp(
-      colors.pieceOutline,
-      colors.hint,
-      outlineFlash.clamp(0, 1),
-    )!;
+    final outlineColor =
+        outline ??
+        Color.lerp(
+          colors.pieceOutline,
+          colors.hint,
+          outlineFlash.clamp(0, 1),
+        )!;
     // Outline = 4 % of the square, at least 1.5 pt (in 100-unit space).
     final unit = math.max(4, 150 / side).toDouble();
 
@@ -132,6 +142,10 @@ class AnimalPiecePainter extends CustomPainter {
     // Eyes with a glint (always friendly).
     final glint = side >= glintMinSize;
     for (final eye in shape.eyes) {
+      if (asleep) {
+        _paintClosedEye(canvas, eye);
+        continue;
+      }
       canvas.drawCircle(eye, 3.5, Paint()..color = colors.pieceOutline);
       if (glint) {
         canvas.drawCircle(
@@ -165,12 +179,26 @@ class AnimalPiecePainter extends CustomPainter {
     canvas.restore();
   }
 
+  /// A lid bending down, 8 units long and 3 wide.
+  void _paintClosedEye(Canvas canvas, Offset eye) => canvas.drawPath(
+    Path()
+      ..moveTo(eye.dx - 4, eye.dy - 1)
+      ..quadraticBezierTo(eye.dx, eye.dy + 4, eye.dx + 4, eye.dy - 1),
+    Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3
+      ..strokeCap = StrokeCap.round
+      ..color = colors.pieceOutline,
+  );
+
   @override
   bool shouldRepaint(AnimalPiecePainter old) =>
       old.piece != piece ||
       old.colors != colors ||
       old.lift != lift ||
       old.outlineFlash != outlineFlash ||
+      old.outline != outline ||
+      old.asleep != asleep ||
       old.costume != costume;
 }
 
@@ -182,12 +210,18 @@ class AnimalPiece extends StatelessWidget {
     required this.piece,
     this.size = 48,
     this.costume,
+    this.asleep = false,
+    this.outline,
     super.key,
   });
 
   final Piece piece;
   final double size;
   final Costume? costume;
+  final bool asleep;
+
+  /// Replaces the usual outline color.
+  final Color? outline;
 
   @override
   Widget build(BuildContext context) {
@@ -198,6 +232,8 @@ class AnimalPiece extends StatelessWidget {
           piece: piece,
           colors: ChessPawsColors.of(context),
           costume: costume,
+          asleep: asleep,
+          outline: outline,
         ),
       ),
     );

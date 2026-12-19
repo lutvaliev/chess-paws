@@ -1,10 +1,10 @@
-# Handoff: after Stage 6, before Stage 7
+# Handoff: after Stage 7, before Stage 8
 
 Short notes for the developer who takes over. Rules: `CLAUDE.md`. What to build: `docs/PROJECT_BRIEF.md` (§9, stages). Why things are as they are: `docs/DECISIONS.md`.
 
 ## Where we are
 
-Stages 0–6 are built. Stage 6 (D-026) added stickers and the album, costumes, board themes, the daily quest and the reward cards after a level.
+Stages 0–7 are built. Stage 7 (D-027) added the parent zone behind the gate, the child profile with an optional nickname, progress, sound switches, the daily time limit with the bedtime screen, stored unfinished games and "Delete all data".
 
 | Topic | Read |
 |---|---|
@@ -12,6 +12,8 @@ Stages 0–6 are built. Stage 6 (D-026) added stickers and the album, costumes, 
 | Reward and quest data | `docs/content/REWARDS_SCHEMA.md` |
 | Data layer | `lib/data/rewards/`, `lib/data/daily/`, database schema v3 |
 | Screens | `lib/features/rewards/`, `lib/features/daily/` |
+| Parent zone, time limit, bedtime | `docs/ux/parent_zone.md` |
+| Their code | `lib/features/parent_zone/`, `lib/features/bedtime/`, `lib/data/screen_time/`, `lib/data/erase/`, `lib/app/app_root.dart`, database schema v4 |
 
 ## Setup
 
@@ -20,15 +22,15 @@ Stages 0–6 are built. Stage 6 (D-026) added stickers and the album, costumes, 
 - Generated localizations are not committed. `app_database.g.dart` is.
 - Only iOS builds have been verified; there was no Android SDK on the build machine.
 
-## Next: Stage 7
+## Next: Stage 8
 
-Profile, age modes, parent zone, parental gate, screen-time limit (brief §3.6, §3.7). Start from `lib/features/parent_zone/` and D-024. Carry-overs from Stage 6 are at the end of D-026:
+Subscription and paywall with a test store (brief §4, D-005, D-006). Before `kUnlockAll` becomes false:
 
-- "Delete all data" must clear all four tables at once and leave nothing recoverable.
-- What the privacy policy has to list.
-- Revisit the backup rules once the child's name is stored (D-020).
+- Rewards do not respect paid access yet: see the Stage 8 notes at the end of D-026.
+- The gate question can be answered by a child who reads. Purchases, links and sign-in need a harder one (D-027).
+- Only the first three chapters exist, and they are free. Until Stage 10 there is little to sell.
 
-Before Stage 8 switches purchases on, read the Stage 8 notes in D-026: rewards do not respect paid access yet.
+Every new table must be covered by "Delete all data"; a test fails if one is forgotten.
 
 ## Still open
 
@@ -37,3 +39,6 @@ Before Stage 8 switches purchases on, read the Stage 8 notes in D-026: rewards d
 - Needs a real phone: VoiceOver / TalkBack, voice and sound, haptics, map scrolling on an old device, an app kill right after choosing a costume.
 - The map ignores taps while a page above it is closing (`lib/core/routing/leaving_pages.dart`), so a double tap does not open something else. Other lists, such as the mini-games hub, do not have this yet: wrap them in `CalmAfterLeaving`. A cancelled back swipe and the reduced-motion case have no test.
 - The last QA fixes were looked at on an iPhone 17 simulator: a counting level, double tap on Map, the wardrobe in both modes. Only tests cover small phones and the voice after leaving with two buttons pressed at once.
+- Stage 7 on Android has never been compiled: `MainActivity.kt` (recents picture), the backup rules and `values-v28`.
+- Stage 7 on a real phone: VoiceOver / TalkBack on bedtime and in the parent zone, the app-switcher cover, the nickname with az and ru keyboards.
+- Azerbaijani words of Stage 7 for a native speaker: `docs/l10n/GLOSSARY.md`, items 32–38.

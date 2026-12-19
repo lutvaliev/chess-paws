@@ -549,6 +549,54 @@ class $ProfileSettingsTable extends ProfileSettings
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _nicknameMeta = const VerificationMeta(
+    'nickname',
+  );
+  @override
+  late final GeneratedColumn<String> nickname = GeneratedColumn<String>(
+    'nickname',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _soundsMeta = const VerificationMeta('sounds');
+  @override
+  late final GeneratedColumn<bool> sounds = GeneratedColumn<bool>(
+    'sounds',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("sounds" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _voiceMeta = const VerificationMeta('voice');
+  @override
+  late final GeneratedColumn<bool> voice = GeneratedColumn<bool>(
+    'voice',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("voice" IN (0, 1))',
+    ),
+    defaultValue: const Constant(true),
+  );
+  static const VerificationMeta _dailyLimitMinutesMeta = const VerificationMeta(
+    'dailyLimitMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> dailyLimitMinutes = GeneratedColumn<int>(
+    'daily_limit_minutes',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _updatedAtMeta = const VerificationMeta(
     'updatedAt',
   );
@@ -571,6 +619,10 @@ class $ProfileSettingsTable extends ProfileSettings
     onboarded,
     costume,
     boardTheme,
+    nickname,
+    sounds,
+    voice,
+    dailyLimitMinutes,
     updatedAt,
   ];
   @override
@@ -632,6 +684,33 @@ class $ProfileSettingsTable extends ProfileSettings
         boardTheme.isAcceptableOrUnknown(data['board_theme']!, _boardThemeMeta),
       );
     }
+    if (data.containsKey('nickname')) {
+      context.handle(
+        _nicknameMeta,
+        nickname.isAcceptableOrUnknown(data['nickname']!, _nicknameMeta),
+      );
+    }
+    if (data.containsKey('sounds')) {
+      context.handle(
+        _soundsMeta,
+        sounds.isAcceptableOrUnknown(data['sounds']!, _soundsMeta),
+      );
+    }
+    if (data.containsKey('voice')) {
+      context.handle(
+        _voiceMeta,
+        voice.isAcceptableOrUnknown(data['voice']!, _voiceMeta),
+      );
+    }
+    if (data.containsKey('daily_limit_minutes')) {
+      context.handle(
+        _dailyLimitMinutesMeta,
+        dailyLimitMinutes.isAcceptableOrUnknown(
+          data['daily_limit_minutes']!,
+          _dailyLimitMinutesMeta,
+        ),
+      );
+    }
     if (data.containsKey('updated_at')) {
       context.handle(
         _updatedAtMeta,
@@ -689,6 +768,22 @@ class $ProfileSettingsTable extends ProfileSettings
         DriftSqlType.string,
         data['${effectivePrefix}board_theme'],
       ),
+      nickname: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}nickname'],
+      ),
+      sounds: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}sounds'],
+      )!,
+      voice: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}voice'],
+      )!,
+      dailyLimitMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}daily_limit_minutes'],
+      ),
       updatedAt: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}updated_at'],
@@ -736,6 +831,19 @@ class ProfileSettingsRow extends DataClass
 
   /// Id of the board theme; null = the default one (since v3).
   final String? boardTheme;
+
+  /// The child's nickname; null = none (since v4, D-027). Shown only: never
+  /// logged, never spoken.
+  final String? nickname;
+
+  /// Sound effects and haptics (since v4).
+  final bool sounds;
+
+  /// Uhu's voice; ignored in the 3-5 mode (since v4).
+  final bool voice;
+
+  /// Daily screen-time limit; null = off (since v4).
+  final int? dailyLimitMinutes;
   final DateTime updatedAt;
   const ProfileSettingsRow({
     required this.profileId,
@@ -747,6 +855,10 @@ class ProfileSettingsRow extends DataClass
     required this.onboarded,
     this.costume,
     this.boardTheme,
+    this.nickname,
+    required this.sounds,
+    required this.voice,
+    this.dailyLimitMinutes,
     required this.updatedAt,
   });
   @override
@@ -775,6 +887,14 @@ class ProfileSettingsRow extends DataClass
     if (!nullToAbsent || boardTheme != null) {
       map['board_theme'] = Variable<String>(boardTheme);
     }
+    if (!nullToAbsent || nickname != null) {
+      map['nickname'] = Variable<String>(nickname);
+    }
+    map['sounds'] = Variable<bool>(sounds);
+    map['voice'] = Variable<bool>(voice);
+    if (!nullToAbsent || dailyLimitMinutes != null) {
+      map['daily_limit_minutes'] = Variable<int>(dailyLimitMinutes);
+    }
     map['updated_at'] = Variable<DateTime>(updatedAt);
     return map;
   }
@@ -798,6 +918,14 @@ class ProfileSettingsRow extends DataClass
       boardTheme: boardTheme == null && nullToAbsent
           ? const Value.absent()
           : Value(boardTheme),
+      nickname: nickname == null && nullToAbsent
+          ? const Value.absent()
+          : Value(nickname),
+      sounds: Value(sounds),
+      voice: Value(voice),
+      dailyLimitMinutes: dailyLimitMinutes == null && nullToAbsent
+          ? const Value.absent()
+          : Value(dailyLimitMinutes),
       updatedAt: Value(updatedAt),
     );
   }
@@ -821,6 +949,10 @@ class ProfileSettingsRow extends DataClass
       onboarded: serializer.fromJson<bool>(json['onboarded']),
       costume: serializer.fromJson<String?>(json['costume']),
       boardTheme: serializer.fromJson<String?>(json['boardTheme']),
+      nickname: serializer.fromJson<String?>(json['nickname']),
+      sounds: serializer.fromJson<bool>(json['sounds']),
+      voice: serializer.fromJson<bool>(json['voice']),
+      dailyLimitMinutes: serializer.fromJson<int?>(json['dailyLimitMinutes']),
       updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
     );
   }
@@ -841,6 +973,10 @@ class ProfileSettingsRow extends DataClass
       'onboarded': serializer.toJson<bool>(onboarded),
       'costume': serializer.toJson<String?>(costume),
       'boardTheme': serializer.toJson<String?>(boardTheme),
+      'nickname': serializer.toJson<String?>(nickname),
+      'sounds': serializer.toJson<bool>(sounds),
+      'voice': serializer.toJson<bool>(voice),
+      'dailyLimitMinutes': serializer.toJson<int?>(dailyLimitMinutes),
       'updatedAt': serializer.toJson<DateTime>(updatedAt),
     };
   }
@@ -855,6 +991,10 @@ class ProfileSettingsRow extends DataClass
     bool? onboarded,
     Value<String?> costume = const Value.absent(),
     Value<String?> boardTheme = const Value.absent(),
+    Value<String?> nickname = const Value.absent(),
+    bool? sounds,
+    bool? voice,
+    Value<int?> dailyLimitMinutes = const Value.absent(),
     DateTime? updatedAt,
   }) => ProfileSettingsRow(
     profileId: profileId ?? this.profileId,
@@ -866,6 +1006,12 @@ class ProfileSettingsRow extends DataClass
     onboarded: onboarded ?? this.onboarded,
     costume: costume.present ? costume.value : this.costume,
     boardTheme: boardTheme.present ? boardTheme.value : this.boardTheme,
+    nickname: nickname.present ? nickname.value : this.nickname,
+    sounds: sounds ?? this.sounds,
+    voice: voice ?? this.voice,
+    dailyLimitMinutes: dailyLimitMinutes.present
+        ? dailyLimitMinutes.value
+        : this.dailyLimitMinutes,
     updatedAt: updatedAt ?? this.updatedAt,
   );
   ProfileSettingsRow copyWithCompanion(ProfileSettingsCompanion data) {
@@ -885,6 +1031,12 @@ class ProfileSettingsRow extends DataClass
       boardTheme: data.boardTheme.present
           ? data.boardTheme.value
           : this.boardTheme,
+      nickname: data.nickname.present ? data.nickname.value : this.nickname,
+      sounds: data.sounds.present ? data.sounds.value : this.sounds,
+      voice: data.voice.present ? data.voice.value : this.voice,
+      dailyLimitMinutes: data.dailyLimitMinutes.present
+          ? data.dailyLimitMinutes.value
+          : this.dailyLimitMinutes,
       updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
     );
   }
@@ -901,6 +1053,10 @@ class ProfileSettingsRow extends DataClass
           ..write('onboarded: $onboarded, ')
           ..write('costume: $costume, ')
           ..write('boardTheme: $boardTheme, ')
+          ..write('nickname: $nickname, ')
+          ..write('sounds: $sounds, ')
+          ..write('voice: $voice, ')
+          ..write('dailyLimitMinutes: $dailyLimitMinutes, ')
           ..write('updatedAt: $updatedAt')
           ..write(')'))
         .toString();
@@ -917,6 +1073,10 @@ class ProfileSettingsRow extends DataClass
     onboarded,
     costume,
     boardTheme,
+    nickname,
+    sounds,
+    voice,
+    dailyLimitMinutes,
     updatedAt,
   );
   @override
@@ -932,6 +1092,10 @@ class ProfileSettingsRow extends DataClass
           other.onboarded == this.onboarded &&
           other.costume == this.costume &&
           other.boardTheme == this.boardTheme &&
+          other.nickname == this.nickname &&
+          other.sounds == this.sounds &&
+          other.voice == this.voice &&
+          other.dailyLimitMinutes == this.dailyLimitMinutes &&
           other.updatedAt == this.updatedAt);
 }
 
@@ -945,6 +1109,10 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
   final Value<bool> onboarded;
   final Value<String?> costume;
   final Value<String?> boardTheme;
+  final Value<String?> nickname;
+  final Value<bool> sounds;
+  final Value<bool> voice;
+  final Value<int?> dailyLimitMinutes;
   final Value<DateTime> updatedAt;
   final Value<int> rowid;
   const ProfileSettingsCompanion({
@@ -957,6 +1125,10 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     this.onboarded = const Value.absent(),
     this.costume = const Value.absent(),
     this.boardTheme = const Value.absent(),
+    this.nickname = const Value.absent(),
+    this.sounds = const Value.absent(),
+    this.voice = const Value.absent(),
+    this.dailyLimitMinutes = const Value.absent(),
     this.updatedAt = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -970,6 +1142,10 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     this.onboarded = const Value.absent(),
     this.costume = const Value.absent(),
     this.boardTheme = const Value.absent(),
+    this.nickname = const Value.absent(),
+    this.sounds = const Value.absent(),
+    this.voice = const Value.absent(),
+    this.dailyLimitMinutes = const Value.absent(),
     required DateTime updatedAt,
     this.rowid = const Value.absent(),
   }) : profileId = Value(profileId),
@@ -984,6 +1160,10 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     Expression<bool>? onboarded,
     Expression<String>? costume,
     Expression<String>? boardTheme,
+    Expression<String>? nickname,
+    Expression<bool>? sounds,
+    Expression<bool>? voice,
+    Expression<int>? dailyLimitMinutes,
     Expression<DateTime>? updatedAt,
     Expression<int>? rowid,
   }) {
@@ -997,6 +1177,10 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
       if (onboarded != null) 'onboarded': onboarded,
       if (costume != null) 'costume': costume,
       if (boardTheme != null) 'board_theme': boardTheme,
+      if (nickname != null) 'nickname': nickname,
+      if (sounds != null) 'sounds': sounds,
+      if (voice != null) 'voice': voice,
+      if (dailyLimitMinutes != null) 'daily_limit_minutes': dailyLimitMinutes,
       if (updatedAt != null) 'updated_at': updatedAt,
       if (rowid != null) 'rowid': rowid,
     });
@@ -1012,6 +1196,10 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     Value<bool>? onboarded,
     Value<String?>? costume,
     Value<String?>? boardTheme,
+    Value<String?>? nickname,
+    Value<bool>? sounds,
+    Value<bool>? voice,
+    Value<int?>? dailyLimitMinutes,
     Value<DateTime>? updatedAt,
     Value<int>? rowid,
   }) {
@@ -1025,6 +1213,10 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
       onboarded: onboarded ?? this.onboarded,
       costume: costume ?? this.costume,
       boardTheme: boardTheme ?? this.boardTheme,
+      nickname: nickname ?? this.nickname,
+      sounds: sounds ?? this.sounds,
+      voice: voice ?? this.voice,
+      dailyLimitMinutes: dailyLimitMinutes ?? this.dailyLimitMinutes,
       updatedAt: updatedAt ?? this.updatedAt,
       rowid: rowid ?? this.rowid,
     );
@@ -1064,6 +1256,18 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     if (boardTheme.present) {
       map['board_theme'] = Variable<String>(boardTheme.value);
     }
+    if (nickname.present) {
+      map['nickname'] = Variable<String>(nickname.value);
+    }
+    if (sounds.present) {
+      map['sounds'] = Variable<bool>(sounds.value);
+    }
+    if (voice.present) {
+      map['voice'] = Variable<bool>(voice.value);
+    }
+    if (dailyLimitMinutes.present) {
+      map['daily_limit_minutes'] = Variable<int>(dailyLimitMinutes.value);
+    }
     if (updatedAt.present) {
       map['updated_at'] = Variable<DateTime>(updatedAt.value);
     }
@@ -1085,6 +1289,10 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
           ..write('onboarded: $onboarded, ')
           ..write('costume: $costume, ')
           ..write('boardTheme: $boardTheme, ')
+          ..write('nickname: $nickname, ')
+          ..write('sounds: $sounds, ')
+          ..write('voice: $voice, ')
+          ..write('dailyLimitMinutes: $dailyLimitMinutes, ')
           ..write('updatedAt: $updatedAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -1739,6 +1947,767 @@ class SeenRewardsCompanion extends UpdateCompanion<SeenRewardRow> {
   }
 }
 
+class $ScreenTimeDaysTable extends ScreenTimeDays
+    with TableInfo<$ScreenTimeDaysTable, ScreenTimeDayRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ScreenTimeDaysTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _dayMeta = const VerificationMeta('day');
+  @override
+  late final GeneratedColumn<String> day = GeneratedColumn<String>(
+    'day',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _secondsUsedMeta = const VerificationMeta(
+    'secondsUsed',
+  );
+  @override
+  late final GeneratedColumn<int> secondsUsed = GeneratedColumn<int>(
+    'seconds_used',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _extraMinutesMeta = const VerificationMeta(
+    'extraMinutes',
+  );
+  @override
+  late final GeneratedColumn<int> extraMinutes = GeneratedColumn<int>(
+    'extra_minutes',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _limitLiftedMeta = const VerificationMeta(
+    'limitLifted',
+  );
+  @override
+  late final GeneratedColumn<bool> limitLifted = GeneratedColumn<bool>(
+    'limit_lifted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("limit_lifted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    profileId,
+    day,
+    secondsUsed,
+    extraMinutes,
+    limitLifted,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'screen_time_days';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ScreenTimeDayRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('day')) {
+      context.handle(
+        _dayMeta,
+        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dayMeta);
+    }
+    if (data.containsKey('seconds_used')) {
+      context.handle(
+        _secondsUsedMeta,
+        secondsUsed.isAcceptableOrUnknown(
+          data['seconds_used']!,
+          _secondsUsedMeta,
+        ),
+      );
+    }
+    if (data.containsKey('extra_minutes')) {
+      context.handle(
+        _extraMinutesMeta,
+        extraMinutes.isAcceptableOrUnknown(
+          data['extra_minutes']!,
+          _extraMinutesMeta,
+        ),
+      );
+    }
+    if (data.containsKey('limit_lifted')) {
+      context.handle(
+        _limitLiftedMeta,
+        limitLifted.isAcceptableOrUnknown(
+          data['limit_lifted']!,
+          _limitLiftedMeta,
+        ),
+      );
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {profileId, day};
+  @override
+  ScreenTimeDayRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ScreenTimeDayRow(
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      day: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day'],
+      )!,
+      secondsUsed: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}seconds_used'],
+      )!,
+      extraMinutes: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}extra_minutes'],
+      )!,
+      limitLifted: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}limit_lifted'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $ScreenTimeDaysTable createAlias(String alias) {
+    return $ScreenTimeDaysTable(attachedDatabase, alias);
+  }
+}
+
+class ScreenTimeDayRow extends DataClass
+    implements Insertable<ScreenTimeDayRow> {
+  final String profileId;
+
+  /// Local calendar day, `YYYY-MM-DD`.
+  final String day;
+  final int secondsUsed;
+
+  /// Minutes a grown-up added to the limit for this day.
+  final int extraMinutes;
+
+  /// A grown-up lifted the limit for this day.
+  final bool limitLifted;
+  final DateTime updatedAt;
+  const ScreenTimeDayRow({
+    required this.profileId,
+    required this.day,
+    required this.secondsUsed,
+    required this.extraMinutes,
+    required this.limitLifted,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['profile_id'] = Variable<String>(profileId);
+    map['day'] = Variable<String>(day);
+    map['seconds_used'] = Variable<int>(secondsUsed);
+    map['extra_minutes'] = Variable<int>(extraMinutes);
+    map['limit_lifted'] = Variable<bool>(limitLifted);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  ScreenTimeDaysCompanion toCompanion(bool nullToAbsent) {
+    return ScreenTimeDaysCompanion(
+      profileId: Value(profileId),
+      day: Value(day),
+      secondsUsed: Value(secondsUsed),
+      extraMinutes: Value(extraMinutes),
+      limitLifted: Value(limitLifted),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory ScreenTimeDayRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return ScreenTimeDayRow(
+      profileId: serializer.fromJson<String>(json['profileId']),
+      day: serializer.fromJson<String>(json['day']),
+      secondsUsed: serializer.fromJson<int>(json['secondsUsed']),
+      extraMinutes: serializer.fromJson<int>(json['extraMinutes']),
+      limitLifted: serializer.fromJson<bool>(json['limitLifted']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'profileId': serializer.toJson<String>(profileId),
+      'day': serializer.toJson<String>(day),
+      'secondsUsed': serializer.toJson<int>(secondsUsed),
+      'extraMinutes': serializer.toJson<int>(extraMinutes),
+      'limitLifted': serializer.toJson<bool>(limitLifted),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  ScreenTimeDayRow copyWith({
+    String? profileId,
+    String? day,
+    int? secondsUsed,
+    int? extraMinutes,
+    bool? limitLifted,
+    DateTime? updatedAt,
+  }) => ScreenTimeDayRow(
+    profileId: profileId ?? this.profileId,
+    day: day ?? this.day,
+    secondsUsed: secondsUsed ?? this.secondsUsed,
+    extraMinutes: extraMinutes ?? this.extraMinutes,
+    limitLifted: limitLifted ?? this.limitLifted,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  ScreenTimeDayRow copyWithCompanion(ScreenTimeDaysCompanion data) {
+    return ScreenTimeDayRow(
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      day: data.day.present ? data.day.value : this.day,
+      secondsUsed: data.secondsUsed.present
+          ? data.secondsUsed.value
+          : this.secondsUsed,
+      extraMinutes: data.extraMinutes.present
+          ? data.extraMinutes.value
+          : this.extraMinutes,
+      limitLifted: data.limitLifted.present
+          ? data.limitLifted.value
+          : this.limitLifted,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ScreenTimeDayRow(')
+          ..write('profileId: $profileId, ')
+          ..write('day: $day, ')
+          ..write('secondsUsed: $secondsUsed, ')
+          ..write('extraMinutes: $extraMinutes, ')
+          ..write('limitLifted: $limitLifted, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    profileId,
+    day,
+    secondsUsed,
+    extraMinutes,
+    limitLifted,
+    updatedAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is ScreenTimeDayRow &&
+          other.profileId == this.profileId &&
+          other.day == this.day &&
+          other.secondsUsed == this.secondsUsed &&
+          other.extraMinutes == this.extraMinutes &&
+          other.limitLifted == this.limitLifted &&
+          other.updatedAt == this.updatedAt);
+}
+
+class ScreenTimeDaysCompanion extends UpdateCompanion<ScreenTimeDayRow> {
+  final Value<String> profileId;
+  final Value<String> day;
+  final Value<int> secondsUsed;
+  final Value<int> extraMinutes;
+  final Value<bool> limitLifted;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const ScreenTimeDaysCompanion({
+    this.profileId = const Value.absent(),
+    this.day = const Value.absent(),
+    this.secondsUsed = const Value.absent(),
+    this.extraMinutes = const Value.absent(),
+    this.limitLifted = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  ScreenTimeDaysCompanion.insert({
+    required String profileId,
+    required String day,
+    this.secondsUsed = const Value.absent(),
+    this.extraMinutes = const Value.absent(),
+    this.limitLifted = const Value.absent(),
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : profileId = Value(profileId),
+       day = Value(day),
+       updatedAt = Value(updatedAt);
+  static Insertable<ScreenTimeDayRow> custom({
+    Expression<String>? profileId,
+    Expression<String>? day,
+    Expression<int>? secondsUsed,
+    Expression<int>? extraMinutes,
+    Expression<bool>? limitLifted,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (profileId != null) 'profile_id': profileId,
+      if (day != null) 'day': day,
+      if (secondsUsed != null) 'seconds_used': secondsUsed,
+      if (extraMinutes != null) 'extra_minutes': extraMinutes,
+      if (limitLifted != null) 'limit_lifted': limitLifted,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  ScreenTimeDaysCompanion copyWith({
+    Value<String>? profileId,
+    Value<String>? day,
+    Value<int>? secondsUsed,
+    Value<int>? extraMinutes,
+    Value<bool>? limitLifted,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return ScreenTimeDaysCompanion(
+      profileId: profileId ?? this.profileId,
+      day: day ?? this.day,
+      secondsUsed: secondsUsed ?? this.secondsUsed,
+      extraMinutes: extraMinutes ?? this.extraMinutes,
+      limitLifted: limitLifted ?? this.limitLifted,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
+    if (day.present) {
+      map['day'] = Variable<String>(day.value);
+    }
+    if (secondsUsed.present) {
+      map['seconds_used'] = Variable<int>(secondsUsed.value);
+    }
+    if (extraMinutes.present) {
+      map['extra_minutes'] = Variable<int>(extraMinutes.value);
+    }
+    if (limitLifted.present) {
+      map['limit_lifted'] = Variable<bool>(limitLifted.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ScreenTimeDaysCompanion(')
+          ..write('profileId: $profileId, ')
+          ..write('day: $day, ')
+          ..write('secondsUsed: $secondsUsed, ')
+          ..write('extraMinutes: $extraMinutes, ')
+          ..write('limitLifted: $limitLifted, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SavedGamesTable extends SavedGames
+    with TableInfo<$SavedGamesTable, SavedGameRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SavedGamesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _profileIdMeta = const VerificationMeta(
+    'profileId',
+  );
+  @override
+  late final GeneratedColumn<String> profileId = GeneratedColumn<String>(
+    'profile_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _opponentIdMeta = const VerificationMeta(
+    'opponentId',
+  );
+  @override
+  late final GeneratedColumn<String> opponentId = GeneratedColumn<String>(
+    'opponent_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _movesMeta = const VerificationMeta('moves');
+  @override
+  late final GeneratedColumn<String> moves = GeneratedColumn<String>(
+    'moves',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    profileId,
+    opponentId,
+    moves,
+    updatedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'saved_games';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SavedGameRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('profile_id')) {
+      context.handle(
+        _profileIdMeta,
+        profileId.isAcceptableOrUnknown(data['profile_id']!, _profileIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_profileIdMeta);
+    }
+    if (data.containsKey('opponent_id')) {
+      context.handle(
+        _opponentIdMeta,
+        opponentId.isAcceptableOrUnknown(data['opponent_id']!, _opponentIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_opponentIdMeta);
+    }
+    if (data.containsKey('moves')) {
+      context.handle(
+        _movesMeta,
+        moves.isAcceptableOrUnknown(data['moves']!, _movesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_movesMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {profileId, opponentId};
+  @override
+  SavedGameRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SavedGameRow(
+      profileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}profile_id'],
+      )!,
+      opponentId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}opponent_id'],
+      )!,
+      moves: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}moves'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SavedGamesTable createAlias(String alias) {
+    return $SavedGamesTable(attachedDatabase, alias);
+  }
+}
+
+class SavedGameRow extends DataClass implements Insertable<SavedGameRow> {
+  final String profileId;
+  final String opponentId;
+
+  /// UCI moves from the initial position, separated by spaces. The child is
+  /// always White.
+  final String moves;
+  final DateTime updatedAt;
+  const SavedGameRow({
+    required this.profileId,
+    required this.opponentId,
+    required this.moves,
+    required this.updatedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['profile_id'] = Variable<String>(profileId);
+    map['opponent_id'] = Variable<String>(opponentId);
+    map['moves'] = Variable<String>(moves);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    return map;
+  }
+
+  SavedGamesCompanion toCompanion(bool nullToAbsent) {
+    return SavedGamesCompanion(
+      profileId: Value(profileId),
+      opponentId: Value(opponentId),
+      moves: Value(moves),
+      updatedAt: Value(updatedAt),
+    );
+  }
+
+  factory SavedGameRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SavedGameRow(
+      profileId: serializer.fromJson<String>(json['profileId']),
+      opponentId: serializer.fromJson<String>(json['opponentId']),
+      moves: serializer.fromJson<String>(json['moves']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'profileId': serializer.toJson<String>(profileId),
+      'opponentId': serializer.toJson<String>(opponentId),
+      'moves': serializer.toJson<String>(moves),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+    };
+  }
+
+  SavedGameRow copyWith({
+    String? profileId,
+    String? opponentId,
+    String? moves,
+    DateTime? updatedAt,
+  }) => SavedGameRow(
+    profileId: profileId ?? this.profileId,
+    opponentId: opponentId ?? this.opponentId,
+    moves: moves ?? this.moves,
+    updatedAt: updatedAt ?? this.updatedAt,
+  );
+  SavedGameRow copyWithCompanion(SavedGamesCompanion data) {
+    return SavedGameRow(
+      profileId: data.profileId.present ? data.profileId.value : this.profileId,
+      opponentId: data.opponentId.present
+          ? data.opponentId.value
+          : this.opponentId,
+      moves: data.moves.present ? data.moves.value : this.moves,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SavedGameRow(')
+          ..write('profileId: $profileId, ')
+          ..write('opponentId: $opponentId, ')
+          ..write('moves: $moves, ')
+          ..write('updatedAt: $updatedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(profileId, opponentId, moves, updatedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SavedGameRow &&
+          other.profileId == this.profileId &&
+          other.opponentId == this.opponentId &&
+          other.moves == this.moves &&
+          other.updatedAt == this.updatedAt);
+}
+
+class SavedGamesCompanion extends UpdateCompanion<SavedGameRow> {
+  final Value<String> profileId;
+  final Value<String> opponentId;
+  final Value<String> moves;
+  final Value<DateTime> updatedAt;
+  final Value<int> rowid;
+  const SavedGamesCompanion({
+    this.profileId = const Value.absent(),
+    this.opponentId = const Value.absent(),
+    this.moves = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SavedGamesCompanion.insert({
+    required String profileId,
+    required String opponentId,
+    required String moves,
+    required DateTime updatedAt,
+    this.rowid = const Value.absent(),
+  }) : profileId = Value(profileId),
+       opponentId = Value(opponentId),
+       moves = Value(moves),
+       updatedAt = Value(updatedAt);
+  static Insertable<SavedGameRow> custom({
+    Expression<String>? profileId,
+    Expression<String>? opponentId,
+    Expression<String>? moves,
+    Expression<DateTime>? updatedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (profileId != null) 'profile_id': profileId,
+      if (opponentId != null) 'opponent_id': opponentId,
+      if (moves != null) 'moves': moves,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SavedGamesCompanion copyWith({
+    Value<String>? profileId,
+    Value<String>? opponentId,
+    Value<String>? moves,
+    Value<DateTime>? updatedAt,
+    Value<int>? rowid,
+  }) {
+    return SavedGamesCompanion(
+      profileId: profileId ?? this.profileId,
+      opponentId: opponentId ?? this.opponentId,
+      moves: moves ?? this.moves,
+      updatedAt: updatedAt ?? this.updatedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (profileId.present) {
+      map['profile_id'] = Variable<String>(profileId.value);
+    }
+    if (opponentId.present) {
+      map['opponent_id'] = Variable<String>(opponentId.value);
+    }
+    if (moves.present) {
+      map['moves'] = Variable<String>(moves.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SavedGamesCompanion(')
+          ..write('profileId: $profileId, ')
+          ..write('opponentId: $opponentId, ')
+          ..write('moves: $moves, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1748,6 +2717,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   );
   late final $DailyQuestsTable dailyQuests = $DailyQuestsTable(this);
   late final $SeenRewardsTable seenRewards = $SeenRewardsTable(this);
+  late final $ScreenTimeDaysTable screenTimeDays = $ScreenTimeDaysTable(this);
+  late final $SavedGamesTable savedGames = $SavedGamesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1757,6 +2728,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     profileSettings,
     dailyQuests,
     seenRewards,
+    screenTimeDays,
+    savedGames,
   ];
 }
 
@@ -1992,6 +2965,10 @@ typedef $$ProfileSettingsTableCreateCompanionBuilder =
       Value<bool> onboarded,
       Value<String?> costume,
       Value<String?> boardTheme,
+      Value<String?> nickname,
+      Value<bool> sounds,
+      Value<bool> voice,
+      Value<int?> dailyLimitMinutes,
       required DateTime updatedAt,
       Value<int> rowid,
     });
@@ -2006,6 +2983,10 @@ typedef $$ProfileSettingsTableUpdateCompanionBuilder =
       Value<bool> onboarded,
       Value<String?> costume,
       Value<String?> boardTheme,
+      Value<String?> nickname,
+      Value<bool> sounds,
+      Value<bool> voice,
+      Value<int?> dailyLimitMinutes,
       Value<DateTime> updatedAt,
       Value<int> rowid,
     });
@@ -2063,6 +3044,26 @@ class $$ProfileSettingsTableFilterComposer
 
   ColumnFilters<String> get boardTheme => $composableBuilder(
     column: $table.boardTheme,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get nickname => $composableBuilder(
+    column: $table.nickname,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get sounds => $composableBuilder(
+    column: $table.sounds,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get voice => $composableBuilder(
+    column: $table.voice,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get dailyLimitMinutes => $composableBuilder(
+    column: $table.dailyLimitMinutes,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -2126,6 +3127,26 @@ class $$ProfileSettingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get nickname => $composableBuilder(
+    column: $table.nickname,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get sounds => $composableBuilder(
+    column: $table.sounds,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get voice => $composableBuilder(
+    column: $table.voice,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get dailyLimitMinutes => $composableBuilder(
+    column: $table.dailyLimitMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
     column: $table.updatedAt,
     builder: (column) => ColumnOrderings(column),
@@ -2171,6 +3192,20 @@ class $$ProfileSettingsTableAnnotationComposer
 
   GeneratedColumn<String> get boardTheme => $composableBuilder(
     column: $table.boardTheme,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get nickname =>
+      $composableBuilder(column: $table.nickname, builder: (column) => column);
+
+  GeneratedColumn<bool> get sounds =>
+      $composableBuilder(column: $table.sounds, builder: (column) => column);
+
+  GeneratedColumn<bool> get voice =>
+      $composableBuilder(column: $table.voice, builder: (column) => column);
+
+  GeneratedColumn<int> get dailyLimitMinutes => $composableBuilder(
+    column: $table.dailyLimitMinutes,
     builder: (column) => column,
   );
 
@@ -2224,6 +3259,10 @@ class $$ProfileSettingsTableTableManager
                 Value<bool> onboarded = const Value.absent(),
                 Value<String?> costume = const Value.absent(),
                 Value<String?> boardTheme = const Value.absent(),
+                Value<String?> nickname = const Value.absent(),
+                Value<bool> sounds = const Value.absent(),
+                Value<bool> voice = const Value.absent(),
+                Value<int?> dailyLimitMinutes = const Value.absent(),
                 Value<DateTime> updatedAt = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ProfileSettingsCompanion(
@@ -2236,6 +3275,10 @@ class $$ProfileSettingsTableTableManager
                 onboarded: onboarded,
                 costume: costume,
                 boardTheme: boardTheme,
+                nickname: nickname,
+                sounds: sounds,
+                voice: voice,
+                dailyLimitMinutes: dailyLimitMinutes,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -2250,6 +3293,10 @@ class $$ProfileSettingsTableTableManager
                 Value<bool> onboarded = const Value.absent(),
                 Value<String?> costume = const Value.absent(),
                 Value<String?> boardTheme = const Value.absent(),
+                Value<String?> nickname = const Value.absent(),
+                Value<bool> sounds = const Value.absent(),
+                Value<bool> voice = const Value.absent(),
+                Value<int?> dailyLimitMinutes = const Value.absent(),
                 required DateTime updatedAt,
                 Value<int> rowid = const Value.absent(),
               }) => ProfileSettingsCompanion.insert(
@@ -2262,6 +3309,10 @@ class $$ProfileSettingsTableTableManager
                 onboarded: onboarded,
                 costume: costume,
                 boardTheme: boardTheme,
+                nickname: nickname,
+                sounds: sounds,
+                voice: voice,
+                dailyLimitMinutes: dailyLimitMinutes,
                 updatedAt: updatedAt,
                 rowid: rowid,
               ),
@@ -2658,6 +3709,420 @@ typedef $$SeenRewardsTableProcessedTableManager =
       SeenRewardRow,
       PrefetchHooks Function()
     >;
+typedef $$ScreenTimeDaysTableCreateCompanionBuilder =
+    ScreenTimeDaysCompanion Function({
+      required String profileId,
+      required String day,
+      Value<int> secondsUsed,
+      Value<int> extraMinutes,
+      Value<bool> limitLifted,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$ScreenTimeDaysTableUpdateCompanionBuilder =
+    ScreenTimeDaysCompanion Function({
+      Value<String> profileId,
+      Value<String> day,
+      Value<int> secondsUsed,
+      Value<int> extraMinutes,
+      Value<bool> limitLifted,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$ScreenTimeDaysTableFilterComposer
+    extends Composer<_$AppDatabase, $ScreenTimeDaysTable> {
+  $$ScreenTimeDaysTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get secondsUsed => $composableBuilder(
+    column: $table.secondsUsed,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get extraMinutes => $composableBuilder(
+    column: $table.extraMinutes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get limitLifted => $composableBuilder(
+    column: $table.limitLifted,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ScreenTimeDaysTableOrderingComposer
+    extends Composer<_$AppDatabase, $ScreenTimeDaysTable> {
+  $$ScreenTimeDaysTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get secondsUsed => $composableBuilder(
+    column: $table.secondsUsed,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get extraMinutes => $composableBuilder(
+    column: $table.extraMinutes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get limitLifted => $composableBuilder(
+    column: $table.limitLifted,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ScreenTimeDaysTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ScreenTimeDaysTable> {
+  $$ScreenTimeDaysTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
+
+  GeneratedColumn<String> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => column);
+
+  GeneratedColumn<int> get secondsUsed => $composableBuilder(
+    column: $table.secondsUsed,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get extraMinutes => $composableBuilder(
+    column: $table.extraMinutes,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<bool> get limitLifted => $composableBuilder(
+    column: $table.limitLifted,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$ScreenTimeDaysTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ScreenTimeDaysTable,
+          ScreenTimeDayRow,
+          $$ScreenTimeDaysTableFilterComposer,
+          $$ScreenTimeDaysTableOrderingComposer,
+          $$ScreenTimeDaysTableAnnotationComposer,
+          $$ScreenTimeDaysTableCreateCompanionBuilder,
+          $$ScreenTimeDaysTableUpdateCompanionBuilder,
+          (
+            ScreenTimeDayRow,
+            BaseReferences<
+              _$AppDatabase,
+              $ScreenTimeDaysTable,
+              ScreenTimeDayRow
+            >,
+          ),
+          ScreenTimeDayRow,
+          PrefetchHooks Function()
+        > {
+  $$ScreenTimeDaysTableTableManager(
+    _$AppDatabase db,
+    $ScreenTimeDaysTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$ScreenTimeDaysTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$ScreenTimeDaysTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$ScreenTimeDaysTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> profileId = const Value.absent(),
+                Value<String> day = const Value.absent(),
+                Value<int> secondsUsed = const Value.absent(),
+                Value<int> extraMinutes = const Value.absent(),
+                Value<bool> limitLifted = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => ScreenTimeDaysCompanion(
+                profileId: profileId,
+                day: day,
+                secondsUsed: secondsUsed,
+                extraMinutes: extraMinutes,
+                limitLifted: limitLifted,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String profileId,
+                required String day,
+                Value<int> secondsUsed = const Value.absent(),
+                Value<int> extraMinutes = const Value.absent(),
+                Value<bool> limitLifted = const Value.absent(),
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => ScreenTimeDaysCompanion.insert(
+                profileId: profileId,
+                day: day,
+                secondsUsed: secondsUsed,
+                extraMinutes: extraMinutes,
+                limitLifted: limitLifted,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ScreenTimeDaysTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ScreenTimeDaysTable,
+      ScreenTimeDayRow,
+      $$ScreenTimeDaysTableFilterComposer,
+      $$ScreenTimeDaysTableOrderingComposer,
+      $$ScreenTimeDaysTableAnnotationComposer,
+      $$ScreenTimeDaysTableCreateCompanionBuilder,
+      $$ScreenTimeDaysTableUpdateCompanionBuilder,
+      (
+        ScreenTimeDayRow,
+        BaseReferences<_$AppDatabase, $ScreenTimeDaysTable, ScreenTimeDayRow>,
+      ),
+      ScreenTimeDayRow,
+      PrefetchHooks Function()
+    >;
+typedef $$SavedGamesTableCreateCompanionBuilder =
+    SavedGamesCompanion Function({
+      required String profileId,
+      required String opponentId,
+      required String moves,
+      required DateTime updatedAt,
+      Value<int> rowid,
+    });
+typedef $$SavedGamesTableUpdateCompanionBuilder =
+    SavedGamesCompanion Function({
+      Value<String> profileId,
+      Value<String> opponentId,
+      Value<String> moves,
+      Value<DateTime> updatedAt,
+      Value<int> rowid,
+    });
+
+class $$SavedGamesTableFilterComposer
+    extends Composer<_$AppDatabase, $SavedGamesTable> {
+  $$SavedGamesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get opponentId => $composableBuilder(
+    column: $table.opponentId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get moves => $composableBuilder(
+    column: $table.moves,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SavedGamesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SavedGamesTable> {
+  $$SavedGamesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get profileId => $composableBuilder(
+    column: $table.profileId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get opponentId => $composableBuilder(
+    column: $table.opponentId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get moves => $composableBuilder(
+    column: $table.moves,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SavedGamesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SavedGamesTable> {
+  $$SavedGamesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get profileId =>
+      $composableBuilder(column: $table.profileId, builder: (column) => column);
+
+  GeneratedColumn<String> get opponentId => $composableBuilder(
+    column: $table.opponentId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get moves =>
+      $composableBuilder(column: $table.moves, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+}
+
+class $$SavedGamesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SavedGamesTable,
+          SavedGameRow,
+          $$SavedGamesTableFilterComposer,
+          $$SavedGamesTableOrderingComposer,
+          $$SavedGamesTableAnnotationComposer,
+          $$SavedGamesTableCreateCompanionBuilder,
+          $$SavedGamesTableUpdateCompanionBuilder,
+          (
+            SavedGameRow,
+            BaseReferences<_$AppDatabase, $SavedGamesTable, SavedGameRow>,
+          ),
+          SavedGameRow,
+          PrefetchHooks Function()
+        > {
+  $$SavedGamesTableTableManager(_$AppDatabase db, $SavedGamesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SavedGamesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SavedGamesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SavedGamesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> profileId = const Value.absent(),
+                Value<String> opponentId = const Value.absent(),
+                Value<String> moves = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SavedGamesCompanion(
+                profileId: profileId,
+                opponentId: opponentId,
+                moves: moves,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String profileId,
+                required String opponentId,
+                required String moves,
+                required DateTime updatedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SavedGamesCompanion.insert(
+                profileId: profileId,
+                opponentId: opponentId,
+                moves: moves,
+                updatedAt: updatedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SavedGamesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SavedGamesTable,
+      SavedGameRow,
+      $$SavedGamesTableFilterComposer,
+      $$SavedGamesTableOrderingComposer,
+      $$SavedGamesTableAnnotationComposer,
+      $$SavedGamesTableCreateCompanionBuilder,
+      $$SavedGamesTableUpdateCompanionBuilder,
+      (
+        SavedGameRow,
+        BaseReferences<_$AppDatabase, $SavedGamesTable, SavedGameRow>,
+      ),
+      SavedGameRow,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2670,4 +4135,8 @@ class $AppDatabaseManager {
       $$DailyQuestsTableTableManager(_db, _db.dailyQuests);
   $$SeenRewardsTableTableManager get seenRewards =>
       $$SeenRewardsTableTableManager(_db, _db.seenRewards);
+  $$ScreenTimeDaysTableTableManager get screenTimeDays =>
+      $$ScreenTimeDaysTableTableManager(_db, _db.screenTimeDays);
+  $$SavedGamesTableTableManager get savedGames =>
+      $$SavedGamesTableTableManager(_db, _db.savedGames);
 }

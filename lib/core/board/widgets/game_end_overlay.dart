@@ -93,7 +93,9 @@ class GameEndOverlay extends StatefulWidget {
 
   final GameOutcome outcome;
   final AgeMode ageMode;
-  final VoidCallback onRestart;
+
+  /// `null`: the house is the only button.
+  final VoidCallback? onRestart;
   final VoidCallback onHome;
 
   /// What a win has earned, shown above the buttons.
@@ -247,21 +249,33 @@ class _GameEndOverlayState extends State<GameEndOverlay>
                           Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              IconButton.filled(
-                                style: style,
-                                iconSize: size * 0.55,
-                                tooltip: l10n.playgroundRestart,
-                                onPressed: widget.onRestart,
-                                icon: const Icon(Icons.replay_rounded),
-                              ),
-                              const SizedBox(width: 16),
-                              IconButton.filledTonal(
-                                style: style,
-                                iconSize: size * 0.55,
-                                tooltip: l10n.homeButtonLabel,
-                                onPressed: widget.onHome,
-                                icon: const Icon(Icons.home_rounded),
-                              ),
+                              if (widget.onRestart == null)
+                                IconButton.filled(
+                                  style: IconButton.styleFrom(
+                                    fixedSize: Size.square(size * 1.5),
+                                  ),
+                                  iconSize: size * 0.82,
+                                  tooltip: l10n.homeButtonLabel,
+                                  onPressed: widget.onHome,
+                                  icon: const Icon(Icons.home_rounded),
+                                )
+                              else ...[
+                                IconButton.filled(
+                                  style: style,
+                                  iconSize: size * 0.55,
+                                  tooltip: l10n.playgroundRestart,
+                                  onPressed: widget.onRestart,
+                                  icon: const Icon(Icons.replay_rounded),
+                                ),
+                                const SizedBox(width: 16),
+                                IconButton.filledTonal(
+                                  style: style,
+                                  iconSize: size * 0.55,
+                                  tooltip: l10n.homeButtonLabel,
+                                  onPressed: widget.onHome,
+                                  icon: const Icon(Icons.home_rounded),
+                                ),
+                              ],
                             ],
                           ),
                         ],

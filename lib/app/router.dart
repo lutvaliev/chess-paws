@@ -1,8 +1,11 @@
 import 'package:chess_paws/core/config/flags.dart';
 import 'package:chess_paws/core/routing/app_routes.dart';
 import 'package:chess_paws/core/routing/leaving_pages.dart';
+import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/not_found_screen.dart';
 import 'package:chess_paws/data/progress/settings_repository.dart';
+import 'package:chess_paws/data/screen_time/screen_time.dart';
+import 'package:chess_paws/features/bedtime/bedtime_screen.dart';
 import 'package:chess_paws/features/daily/daily_play_screen.dart';
 import 'package:chess_paws/features/daily/daily_screen.dart';
 import 'package:chess_paws/features/lessons/lesson_screen.dart';
@@ -11,7 +14,13 @@ import 'package:chess_paws/features/minigames/minigame_play.dart';
 import 'package:chess_paws/features/minigames/minigame_screen.dart';
 import 'package:chess_paws/features/minigames/minigames_hub_screen.dart';
 import 'package:chess_paws/features/onboarding/onboarding_screen.dart';
+import 'package:chess_paws/features/parent_zone/child_profile_screen.dart';
+import 'package:chess_paws/features/parent_zone/data_screen.dart';
 import 'package:chess_paws/features/parent_zone/grown_ups_screen.dart';
+import 'package:chess_paws/features/parent_zone/language_sound_screen.dart';
+import 'package:chess_paws/features/parent_zone/progress_screen.dart';
+import 'package:chess_paws/features/parent_zone/time_limit_screen.dart';
+import 'package:chess_paws/features/parent_zone/zone_home_screen.dart';
 import 'package:chess_paws/features/play_vs_ai/game_screen.dart';
 import 'package:chess_paws/features/play_vs_ai/opponents_screen.dart';
 import 'package:chess_paws/features/playground/full_game_screen.dart';
@@ -27,14 +36,27 @@ import 'package:go_router/go_router.dart';
 
 export 'package:chess_paws/core/routing/app_routes.dart';
 
-/// The app router. A provider so tests can override it and later stages can
-/// add redirects (parental gate, onboarding) that read other providers.
+/// Whether [path] is closed while the daily limit is reached: everything
+/// except the first launch, the parent zone and bedtime itself.
+bool isChildScreen(String path) =>
+    path != AppRoutes.welcome &&
+    path != AppRoutes.bedtime &&
+    !path.startsWith(AppRoutes.grownUps);
+
+/// The app router. While the daily limit is reached every way to a child
+/// screen ends at bedtime, also at app start (docs/ux/parent_zone.md §10).
 final routerProvider = Provider<GoRouter>((ref) {
   // Unknown settings (database unreadable) open the map, not the setup.
   final firstLaunch = !(ref.read(bootSettingsProvider)?.onboarded ?? true);
   final router = GoRouter(
     initialLocation: firstLaunch ? AppRoutes.welcome : AppRoutes.map,
     observers: [ref.read(leavingPagesProvider)],
+    redirect: (context, state) {
+      final path = state.uri.path;
+      final reached = ref.read(screenTimeProvider).limitReached;
+      if (path == AppRoutes.bedtime) return reached ? null : AppRoutes.map;
+      return reached && isChildScreen(path) ? AppRoutes.bedtime : null;
+    },
     routes: [
       GoRoute(
         path: AppRoutes.welcome,
@@ -47,11 +69,31 @@ final routerProvider = Provider<GoRouter>((ref) {
               ref.read(bootSettingsProvider);
           return (settings?.onboarded ?? false) ? AppRoutes.map : null;
         },
-        builder: (context, state) => const OnboardingScreen(),
+        builder: (context, state) =>
+            const ScreenTimeExempt(child: OnboardingScreen()),
+      ),
+      GoRoute(
+        path: AppRoutes.bedtime,
+        pageBuilder: (context, state) => _fadePage(
+          context,
+          state,
+          ScreenTimeExempt(
+            child: BedtimeScreen(
+              entry:
+                  BedtimeEntry.values.asNameMap()[state
+                      .uri
+                      .queryParameters[AppRoutes.bedtimeEntryParam]] ??
+                  BedtimeEntry.usual,
+            ),
+          ),
+          time: const Duration(milliseconds: 600),
+          reducedTime: const Duration(milliseconds: 200),
+        ),
       ),
       GoRoute(
         path: AppRoutes.map,
-        builder: (context, state) => const MapScreen(),
+        pageBuilder: (context, state) =>
+            _MapPage(key: state.pageKey, child: const _MapPlace()),
         // Nested under the map so "back" (also Android back) returns there.
         routes: [
           GoRoute(
@@ -60,9 +102,43 @@ final routerProvider = Provider<GoRouter>((ref) {
               lessonId: state.pathParameters[AppRoutes.lessonIdParam] ?? '',
             ),
           ),
-          GoRoute(
-            path: 'grown-ups',
-            builder: (context, state) => const GrownUpsScreen(),
+          // The gate stands in front of the whole zone, so also of its
+          // sub-screens, dialogs and the license page.
+          ShellRoute(
+            builder: (context, state, child) => ScreenTimeExempt(
+              child: GrownUpsScreen(
+                location: state.uri.path,
+                child: child,
+              ),
+            ),
+            routes: [
+              GoRoute(
+                path: 'grown-ups',
+                builder: (context, state) => const ZoneHomeScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'progress',
+                    builder: (context, state) => const ProgressScreen(),
+                  ),
+                  GoRoute(
+                    path: 'profile',
+                    builder: (context, state) => const ChildProfileScreen(),
+                  ),
+                  GoRoute(
+                    path: 'settings',
+                    builder: (context, state) => const LanguageSoundScreen(),
+                  ),
+                  GoRoute(
+                    path: 'time',
+                    builder: (context, state) => const TimeLimitScreen(),
+                  ),
+                  GoRoute(
+                    path: 'data',
+                    builder: (context, state) => const DataScreen(),
+                  ),
+                ],
+              ),
+            ],
           ),
           GoRoute(
             path: 'minigames',
@@ -160,19 +236,79 @@ final routerProvider = Provider<GoRouter>((ref) {
   return router;
 });
 
-/// A short fade, so the sticker seems to grow out of its tile.
+/// The map. Below the parent zone while the limit is reached there is only
+/// dusk: the map must not be seen on the way there and back.
+class _MapPlace extends ConsumerWidget {
+  const _MapPlace();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final covered = !(ModalRoute.isCurrentOf(context) ?? true);
+    final reached = ref.watch(screenTimeProvider.select((s) => s.limitReached));
+    return covered && reached
+        ? const ColoredBox(color: ForestPalette.duskSky)
+        : const MapScreen();
+  }
+}
+
+/// Fades in (after bedtime and the first launch); pages above it move as
+/// usual.
+class _MapPage extends MaterialPage<void> {
+  const _MapPage({required super.child, super.key});
+
+  @override
+  Route<void> createRoute(BuildContext context) => _MapRoute(
+    this,
+    Duration(milliseconds: MediaQuery.disableAnimationsOf(context) ? 200 : 300),
+  );
+}
+
+class _MapRoute extends PageRoute<void>
+    with MaterialRouteTransitionMixin<void> {
+  _MapRoute(_MapPage page, this._time) : super(settings: page);
+
+  final Duration _time;
+
+  @override
+  Duration get transitionDuration => _time;
+
+  @override
+  bool get maintainState => true;
+
+  @override
+  Widget buildContent(BuildContext context) => (settings as _MapPage).child;
+
+  @override
+  Widget buildTransitions(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
+  ) => FadeTransition(
+    opacity: animation,
+    child: super.buildTransitions(
+      context,
+      kAlwaysCompleteAnimation,
+      secondaryAnimation,
+      child,
+    ),
+  );
+}
+
+/// A page that fades in. By default short, so the sticker seems to grow out
+/// of its tile.
 CustomTransitionPage<void> _fadePage(
   BuildContext context,
   GoRouterState state,
-  Widget child,
-) {
-  final time = Duration(
-    milliseconds: MediaQuery.disableAnimationsOf(context) ? 150 : 250,
-  );
+  Widget child, {
+  Duration time = const Duration(milliseconds: 250),
+  Duration reducedTime = const Duration(milliseconds: 150),
+}) {
+  final duration = MediaQuery.disableAnimationsOf(context) ? reducedTime : time;
   return CustomTransitionPage(
     key: state.pageKey,
-    transitionDuration: time,
-    reverseTransitionDuration: time,
+    transitionDuration: duration,
+    reverseTransitionDuration: duration,
     transitionsBuilder: (context, animation, _, child) =>
         FadeTransition(opacity: animation, child: child),
     child: child,

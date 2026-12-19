@@ -5,6 +5,7 @@ import 'package:chess_paws/core/haptics/haptics_service.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/data/db/app_database.dart';
 import 'package:chess_paws/data/db/database_provider.dart';
+import 'package:chess_paws/data/progress/feedback_store.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -48,6 +49,7 @@ class TestFeedback {
     sfxServiceProvider.overrideWithValue(sfx),
     hapticsServiceProvider.overrideWithValue(haptics),
     voiceServiceProvider.overrideWithValue(voice),
+    ...feedbackStoreOverrides,
     appDatabaseProvider.overrideWith((ref) {
       final db = AppDatabase.inMemory();
       ref.onDispose(db.close);

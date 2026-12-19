@@ -4,24 +4,35 @@ import 'package:chess_paws/core/haptics/haptics_service.dart';
 import 'package:chess_paws/core/theme/tap_targets.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
+import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
 import 'package:chess_paws/core/widgets/setup_choices.dart';
 import 'package:chess_paws/features/parent_zone/gate_challenge.dart';
+import 'package:chess_paws/features/parent_zone/gate_guard.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// The parental gate (CLAUDE.md §3.2): hold a button for three seconds,
-/// then type a number shown in words. Calls [onPassed] once.
+/// then type a number shown in words. Calls [onPassed] once. After three
+/// misses it rests for a while (docs/ux/parent_zone.md §2.2).
 class ParentalGate extends ConsumerStatefulWidget {
-  const ParentalGate({required this.onPassed, this.challenge, super.key});
+  const ParentalGate({
+    required this.onPassed,
+    required this.language,
+    required this.onLanguage,
+    this.challenge,
+    super.key,
+  });
 
   static const voiceKey = 'uhu.gate.grown_up';
   static const holdTime = Duration(seconds: 3);
 
-  /// After this many misses the gate starts over with the hold.
-  static const maxMisses = 3;
-
   final VoidCallback onPassed;
+
+  /// Language code in use. A grown-up must get in even when a child picked a
+  /// language they cannot read.
+  final String language;
+  final ValueChanged<String> onLanguage;
 
   /// Fixed question for tests.
   final GateChallenge? challenge;
@@ -44,17 +55,21 @@ class _ParentalGateState extends ConsumerState<ParentalGate>
         if (status == AnimationStatus.completed) _held();
       });
 
+  late final GateGuard _guard = ref.read(gateGuardProvider);
+  Timer? _pause;
   var _typing = false;
   var _digits = '';
-  var _misses = 0;
 
-  /// Language of the gate's own text; `null` = the app's. A grown-up must
-  /// get in even when a child picked a language they cannot read.
-  String? _language;
+  /// The last answer was wrong.
+  var _missed = false;
+
+  /// The pause has just ended, which is announced.
+  var _rested = false;
 
   @override
   void initState() {
     super.initState();
+    _waitForPause();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(
@@ -65,8 +80,20 @@ class _ParentalGateState extends ConsumerState<ParentalGate>
 
   @override
   void dispose() {
+    _pause?.cancel();
     _hold.dispose();
     super.dispose();
+  }
+
+  /// The hold step comes back by itself.
+  void _waitForPause() {
+    _pause?.cancel();
+    if (!_guard.isPaused) return;
+    _pause = Timer(_guard.pauseLeft, () {
+      if (!mounted) return;
+      _waitForPause();
+      setState(() => _rested = !_guard.isPaused);
+    });
   }
 
   void _held() {
@@ -86,17 +113,19 @@ class _ParentalGateState extends ConsumerState<ParentalGate>
     if (digits.length == 2) {
       if (_challenge.accepts(digits)) {
         setState(() => _digits = digits);
+        _guard.registerPass();
         widget.onPassed();
         return;
       }
       setState(() {
         _challenge.next();
         _digits = '';
-        _misses++;
-        if (_misses >= ParentalGate.maxMisses) {
-          _misses = 0;
+        _missed = true;
+        if (_guard.registerMiss()) {
+          _missed = false;
           _typing = false;
           _hold.value = 0;
+          _waitForPause();
         }
       });
       return;
@@ -106,13 +135,18 @@ class _ParentalGateState extends ConsumerState<ParentalGate>
 
   @override
   Widget build(BuildContext context) {
-    final language = _language ?? Localizations.localeOf(context).languageCode;
+    final language = widget.language;
+    final reduced = MediaQuery.disableAnimationsOf(context);
     return Column(
       children: [
-        Localizations.override(
-          context: context,
-          locale: Locale(language),
-          child: Builder(builder: _question),
+        AnimatedSwitcher(
+          duration: Duration(milliseconds: reduced ? 0 : 150),
+          child: KeyedSubtree(
+            key: ValueKey(_guard.isPaused),
+            child: _guard.isPaused
+                ? const _GatePause(key: ValueKey('gate-pause'))
+                : _question(context),
+          ),
         ),
         const SizedBox(height: 24),
         Wrap(
@@ -137,7 +171,7 @@ class _ParentalGateState extends ConsumerState<ParentalGate>
                           : null,
                     ),
                   ),
-                  onPressed: () => setState(() => _language = code),
+                  onPressed: () => widget.onLanguage(code),
                   child: Text(name),
                 ),
               ),
@@ -157,7 +191,14 @@ class _ParentalGateState extends ConsumerState<ParentalGate>
     if (!_typing) {
       return Column(
         children: [
-          Text(l10n.gateHoldText, textAlign: TextAlign.center, style: body),
+          Semantics(
+            liveRegion: _rested,
+            child: Text(
+              l10n.gateHoldText,
+              textAlign: TextAlign.center,
+              style: body,
+            ),
+          ),
           const SizedBox(height: 28),
           Semantics(
             button: true,
@@ -209,7 +250,7 @@ class _ParentalGateState extends ConsumerState<ParentalGate>
     return Column(
       children: [
         Text(
-          _misses > 0 ? l10n.gateRetry : l10n.gateTypeText,
+          _missed ? l10n.gateRetry : l10n.gateTypeText,
           textAlign: TextAlign.center,
           style: body,
         ),
@@ -298,5 +339,48 @@ class _ParentalGateState extends ConsumerState<ParentalGate>
         ),
       },
     ),
+  );
+}
+
+/// A rest for the gate and for Uhu. Nothing shows how long it takes.
+class _GatePause extends StatelessWidget {
+  const _GatePause({super.key});
+
+  @override
+  Widget build(BuildContext context) => Column(
+    children: [
+      Semantics(
+        liveRegion: true,
+        child: Text(
+          AppLocalizations.of(context).gatePause,
+          textAlign: TextAlign.center,
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: ForestPalette.inkSoft,
+          ),
+        ),
+      ),
+      const SizedBox(height: 28),
+      Container(
+        width: 128,
+        height: 128,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: ForestPalette.sage,
+          border: Border.all(color: ForestPalette.cardEdge, width: 2),
+        ),
+        // Uhu's box is wider than he is.
+        child: const SizedBox(
+          width: 88,
+          child: OverflowBox(
+            alignment: Alignment.centerLeft,
+            maxWidth: double.infinity,
+            child: UhuView(size: 88, dozing: true),
+          ),
+        ),
+      ),
+    ],
   );
 }
