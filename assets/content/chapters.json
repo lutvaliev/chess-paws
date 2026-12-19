@@ -81,7 +81,7 @@
       ],
       "titleVoiceKey": "uhu.map.chapter.elephant",
       "icon": "chapter.elephant",
-      "tier": "free",
+      "tier": "premium",
       "unlock": "previousLesson",
       "lessons": {
         "toddler": [
