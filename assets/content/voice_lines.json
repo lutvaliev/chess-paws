@@ -3800,6 +3800,234 @@
       "az": "Keçərkən götürmə",
       "notes": "En passant. Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
     },
+    "uhu.lesson.start.j1.find_beavers": {
+      "en": "Tap both Sun Beavers.",
+      "ru": "Нажми на обоих Солнечных Бобров.",
+      "az": "Hər iki Günəş Qunduzuna toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j1.find_beavers_hint": {
+      "en": "Look in the bottom corners.",
+      "ru": "Посмотри в нижние углы.",
+      "az": "Aşağı künclərə bax.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j1.fox_square": {
+      "en": "The Sun Fox went for a walk. Tap the square where she stands at the start.",
+      "ru": "Солнечная Лиса ушла погулять. Нажми на клетку, где она стоит в начале.",
+      "az": "Günəş Tülküsü gəzməyə gedib. Başlanğıcda durduğu xanaya toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j1.fox_square_hint": {
+      "en": "The Fox stands on a square of her own color, next to the Lion.",
+      "ru": "Лиса стоит на клетке своего цвета, рядом со Львом.",
+      "az": "Tülkü öz rəngində olan xanada, Şirin yanında durur.",
+      "notes": "Rule: the queen stands on her own color (white queen on light d1). Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j1.intro": {
+      "en": "Before a game, every animal stands in its own place.",
+      "ru": "Перед партией каждый зверёк стоит на своём месте.",
+      "az": "Oyundan əvvəl hər heyvan öz yerində durur.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j1.intro_2": {
+      "en": "Sun animals fill the two bottom paths, Moon animals the two top paths.",
+      "ru": "Солнечные зверята стоят на двух нижних тропинках, лунные на двух верхних.",
+      "az": "Günəş heyvanları aşağıdakı iki cığırda, Ay heyvanları yuxarıdakı iki cığırda durur.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j1.moon_lion": {
+      "en": "Where does the Moon Lion stand? Tap his square.",
+      "ru": "Где стоит Лунный Лев? Нажми на его клетку.",
+      "az": "Ay Şiri harada durur? Onun xanasına toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j1.moon_lion_hint": {
+      "en": "Right across from the Sun Lion.",
+      "ru": "Прямо напротив Солнечного Льва.",
+      "az": "Düz Günəş Şirinin qarşısında.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j1.outro": {
+      "en": "Everyone is in place. The game can begin!",
+      "ru": "Все на местах. Можно начинать партию!",
+      "az": "Hamı yerindədir. Oyuna başlamaq olar!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j1.setup_demo_1": {
+      "en": "A row of Bunnies stands in front.",
+      "ru": "Впереди стоит ряд Зайчат.",
+      "az": "Qabaqda bir sıra Dovşancıq durur.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j1.setup_demo_2": {
+      "en": "The Beavers stand in the corners.",
+      "ru": "Бобры стоят в углах.",
+      "az": "Qunduzlar künclərdə durur.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j1.setup_demo_3": {
+      "en": "Next to them, the Ponies.",
+      "ru": "Рядом с ними стоят Пони.",
+      "az": "Onların yanında Ponilər durur.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j1.setup_demo_4": {
+      "en": "Then the Little elephants.",
+      "ru": "Потом Слонята.",
+      "az": "Sonra Fil balaları.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j1.setup_demo_5": {
+      "en": "In the middle, the Fox and the Lion.",
+      "ru": "А посередине Лиса и Лев.",
+      "az": "Ortada isə Tülkü və Şir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j1.title": {
+      "en": "Everyone in their place",
+      "ru": "Все по местам",
+      "az": "Hamı öz yerində",
+      "notes": "Starting position. Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j2.beaver_home": {
+      "en": "Bring the Beaver back to his corner.",
+      "ru": "Верни Бобра в его угол.",
+      "az": "Qunduzu öz küncünə qaytar.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j2.beaver_home_hint": {
+      "en": "Slide straight down to the flag.",
+      "ru": "Проедь прямо вниз, к флажку.",
+      "az": "Düz aşağı, bayrağa tərəf get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j2.bunnies_row": {
+      "en": "Now the Bunnies. Tap every square where a Sun Bunny stands at the start.",
+      "ru": "Теперь Зайчата. Нажми на все клетки, где в начале стоят Солнечные Зайчата.",
+      "az": "İndi Dovşancıqlar. Başlanğıcda Günəş Dovşancıqlarının durduğu bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j2.bunnies_row_hint": {
+      "en": "The whole path right in front of the big animals.",
+      "ru": "Вся тропинка прямо перед большими зверятами.",
+      "az": "Böyük heyvanların düz qabağındakı bütün cığır.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j2.elephant_home": {
+      "en": "Bring the Little elephant home.",
+      "ru": "Верни Слонёнка домой.",
+      "az": "Fil balasını evə qaytar.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j2.elephant_home_hint": {
+      "en": "Walk diagonally to the flag.",
+      "ru": "Иди по диагонали к флажку.",
+      "az": "Çəpinə bayrağa tərəf get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j2.intro": {
+      "en": "Some Sun animals wandered off. Help them get home!",
+      "ru": "Некоторые солнечные зверята разбрелись. Помоги им вернуться домой!",
+      "az": "Bəzi Günəş heyvanları dağılışıb. Onlara evə qayıtmağa kömək et!",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j2.outro": {
+      "en": "Everyone is home. You set up the board!",
+      "ru": "Все дома. Ты расставил зверят!",
+      "az": "Hamı evdədir. Sən heyvanları düzdün!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j2.pony_home": {
+      "en": "Bring the Pony home, next to the Beaver.",
+      "ru": "Верни Пони домой, рядом с Бобром.",
+      "az": "Ponini evə, Qunduzun yanına qaytar.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j2.pony_home_hint": {
+      "en": "One Pony jump: two squares, then one to the side.",
+      "ru": "Один прыжок Пони: две клетки и одна вбок.",
+      "az": "Poninin bir tullanması: iki xana, sonra bir xana yana.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j2.title": {
+      "en": "Set up the board",
+      "ru": "Расставь зверят",
+      "az": "Heyvanları düz",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j3.first_move": {
+      "en": "Make a good first move: a big Bunny jump to the middle!",
+      "ru": "Сделай хороший первый ход: большой прыжок Зайчонка в центр!",
+      "az": "Yaxşı ilk gediş et: Dovşancığın mərkəzə böyük tullanması!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j3.first_move_hint": {
+      "en": "The Bunny in front of the Lion jumps two squares.",
+      "ru": "Зайчонок перед Львом прыгает на две клетки.",
+      "az": "Şirin qabağındakı Dovşancıq iki xana tullanır.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j3.intro": {
+      "en": "In a game, Sun moves first, then Moon. One move each, in turn.",
+      "ru": "В партии первым ходит Солнце, потом Луна. По одному ходу, по очереди.",
+      "az": "Oyunda birinci Günəş gedir, sonra Ay. Növbə ilə, hərəsi bir gediş.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j3.intro_2": {
+      "en": "Bring your animals out, keep your Lion safe, and try to give checkmate!",
+      "ru": "Выводи зверят, береги Льва и старайся поставить мат!",
+      "az": "Heyvanlarını çıxar, Şirini qoru və mat qoymağa çalış!",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j3.opening_demo_1": {
+      "en": "Sun starts. A Bunny makes a big jump to the middle.",
+      "ru": "Солнце начинает. Зайчонок делает большой прыжок в центр.",
+      "az": "Günəş başlayır. Dovşancıq mərkəzə böyük tullanır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j3.opening_demo_2": {
+      "en": "Then a Pony jumps out.",
+      "ru": "Потом выпрыгивает Пони.",
+      "az": "Sonra Poni tullanıb çıxır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j3.opening_demo_3": {
+      "en": "The Little elephant comes out too.",
+      "ru": "Выходит и Слонёнок.",
+      "az": "Fil balası da çıxır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j3.opening_demo_4": {
+      "en": "And the Lion hides at home: castling!",
+      "ru": "А Лев прячется в домик: рокировка!",
+      "az": "Şir isə evində gizlənir: qalaqurma!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j3.outro": {
+      "en": "You are ready for a whole game! Go and play the Hedgehog.",
+      "ru": "Ты готов к целой партии! Сыграй с Ёжиком.",
+      "az": "Sən bütöv oyuna hazırsan! Get Kirpi ilə oyna.",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j3.pony_out": {
+      "en": "Now bring a Pony out toward the middle.",
+      "ru": "Теперь выведи Пони поближе к центру.",
+      "az": "İndi Ponini mərkəzə yaxın çıxar.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j3.pony_out_hint": {
+      "en": "The Pony next to the Little elephant jumps up to the flag.",
+      "ru": "Пони рядом со Слонёнком прыгает вверх, к флажку.",
+      "az": "Fil balasının yanındakı Poni yuxarı, bayrağa tullanır.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.start.j3.title": {
+      "en": "Your first game",
+      "ru": "Твоя первая партия",
+      "az": "Sənin ilk oyunun",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
     "uhu.lesson.values.j1.beaver_choice": {
       "en": "The Beaver can take three animals. Take the one worth the most!",
       "ru": "Бобёр может взять трёх зверят. Возьми самого ценного!",
@@ -4135,6 +4363,12 @@
       "ru": "Особые ходы",
       "az": "Xüsusi gedişlər",
       "notes": "Chapter 11 title (castling, promotion, en passant, see glossary)."
+    },
+    "uhu.map.chapter.start": {
+      "en": "The first game",
+      "ru": "Первая партия",
+      "az": "İlk oyun",
+      "notes": "Chapter 13 title (starting position and first game, see glossary)."
     },
     "uhu.map.chapter.values": {
       "en": "Who is worth more?",
@@ -5700,6 +5934,24 @@
       "en": "Beaver's house",
       "ru": "Домик Бобра",
       "az": "Qunduzun evi",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_start.fact": {
+      "en": "Every great player once played a first game.",
+      "ru": "Каждый великий шахматист когда-то сыграл свою первую партию.",
+      "az": "Hər böyük şahmatçı nə vaxtsa ilk oyununu oynayıb.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_start.hint": {
+      "en": "Play every stone on the First game glade!",
+      "ru": "Поиграй на всех камешках полянки «Первая партия»!",
+      "az": "«İlk oyun» talasındakı bütün daşlarda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_start.name": {
+      "en": "Ready to play",
+      "ru": "Готов играть",
+      "az": "Oynamağa hazır",
       "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
     },
     "uhu.sticker.chapter_values.fact": {

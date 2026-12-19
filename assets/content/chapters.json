@@ -257,6 +257,24 @@
           "draw_j2"
         ]
       }
+    },
+    {
+      "id": "start",
+      "order": 13,
+      "ageModes": [
+        "junior"
+      ],
+      "titleVoiceKey": "uhu.map.chapter.start",
+      "icon": "chapter.start",
+      "tier": "premium",
+      "unlock": "previousLesson",
+      "lessons": {
+        "junior": [
+          "start_j1",
+          "start_j2",
+          "start_j3"
+        ]
+      }
     }
   ]
 }

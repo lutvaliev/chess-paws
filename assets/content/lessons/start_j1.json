@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "id": "start_j1",
+  "chapterId": "start",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.start.j1.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.start.j1.intro",
+    "uhu.lesson.start.j1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "setup_demo",
+      "type": "watch",
+      "position": {
+        "placement": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.start.j1.setup_demo_1",
+          "highlight": [
+            "a2",
+            "b2",
+            "c2",
+            "d2",
+            "e2",
+            "f2",
+            "g2",
+            "h2"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.start.j1.setup_demo_2",
+          "highlight": [
+            "a1",
+            "h1"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.start.j1.setup_demo_3",
+          "highlight": [
+            "b1",
+            "g1"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.start.j1.setup_demo_4",
+          "highlight": [
+            "c1",
+            "f1"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.start.j1.setup_demo_5",
+          "highlight": [
+            "d1",
+            "e1"
+          ]
+        }
+      ],
+      "solution": []
+    },
+    {
+      "id": "find_beavers",
+      "type": "tapSquares",
+      "position": {
+        "placement": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "a1",
+        "h1"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.start.j1.find_beavers",
+        "hint": "uhu.lesson.start.j1.find_beavers_hint"
+      },
+      "solution": [
+        "a1",
+        "h1"
+      ]
+    },
+    {
+      "id": "fox_square",
+      "type": "tapSquares",
+      "position": {
+        "placement": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "d1"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.start.j1.fox_square",
+        "hint": "uhu.lesson.start.j1.fox_square_hint"
+      },
+      "solution": [
+        "d1"
+      ]
+    },
+    {
+      "id": "moon_lion",
+      "type": "tapSquares",
+      "position": {
+        "placement": "rnbq1bnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "e8"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.start.j1.moon_lion",
+        "hint": "uhu.lesson.start.j1.moon_lion_hint"
+      },
+      "solution": [
+        "e8"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.start.j1.outro"
+}

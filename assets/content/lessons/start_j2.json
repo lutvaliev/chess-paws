@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 1,
+  "id": "start_j2",
+  "chapterId": "start",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.start.j2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.start.j2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "beaver_home",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/R7/8/8/1NBQKBNR",
+        "sideToMove": "white"
+      },
+      "piece": "a4",
+      "target": "a1",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.start.j2.beaver_home",
+        "hint": "uhu.lesson.start.j2.beaver_home_hint"
+      },
+      "solution": [
+        "a4a1"
+      ]
+    },
+    {
+      "id": "pony_home",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/8/2N5/8/R1BQKBNR",
+        "sideToMove": "white"
+      },
+      "piece": "c3",
+      "target": "b1",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.start.j2.pony_home",
+        "hint": "uhu.lesson.start.j2.pony_home_hint"
+      },
+      "solution": [
+        "c3b1"
+      ]
+    },
+    {
+      "id": "elephant_home",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/8/4B3/8/RN1QKBNR",
+        "sideToMove": "white"
+      },
+      "piece": "e3",
+      "target": "c1",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.start.j2.elephant_home",
+        "hint": "uhu.lesson.start.j2.elephant_home_hint"
+      },
+      "solution": [
+        "e3c1"
+      ]
+    },
+    {
+      "id": "bunnies_row",
+      "type": "tapSquares",
+      "position": {
+        "placement": "rnbqkbnr/pppppppp/8/8/8/8/8/RNBQKBNR",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "a2",
+        "b2",
+        "c2",
+        "d2",
+        "e2",
+        "f2",
+        "g2",
+        "h2"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.start.j2.bunnies_row",
+        "hint": "uhu.lesson.start.j2.bunnies_row_hint"
+      },
+      "solution": [
+        "a2",
+        "b2",
+        "c2",
+        "d2",
+        "e2",
+        "f2",
+        "g2",
+        "h2"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.start.j2.outro"
+}

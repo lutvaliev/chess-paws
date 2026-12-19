@@ -89,8 +89,8 @@ assume that daily quests do not add stars; if they do, rewards only arrive earli
 
 ### Star thresholds
 
-The most stars available today: toddler 93 (31 results), junior 168 (52 results and 4 opponents).
-A junior who finishes all lessons and mini-games with two stars each has 104.
+The most stars available today: toddler 93 (31 results), junior 177 (55 results and 4 opponents).
+A junior who finishes all lessons and mini-games with two stars each has 110.
 
 | Stars | Reward |
 |---|---|
@@ -305,6 +305,9 @@ uses them: at most 10 words per language, no digits. "Slanted" is the toddler wo
 | `uhu.sticker.chapter_special.fact` | Real beavers build their houses from sticks and mud. |
 | `uhu.sticker.chapter_special.hint` | Play every stone on the Special moves glade! |
 | `uhu.sticker.chapter_special.name` | Beaver's house |
+| `uhu.sticker.chapter_start.fact` | Every great player once played a first game. |
+| `uhu.sticker.chapter_start.hint` | Play every stone on the First game glade! |
+| `uhu.sticker.chapter_start.name` | Ready to play |
 | `uhu.sticker.chapter_values.fact` | Carrots grow under the ground. Only the leaves peek out. |
 | `uhu.sticker.chapter_values.hint` | Play every stone on the Carrot glade! |
 | `uhu.sticker.chapter_values.name` | Carrot glade |

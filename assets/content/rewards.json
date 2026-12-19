@@ -469,6 +469,29 @@
       }
     },
     {
+      "id": "chapter_start",
+      "ageModes": [
+        "junior"
+      ],
+      "art": {
+        "kind": "chapter",
+        "id": "start"
+      },
+      "nameVoiceKey": "uhu.sticker.chapter_start.name",
+      "factVoiceKey": "uhu.sticker.chapter_start.fact",
+      "hintVoiceKey": "uhu.sticker.chapter_start.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "junior": [
+            "start_j1",
+            "start_j2",
+            "start_j3"
+          ]
+        }
+      }
+    },
+    {
       "id": "game_collect_carrots",
       "ageModes": [
         "toddler",

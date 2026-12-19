@@ -32,6 +32,7 @@ CustomPainter? chapterSymbol(String chapterId) => switch (chapterId) {
   'checkmate' => const _CrownPainter(),
   'special' => const _HousePainter(),
   'draw' => const _TwoPawsPainter(),
+  'start' => const _SetupPainter(),
   _ => null,
 };
 
@@ -392,6 +393,61 @@ class _TwoPawsPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TwoPawsPainter oldDelegate) => false;
+}
+
+/// A small board set up for a game: a Sun row at the bottom and a Moon row at
+/// the top (chapter `start`).
+class _SetupPainter extends CustomPainter {
+  const _SetupPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const cells = 4;
+    final side = size.shortestSide * 0.86;
+    final origin = Offset((size.width - side) / 2, (size.height - side) / 2);
+    final cell = side / cells;
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        (origin & Size.square(side)).inflate(side * 0.05),
+        const Radius.circular(6),
+      ),
+      Paint()..color = ForestPalette.trunk,
+    );
+    final outline = Paint()
+      ..color = ForestPalette.stoneOutline
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1, cell * 0.08);
+    for (var r = 0; r < cells; r++) {
+      for (var f = 0; f < cells; f++) {
+        final square = Rect.fromLTWH(
+          origin.dx + f * cell,
+          origin.dy + r * cell,
+          cell,
+          cell,
+        );
+        canvas.drawRect(
+          square,
+          Paint()
+            ..color = (r + f).isEven
+                ? ForestPalette.pathLight
+                : ForestPalette.pathDeep,
+        );
+        final team = switch (r) {
+          0 => ForestPalette.flowerLilac,
+          3 => ForestPalette.gold,
+          _ => null,
+        };
+        if (team != null) {
+          canvas
+            ..drawCircle(square.center, cell * 0.32, Paint()..color = team)
+            ..drawCircle(square.center, cell * 0.32, outline);
+        }
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SetupPainter oldDelegate) => false;
 }
 
 /// Three small zigzag "z" strokes (sleeping), drawn lines, not a glyph.
