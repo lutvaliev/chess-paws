@@ -245,3 +245,10 @@ The project is versioned with git and hosted in a **private** GitHub repository 
 - **Why:** children need the lessons in any case, and with three free chapters there is nothing to sell yet. Stage 9 was already postponed by D-002.
 - **Until Stage 8:** `kUnlockAll` stays `true`. New content still gets its planned `tier` (D-005), but no lock, price or paywall is shown.
 - The order in PROJECT_BRIEF §9 is replaced by this one; what each stage contains is unchanged.
+
+## D-029 Voice production and app icon
+
+- **Owner's decisions (2026-12-19):**
+  - **Voice:** Uhu's Azerbaijani lines are recorded by a **human voice actor**; Russian and English lines are generated with **TTS**. System and many TTS voices for az are missing or poor (D-008), so az gets a person.
+  - **App icon:** **Uhu over a checkerboard**, the concept in `docs/ASSET_PROMPTS.md` §3.5.
+- **Consequences:** Uhu cannot be the same voice in all three languages. The az actor and the ru/en TTS voices are matched on character instead: age, pitch, a smile in the voice (ASSET_PROMPTS §6.1). Each TTS voice needs a commercial licence that allows use in a children's app, and TTS scripts carry no child data (the nickname is never spoken, D-027). Recordings and generated files go to the same place, `assets/audio/{lang}/{key}.m4a`; `tools/voice_lines.dart` exports the script and lists what is still missing.

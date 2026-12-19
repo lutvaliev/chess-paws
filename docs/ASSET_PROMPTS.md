@@ -269,6 +269,8 @@ placeholder) and `tools/check_assets.dart` checks them.
 
 ### 3.5 App icon (platform files, not in the manifest; proposed doc key `app.icon`) — **MVP-F**
 
+Owner's choice (D-029): Uhu over a checkerboard, as below.
+
 ```
 App icon, no text: Uhu's round face (cream face disc, big eyes, orange beak, russet ear tufts) peeking
 over the edge of a mini 2×2 checkerboard (#F3EBCB / #8DB46A) on a solid meadow-green background
@@ -415,14 +417,16 @@ excited but never shrill. Signature "Hoo-hoo!" is playful, like a small giggle. 
 hints sound like a secret shared ("Psst, look here…"); "try again" lines sound light and encouraging, never
 disappointed. Says "you" (informal "ты" / "sən").
 
+Production (owner's decision, D-029): **az by a human voice actor, ru and en by TTS.**
+
 | Language | Casting / TTS direction |
 |---|---|
-| az | Native Azerbaijani speaker with a standard Baku accent, warm young (child-like or light female/young male) voice. **Prefer a human voice actor**: system and many TTS voices for az are missing or poor (D-008). Natural vowel harmony and stress; no Turkish or Russian accent. A native reviewer checks the GLOSSARY items before recording. |
-| ru | Native Russian speaker, light warm timbre, soft playful intonation like a children's audiobook, clear "ё", no theatrical over-acting. |
-| en | Neutral international English (soft British or neutral American — choose one for all lines), friendly cartoon-sidekick tone, clear consonants. |
+| az | Native Azerbaijani speaker with a standard Baku accent, warm young (child-like or light female/young male) voice. **Human voice actor** (D-029): system and many TTS voices for az are missing or poor (D-008). Natural vowel harmony and stress; no Turkish or Russian accent. A native reviewer checks the GLOSSARY items before recording. |
+| ru | TTS (D-029): a native-sounding Russian voice, light warm timbre, soft playful intonation like a children's audiobook, clear "ё", no theatrical over-acting. |
+| en | TTS (D-029): neutral international English (soft British or neutral American — choose one for all lines), friendly cartoon-sidekick tone, clear consonants. |
 
-Same person (or same TTS voice settings) for every line of one language; the character must sound the same in
-all three languages (age, pitch, smile). If TTS is used: pick one voice per language with a commercial licence that
+Same actor or the same TTS voice settings for every line of one language. The az actor and the ru/en TTS voices
+cannot be one voice, so match them on character: age, pitch, smile. For TTS: pick one voice per language with a commercial licence that
 allows use in children's apps; scripts contain no child data (the nickname is never spoken, D-027). Pitch up
 slightly and add a light smile rather than heavy effects; no robotic artefacts.
 
@@ -530,6 +534,6 @@ in grayscale (board.md §3.2, rewards.md §7.4); every costume still sits right 
   silhouette and frame stay in code) or the whole sticker? flutter-developer to confirm.
 - **Q3 — new keys.** `character.uhu.*`, `piece.sun.*.asleep`, `map.*`, `scene.bedtime*` need manifest
   entries and code that reads them.
-- **Q4 — voice production.** Human actors or TTS per language (az strongly suggests a human actor), and the same
-  voice for Uhu in all three languages or not.
-- **Q5 — app icon concept.** Uhu over a checkerboard is proposed; the owner may prefer the Sun Bunny.
+- **Q4 — voice production. Decided (D-029):** a human voice actor for az, TTS for ru and en; the three voices are
+  matched on character (§6.1).
+- **Q5 — app icon concept. Decided (D-029):** Uhu over a checkerboard (§3.5).
