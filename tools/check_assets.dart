@@ -35,8 +35,14 @@ Set<String> contentKeys(Directory root) {
           as Map<String, dynamic>;
   final chapters = read('chapters.json')['chapters'] as List<dynamic>;
   final rewards = read('rewards.json');
+  final minigames =
+      File('${root.path}/assets/content/minigames.json').existsSync()
+      ? read('minigames.json')['games'] as List<dynamic>
+      : const <dynamic>[];
   return {
     for (final c in chapters) (c as Map<String, dynamic>)['icon'] as String,
+    for (final g in minigames)
+      if ((g as Map<String, dynamic>)['icon'] case final String icon) icon,
     for (final s in rewards['stickers'] as List<dynamic>)
       if ((s as Map<String, dynamic>)['art'] case {
         'kind': final String kind,

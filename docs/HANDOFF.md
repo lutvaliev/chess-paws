@@ -29,7 +29,7 @@ The owner changed the order (D-028): **go straight to Stage 10. Do not start Sta
 What Stage 10 contains (brief §3.1, §5, §6, §9):
 
 1. **The chapters, 1–13, are all built.** Ages 3–5 get a subset of chapters 1–8 on small boards; chapters 9–13 are 6–10 only (brief §3.1). Chapter 13 ends with a real game against the Hedgehog (`start_j4`, a game lesson; owner's choice).
-2. **`docs/ASSET_PROMPTS.md`:** every picture and voice the app needs, with ready prompts, marked MVP or later.
+2. **`docs/ASSET_PROMPTS.md` is written** (branch `cursor/stage-10-asset-prompts-5581`): style prefix and palette, prompts for every manifest key plus proposed new keys (Uhu poses, map pieces, bedtime scene, sleeping pieces, app icon), sound briefs, Uhu's voice per language, each item tagged MVP-F (free tier), MVP or Later. Its §9 lists open questions for the owner and the flutter-developer (piece/costume layering, how much of a sticker a final file replaces, human or TTS voices, the app icon concept). Mini-game icons are now manifest keys and the asset check covers them.
 3. **Voice-line export in `tools/` is built** (branch `cursor/stage-10-asset-tools-5581`): `dart run tools/voice_lines.dart export` writes `build/voice_lines.csv` (key, az, ru, en, notes, recorded per language); `dart run tools/voice_lines.dart missing [--strict] [az] [ru] [en]` lists keys without a recording and fails on recordings whose name matches no key (D-008).
 4. **Asset check in `tools/` is built:** `dart run tools/check_assets.dart` fails when a manifest file is missing or content uses a key the manifest lacks, warns about unused files and counts placeholders per kind. `test/tools/tools_test.dart` runs the same check on the shipped assets.
 

@@ -224,6 +224,26 @@ assets:
     kind: painted
     status: placeholder
 
+  # Mini-game icons in the hub (minigames.json), drawn in code (D-012).
+  minigame.collect_carrots:
+    kind: painted
+    status: placeholder
+  minigame.hide_lion:
+    kind: painted
+    status: placeholder
+  minigame.bunny_battle:
+    kind: painted
+    status: placeholder
+  minigame.where_can_go:
+    kind: painted
+    status: placeholder
+  minigame.count_threats:
+    kind: painted
+    status: placeholder
+  minigame.mate_in_one:
+    kind: painted
+    status: placeholder
+
   # Rewards (docs/ux/rewards.md §7), drawn in code (D-012): stickers by art
   # kind and id, costumes, board themes, and the glyphs that lead to them.
   sticker.animal.bunny:
