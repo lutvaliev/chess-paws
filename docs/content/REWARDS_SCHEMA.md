@@ -89,8 +89,8 @@ assume that daily quests do not add stars; if they do, rewards only arrive earli
 
 ### Star thresholds
 
-The most stars available today: toddler 69 (23 results), junior 102 (30 results and 4 opponents).
-A junior who finishes all lessons and mini-games with two stars each has 60.
+The most stars available today: toddler 75 (25 results), junior 111 (33 results and 4 opponents).
+A junior who finishes all lessons and mini-games with two stars each has 66.
 
 | Stars | Reward |
 |---|---|
@@ -267,6 +267,9 @@ uses them: at most 10 words per language, no digits. "Slanted" is the toddler wo
 | `uhu.sticker.chapter_elephant.fact` | Baby elephants hold their mother's tail with their trunks. |
 | `uhu.sticker.chapter_elephant.hint` | Play every stone on the Little elephant's glade! |
 | `uhu.sticker.chapter_elephant.name` | Little elephant's glade |
+| `uhu.sticker.chapter_fox.fact` | Foxes hear a mouse squeak from far away. |
+| `uhu.sticker.chapter_fox.hint` | Play every stone on the Fox's glade! |
+| `uhu.sticker.chapter_fox.name` | Fox's glade |
 | `uhu.sticker.elephant.fact` | Elephants say hello with their trunks. |
 | `uhu.sticker.elephant.hint` | Look for the Little elephant in the mini-games! |
 | `uhu.sticker.elephant.name` | Little elephant |

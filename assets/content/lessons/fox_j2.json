@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "id": "fox_j2",
+  "chapterId": "fox",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.fox.j2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.fox.j2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "cross_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/Q7",
+        "sideToMove": "white"
+      },
+      "decorations": [
+        {
+          "kind": "carrot",
+          "squares": [
+            "h8"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "voice": "uhu.lesson.fox.j2.cross_demo_1",
+          "move": "a1h8"
+        }
+      ],
+      "solution": [
+        "a1h8"
+      ]
+    },
+    {
+      "id": "three_corners",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "8/8/8/8/3Q4/8/8/8",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "h8",
+        "a8",
+        "a1"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.fox.j2.three_corners",
+        "hint": "uhu.lesson.fox.j2.three_corners_hint"
+      },
+      "solution": [
+        "d4h8",
+        "h8a8",
+        "a8a1"
+      ]
+    },
+    {
+      "id": "around_bunny",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "6/6/6/6/1P4/Q5",
+        "sideToMove": "white"
+      },
+      "board": {
+        "movable": [
+          "a1"
+        ]
+      },
+      "carrots": [
+        "c3",
+        "f6"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.fox.j2.around_bunny",
+        "hint": "uhu.lesson.fox.j2.around_bunny_hint"
+      },
+      "solution": [
+        "a1a3",
+        "a3c3",
+        "c3f6"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.fox.j2.outro"
+}

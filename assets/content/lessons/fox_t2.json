@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "id": "fox_t2",
+  "chapterId": "fox",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.fox.t2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.fox.t2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "take_demo",
+      "type": "watch",
+      "position": {
+        "placement": "4p/5/5/5/Q4",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.fox.t2.take_demo_1",
+          "highlight": [
+            "e5"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.fox.t2.take_demo_2",
+          "move": "a1e5"
+        }
+      ],
+      "solution": [
+        "a1e5"
+      ]
+    },
+    {
+      "id": "take_two",
+      "type": "capture",
+      "position": {
+        "placement": "p2p/4/4/Q3",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "a4",
+        "d4"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.fox.t2.take_two",
+        "hint": "uhu.lesson.fox.t2.take_two_hint"
+      },
+      "solution": [
+        "a1a4",
+        "a4d4"
+      ]
+    },
+    {
+      "id": "take_far",
+      "type": "capture",
+      "position": {
+        "placement": "p4/5/2Q2/5/4n",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "a5",
+        "e1"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.fox.t2.take_far",
+        "hint": "uhu.lesson.fox.t2.take_far_hint"
+      },
+      "solution": [
+        "c3a5",
+        "a5e1"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.fox.t2.outro"
+}

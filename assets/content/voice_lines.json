@@ -2138,6 +2138,330 @@
       "az": "Fil balası götürür",
       "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
     },
+    "uhu.lesson.fox.j1.fox_demo_1": {
+      "en": "Along her street, as far as she likes.",
+      "ru": "По своей улице, сколько захочет.",
+      "az": "Öz küçəsi ilə, istədiyi qədər.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j1.fox_demo_2": {
+      "en": "Along a diagonal.",
+      "ru": "По диагонали.",
+      "az": "Çəpinə.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j1.fox_demo_3": {
+      "en": "Or along her path, all the way across.",
+      "ru": "Или по тропинке, через всю доску.",
+      "az": "Və ya cığırı ilə, bütün taxta boyunca.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j1.intro": {
+      "en": "Meet the Fox, the strongest animal on the board.",
+      "ru": "Знакомься: это Лиса, самый сильный зверь на доске.",
+      "az": "Tanış ol: bu, Tülküdür, taxtanın ən güclü heyvanı.",
+      "notes": "Queen = Fox. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j1.intro_2": {
+      "en": "She moves like Beaver and the Little elephant together: straight or diagonally.",
+      "ru": "Она ходит как Бобёр и Слонёнок вместе: прямо или по диагонали.",
+      "az": "O, Qunduz və Fil balası kimi gedir: düz və ya çəpinə.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j1.one_move": {
+      "en": "Take the Fox to the flag in one move.",
+      "ru": "Проведи Лису к флажку за один ход.",
+      "az": "Tülkünü bir gedişdə bayrağa apar.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j1.one_move_hint": {
+      "en": "The flag is on one of her diagonals.",
+      "ru": "Флажок на одной из её диагоналей.",
+      "az": "Bayraq onun çəp xətlərindən birindədir.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j1.outro": {
+      "en": "Straight or diagonal, the Fox can go almost anywhere!",
+      "ru": "Прямо или по диагонали, Лиса может пройти почти куда угодно!",
+      "az": "Düz və ya çəpinə, Tülkü demək olar ki, hər yerə gedə bilər!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j1.title": {
+      "en": "The Fox, queen of the board",
+      "ru": "Лиса, королева доски",
+      "az": "Tülkü, taxtanın kraliçası",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j1.two_moves": {
+      "en": "This flag needs two moves. Can you find a way?",
+      "ru": "До этого флажка нужно два хода. Найдёшь путь?",
+      "az": "Bu bayrağa iki gedişlə çatmaq olar. Yol tapa bilərsən?",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j1.two_moves_hint": {
+      "en": "First go to a square on the same street or path as the flag.",
+      "ru": "Сначала встань на улицу или тропинку флажка.",
+      "az": "Əvvəl bayrağın küçəsinə və ya cığırına get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j1.where_fox": {
+      "en": "Tap every square the Fox can go to.",
+      "ru": "Нажми на все клетки, куда может пойти Лиса.",
+      "az": "Tülkünün gedə biləcəyi bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j1.where_fox_hint": {
+      "en": "Look along her street, her path and both diagonals.",
+      "ru": "Посмотри вдоль её улицы, тропинки и обеих диагоналей.",
+      "az": "Onun küçəsinə, cığırına və hər iki çəp xəttinə bax.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j2.around_bunny": {
+      "en": "The Bunny stays put. Collect the carrots with the Fox!",
+      "ru": "Зайчонок стоит на месте. Собери морковки Лисой!",
+      "az": "Dovşancıq yerində durur. Yerköküləri Tülkü ilə yığ!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j2.around_bunny_hint": {
+      "en": "The Fox can't jump over the Bunny. Find another way.",
+      "ru": "Лиса не перепрыгивает через Зайчонка. Найди другой путь.",
+      "az": "Tülkü Dovşancığın üstündən atlaya bilməz. Başqa yol tap.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j2.cross_demo_1": {
+      "en": "She can cross the whole board in one move!",
+      "ru": "Она может пересечь всю доску за один ход!",
+      "az": "O, bir gedişdə bütün taxtanı keçə bilər!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j2.intro": {
+      "en": "The Fox is the fastest carrot collector in the forest.",
+      "ru": "Лиса быстрее всех в лесу собирает морковки.",
+      "az": "Tülkü meşədə yerkökünü hamıdan cəld yığır.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j2.outro": {
+      "en": "Whoosh, whoosh! What a quick harvest!",
+      "ru": "Вжух, вжух! Вот это быстрый урожай!",
+      "az": "Vıjj, vıjj! Nə cəld məhsul!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j2.three_corners": {
+      "en": "Collect the carrots in three moves.",
+      "ru": "Собери морковки за три хода.",
+      "az": "Yerköküləri üç gedişdə yığ.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j2.three_corners_hint": {
+      "en": "Each move, stop on a carrot. Diagonals help!",
+      "ru": "Каждым ходом останавливайся на морковке. Диагонали помогут!",
+      "az": "Hər gedişdə bir yerkökünün üstündə dayan. Çəp xətlər kömək edər!",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j2.title": {
+      "en": "The fastest collector",
+      "ru": "Самая быстрая сборщица",
+      "az": "Ən cəld yığan",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j3.block_demo_1": {
+      "en": "The Bunny blocks her street.",
+      "ru": "Зайчонок загородил её улицу.",
+      "az": "Dovşancıq onun küçəsini kəsib.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j3.block_demo_2": {
+      "en": "But the diagonal is free. She takes the Moon Beaver!",
+      "ru": "Но диагональ свободна. Она берёт Лунного Бобра!",
+      "az": "Amma çəp xətt boşdur. O, Ay Qunduzunu götürür!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j3.blocked_where": {
+      "en": "Tap every square the Fox can go to now.",
+      "ru": "Нажми на все клетки, куда Лиса может пойти сейчас.",
+      "az": "Tülkünün indi gedə biləcəyi bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j3.blocked_where_hint": {
+      "en": "Check all eight directions. Stop before a friend, take a Moon animal.",
+      "ru": "Проверь все восемь направлений. Перед другом стоп, лунного зверька можно взять.",
+      "az": "Səkkiz istiqamətin hamısına bax. Dostun qarşısında dayan, Ay heyvanını götür.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j3.capture_chain": {
+      "en": "Take all three Moon animals, one after another!",
+      "ru": "Возьми всех трёх лунных зверят, одного за другим!",
+      "az": "Hər üç Ay heyvanını bir-bir götür!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j3.capture_chain_hint": {
+      "en": "Take the one the Fox can reach right now.",
+      "ru": "Возьми того, до кого Лиса может дойти прямо сейчас.",
+      "az": "Tülkünün indi çata biləcəyi heyvanı götür.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j3.intro": {
+      "en": "The Fox can't jump over animals either. But she can take Moon animals in eight directions.",
+      "ru": "Лиса тоже не перепрыгивает через зверят. Но лунных зверят она берёт в восьми направлениях.",
+      "az": "Tülkü də heyvanların üstündən atlaya bilməz. Amma Ay heyvanlarını səkkiz istiqamətdə götürə bilər.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j3.outro": {
+      "en": "Brilliant! You know all of the Fox's moves.",
+      "ru": "Блестяще! Ты знаешь все ходы Лисы.",
+      "az": "Möhtəşəm! Sən Tülkünün bütün gedişlərini bilirsən.",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j3.title": {
+      "en": "The Fox on the hunt",
+      "ru": "Лиса на охоте",
+      "az": "Tülkü ovda",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j3.which_one": {
+      "en": "Only one Moon animal can be taken. Find it and take it!",
+      "ru": "Взять можно только одного лунного зверька. Найди и возьми его!",
+      "az": "Yalnız bir Ay heyvanını götürmək olar. Onu tap və götür!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.j3.which_one_hint": {
+      "en": "Look along every line from the Fox. Is anything in the way?",
+      "ru": "Посмотри вдоль каждой линии от Лисы. Что-то мешает?",
+      "az": "Tülküdən çıxan hər xəttə bax. Yolda nəsə var?",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.fox.t1.flag_slanted": {
+      "en": "Now the flag is on a slanted line. Go!",
+      "ru": "Теперь флажок на косой линии. Вперёд!",
+      "az": "İndi bayraq çəp xətdədir. Get!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t1.flag_slanted_hint": {
+      "en": "Go slanted, like the Little elephant.",
+      "ru": "Иди наискосок, как Слонёнок.",
+      "az": "Fil balası kimi çəp get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t1.flag_straight": {
+      "en": "Help the Fox walk straight to the flag!",
+      "ru": "Помоги Лисе дойти прямо до флажка!",
+      "az": "Tülküyə düz bayrağa getməyə kömək et!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t1.flag_straight_hint": {
+      "en": "Walk straight up to the flag.",
+      "ru": "Иди прямо вверх, к флажку.",
+      "az": "Düz yuxarı, bayrağa tərəf get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t1.fox_demo_1": {
+      "en": "Straight up!",
+      "ru": "Прямо вверх!",
+      "az": "Düz yuxarı!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t1.fox_demo_2": {
+      "en": "Now slanted!",
+      "ru": "А теперь наискосок!",
+      "az": "İndi çəp!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t1.fox_demo_3": {
+      "en": "And straight across, far, far away!",
+      "ru": "И прямо вбок, далеко-далеко!",
+      "az": "Və düz yana, uzaqlara!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t1.intro": {
+      "en": "Meet the Fox! She is the fastest in the forest.",
+      "ru": "Знакомься, это Лиса! Она самая быстрая в лесу.",
+      "az": "Tanış ol, bu Tülküdür! O, meşənin ən cəldidir.",
+      "notes": "Queen = Fox. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t1.intro_2": {
+      "en": "She walks straight like Beaver, slanted like the Little elephant.",
+      "ru": "Она ходит прямо, как Бобёр, и наискосок, как Слонёнок.",
+      "az": "O, Qunduz kimi düz, Fil balası kimi çəp gedir.",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t1.outro": {
+      "en": "Straight and slanted! The Fox can do it all!",
+      "ru": "Прямо и наискосок! Лиса умеет всё!",
+      "az": "Düz və çəp! Tülkü hər şeyi bacarır!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t1.three_carrots": {
+      "en": "Collect three carrots with the Fox!",
+      "ru": "Помоги Лисе собрать три морковки!",
+      "az": "Tülkü ilə üç yerkökünü yığ!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t1.three_carrots_hint": {
+      "en": "Go straight or slanted, and stop on a carrot.",
+      "ru": "Иди прямо или наискосок и остановись на морковке.",
+      "az": "Düz və ya çəp get, yerkökünün üstündə dayan.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t1.title": {
+      "en": "The Fox goes everywhere",
+      "ru": "Лиса ходит везде",
+      "az": "Tülkü hər yerə gedir",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t2.intro": {
+      "en": "The Fox can take Moon animals, near and far.",
+      "ru": "Лиса может брать лунных зверят, близко и далеко.",
+      "az": "Tülkü yaxındakı və uzaqdakı Ay heyvanlarını götürə bilər.",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t2.outro": {
+      "en": "Hooray! The Fox is so quick!",
+      "ru": "Ура! Лиса такая быстрая!",
+      "az": "Ura! Tülkü çox cəlddir!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t2.take_demo_1": {
+      "en": "Look! A Moon Bunny, far away.",
+      "ru": "Смотри! Лунный Зайчонок, далеко-далеко.",
+      "az": "Bax! Uzaqda bir Ay Dovşancığı var.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t2.take_demo_2": {
+      "en": "Whoosh! The Fox takes it from far away.",
+      "ru": "Вжух! Лиса берёт его издалека.",
+      "az": "Vıjj! Tülkü onu uzaqdan götürür.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t2.take_far": {
+      "en": "Two Moon animals, far apart! Take them both!",
+      "ru": "Два лунных зверька, далеко друг от друга! Возьми обоих!",
+      "az": "İki Ay heyvanı, bir-birindən uzaqda! İkisini də götür!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t2.take_far_hint": {
+      "en": "Take the one you can reach right now.",
+      "ru": "Возьми того, до кого можно дойти сейчас.",
+      "az": "İndi çata biləcəyin heyvanı götür.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t2.take_two": {
+      "en": "Take both Moon Bunnies with the Fox!",
+      "ru": "Возьми Лисой обоих Лунных Зайчат!",
+      "az": "Tülkü ilə hər iki Ay Dovşancığını götür!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t2.take_two_hint": {
+      "en": "Go straight or slanted to a Moon Bunny.",
+      "ru": "Иди прямо или наискосок к Лунному Зайчонку.",
+      "az": "Ay Dovşancığına düz və ya çəp get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.fox.t2.title": {
+      "en": "The Fox takes",
+      "ru": "Лиса берёт",
+      "az": "Tülkü götürür",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
     "uhu.map.all_done": {
       "en": "You walked the whole forest path! Play any stone again!",
       "ru": "Весь лесной путь пройден! Играй на любом камешке снова!",
@@ -2173,6 +2497,12 @@
       "ru": "Слонёнок",
       "az": "Fil balası",
       "notes": "Chapter 4 title (bishop = Little elephant, see glossary)."
+    },
+    "uhu.map.chapter.fox": {
+      "en": "The Fox",
+      "ru": "Лиса",
+      "az": "Tülkü",
+      "notes": "Chapter 5 title (queen = Fox, see glossary)."
     },
     "uhu.map.chapter_open": {
       "en": "Wow! A new glade just woke up!",
@@ -3606,6 +3936,24 @@
       "en": "Little elephant's glade",
       "ru": "Полянка Слонёнка",
       "az": "Fil balasının talası",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_fox.fact": {
+      "en": "Foxes hear a mouse squeak from far away.",
+      "ru": "Лисы слышат писк мышки издалека.",
+      "az": "Tülkülər siçanın cırıltısını uzaqdan eşidir.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_fox.hint": {
+      "en": "Play every stone on the Fox's glade!",
+      "ru": "Поиграй на всех камешках полянки Лисы!",
+      "az": "Tülkünün talasındakı bütün daşlarda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_fox.name": {
+      "en": "Fox's glade",
+      "ru": "Полянка Лисы",
+      "az": "Tülkünün talası",
       "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
     },
     "uhu.sticker.elephant.fact": {

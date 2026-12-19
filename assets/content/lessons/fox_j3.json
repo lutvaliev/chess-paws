@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "id": "fox_j3",
+  "chapterId": "fox",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.fox.j3.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.fox.j3.intro"
+  ],
+  "tasks": [
+    {
+      "id": "block_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/7r/8/3P4/8/3Q4",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.fox.j3.block_demo_1",
+          "highlight": [
+            "d3"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.fox.j3.block_demo_2",
+          "move": "d1h5"
+        }
+      ],
+      "solution": [
+        "d1h5"
+      ]
+    },
+    {
+      "id": "blocked_where",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "4p/2P2/2Q2/1P3/5",
+        "sideToMove": "white"
+      },
+      "piece": "c3",
+      "voice": {
+        "instruction": "uhu.lesson.fox.j3.blocked_where",
+        "hint": "uhu.lesson.fox.j3.blocked_where_hint"
+      },
+      "solution": [
+        "c2",
+        "c1",
+        "b3",
+        "a3",
+        "d3",
+        "e3",
+        "d4",
+        "e5",
+        "b4",
+        "a5",
+        "d2",
+        "e1"
+      ]
+    },
+    {
+      "id": "which_one",
+      "type": "capture",
+      "position": {
+        "placement": "3n4/p7/1P1P4/5n2/3Q3r/8/8/8",
+        "sideToMove": "white"
+      },
+      "board": {
+        "movable": [
+          "d4"
+        ]
+      },
+      "targets": [
+        "h4"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.fox.j3.which_one",
+        "hint": "uhu.lesson.fox.j3.which_one_hint"
+      },
+      "solution": [
+        "d4h4"
+      ]
+    },
+    {
+      "id": "capture_chain",
+      "type": "capture",
+      "position": {
+        "placement": "8/8/2n4r/8/8/2p5/8/Q7",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "c3",
+        "c6",
+        "h6"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.fox.j3.capture_chain",
+        "hint": "uhu.lesson.fox.j3.capture_chain_hint"
+      },
+      "solution": [
+        "a1c3",
+        "c3c6",
+        "c6h6"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.fox.j3.outro"
+}

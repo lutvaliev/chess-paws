@@ -28,7 +28,7 @@ The owner changed the order (D-028): **go straight to Stage 10. Do not start Sta
 
 What Stage 10 contains (brief §3.1, §5, §6, §9):
 
-1. **The remaining chapters, 5–13.** Chapters 1–4 (board, Bunny, Beaver, Little elephant) exist. Missing: Fox, Pony, Lion, captures and piece values, check, checkmate, special moves (6–10 only), stalemate and draw (6–10 only), starting position and first full game. Ages 3–5 get a subset of chapters 1–8 on small boards.
+1. **The remaining chapters, 6–13.** Chapters 1–5 (board, Bunny, Beaver, Little elephant, Fox) exist. Missing: Pony, Lion, captures and piece values, check, checkmate, special moves (6–10 only), stalemate and draw (6–10 only), starting position and first full game. Ages 3–5 get a subset of chapters 1–8 on small boards.
 2. **`docs/ASSET_PROMPTS.md`:** every picture and voice the app needs, with ready prompts, marked MVP or later.
 3. **Voice-line export in `tools/`:** a CSV of all keys and texts in az, ru and en, and a check of which recordings are missing (D-008).
 4. **Asset check in `tools/`:** everything in `assets/manifest.yaml` exists.
@@ -38,7 +38,8 @@ How to begin:
 - Read `docs/content/LESSON_SCHEMA.md`, `docs/ux/lesson.md`, `docs/ux/map.md` and D-018. Use the lessons in `assets/content/lessons/` as examples; chapters are listed in `assets/content/chapters.json`.
 - Lessons are data. If a new chapter needs a task type the engine does not have (check, castling and promotion are likely), extend the engine and the schema first.
 - Suggested order: one chapter from start to finish (Elephant) for both age modes, shown to the owner, then the rest.
-- **Chapter 4, Little elephant, is built** (branch `cursor/stage-10-elephant-chapter-5581`, waiting for the owner's OK): `elephant_t1`–`t3` (slanted lines, one color, friends block and Moon animals can be taken) and `elephant_j1`–`j3` (diagonals, light and dark, blocked and taken). It needed no engine change. It adds the `chapter_elephant` sticker. The `elephant` animal sticker keeps its mini-game rule, so no child loses a sticker already earned. No daily quest requires an Elephant lesson yet.
+- **Chapter 4, Little elephant, is built** (branch `cursor/stage-10-elephant-chapter-5581`, waiting for the owner's OK): `elephant_t1`–`t3` (slanted lines, one color, friends block and Moon animals can be taken) and `elephant_j1`–`j3` (diagonals, light and dark, blocked and taken). It needed no engine change. It adds the `chapter_elephant` sticker. The `elephant` animal sticker keeps its mini-game rule, so no child loses a sticker already earned. No daily quest requires an Elephant lesson yet. Chapters 4 and onward carry `"tier": "premium"` (D-005); nothing is locked while `kUnlockAll` is true.
+- **Chapter 5, Fox, is built** (branch `cursor/stage-10-fox-chapter-5581`, on top of chapter 4): `fox_t1`–`t2` (straight and slanted, taking near and far) and `fox_j1`–`j3` (queen moves, carrot routes, blocked and taken), plus the `chapter_fox` sticker. Toddler boards hold at most 3 pieces (content test).
 - The Azerbaijani lines of chapter 4 use "çəp xətt" (toddler) and "çəpinə" (junior). They need the native speaker's check, as do GLOSSARY items 2 and 27.
 - New chapters bring their stickers with them: `docs/content/REWARDS_SCHEMA.md`, D-026.
 - Every lesson must be solvable (there is a test), and every line needs az, ru and en.

@@ -114,9 +114,12 @@ void main() {
       crossAxisAlignment: WrapCrossAlignment.center,
       children: children,
     );
+    // 11 stickers of 88 pt fit a line; each sticker state grows by one line
+    // as chapters bring their stickers.
+    final linesPerState = ((art.length + 1) / 11).ceil();
     await pumpSheet(
       tester,
-      const Size(1064, 1380),
+      Size(1064, 1380 + 3 * 96.0 * (linesPerState - 3)),
       Padding(
         padding: const EdgeInsets.all(8),
         child: Column(

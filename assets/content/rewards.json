@@ -267,6 +267,34 @@
       }
     },
     {
+      "id": "chapter_fox",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "chapter",
+        "id": "fox"
+      },
+      "nameVoiceKey": "uhu.sticker.chapter_fox.name",
+      "factVoiceKey": "uhu.sticker.chapter_fox.fact",
+      "hintVoiceKey": "uhu.sticker.chapter_fox.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "fox_t1",
+            "fox_t2"
+          ],
+          "junior": [
+            "fox_j1",
+            "fox_j2",
+            "fox_j3"
+          ]
+        }
+      }
+    },
+    {
       "id": "game_collect_carrots",
       "ageModes": [
         "toddler",

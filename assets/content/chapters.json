@@ -95,6 +95,29 @@
           "elephant_j3"
         ]
       }
+    },
+    {
+      "id": "fox",
+      "order": 5,
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "titleVoiceKey": "uhu.map.chapter.fox",
+      "icon": "chapter.fox",
+      "tier": "premium",
+      "unlock": "previousLesson",
+      "lessons": {
+        "toddler": [
+          "fox_t1",
+          "fox_t2"
+        ],
+        "junior": [
+          "fox_j1",
+          "fox_j2",
+          "fox_j3"
+        ]
+      }
     }
   ]
 }
