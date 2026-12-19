@@ -30,8 +30,8 @@ What Stage 10 contains (brief §3.1, §5, §6, §9):
 
 1. **The chapters, 1–13, are all built.** Ages 3–5 get a subset of chapters 1–8 on small boards; chapters 9–13 are 6–10 only (brief §3.1). Open question: whether chapter 13 should end with a real game against the Hedgehog on the map (needs code; today the last lesson only invites the child to play).
 2. **`docs/ASSET_PROMPTS.md`:** every picture and voice the app needs, with ready prompts, marked MVP or later.
-3. **Voice-line export in `tools/`:** a CSV of all keys and texts in az, ru and en, and a check of which recordings are missing (D-008).
-4. **Asset check in `tools/`:** everything in `assets/manifest.yaml` exists.
+3. **Voice-line export in `tools/` is built** (branch `cursor/stage-10-asset-tools-5581`): `dart run tools/voice_lines.dart export` writes `build/voice_lines.csv` (key, az, ru, en, notes, recorded per language); `dart run tools/voice_lines.dart missing [--strict] [az] [ru] [en]` lists keys without a recording and fails on recordings whose name matches no key (D-008).
+4. **Asset check in `tools/` is built:** `dart run tools/check_assets.dart` fails when a manifest file is missing or content uses a key the manifest lacks, warns about unused files and counts placeholders per kind. `test/tools/tools_test.dart` runs the same check on the shipped assets.
 
 How to begin:
 
