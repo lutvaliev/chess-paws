@@ -141,6 +141,29 @@
           "pony_j3"
         ]
       }
+    },
+    {
+      "id": "lion",
+      "order": 7,
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "titleVoiceKey": "uhu.map.chapter.lion",
+      "icon": "chapter.lion",
+      "tier": "premium",
+      "unlock": "previousLesson",
+      "lessons": {
+        "toddler": [
+          "lion_t1",
+          "lion_t2"
+        ],
+        "junior": [
+          "lion_j1",
+          "lion_j2",
+          "lion_j3"
+        ]
+      }
     }
   ]
 }

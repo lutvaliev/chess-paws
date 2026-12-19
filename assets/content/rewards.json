@@ -323,6 +323,34 @@
       }
     },
     {
+      "id": "chapter_lion",
+      "ageModes": [
+        "toddler",
+        "junior"
+      ],
+      "art": {
+        "kind": "chapter",
+        "id": "lion"
+      },
+      "nameVoiceKey": "uhu.sticker.chapter_lion.name",
+      "factVoiceKey": "uhu.sticker.chapter_lion.fact",
+      "hintVoiceKey": "uhu.sticker.chapter_lion.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "toddler": [
+            "lion_t1",
+            "lion_t2"
+          ],
+          "junior": [
+            "lion_j1",
+            "lion_j2",
+            "lion_j3"
+          ]
+        }
+      }
+    },
+    {
       "id": "game_collect_carrots",
       "ageModes": [
         "toddler",

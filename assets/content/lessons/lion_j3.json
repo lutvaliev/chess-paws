@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "id": "lion_j3",
+  "chapterId": "lion",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.lion.j3.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.lion.j3.intro"
+  ],
+  "tasks": [
+    {
+      "id": "lions_demo",
+      "type": "watch",
+      "position": {
+        "placement": "2k2/5/5/5/2K2",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.lion.j3.lions_demo_1",
+          "move": "c1c2"
+        },
+        {
+          "voice": "uhu.lesson.lion.j3.lions_demo_2",
+          "move": "c2c3"
+        },
+        {
+          "voice": "uhu.lesson.lion.j3.lions_demo_3",
+          "highlight": [
+            "b4",
+            "c4",
+            "d4"
+          ]
+        }
+      ],
+      "solution": [
+        "c1c2",
+        "c2c3"
+      ]
+    },
+    {
+      "id": "near_lion",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "5/2k2/5/2K2/5",
+        "sideToMove": "white"
+      },
+      "piece": "c2",
+      "voice": {
+        "instruction": "uhu.lesson.lion.j3.near_lion",
+        "hint": "uhu.lesson.lion.j3.near_lion_hint"
+      },
+      "solution": [
+        "b1",
+        "c1",
+        "d1",
+        "b2",
+        "d2"
+      ]
+    },
+    {
+      "id": "go_around",
+      "type": "reachSquare",
+      "position": {
+        "placement": "5/5/2k2/5/K4",
+        "sideToMove": "white"
+      },
+      "piece": "a1",
+      "target": "e1",
+      "par": 4,
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.lion.j3.go_around",
+        "hint": "uhu.lesson.lion.j3.go_around_hint"
+      },
+      "solution": [
+        "a1b1",
+        "b1c1",
+        "c1d1",
+        "d1e1"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.lion.j3.outro"
+}

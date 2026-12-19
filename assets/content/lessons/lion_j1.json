@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "id": "lion_j1",
+  "chapterId": "lion",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.lion.j1.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.lion.j1.intro",
+    "uhu.lesson.lion.j1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "step_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/4K3",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.lion.j1.step_demo_1",
+          "move": "e1e2"
+        },
+        {
+          "voice": "uhu.lesson.lion.j1.step_demo_2",
+          "move": "e2f3"
+        },
+        {
+          "voice": "uhu.lesson.lion.j1.step_demo_3",
+          "move": "f3e3"
+        }
+      ],
+      "solution": [
+        "e1e2",
+        "e2f3",
+        "f3e3"
+      ]
+    },
+    {
+      "id": "where_lion",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "5/5/2K2/5/5",
+        "sideToMove": "white"
+      },
+      "piece": "c3",
+      "voice": {
+        "instruction": "uhu.lesson.lion.j1.where_lion",
+        "hint": "uhu.lesson.lion.j1.where_lion_hint"
+      },
+      "solution": [
+        "b2",
+        "b3",
+        "b4",
+        "c2",
+        "c4",
+        "d2",
+        "d3",
+        "d4"
+      ]
+    },
+    {
+      "id": "walk_up",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/4K3",
+        "sideToMove": "white"
+      },
+      "piece": "e1",
+      "target": "e4",
+      "par": 3,
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.lion.j1.walk_up",
+        "hint": "uhu.lesson.lion.j1.walk_up_hint"
+      },
+      "solution": [
+        "e1e2",
+        "e2e3",
+        "e3e4"
+      ]
+    },
+    {
+      "id": "slanted_walk",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/8/8/8/K7",
+        "sideToMove": "white"
+      },
+      "piece": "a1",
+      "target": "d4",
+      "par": 3,
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.lion.j1.slanted_walk",
+        "hint": "uhu.lesson.lion.j1.slanted_walk_hint"
+      },
+      "solution": [
+        "a1b2",
+        "b2c3",
+        "c3d4"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.lion.j1.outro"
+}

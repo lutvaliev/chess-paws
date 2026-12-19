@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "id": "lion_j2",
+  "chapterId": "lion",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.lion.j2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.lion.j2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "danger_demo",
+      "type": "watch",
+      "position": {
+        "placement": "8/8/8/8/8/8/r7/4K3",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.lion.j2.danger_demo_1",
+          "highlight": [
+            "d2",
+            "e2",
+            "f2"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.lion.j2.danger_demo_2",
+          "move": "e1f1"
+        }
+      ],
+      "solution": [
+        "e1f1"
+      ]
+    },
+    {
+      "id": "safe_squares",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "5/r4/2K2/5/4n",
+        "sideToMove": "white"
+      },
+      "piece": "c3",
+      "voice": {
+        "instruction": "uhu.lesson.lion.j2.safe_squares",
+        "hint": "uhu.lesson.lion.j2.safe_squares_hint"
+      },
+      "solution": [
+        "b2",
+        "b3",
+        "d2"
+      ]
+    },
+    {
+      "id": "safe_route",
+      "type": "reachSquare",
+      "position": {
+        "placement": "8/8/8/8/2b5/8/8/4K3",
+        "sideToMove": "white"
+      },
+      "piece": "e1",
+      "target": "e4",
+      "par": 3,
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.lion.j2.safe_route",
+        "hint": "uhu.lesson.lion.j2.safe_route_hint"
+      },
+      "solution": [
+        "e1f2",
+        "f2f3",
+        "f3e4"
+      ]
+    },
+    {
+      "id": "unguarded",
+      "type": "capture",
+      "position": {
+        "placement": "8/8/1n6/3r4/4K3/5n2/8/8",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "f3"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.lion.j2.unguarded",
+        "hint": "uhu.lesson.lion.j2.unguarded_hint"
+      },
+      "solution": [
+        "e4f3"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.lion.j2.outro"
+}

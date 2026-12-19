@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "lion_t2",
+  "chapterId": "lion",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.lion.t2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.lion.t2.intro",
+    "uhu.lesson.lion.t2.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "danger_demo",
+      "type": "watch",
+      "position": {
+        "placement": "2r1/4/4/K3",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.lion.t2.danger_demo_1",
+          "highlight": [
+            "c1",
+            "c2",
+            "c3"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.lion.t2.danger_demo_2",
+          "move": "a1b2"
+        }
+      ],
+      "solution": [
+        "a1b2"
+      ]
+    },
+    {
+      "id": "safe_squares",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "2r1/4/4/1K2",
+        "sideToMove": "white"
+      },
+      "piece": "b1",
+      "voice": {
+        "instruction": "uhu.lesson.lion.t2.safe_squares",
+        "hint": "uhu.lesson.lion.t2.safe_squares_hint"
+      },
+      "solution": [
+        "a1",
+        "a2",
+        "b2"
+      ]
+    },
+    {
+      "id": "take_bunny",
+      "type": "capture",
+      "position": {
+        "placement": "3/1p1/1K1",
+        "sideToMove": "white"
+      },
+      "targets": [
+        "b2"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.lion.t2.take_bunny",
+        "hint": "uhu.lesson.lion.t2.take_bunny_hint"
+      },
+      "solution": [
+        "b1b2"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.lion.t2.outro"
+}

@@ -2462,6 +2462,348 @@
       "az": "Tülkü götürür",
       "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
     },
+    "uhu.lesson.lion.j1.intro": {
+      "en": "Meet the Lion, the most important animal on the board. The whole team takes care of him.",
+      "ru": "Знакомься: это Лев, самый главный зверь на доске. Вся команда его бережёт.",
+      "az": "Tanış ol: bu, Şirdir, taxtanın ən vacib heyvanı. Bütün komanda onu qoruyur.",
+      "notes": "King = Lion. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j1.intro_2": {
+      "en": "He moves just one square, in any direction.",
+      "ru": "Он ходит всего на одну клетку, в любую сторону.",
+      "az": "O, istənilən tərəfə cəmi bir xana gedir.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j1.outro": {
+      "en": "Slow and steady, the Lion goes anywhere!",
+      "ru": "Медленно, но верно, Лев доходит куда угодно!",
+      "az": "Yavaş, amma əmin, Şir hər yerə çatır!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j1.slanted_walk": {
+      "en": "This flag is diagonal from the Lion. How many steps does he need?",
+      "ru": "Этот флажок по диагонали от Льва. Сколько шагов ему нужно?",
+      "az": "Bu bayraq Şirdən çəpinədir. Ona neçə addım lazımdır?",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j1.slanted_walk_hint": {
+      "en": "Diagonal steps are just as quick. Go straight toward the flag.",
+      "ru": "Шаги по диагонали такие же быстрые. Иди прямо к флажку.",
+      "az": "Çəp addımlar da elə cəlddir. Düz bayrağa tərəf get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j1.step_demo_1": {
+      "en": "One square forward.",
+      "ru": "Одна клетка вперёд.",
+      "az": "Bir xana irəli.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j1.step_demo_2": {
+      "en": "One square diagonally.",
+      "ru": "Одна клетка по диагонали.",
+      "az": "Bir xana çəpinə.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j1.step_demo_3": {
+      "en": "One square sideways. Any direction works!",
+      "ru": "Одна клетка вбок. Можно в любую сторону!",
+      "az": "Bir xana yana. İstənilən tərəfə olar!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j1.title": {
+      "en": "The Lion, the most important animal",
+      "ru": "Лев, самый главный зверь",
+      "az": "Şir, ən vacib heyvan",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j1.walk_up": {
+      "en": "Walk the Lion to the flag.",
+      "ru": "Проведи Льва к флажку.",
+      "az": "Şiri bayrağa apar.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j1.walk_up_hint": {
+      "en": "One square at a time, straight up.",
+      "ru": "По одной клетке, прямо вверх.",
+      "az": "Bir-bir xana, düz yuxarı.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j1.where_lion": {
+      "en": "Tap every square the Lion can go to.",
+      "ru": "Нажми на все клетки, куда может пойти Лев.",
+      "az": "Şirin gedə biləcəyi bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j1.where_lion_hint": {
+      "en": "All eight squares around him.",
+      "ru": "Все восемь клеток вокруг него.",
+      "az": "Onun ətrafındakı səkkiz xananın hamısı.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j2.danger_demo_1": {
+      "en": "The Moon Beaver attacks this whole path. The Lion can't step there.",
+      "ru": "Лунный Бобёр бьёт всю эту тропинку. Льву туда нельзя.",
+      "az": "Ay Qunduzu bu bütün cığıra hücum edir. Şir ora gedə bilməz.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j2.danger_demo_2": {
+      "en": "So he steps along his own path instead.",
+      "ru": "Поэтому он шагает по своей тропинке.",
+      "az": "Ona görə öz cığırı ilə addım atır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j2.intro": {
+      "en": "The Lion may never step onto a square a Moon animal attacks. That square is in danger, so the move is not allowed.",
+      "ru": "Льву нельзя шагать на клетку, которую бьёт лунный зверёк. Там опасно, такой ход запрещён.",
+      "az": "Şir Ay heyvanının hücum etdiyi xanaya addım ata bilməz. Orada təhlükə var, belə gediş olmaz.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j2.outro": {
+      "en": "A careful Lion is a safe Lion!",
+      "ru": "Осторожный Лев, значит, Лев в безопасности!",
+      "az": "Ehtiyatlı Şir təhlükəsiz Şirdir!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j2.safe_route": {
+      "en": "Walk the Lion to the flag, but stay off the Moon Little elephant's diagonals!",
+      "ru": "Проведи Льва к флажку, но не вставай на диагонали Лунного Слонёнка!",
+      "az": "Şiri bayrağa apar, amma Ay Fil balasının çəp xətlərinə düşmə!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j2.safe_route_hint": {
+      "en": "Find a safe way around the diagonals.",
+      "ru": "Найди безопасный путь в обход диагоналей.",
+      "az": "Çəp xətlərin yanından təhlükəsiz yol tap.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j2.safe_squares": {
+      "en": "Tap every square the Lion can safely go to.",
+      "ru": "Нажми на все клетки, куда Лев может пойти без опасности.",
+      "az": "Şirin təhlükəsiz gedə biləcəyi bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j2.safe_squares_hint": {
+      "en": "Check where the Moon Beaver and the Moon Pony can go.",
+      "ru": "Проверь, куда могут пойти Лунный Бобёр и Лунный Пони.",
+      "az": "Ay Qunduzunun və Ay Ponisinin hara gedə biləcəyinə bax.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j2.title": {
+      "en": "Never into danger",
+      "ru": "Только не под удар",
+      "az": "Təhlükəyə yox",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j2.unguarded": {
+      "en": "The Lion can take, but only an animal nobody protects. Which one?",
+      "ru": "Лев может брать, но только того, кого никто не защищает. Кого?",
+      "az": "Şir götürə bilər, amma yalnız heç kimin qorumadığı heyvanı. Hansını?",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j2.unguarded_hint": {
+      "en": "The Moon Pony protects the Moon Beaver. Look for the other one.",
+      "ru": "Лунный Пони защищает Лунного Бобра. Поищи другого.",
+      "az": "Ay Ponisi Ay Qunduzunu qoruyur. O birini axtar.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j3.go_around": {
+      "en": "Walk the Sun Lion to the flag. Keep away from the Moon Lion!",
+      "ru": "Проведи Солнечного Льва к флажку. Держись подальше от Лунного Льва!",
+      "az": "Günəş Şirini bayrağa apar. Ay Şirindən uzaq dur!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j3.go_around_hint": {
+      "en": "Walk along the bottom path.",
+      "ru": "Иди по нижней тропинке.",
+      "az": "Aşağı cığırla get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j3.intro": {
+      "en": "Two Lions can never stand next to each other.",
+      "ru": "Два Льва никогда не могут стоять рядом.",
+      "az": "İki Şir heç vaxt yan-yana dura bilməz.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j3.lions_demo_1": {
+      "en": "The Sun Lion walks up.",
+      "ru": "Солнечный Лев идёт вверх.",
+      "az": "Günəş Şiri yuxarı gedir.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j3.lions_demo_2": {
+      "en": "One more step.",
+      "ru": "Ещё один шаг.",
+      "az": "Bir addım da.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j3.lions_demo_3": {
+      "en": "He can't step closer. The Lions would be neighbors.",
+      "ru": "Ближе нельзя: Львы оказались бы соседями.",
+      "az": "Daha yaxına olmaz: Şirlər qonşu olardı.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j3.near_lion": {
+      "en": "Tap every square the Sun Lion can go to.",
+      "ru": "Нажми на все клетки, куда может пойти Солнечный Лев.",
+      "az": "Günəş Şirinin gedə biləcəyi bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j3.near_lion_hint": {
+      "en": "Not next to the Moon Lion.",
+      "ru": "Только не рядом с Лунным Львом.",
+      "az": "Ay Şirinin yanına yox.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j3.outro": {
+      "en": "Well done! You know how the Lion moves and stays safe.",
+      "ru": "Молодец! Ты знаешь, как ходит Лев и как он бережёт себя.",
+      "az": "Afərin! Sən Şirin necə getdiyini və özünü necə qoruduğunu bilirsən.",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.j3.title": {
+      "en": "Two Lions",
+      "ru": "Два Льва",
+      "az": "İki Şir",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.lion.t1.flag_two": {
+      "en": "Help the Lion walk to the flag!",
+      "ru": "Помоги Льву дойти до флажка!",
+      "az": "Şirə bayrağa çatmağa kömək et!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t1.flag_two_hint": {
+      "en": "One small step at a time, slanted.",
+      "ru": "По одному маленькому шагу, наискосок.",
+      "az": "Bir-bir kiçik addımlarla, çəp get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t1.intro": {
+      "en": "Meet the Lion! He is the most important animal.",
+      "ru": "Знакомься, это Лев! Он самый главный зверь.",
+      "az": "Tanış ol, bu Şirdir! O, ən vacib heyvandır.",
+      "notes": "King = Lion. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t1.intro_2": {
+      "en": "He takes one small step, any way he likes.",
+      "ru": "Он делает один маленький шаг, куда захочет.",
+      "az": "O, istədiyi tərəfə bir kiçik addım atır.",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t1.outro": {
+      "en": "Step, step! The Lion walks so proudly!",
+      "ru": "Шаг, шаг! Лев ходит так гордо!",
+      "az": "Addım, addım! Şir necə də qürurla gəzir!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t1.step_demo_1": {
+      "en": "One step up.",
+      "ru": "Один шаг вверх.",
+      "az": "Bir addım yuxarı.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t1.step_demo_2": {
+      "en": "One slanted step.",
+      "ru": "Один шаг наискосок.",
+      "az": "Bir çəp addım.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t1.step_demo_3": {
+      "en": "One step to the side.",
+      "ru": "Один шаг вбок.",
+      "az": "Bir addım yana.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t1.three_carrots": {
+      "en": "Collect three carrots with the Lion!",
+      "ru": "Помоги Льву собрать три морковки!",
+      "az": "Şirlə üç yerkökünü yığ!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t1.three_carrots_hint": {
+      "en": "Step onto the carrot right next to the Lion.",
+      "ru": "Шагни на морковку рядом со Львом.",
+      "az": "Şirin yanındakı yerkökünün üstünə addım at.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t1.title": {
+      "en": "The Lion takes small steps",
+      "ru": "Лев делает маленькие шаги",
+      "az": "Şir kiçik addımlar atır",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t1.where_lion": {
+      "en": "Tap every square the Lion can step to!",
+      "ru": "Нажми на все клетки, куда может шагнуть Лев!",
+      "az": "Şirin addım ata biləcəyi bütün xanalara toxun!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t1.where_lion_hint": {
+      "en": "Look at all the squares right next to the Lion.",
+      "ru": "Посмотри на все клетки рядом со Львом.",
+      "az": "Şirin lap yanındakı bütün xanalara bax.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t2.danger_demo_1": {
+      "en": "The Moon Beaver watches his whole street.",
+      "ru": "Лунный Бобёр следит за всей своей улицей.",
+      "az": "Ay Qunduzu bütün küçəsinə baxır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t2.danger_demo_2": {
+      "en": "So the Lion steps somewhere safe.",
+      "ru": "Поэтому Лев шагает туда, где безопасно.",
+      "az": "Ona görə Şir təhlükəsiz xanaya addım atır.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t2.intro": {
+      "en": "The Lion never steps into danger.",
+      "ru": "Лев никогда не шагает туда, где опасно.",
+      "az": "Şir heç vaxt təhlükəli xanaya addım atmır.",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t2.intro_2": {
+      "en": "Moon animals watch some squares. Those squares are danger.",
+      "ru": "Лунные зверята следят за некоторыми клетками. Там опасно.",
+      "az": "Ay heyvanları bəzi xanalara baxır. Orada təhlükə var.",
+      "notes": "toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t2.outro": {
+      "en": "Safe and sound! Clever Lion!",
+      "ru": "Цел и невредим! Умный Лев!",
+      "az": "Sağ-salamat! Ağıllı Şir!",
+      "notes": "Goodbye line at the end of the lesson.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t2.safe_squares": {
+      "en": "Tap every square where the Lion can step safely!",
+      "ru": "Нажми на все клетки, куда Лев может шагнуть без опасности!",
+      "az": "Şirin təhlükəsiz addım ata biləcəyi bütün xanalara toxun!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t2.safe_squares_hint": {
+      "en": "Stay away from the Moon Beaver's street.",
+      "ru": "Держись подальше от улицы Лунного Бобра.",
+      "az": "Ay Qunduzunun küçəsindən uzaq dur.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t2.take_bunny": {
+      "en": "The Lion can take too! Take the Moon Bunny!",
+      "ru": "Лев тоже умеет брать! Возьми Лунного Зайчонка!",
+      "az": "Şir də götürə bilər! Ay Dovşancığını götür!",
+      "notes": "Task instruction.  toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t2.take_bunny_hint": {
+      "en": "The Moon Bunny is right next to the Lion.",
+      "ru": "Лунный Зайчонок совсем рядом со Львом.",
+      "az": "Ay Dovşancığı Şirin lap yanındadır.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. toddler (3-5): max 10 words, warm, simple."
+    },
+    "uhu.lesson.lion.t2.title": {
+      "en": "The Lion stays safe",
+      "ru": "Лев бережёт себя",
+      "az": "Şir özünü qoruyur",
+      "notes": "Lesson title on the map clearing/lesson card. toddler (3-5): max 10 words, warm, simple."
+    },
     "uhu.lesson.pony.j1.intro": {
       "en": "Meet the Pony. He jumps in an L shape.",
       "ru": "Знакомься: это Пони. Он прыгает буквой Г.",
@@ -2815,6 +3157,12 @@
       "ru": "Лиса",
       "az": "Tülkü",
       "notes": "Chapter 5 title (queen = Fox, see glossary)."
+    },
+    "uhu.map.chapter.lion": {
+      "en": "The Lion",
+      "ru": "Лев",
+      "az": "Şir",
+      "notes": "Chapter 7 title (king = Lion, see glossary)."
     },
     "uhu.map.chapter.pony": {
       "en": "The Pony",
@@ -4272,6 +4620,24 @@
       "en": "Fox's glade",
       "ru": "Полянка Лисы",
       "az": "Tülkünün talası",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_lion.fact": {
+      "en": "Lions love long naps in the warm sun.",
+      "ru": "Львы любят подолгу дремать на тёплом солнышке.",
+      "az": "Şirlər isti günəşdə uzun-uzun mürgüləməyi sevir.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_lion.hint": {
+      "en": "Play every stone on the Lion's glade!",
+      "ru": "Поиграй на всех камешках полянки Льва!",
+      "az": "Şirin talasındakı bütün daşlarda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_lion.name": {
+      "en": "Lion's glade",
+      "ru": "Полянка Льва",
+      "az": "Şirin talası",
       "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
     },
     "uhu.sticker.chapter_pony.fact": {

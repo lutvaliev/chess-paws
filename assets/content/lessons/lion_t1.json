@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "id": "lion_t1",
+  "chapterId": "lion",
+  "ageModes": [
+    "toddler"
+  ],
+  "titleVoiceKey": "uhu.lesson.lion.t1.title",
+  "estimatedMinutes": 2,
+  "intro": [
+    "uhu.lesson.lion.t1.intro",
+    "uhu.lesson.lion.t1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "step_demo",
+      "type": "watch",
+      "position": {
+        "placement": "3/1K1/3",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.lion.t1.step_demo_1",
+          "move": "b2b3"
+        },
+        {
+          "voice": "uhu.lesson.lion.t1.step_demo_2",
+          "move": "b3c2"
+        },
+        {
+          "voice": "uhu.lesson.lion.t1.step_demo_3",
+          "move": "c2b2"
+        }
+      ],
+      "solution": [
+        "b2b3",
+        "b3c2",
+        "c2b2"
+      ]
+    },
+    {
+      "id": "where_lion",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "3/1K1/3",
+        "sideToMove": "white"
+      },
+      "piece": "b2",
+      "voice": {
+        "instruction": "uhu.lesson.lion.t1.where_lion",
+        "hint": "uhu.lesson.lion.t1.where_lion_hint"
+      },
+      "solution": [
+        "a1",
+        "a2",
+        "a3",
+        "b1",
+        "b3",
+        "c1",
+        "c2",
+        "c3"
+      ]
+    },
+    {
+      "id": "flag_two",
+      "type": "reachSquare",
+      "position": {
+        "placement": "4/4/4/K3",
+        "sideToMove": "white"
+      },
+      "piece": "a1",
+      "target": "c3",
+      "par": 2,
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.lion.t1.flag_two",
+        "hint": "uhu.lesson.lion.t1.flag_two_hint"
+      },
+      "solution": [
+        "a1b2",
+        "b2c3"
+      ]
+    },
+    {
+      "id": "three_carrots",
+      "type": "collectCarrots",
+      "position": {
+        "placement": "4/4/4/K3",
+        "sideToMove": "white"
+      },
+      "carrots": [
+        "a2",
+        "b3",
+        "c2"
+      ],
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.lion.t1.three_carrots",
+        "hint": "uhu.lesson.lion.t1.three_carrots_hint"
+      },
+      "solution": [
+        "a1a2",
+        "a2b3",
+        "b3c2"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 1,
+      "twoMaxHintPoints": 4
+    }
+  },
+  "outro": "uhu.lesson.lion.t1.outro"
+}

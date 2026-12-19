@@ -89,8 +89,8 @@ assume that daily quests do not add stars; if they do, rewards only arrive earli
 
 ### Star thresholds
 
-The most stars available today: toddler 81 (27 results), junior 120 (36 results and 4 opponents).
-A junior who finishes all lessons and mini-games with two stars each has 72.
+The most stars available today: toddler 87 (29 results), junior 129 (39 results and 4 opponents).
+A junior who finishes all lessons and mini-games with two stars each has 78.
 
 | Stars | Reward |
 |---|---|
@@ -270,6 +270,9 @@ uses them: at most 10 words per language, no digits. "Slanted" is the toddler wo
 | `uhu.sticker.chapter_fox.fact` | Foxes hear a mouse squeak from far away. |
 | `uhu.sticker.chapter_fox.hint` | Play every stone on the Fox's glade! |
 | `uhu.sticker.chapter_fox.name` | Fox's glade |
+| `uhu.sticker.chapter_lion.fact` | Lions love long naps in the warm sun. |
+| `uhu.sticker.chapter_lion.hint` | Play every stone on the Lion's glade! |
+| `uhu.sticker.chapter_lion.name` | Lion's glade |
 | `uhu.sticker.chapter_pony.fact` | Ponies grow thick, fluffy coats for cold winters. |
 | `uhu.sticker.chapter_pony.hint` | Play every stone on the Pony's glade! |
 | `uhu.sticker.chapter_pony.name` | Pony's glade |
