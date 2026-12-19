@@ -204,6 +204,24 @@
           "check_j3"
         ]
       }
+    },
+    {
+      "id": "checkmate",
+      "order": 10,
+      "ageModes": [
+        "junior"
+      ],
+      "titleVoiceKey": "uhu.map.chapter.checkmate",
+      "icon": "chapter.checkmate",
+      "tier": "premium",
+      "unlock": "previousLesson",
+      "lessons": {
+        "junior": [
+          "checkmate_j1",
+          "checkmate_j2",
+          "checkmate_j3"
+        ]
+      }
     }
   ]
 }

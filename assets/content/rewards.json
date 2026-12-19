@@ -401,6 +401,29 @@
       }
     },
     {
+      "id": "chapter_checkmate",
+      "ageModes": [
+        "junior"
+      ],
+      "art": {
+        "kind": "chapter",
+        "id": "checkmate"
+      },
+      "nameVoiceKey": "uhu.sticker.chapter_checkmate.name",
+      "factVoiceKey": "uhu.sticker.chapter_checkmate.fact",
+      "hintVoiceKey": "uhu.sticker.chapter_checkmate.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "junior": [
+            "checkmate_j1",
+            "checkmate_j2",
+            "checkmate_j3"
+          ]
+        }
+      }
+    },
+    {
       "id": "game_collect_carrots",
       "ageModes": [
         "toddler",

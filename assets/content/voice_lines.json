@@ -1964,6 +1964,174 @@
       "az": "Hansı yol işə yarayır?",
       "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
     },
+    "uhu.lesson.checkmate.j1.first_mate": {
+      "en": "Your turn! Give checkmate with the Sun Beaver.",
+      "ru": "Твоя очередь! Поставь мат Солнечным Бобром.",
+      "az": "Növbə sənindir! Günəş Qunduzu ilə mat qoy.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j1.first_mate_hint": {
+      "en": "The Moon Lion is stuck behind his Bunnies. Attack him along the top path.",
+      "ru": "Лунный Лев зажат за своими Зайчатами. Напади на него по верхней тропинке.",
+      "az": "Ay Şiri öz Dovşancıqlarının arxasında sıxışıb. Yuxarı cığırla ona hücum et.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j1.intro": {
+      "en": "Checkmate is a check with no way out. The Lion can't step away, nobody can block, and nobody can take the attacker.",
+      "ru": "Мат, это шах, от которого не спастись. Льву некуда уйти, нечем закрыться и некому взять нападающего.",
+      "az": "Mat, xilas olmaq mümkün olmayan şahdır. Şirin çəkiləcəyi yer yoxdur, arada qoyacaq dost yoxdur, hücum edəni götürən də yoxdur.",
+      "notes": "Checkmate = the Lion cannot escape (glossary). junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j1.intro_2": {
+      "en": "Whoever gives checkmate wins the game!",
+      "ru": "Кто поставил мат, тот выиграл партию!",
+      "az": "Kim mat qoysa, oyunu o qazanır!",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j1.mate_demo_1": {
+      "en": "The Sun Beaver slides to the top path. Check!",
+      "ru": "Солнечный Бобёр едет на верхнюю тропинку. Шах!",
+      "az": "Günəş Qunduzu yuxarı cığıra gedir. Şah!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j1.mate_demo_2": {
+      "en": "The Moon Lion's own Bunnies are in his way. No way out: checkmate!",
+      "ru": "Лунному Льву мешают его же Зайчата. Выхода нет: мат!",
+      "az": "Ay Şirinə öz Dovşancıqları mane olur. Çıxış yoxdur: mat!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j1.not_yet": {
+      "en": "The Moon Lion is in check. Tap every square where he can escape.",
+      "ru": "Лунному Льву объявлен шах. Нажми на все клетки, куда он может уйти.",
+      "az": "Ay Şirinə şah elan olunub. Onun qaça biləcəyi bütün xanalara toxun.",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j1.not_yet_hint": {
+      "en": "He can't stay on the top path. Look one row down.",
+      "ru": "На верхней тропинке ему оставаться нельзя. Посмотри на ряд ниже.",
+      "az": "Yuxarı cığırda qala bilməz. Bir sıra aşağı bax.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j1.outro": {
+      "en": "Checkmate! That is how a game is won!",
+      "ru": "Мат! Вот так выигрывают партию!",
+      "az": "Mat! Oyun belə qazanılır!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j1.title": {
+      "en": "Checkmate wins!",
+      "ru": "Мат, это победа!",
+      "az": "Mat, bu qələbədir!",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j2.intro": {
+      "en": "Two Beavers make a great team. One guards a path, the other gives check.",
+      "ru": "Два Бобра, отличная команда. Один сторожит тропинку, другой объявляет шах.",
+      "az": "İki Qunduz əla komandadır. Biri cığırı qoruyur, o biri şah elan edir.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j2.ladder_demo_1": {
+      "en": "This Beaver guards the whole path. The Moon Lion can't step down.",
+      "ru": "Этот Бобёр сторожит всю тропинку. Лунному Льву вниз нельзя.",
+      "az": "Bu Qunduz bütün cığırı qoruyur. Ay Şiri aşağı enə bilməz.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j2.ladder_demo_2": {
+      "en": "The other Beaver gives check on the top path. Checkmate!",
+      "ru": "Другой Бобёр объявляет шах на верхней тропинке. Мат!",
+      "az": "O biri Qunduz yuxarı cığırda şah elan edir. Mat!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j2.lion_helps": {
+      "en": "The Sun Lion can help too. Give checkmate with the Beaver!",
+      "ru": "Солнечный Лев тоже помогает. Поставь мат Бобром!",
+      "az": "Günəş Şiri də kömək edir. Qunduzla mat qoy!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j2.lion_helps_hint": {
+      "en": "The Sun Lion guards the row below. Give check on the top path.",
+      "ru": "Солнечный Лев сторожит ряд пониже. Объяви шах на верхней тропинке.",
+      "az": "Günəş Şiri aşağıdakı sıranı qoruyur. Yuxarı cığırda şah elan et.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j2.outro": {
+      "en": "Teamwork wins! Great job, Beavers!",
+      "ru": "Команда побеждает! Молодцы, Бобры!",
+      "az": "Komanda qalib gəlir! Afərin, Qunduzlar!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j2.title": {
+      "en": "Beavers win together",
+      "ru": "Бобры побеждают вместе",
+      "az": "Qunduzlar birlikdə qalib gəlir",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j2.two_beavers": {
+      "en": "One Beaver already guards a path. Give checkmate with the other!",
+      "ru": "Один Бобёр уже сторожит тропинку. Поставь мат другим!",
+      "az": "Bir Qunduz artıq cığırı qoruyur. O biri ilə mat qoy!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j2.two_beavers_hint": {
+      "en": "Slide straight up to the top path.",
+      "ru": "Проедь прямо вверх, на верхнюю тропинку.",
+      "az": "Düz yuxarı, yuxarı cığıra get.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j3.fox_kiss": {
+      "en": "The Moon Beaver guards the top path. Find another checkmate with the Fox!",
+      "ru": "Лунный Бобёр сторожит верхнюю тропинку. Найди другой мат Лисой!",
+      "az": "Ay Qunduzu yuxarı cığırı qoruyur. Tülkü ilə başqa mat tap!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j3.fox_kiss_hint": {
+      "en": "Step right next to the Moon Lion, where your Lion protects the Fox.",
+      "ru": "Встань прямо рядом с Лунным Львом, там, где Лису защищает твой Лев.",
+      "az": "Ay Şirinin lap yanında, Tülkünü öz Şirinin qoruduğu xanada dur.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j3.intro": {
+      "en": "The Fox is the strongest helper. With her Lion nearby, she gives checkmate fast.",
+      "ru": "Лиса, самая сильная помощница. Когда её Лев рядом, она быстро ставит мат.",
+      "az": "Tülkü ən güclü köməkçidir. Şiri yaxında olanda o, tez mat qoyur.",
+      "notes": "junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j3.kiss_demo_1": {
+      "en": "The Sun Lion guards these three squares.",
+      "ru": "Солнечный Лев сторожит эти три клетки.",
+      "az": "Günəş Şiri bu üç xananı qoruyur.",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j3.kiss_demo_2": {
+      "en": "The Fox steps right next to the Moon Lion. Her Lion protects her: checkmate!",
+      "ru": "Лиса встаёт прямо рядом с Лунным Львом. Её Лев её защищает: мат!",
+      "az": "Tülkü Ay Şirinin lap yanında durur. Onu öz Şiri qoruyur: mat!",
+      "notes": "Demonstration step: Uhu explains while the board shows it. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j3.outro": {
+      "en": "Checkmate with the Fox! You are a real champion!",
+      "ru": "Мат Лисой! Ты настоящий чемпион!",
+      "az": "Tülkü ilə mat! Sən əsl çempionsan!",
+      "notes": "Goodbye line at the end of the lesson.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j3.title": {
+      "en": "The Fox gives checkmate",
+      "ru": "Лиса ставит мат",
+      "az": "Tülkü mat qoyur",
+      "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j3.top_path": {
+      "en": "Give checkmate with the Fox!",
+      "ru": "Поставь мат Лисой!",
+      "az": "Tülkü ilə mat qoy!",
+      "notes": "Task instruction.  junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.checkmate.j3.top_path_hint": {
+      "en": "The Sun Lion guards the row below. Give check on the top path.",
+      "ru": "Солнечный Лев сторожит ряд пониже. Объяви шах на верхней тропинке.",
+      "az": "Günəş Şiri aşağıdakı sıranı qoruyur. Yuxarı cığırda şah elan et.",
+      "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
+    },
     "uhu.lesson.elephant.j1.diag_demo_1": {
       "en": "The Little elephant slides along a diagonal, as far as he likes.",
       "ru": "Слонёнок скользит по диагонали, сколько захочет.",
@@ -3620,6 +3788,12 @@
       "az": "Şah!",
       "notes": "Chapter 9 title (check = the Lion is in danger, see glossary)."
     },
+    "uhu.map.chapter.checkmate": {
+      "en": "Checkmate!",
+      "ru": "Мат!",
+      "az": "Mat!",
+      "notes": "Chapter 10 title (checkmate = the Lion cannot escape, see glossary)."
+    },
     "uhu.map.chapter.elephant": {
       "en": "The Little elephant",
       "ru": "Слонёнок",
@@ -5082,6 +5256,24 @@
       "en": "Brave shield",
       "ru": "Смелый щит",
       "az": "Cəsur qalxan",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_checkmate.fact": {
+      "en": "Every game ends with a smile and a thank you.",
+      "ru": "Каждая партия заканчивается улыбкой и словом «спасибо».",
+      "az": "Hər oyun təbəssümlə və «sağ ol» sözü ilə bitir.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_checkmate.hint": {
+      "en": "Play every stone on the Checkmate glade!",
+      "ru": "Поиграй на всех камешках полянки «Мат»!",
+      "az": "«Mat» talasındakı bütün daşlarda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_checkmate.name": {
+      "en": "Golden crown",
+      "ru": "Золотая корона",
+      "az": "Qızıl tac",
       "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
     },
     "uhu.sticker.chapter_elephant.fact": {

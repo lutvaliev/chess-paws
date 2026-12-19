@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "id": "checkmate_j2",
+  "chapterId": "checkmate",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.checkmate.j2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.checkmate.j2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "ladder_demo",
+      "type": "watch",
+      "position": {
+        "placement": "4k3/R7/8/8/8/8/8/1R6",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.checkmate.j2.ladder_demo_1",
+          "highlight": [
+            "b7",
+            "c7",
+            "d7",
+            "e7",
+            "f7",
+            "g7",
+            "h7"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.checkmate.j2.ladder_demo_2",
+          "move": "b1b8"
+        }
+      ],
+      "solution": [
+        "b1b8"
+      ]
+    },
+    {
+      "id": "two_beavers",
+      "type": "reachSquare",
+      "position": {
+        "placement": "k7/7R/8/8/8/8/8/6R1",
+        "sideToMove": "white"
+      },
+      "piece": "g1",
+      "target": "g8",
+      "targetDecoration": "none",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.checkmate.j2.two_beavers",
+        "hint": "uhu.lesson.checkmate.j2.two_beavers_hint"
+      },
+      "solution": [
+        "g1g8"
+      ]
+    },
+    {
+      "id": "lion_helps",
+      "type": "reachSquare",
+      "position": {
+        "placement": "4k3/8/4K3/8/8/8/8/7R",
+        "sideToMove": "white"
+      },
+      "piece": "h1",
+      "target": "h8",
+      "targetDecoration": "none",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.checkmate.j2.lion_helps",
+        "hint": "uhu.lesson.checkmate.j2.lion_helps_hint"
+      },
+      "solution": [
+        "h1h8"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.checkmate.j2.outro"
+}

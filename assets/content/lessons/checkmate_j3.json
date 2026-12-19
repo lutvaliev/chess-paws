@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "checkmate_j3",
+  "chapterId": "checkmate",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.checkmate.j3.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.checkmate.j3.intro"
+  ],
+  "tasks": [
+    {
+      "id": "kiss_demo",
+      "type": "watch",
+      "position": {
+        "placement": "4k3/8/4K3/8/7Q/8/8/8",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.checkmate.j3.kiss_demo_1",
+          "highlight": [
+            "d7",
+            "e7",
+            "f7"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.checkmate.j3.kiss_demo_2",
+          "move": "h4e7"
+        }
+      ],
+      "solution": [
+        "h4e7"
+      ]
+    },
+    {
+      "id": "top_path",
+      "type": "reachSquare",
+      "position": {
+        "placement": "4k3/8/4K3/8/8/8/8/6Q1",
+        "sideToMove": "white"
+      },
+      "piece": "g1",
+      "target": "g8",
+      "targetDecoration": "none",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.checkmate.j3.top_path",
+        "hint": "uhu.lesson.checkmate.j3.top_path_hint"
+      },
+      "solution": [
+        "g1g8"
+      ]
+    },
+    {
+      "id": "fox_kiss",
+      "type": "reachSquare",
+      "position": {
+        "placement": "r3k3/8/4K3/8/1Q6/8/8/8",
+        "sideToMove": "white"
+      },
+      "piece": "b4",
+      "target": "e7",
+      "targetDecoration": "none",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.checkmate.j3.fox_kiss",
+        "hint": "uhu.lesson.checkmate.j3.fox_kiss_hint"
+      },
+      "solution": [
+        "b4e7"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.checkmate.j3.outro"
+}

@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "checkmate_j1",
+  "chapterId": "checkmate",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.checkmate.j1.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.checkmate.j1.intro",
+    "uhu.lesson.checkmate.j1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "mate_demo",
+      "type": "watch",
+      "position": {
+        "placement": "6k1/5ppp/8/8/8/8/8/R5K1",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.checkmate.j1.mate_demo_1",
+          "move": "a1a8"
+        },
+        {
+          "voice": "uhu.lesson.checkmate.j1.mate_demo_2",
+          "highlight": [
+            "f7",
+            "g7",
+            "h7"
+          ]
+        }
+      ],
+      "solution": [
+        "a1a8"
+      ]
+    },
+    {
+      "id": "not_yet",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "R3k3/8/8/8/8/8/8/8",
+        "sideToMove": "black"
+      },
+      "piece": "e8",
+      "voice": {
+        "instruction": "uhu.lesson.checkmate.j1.not_yet",
+        "hint": "uhu.lesson.checkmate.j1.not_yet_hint"
+      },
+      "solution": [
+        "d7",
+        "e7",
+        "f7"
+      ]
+    },
+    {
+      "id": "first_mate",
+      "type": "reachSquare",
+      "position": {
+        "placement": "7k/6pp/8/8/8/8/8/3R4",
+        "sideToMove": "white"
+      },
+      "piece": "d1",
+      "target": "d8",
+      "targetDecoration": "none",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.checkmate.j1.first_mate",
+        "hint": "uhu.lesson.checkmate.j1.first_mate_hint"
+      },
+      "solution": [
+        "d1d8"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.checkmate.j1.outro"
+}

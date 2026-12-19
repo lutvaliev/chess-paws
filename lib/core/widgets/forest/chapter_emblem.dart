@@ -29,6 +29,7 @@ CustomPainter? chapterSymbol(String chapterId) => switch (chapterId) {
     pawColor: BoardDecoration.defaultPawColor,
   ),
   'check' => const _ShieldPainter(),
+  'checkmate' => const _CrownPainter(),
   _ => null,
 };
 
@@ -247,6 +248,54 @@ class _ShieldPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_ShieldPainter oldDelegate) => false;
+}
+
+/// A golden crown: checkmate wins the game (chapter `checkmate`).
+class _CrownPainter extends CustomPainter {
+  const _CrownPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.shortestSide * 0.86;
+    final left = (size.width - w) / 2;
+    final top = (size.height - w * 0.8) / 2;
+    Offset at(double x, double y) => Offset(left + w * x, top + w * y);
+    final crown = Path()
+      ..addPolygon([
+        at(0.08, 0.72),
+        at(0, 0.18),
+        at(0.28, 0.44),
+        at(0.5, 0.06),
+        at(0.72, 0.44),
+        at(1, 0.18),
+        at(0.92, 0.72),
+      ], true);
+    final outline = Paint()
+      ..color = ForestPalette.starOutline
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1.5, w * 0.04)
+      ..strokeJoin = StrokeJoin.round;
+    canvas
+      ..drawPath(crown, Paint()..color = ForestPalette.starFill)
+      ..drawPath(crown, outline);
+    final band = RRect.fromRectAndRadius(
+      Rect.fromPoints(at(0.06, 0.66), at(0.94, 0.8)),
+      Radius.circular(w * 0.03),
+    );
+    canvas
+      ..drawRRect(band, Paint()..color = ForestPalette.gold)
+      ..drawRRect(band, outline);
+    for (final (x, y) in [(0.0, 0.18), (0.5, 0.06), (1.0, 0.18)]) {
+      canvas.drawCircle(
+        at(x, y),
+        w * 0.06,
+        Paint()..color = ForestPalette.flowerPink,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CrownPainter oldDelegate) => false;
 }
 
 /// Three small zigzag "z" strokes (sleeping), drawn lines, not a glyph.
