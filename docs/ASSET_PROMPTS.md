@@ -46,13 +46,12 @@ except a soft flat oval under the feet. Transparent background, no frame, no tex
 no numbers, no logos. Clean vector-like edges suitable for PNG export and SVG tracing.
 ```
 
-Add for every **chess piece** (pieces, emblems, animal stickers; D-030):
+Add for every **chess animal** (pieces, emblems, animal stickers):
 
 ```
-Children's chess piece with a classic chess silhouette: wide round foot at the bottom, a body that
-narrows at the waist, the animal's friendly face on the upper part. A short knitted scarf wraps the
-neck as a collar with one short tail hanging to the right, and a round badge sits on the front of the
-scarf. The piece fits a square tile: foot at 94 % of the height, top no higher than 6 % from the top.
+Chess animal mascot: the body is a small rounded bean shape, a short knitted scarf wraps the neck
+with one short tail hanging to the right, and a round badge sits on the front of the scarf.
+The animal fits a square tile: feet at 94 % of the height, head top no higher than 6 % from the top.
 ```
 
 Negative prompt (generators that take one): `realistic, 3D render, photo, fur texture, gradient
@@ -109,27 +108,21 @@ fixed spots of that box (rewards.md §7.4), so a drifted head would put the hat 
 
 ## 2. Characters
 
-### 2.1 Chess pieces — 12 hybrid pieces (manifest `piece.<team>.<animal>`)
+### 2.1 Chess animals — 12 pieces (manifest `piece.<team>.<animal>`)
 
 Mapping (brief §1, board.md §3.2): King = **Lion**, Queen = **Fox**, Rook = **Beaver**, Bishop = **Little
-elephant**, Knight = **Pony**, Pawn = **Bunny**. Owner's decision (D-030): each piece has the **classic
-chess silhouette** of its kind, so a child recognises it on a real board at home, with the animal's face
-and details on it. Animal names and Sun/Moon team cues stay. Both the silhouette and the animal detail
-must read at 40 pt, even as a black blob. Heights keep the classic order: Lion 94, Fox 92, Elephant 90,
-Pony 88, Beaver 80, Bunny 78.
+elephant**, Knight = **Pony**, Pawn = **Bunny**. Each animal has one silhouette feature outside the head that
+must read at 40 pt even as a black blob. Relative heights in the box: Lion 92, Fox 88, Pony 86, Elephant 82,
+Beaver 78, Bunny 74.
 
-Every prompt starts with the piece line: `A friendly children's chess piece with the classic silhouette
-of a [PIECE]: wide round foot, narrow waist, a scarf as the collar.` Then the animal line.
-The knight is the exception to the front-view rule in §1.1: draw it in side profile facing left.
-
-| Piece / animal | Silhouette + detail (must survive) | Animal line |
+| Animal | Silhouette feature (must survive) | Prompt (after the style prefix) |
 |---|---|---|
-| King / Lion | cross on a crown band; mane ring of round bumps | `King: tallest piece, a small cross on top of a crown band with rounded points. A gentle lion cub's face below the crown, a fluffy mane of round scallops ringing the face, small round nose, calm happy smile.` |
-| Queen / Fox | crown of five points with round tips; pointed ears, bushy tail | `Queen: a crown of five points, each tipped with a small ball. A clever little fox's face under the crown, two pointed ears rising beside the crown, cream cheek patches, a small dark nose, a big bushy tail curling up along the right side of the piece with a pale tip.` |
-| Rook / Beaver | tower with three battlements; paddle tail, teeth | `Rook: a sturdy tower with three square battlements on top and a wider base. A friendly beaver's face on the tower front, two small round ears, two white front teeth, a wide flat paddle tail resting to the left of the base.` |
-| Bishop / Little elephant | pointed mitre with a slit; big ears, trunk | `Bishop: a tall piece with a pointed mitre top and the bishop's slit. A baby elephant's face on the mitre, two big round ears on both sides, a short trunk curling out to the right, tiny kind eyes.` |
-| Knight / Pony | horse head and neck in profile facing **left** | `Knight: a pony's head and neck in side profile facing left, the classic chess knight shape, standing on the round foot. Long soft snout, one upright ear, one visible eye, rounded mane tufts along the back of the neck.` |
-| Pawn / Bunny | round ball head; long ears, cotton tail | `Pawn: the smallest piece, a round ball head on the foot. A little bunny's face on the ball, two long upright rounded ears slightly apart, a round cotton tail at the left of the base.` |
+| Lion (king) | ring of 10 round mane bumps around the head | `A small proud but gentle lion cub, the tallest of the set. A fluffy mane made of ten round scallops ringing the face, a tiny three-point gold crown on top, small round nose, calm happy smile.` |
+| Fox (queen) | two tall pointed ears + bushy tail curling up the right side | `A quick, clever little fox. Two tall pointed triangle ears, a teardrop-shaped face narrowing to a small snout, cream cheek patches, a big bushy tail curling up along its right side with a pale tip. Playful wink-free smile.` |
+| Beaver (rook) | boxy body + flat paddle tail sticking out left at the bottom | `A sturdy friendly beaver builder with a boxy rounded-rectangle body, two small round ears, two white front teeth under the nose, a wide flat paddle tail sticking out to the left at the bottom.` |
+| Little elephant (bishop) | two big round ears, widest head | `A baby elephant with two big round ears on both sides of the head, a thick short trunk curving down and out to the right with a curled tip, tiny eyes full of kindness.` |
+| Pony (knight) | horse head in profile facing **left**, like a chess knight | `A cute pony shown with its head in side profile facing left like a chess knight, a long soft snout, one upright ear, one visible eye, four rounded mane tufts along the back of the neck.` |
+| Bunny (pawn) | two long upright rounded ears, slightly splayed | `The smallest piece: a little bunny with a small round head and two long upright rounded ears slightly apart, a round cotton tail at the left of the body.` |
 
 Then add the team line:
 
@@ -137,7 +130,7 @@ Then add the team line:
 - **Moon:** `Blue-violet fur #5B4BC4, pale lilac muzzle and belly #CFC8FF, deep indigo scarf #2E2670, an ivory crescent-moon badge #F4EFD8 opening to the right on the scarf front. Friendly and bright-eyed, not spooky.`
 
 Production tip: generate or draw the **Sun** set first, then make the Moon set by recoloring the same vectors.
-This guarantees identical silhouettes, which children use to recognise the piece and the animal.
+This guarantees identical silhouettes, which children use to name the animal.
 
 **Poses.** The board animates pieces with transforms (lift, slide, squash, wiggle, pop, spin), so a single idle
 picture per piece covers every board state today (board.md §6). Extra poses:

@@ -1,7 +1,7 @@
 # UX spec — Chess board & animal pieces (Stage 2)
 
 Status: ready for implementation · Owner: ux-designer · Consumers: flutter-developer, localization-specialist, qa-engineer
-Related: PROJECT_BRIEF §1, §2, §6, §8 · DECISIONS D-004, D-012, D-013, D-030 · CLAUDE.md §3
+Related: PROJECT_BRIEF §1, §2, §6, §8 · DECISIONS D-004, D-012, D-013 · CLAUDE.md §3
 
 ## 1. Purpose
 
@@ -70,50 +70,38 @@ Teams then differ by **hue + lightness + accessory shape** (three independent cu
 Squares stay `lightSquare` #F3EBCB / `darkSquare` #8DB46A (1.98:1 — enough for a decorative pattern).
 Board sits in a rounded wooden frame: 6 pt wide, #B07A4A, corner radius 12, soft shadow.
 
-### 3.2 Piece placeholders (CustomPaint, D-012, D-030)
-
-**Hybrid pieces (owner's decision, D-030):** every piece has the **classic chess silhouette** of its
-kind, so a child recognises it on a real board at home, with the animal's face and details on it. The
-animal names stay (Lion, Fox, Beaver, Little elephant, Pony, Bunny), and so do the Sun/Moon team cues.
+### 3.2 Piece placeholders (CustomPaint, D-012)
 
 Drawn in a 100×100 unit box = one square; scale to the square. Shared anatomy:
-- **Body** (all but the rook): a wide foot (y 84–94), a stem that narrows at the waist, `*Fur` fill.
-- **Collar**: the team scarf as a band across the neck (y 70–78), with a short tail hanging right,
-  `*Scarf` fill. The rook wears it as a band around the tower.
-- **Badge** on the collar front, centred at (50, 77), diameter 24 (≥ 9 pt at a 40 pt square):
+- **Body**: rounded "bean" (ellipse 56 wide × 34 tall), bottom at y=94, `*Fur` fill.
+- **Scarf**: band 60×10 across the top of the body with a short tail hanging right, `*Scarf` fill.
+- **Badge** on the scarf front, diameter 24 (≥ 9 pt at a 40 pt square):
   Sun = disc with 8 short triangular rays; Moon = crescent opening right. Both outlined.
-- **Face** on the head, with the animal's muzzle in `*Muzzle`.
-- **Eyes**: `pieceOutline` dots Ø 7 with a white glint (glint omitted when square < 44 pt). Always
+- **Head**: circle Ø 40 centred at (50, 44) unless the animal says otherwise; `*Muzzle` oval on lower face.
+- **Eyes**: two `pieceOutline` dots Ø 7 with a white glint (glint omitted when square < 44 pt). Always
   friendly: no eyebrows, no teeth except the beaver's.
 - **Outline**: `pieceOutline`, stroke = 4 % of square (min 1.5 pt), round joins; drawn around the
   union silhouette so the shape reads in grayscale.
-- **Shadow**: soft ellipse under the foot, black 15 %.
+- **Shadow**: soft ellipse under the body, black 15 %.
 
-The classic silhouette tells the piece apart; the animal detail tells the character. Both must read
-at 40 pt, even as a black blob:
+Each animal has one **silhouette feature outside the head circle**, so it is recognisable at 40 pt even
+as a black blob:
 
-| Piece | Classic silhouette (must survive) | Animal | Animal details | Height |
+| Piece | Animal | Height | Key feature (must be readable at 40 pt) | Details |
 |---|---|---|---|---|
-| King | tallest; **cross** on top of a crown band with points | Lion | mane: ring of 12 round bumps behind the face; muzzle with tiny nose | 94 |
-| Queen | crown of **five points with round tips** | Fox | two pointed ears rising beside the crown; bushy tail curling up the right side with a pale tip; pointed muzzle | 92 |
-| Rook | **tower with three battlements**, wider foot | Beaver | flat paddle tail to the left; two small round ears; two white front teeth | 80 |
-| Bishop | **pointed mitre with the slit** | Little elephant | two big round ears on both sides; trunk curling out to the right | 90 |
-| Knight | **horse head and neck in profile facing left** on the foot | Pony | mane tufts along the neck, one ear, muzzle | 88 |
-| Pawn | smallest; **round ball head** on the foot | Bunny | two long upright ears, slightly splayed; cotton tail at the left | 78 |
+| King | Lion | tallest, 92 | **Scalloped mane**: 10 round bumps (Ø 16) ringing the head | small 3-point crown on top, `sunBadge` gold for both teams, outlined; muzzle with tiny nose |
+| Queen | Fox | 88 | **Two tall pointed triangle ears** + **bushy tail** curling up the right side with a muzzle-colored tip | head narrows to a pointed snout (teardrop pointing down); muzzle-colored cheek patches |
+| Rook | Beaver | 78 | **Boxy body** (rounded rect 62×38 instead of bean) + **flat paddle tail** (wide oval 40×14) sticking out left at the bottom | two small round ears; **two white front teeth** (rectangle 10×8) under the nose |
+| Bishop | Little elephant | 82 | **Two big round ears** (Ø 30) on both sides of the head — widest head shape | **trunk**: thick curved stroke from face down and out to the right, curled tip |
+| Knight | Pony | 86 | **Horse head in profile facing left** (like a real knight piece), long snout | mane: 4 rounded tufts along the back of the neck, one upright ear; one eye visible |
+| Pawn | Bunny | smallest, 74 incl. ears (body 64) | **Two long upright rounded ears** (rounded rects 10×28, slightly splayed) | small head Ø 32, round cotton tail at body's left |
 
-Heights keep the classic order: king > queen > bishop ≈ knight > rook > pawn.
-
-Confusion pairs to test at 40 pt: king vs queen (cross vs round crown tips), bishop vs pawn (pointed
-mitre vs round head with ears). QA: render all 12 pieces at 40 pt on both square colors and in
-grayscale; each must be named correctly by someone who has seen them once.
-
-Costumes (rewards.md §7.4): the king's cross and the queen's crown leave no room on top, so their
-hats sit tilted beside the crown; the other hats sit on the battlements, the mitre, the pony's head
-and the bunny's head between the ears.
+Confusion pairs to test at 40 pt: Fox vs Bunny (pointed short ears + tail vs long rounded ears, size),
+Lion vs Elephant (bumpy ring vs two big side discs). QA: render all 12 pieces at 40 pt on both
+square colors and in grayscale; each must be named correctly by someone who has seen them once.
 
 Placeholders are registered in `assets/manifest.yaml` (e.g. `piece.sun.fox`) so final Rive/PNG art
-replaces them with no code change. Final art keeps the same classic silhouettes, animal details and
-team cues.
+replaces them with no code change. Final art keeps the same silhouette features and team cues.
 
 ## 4. Layout and sizing
 

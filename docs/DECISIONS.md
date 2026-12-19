@@ -259,3 +259,4 @@ The project is versioned with git and hosted in a **private** GitHub repository 
 - **Why:** with animal-shaped pieces a child learns the forest characters but not the shapes of the pieces on a real board.
 - **What changes:** the code-painted placeholders (`animal_shapes.dart`), hat positions for costumes (`costume_painter.dart`: the king's and queen's hats sit beside the crown), board.md §3.2 and the piece prompts in `docs/ASSET_PROMPTS.md`. Manifest keys (`piece.sun.*`, `piece.moon.*`) are unchanged.
 - **Still to do:** lesson lines, voice lines and sticker facts that describe the animals by their old body shapes (ears, tails, mane as the way to tell pieces apart) need a content pass; the animal names themselves stay.
+- **Reverted (2026-12-19):** the owner reverted this decision the same day. Animal pieces stay. The hybrid placeholders, docs and goldens were undone; this entry is kept as history.
