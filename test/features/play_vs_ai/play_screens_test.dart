@@ -366,4 +366,58 @@ void main() {
     await go(tester, AppRoutes.playAgainst('bear'));
     expect(tester.takeException(), isNull);
   });
+
+  test('takenBy: what each side took, strongest first', () {
+    final game = Game.fromUci(Position.initial(), [
+      'e2e4',
+      'd7d5',
+      'e4d5',
+      'd8d5',
+      'b1c3',
+      'd5a2',
+      'b2b3',
+      'a2a1',
+    ]);
+    expect(takenBy(game, Side.black), const [
+      Piece.whiteRook,
+      Piece.whitePawn,
+      Piece.whitePawn,
+    ]);
+    expect(takenBy(game, Side.white), const [Piece.blackPawn]);
+    expect(takenBy(Game(), Side.black), isEmpty);
+  });
+
+  for (final mode in AgeMode.values) {
+    for (final (phone, size) in [
+      ('', const Size(402, 874)),
+      ('_small', const Size(320, 568)),
+    ]) {
+      testWidgets(
+        'goldens: the opponent shows what it took (${mode.name}$phone)',
+        (
+          tester,
+        ) async {
+          await boot(
+            tester,
+            mode: mode,
+            locale: const Locale('ru'),
+            replies: ['d7d5', 'd8d5', 'd5a2', 'a2a1'],
+          );
+          // iPhone 17, where the gap above the board showed, and the smallest.
+          tester.view.physicalSize = size * 3;
+          tester.view.devicePixelRatio = 3;
+          await go(tester, AppRoutes.playAgainst('hedgehog'));
+          for (final uci in ['e2e4', 'e4d5', 'b1c3', 'b2b3']) {
+            await play(tester, uci);
+          }
+          expect(find.byKey(const ValueKey('opponent-taken')), findsOneWidget);
+          expect(tester.takeException(), isNull);
+          await expectLater(
+            find.byType(GameScreen),
+            matchesGoldenFile('goldens/game_taken_${mode.name}$phone.png'),
+          );
+        },
+      );
+    }
+  }
 }

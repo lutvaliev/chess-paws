@@ -4,6 +4,7 @@ import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/audio/sfx.dart';
 import 'package:chess_paws/core/audio/sfx_service.dart';
 import 'package:chess_paws/core/board/chess_board.dart';
+import 'package:chess_paws/core/board/painters/animal_piece_painter.dart';
 import 'package:chess_paws/core/board/widgets/game_end_overlay.dart';
 import 'package:chess_paws/core/game/game_session.dart';
 import 'package:chess_paws/core/haptics/haptics_service.dart';
@@ -391,31 +392,45 @@ class _GameViewState extends ConsumerState<_GameView> {
                   onHome: _leave,
                   onRepeat: _repeat,
                 ),
-                _StatusRow(
-                  opponent: widget.opponent,
-                  session: _session,
-                  ageMode: mode,
-                ),
                 Expanded(
                   child: Stack(
                     children: [
+                      // The opponent sits right above the board, and the
+                      // two stay together in the middle: no gap between.
                       Positioned.fill(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                          child: BoardThemeScope(
-                            themeId: ref.watch(boardThemeProvider),
-                            child: ChessBoard(
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            _StatusRow(
+                              opponent: widget.opponent,
+                              session: _session,
                               ageMode: mode,
-                              position: game.position,
-                              lastMove: _session.lastMove,
-                              interactiveSides: InteractiveSides.sun,
-                              showCoordinates: true,
-                              glowSquares: {?hint?.from, ?hint?.to},
-                              enabled: _session.canMove,
-                              onMove: _session.play,
-                              onMoveAnimationEnd: _moveEnded,
                             ),
-                          ),
+                            Flexible(
+                              child: AspectRatio(
+                                aspectRatio: 1,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                  ),
+                                  child: BoardThemeScope(
+                                    themeId: ref.watch(boardThemeProvider),
+                                    child: ChessBoard(
+                                      ageMode: mode,
+                                      position: game.position,
+                                      lastMove: _session.lastMove,
+                                      interactiveSides: InteractiveSides.sun,
+                                      showCoordinates: true,
+                                      glowSquares: {?hint?.from, ?hint?.to},
+                                      enabled: _session.canMove,
+                                      onMove: _session.play,
+                                      onMoveAnimationEnd: _moveEnded,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                       ),
                       if (outcome != null)
@@ -532,8 +547,8 @@ class _Tool extends StatelessWidget {
   );
 }
 
-/// Opponent portrait and whose turn it is. 3–5: no words; the portrait
-/// grows while the opponent thinks.
+/// Opponent portrait, whose turn it is and what the opponent has taken.
+/// 3–5: no words; the portrait grows while the opponent thinks.
 class _StatusRow extends StatelessWidget {
   const _StatusRow({
     required this.opponent,
@@ -550,6 +565,9 @@ class _StatusRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final name = l10n.opponentName(opponent.name);
     final text = Theme.of(context).textTheme;
+    final toddler = ageMode == AgeMode.toddler;
+    // A short phone keeps its height for the board.
+    final short = MediaQuery.sizeOf(context).height < 700;
     final status = session.game.isOver
         ? ''
         : session.replyFailed
@@ -557,6 +575,10 @@ class _StatusRow extends StatelessWidget {
         : session.thinking
         ? l10n.playThinking
         : l10n.playYourTurn;
+    final taken = _Taken(
+      pieces: takenBy(session.game, session.childSide.opposite),
+      pieceSize: short ? 30 : 40,
+    );
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
       child: Row(
@@ -566,39 +588,46 @@ class _StatusRow extends StatelessWidget {
             duration: MediaQuery.disableAnimationsOf(context)
                 ? Duration.zero
                 : const Duration(milliseconds: 250),
-            child: OpponentFace(id: opponent.name, size: 60),
+            child: OpponentFace(
+              id: opponent.name,
+              size: short
+                  ? 64
+                  : toddler
+                  ? 96
+                  : 84,
+            ),
           ),
           const SizedBox(width: 12),
-          if (ageMode == AgeMode.toddler)
-            Expanded(
-              child: Semantics(
-                liveRegion: true,
-                label: '$name. $status',
-                child: const SizedBox(height: 60),
-              ),
-            )
-          else
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name,
-                    style: text.titleMedium?.copyWith(
-                      color: ForestPalette.ink,
-                      fontWeight: FontWeight.w700,
+          Expanded(
+            child: Semantics(
+              liveRegion: true,
+              label: '$name. $status',
+              excludeSemantics: true,
+              child: toddler
+                  ? taken
+                  : Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          name,
+                          style: text.titleMedium?.copyWith(
+                            color: ForestPalette.ink,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        Text(
+                          status,
+                          style: text.bodyLarge?.copyWith(
+                            color: ForestPalette.ink,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        taken,
+                      ],
                     ),
-                  ),
-                  Semantics(
-                    liveRegion: true,
-                    child: Text(
-                      status,
-                      style: text.bodyLarge?.copyWith(color: ForestPalette.ink),
-                    ),
-                  ),
-                ],
-              ),
             ),
+          ),
           if (session.replyFailed)
             _Tool(
               size: ageMode == AgeMode.junior ? 56 : ageMode.minTapTarget,
@@ -607,6 +636,59 @@ class _StatusRow extends StatelessWidget {
               onPressed: session.retry,
             ),
         ],
+      ),
+    );
+  }
+}
+
+/// The pieces of the other team that [side] has taken in [game], strongest
+/// first (Fox, Bears, Elephants, Ponies, Bunnies).
+@visibleForTesting
+List<Piece> takenBy(Game game, Side side) => [
+  for (final (i, move) in game.moves.indexed)
+    if (game.positions[i].sideToMove == side)
+      ?game.positions[i].describe(move).capturedPiece,
+]..sort((a, b) => b.type.index.compareTo(a.type.index));
+
+/// The opponent's "basket": a soft tray with the taken pieces, side by
+/// side; they overlap only when too many to fit. Empty at the start,
+/// keeping its place.
+class _Taken extends StatelessWidget {
+  const _Taken({required this.pieces, required this.pieceSize});
+
+  final List<Piece> pieces;
+  final double pieceSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final piece = pieceSize;
+    return Container(
+      key: const ValueKey('opponent-taken'),
+      width: double.infinity,
+      height: piece + 12,
+      padding: const EdgeInsets.symmetric(horizontal: 10),
+      decoration: BoxDecoration(
+        color: ForestPalette.sage,
+        borderRadius: BorderRadius.circular(piece),
+        border: Border.all(color: ForestPalette.cardEdge, width: 2),
+      ),
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final n = pieces.length;
+          if (n == 0) return const SizedBox.shrink();
+          final room = box.maxWidth - piece;
+          final step = n == 1 ? 0.0 : (room / (n - 1)).clamp(0.0, piece + 2);
+          return Stack(
+            children: [
+              for (final (i, taken) in pieces.indexed)
+                Positioned(
+                  left: step * i,
+                  top: (box.maxHeight - piece) / 2,
+                  child: AnimalPiece(piece: taken, size: piece),
+                ),
+            ],
+          );
+        },
       ),
     );
   }
