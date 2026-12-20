@@ -15,12 +15,13 @@ import 'package:chess_paws/core/widgets/opponent_face.dart';
 import 'package:chess_paws/data/entitlements/entitlement_service.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/features/play_vs_ai/forest_opponent.dart';
+import 'package:chess_paws/features/play_vs_ai/game_screen.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-/// `/play`: choose whom to play against (6–10 mode only).
+/// `/play`: choose whom to play against. 3–5: faces and paws, no words.
 class OpponentsScreen extends ConsumerStatefulWidget {
   const OpponentsScreen({super.key});
 
@@ -69,6 +70,8 @@ class _OpponentsScreenState extends ConsumerState<OpponentsScreen> {
     final l10n = AppLocalizations.of(context);
     final progress = ref.watch(lessonProgressProvider).value ?? const {};
     final entitlements = ref.watch(entitlementServiceProvider);
+    final mode = playAgeMode(ref);
+    final toddler = mode == AgeMode.toddler;
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) _voice.stop();
@@ -79,7 +82,7 @@ class _OpponentsScreenState extends ConsumerState<OpponentsScreen> {
           child: Column(
             children: [
               BoardTopBar(
-                ageMode: AgeMode.junior,
+                ageMode: mode,
                 onHome: () {
                   _voice.stop();
                   context.go(AppRoutes.map);
@@ -93,13 +96,16 @@ class _OpponentsScreenState extends ConsumerState<OpponentsScreen> {
                     const UhuView(size: 72),
                     const SizedBox(width: 12),
                     Expanded(
-                      child: Text(
-                        l10n.playChoose,
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: ForestPalette.ink,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
+                      child: toddler
+                          ? const SizedBox.shrink()
+                          : Text(
+                              l10n.playChoose,
+                              style: Theme.of(context).textTheme.titleLarge
+                                  ?.copyWith(
+                                    color: ForestPalette.ink,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                            ),
                     ),
                   ],
                 ),
@@ -114,6 +120,7 @@ class _OpponentsScreenState extends ConsumerState<OpponentsScreen> {
                         child: _OpponentCard(
                           opponent: opponent,
                           beaten: progress.containsKey(opponent.progressId),
+                          showName: !toddler,
                           locked: !entitlements.canAccess(opponent.tier),
                           onTap: () => _open(opponent),
                         ),
@@ -135,10 +142,14 @@ class _OpponentCard extends StatelessWidget {
     required this.beaten,
     required this.locked,
     required this.onTap,
+    this.showName = true,
   });
 
   final ForestOpponent opponent;
   final bool beaten;
+
+  /// 3–5: no words, the face and the paws are enough.
+  final bool showName;
   final bool locked;
   final VoidCallback onTap;
 
@@ -180,14 +191,17 @@ class _OpponentCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        name,
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                          color: ForestPalette.ink,
-                          fontWeight: FontWeight.w700,
+                      if (showName) ...[
+                        Text(
+                          name,
+                          style: Theme.of(context).textTheme.titleLarge
+                              ?.copyWith(
+                                color: ForestPalette.ink,
+                                fontWeight: FontWeight.w700,
+                              ),
                         ),
-                      ),
-                      const SizedBox(height: 4),
+                        const SizedBox(height: 4),
+                      ],
                       Row(
                         children: [
                           for (var i = 0; i < ForestOpponent.values.length; i++)

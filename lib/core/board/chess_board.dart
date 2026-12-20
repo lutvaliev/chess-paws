@@ -20,7 +20,6 @@ import 'package:chess_paws/core/haptics/haptics_service.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/theme/chess_paws_colors.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/semantics.dart';
@@ -234,7 +233,6 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
     widget.signals?.addListener(_onSignals);
     _moveClock = AnimationController(vsync: this);
     _fastForward.addListener(_finishMoveClock);
-    _warnIfTooBigForToddlers();
     if (_kingsInCheck(widget.position).isNotEmpty) _checkSerial++;
     if (widget.glowSquares.isNotEmpty) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -287,9 +285,7 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
         _cue(BoardFeedback.glowAppeared);
       }
       if (old.ageMode != widget.ageMode ||
-          old.position.size != widget.position.size) {
-        _warnIfTooBigForToddlers();
-      }
+          old.position.size != widget.position.size) {}
     } finally {
       _deferHostCalls = false;
     }
@@ -305,17 +301,6 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
     _fastForward.dispose();
     _dragPoint.dispose();
     super.dispose();
-  }
-
-  void _warnIfTooBigForToddlers() {
-    if (kDebugMode &&
-        widget.ageMode == AgeMode.toddler &&
-        widget.position.size.files > 5) {
-      debugPrint(
-        'ChessBoard: ${widget.position.size} in toddler mode; squares may '
-        'be below 64 pt (toddler lessons use ≤ 5×5).',
-      );
-    }
   }
 
   /// Stops following the finger that is down (R5). A running drag springs

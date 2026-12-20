@@ -260,3 +260,10 @@ The project is versioned with git and hosted in a **private** GitHub repository 
 - **What changes:** the code-painted placeholders (`animal_shapes.dart`), hat positions for costumes (`costume_painter.dart`: the king's and queen's hats sit beside the crown), board.md §3.2 and the piece prompts in `docs/ASSET_PROMPTS.md`. Manifest keys (`piece.sun.*`, `piece.moon.*`) are unchanged.
 - **Still to do:** lesson lines, voice lines and sticker facts that describe the animals by their old body shapes (ears, tails, mane as the way to tell pieces apart) need a content pass; the animal names themselves stay.
 - **Reverted (2026-12-19):** the owner reverted this decision the same day. Animal pieces stay. The hybrid placeholders, docs and goldens were undone; this entry is kept as history.
+
+## D-031 Full games in the 3–5 mode (owner, 2026-12-20)
+
+- **Owner's decision**, replacing PROJECT_BRIEF §3.3 "the 3–5 mode has no full game with the computer" and the last line of D-023: children of 3–5 play the same full 8×8 game against the same four forest opponents, chosen from the map's play button.
+- **No words in 3–5:** the opponent list shows faces and strength paws only; the game shows the opponent's face (it grows while thinking), no name or "your turn" text. Screen readers still hear the name and the state. Uhu's voice lines are the same as in 6–10.
+- **Tap targets:** every button on these screens is 64 pt in 3–5. The board squares cannot be: a full board on a phone has about 46 pt squares, a known exception to CLAUDE.md §3.5 that the owner chose with the 8×8 board. Tap and drag both work; promotion is automatic (Fox), as on all 3–5 boards.
+- **Unchanged:** strength levels, unlimited take-back and hints, the star for a win, unfinished games kept per opponent (shared by both modes).

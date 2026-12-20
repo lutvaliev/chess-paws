@@ -39,7 +39,7 @@ class MapShelf extends ConsumerWidget {
 
   final AgeMode mode;
 
-  /// Full games are for 6–10 only (PROJECT_BRIEF §3.3).
+  /// Full games, in both modes (D-031); hidden until the mode is known.
   final bool showPlay;
   final ForestAnimal? animal;
 

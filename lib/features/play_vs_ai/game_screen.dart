@@ -30,22 +30,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-/// Shows [child] only in the 6–10 mode: younger children have mini-games
-/// instead of full games (PROJECT_BRIEF §3.3). Otherwise back to the map.
-class JuniorOnly extends ConsumerWidget {
-  const JuniorOnly({required this.child, super.key});
+/// Shows [child] once the settings are read, so a game never shows the
+/// wrong age mode first. Both modes play full games (D-031).
+class SettingsReady extends ConsumerWidget {
+  const SettingsReady({required this.child, super.key});
 
   final Widget child;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final settings = ref.watch(storedSettingsProvider).value;
-    if (settings?.ageMode == AgeMode.junior) return child;
-    return settings == null
-        ? const _Waiting()
-        : const _Redirect(to: AppRoutes.map);
-  }
+  Widget build(BuildContext context, WidgetRef ref) =>
+      ref.watch(storedSettingsProvider).value == null
+      ? const _Waiting()
+      : child;
 }
+
+/// The age mode the play screens are shown in; 6–10 until it is known.
+AgeMode playAgeMode(WidgetRef ref) =>
+    ref.watch(storedSettingsProvider).value?.ageMode ?? AgeMode.junior;
 
 class _Waiting extends StatelessWidget {
   const _Waiting();
@@ -158,7 +159,7 @@ class _GameLoaderState extends ConsumerState<_GameLoader> {
         child: Column(
           children: [
             BoardTopBar(
-              ageMode: AgeMode.junior,
+              ageMode: playAgeMode(ref),
               onHome: () => context.go(
                 widget.lesson == null ? AppRoutes.play : AppRoutes.map,
               ),
@@ -363,6 +364,8 @@ class _GameViewState extends ConsumerState<_GameView> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final mode = playAgeMode(ref);
+    final toddler = mode == AgeMode.toddler;
     final game = _session.game;
     final outcome = game.outcome;
     final hint = _session.hint;
@@ -384,11 +387,15 @@ class _GameViewState extends ConsumerState<_GameView> {
             child: Column(
               children: [
                 BoardTopBar(
-                  ageMode: AgeMode.junior,
+                  ageMode: mode,
                   onHome: _leave,
                   onRepeat: _repeat,
                 ),
-                _StatusRow(opponent: widget.opponent, session: _session),
+                _StatusRow(
+                  opponent: widget.opponent,
+                  session: _session,
+                  ageMode: mode,
+                ),
                 Expanded(
                   child: Stack(
                     children: [
@@ -398,6 +405,7 @@ class _GameViewState extends ConsumerState<_GameView> {
                           child: BoardThemeScope(
                             themeId: ref.watch(boardThemeProvider),
                             child: ChessBoard(
+                              ageMode: mode,
                               position: game.position,
                               lastMove: _session.lastMove,
                               interactiveSides: InteractiveSides.sun,
@@ -414,7 +422,7 @@ class _GameViewState extends ConsumerState<_GameView> {
                         Positioned.fill(
                           child: GameEndOverlay(
                             outcome: outcome,
-                            ageMode: AgeMode.junior,
+                            ageMode: mode,
                             onRestart: _homeOnly ? null : _restart,
                             onHome: _leave,
                             rewards: _news.isEmpty
@@ -440,6 +448,7 @@ class _GameViewState extends ConsumerState<_GameView> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         _Tool(
+                          size: toddler ? mode.minTapTarget : 56,
                           label: l10n.playUndo,
                           icon: Icons.undo_rounded,
                           onPressed: _session.canUndo ? _session.undo : null,
@@ -463,15 +472,24 @@ class _GameViewState extends ConsumerState<_GameView> {
                                   color: ForestPalette.flowerYellow,
                                   shape: BoxShape.circle,
                                 ),
-                                child: UhuView(
-                                  size: 52,
-                                  thinking: _session.hintPending,
+                                // UhuView keeps room on its right for
+                                // the thinking dots: shift the owl itself
+                                // to the middle of the circle.
+                                child: Transform.translate(
+                                  offset: const Offset(52 * 0.1, 0),
+                                  child: UhuView(
+                                    size: 52,
+                                    thinking: _session.hintPending,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
                         ),
-                        RestartWithConfirm(size: 56, onRestart: _restart),
+                        RestartWithConfirm(
+                          size: toddler ? mode.minTapTarget : 56,
+                          onRestart: _restart,
+                        ),
                       ],
                     ),
                   ),
@@ -492,31 +510,40 @@ class _GameViewState extends ConsumerState<_GameView> {
 
 class _Tool extends StatelessWidget {
   const _Tool({
+    required this.size,
     required this.label,
     required this.icon,
     required this.onPressed,
   });
 
+  /// 56 pt in 6–10, 64 pt in 3–5.
+  final double size;
   final String label;
   final IconData icon;
   final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) => IconButton.filledTonal(
-    style: IconButton.styleFrom(fixedSize: const Size.square(56)),
-    iconSize: 30,
+    style: IconButton.styleFrom(fixedSize: Size.square(size)),
+    iconSize: size * 30 / 56,
     tooltip: label,
     onPressed: onPressed,
     icon: Icon(icon),
   );
 }
 
-/// Opponent portrait and whose turn it is.
+/// Opponent portrait and whose turn it is. 3–5: no words; the portrait
+/// grows while the opponent thinks.
 class _StatusRow extends StatelessWidget {
-  const _StatusRow({required this.opponent, required this.session});
+  const _StatusRow({
+    required this.opponent,
+    required this.session,
+    required this.ageMode,
+  });
 
   final ForestOpponent opponent;
   final GameSession session;
+  final AgeMode ageMode;
 
   @override
   Widget build(BuildContext context) {
@@ -542,29 +569,39 @@ class _StatusRow extends StatelessWidget {
             child: OpponentFace(id: opponent.name, size: 60),
           ),
           const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  name,
-                  style: text.titleMedium?.copyWith(
-                    color: ForestPalette.ink,
-                    fontWeight: FontWeight.w700,
+          if (ageMode == AgeMode.toddler)
+            Expanded(
+              child: Semantics(
+                liveRegion: true,
+                label: '$name. $status',
+                child: const SizedBox(height: 60),
+              ),
+            )
+          else
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    name,
+                    style: text.titleMedium?.copyWith(
+                      color: ForestPalette.ink,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
-                ),
-                Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    status,
-                    style: text.bodyLarge?.copyWith(color: ForestPalette.ink),
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      status,
+                      style: text.bodyLarge?.copyWith(color: ForestPalette.ink),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ),
           if (session.replyFailed)
             _Tool(
+              size: ageMode == AgeMode.junior ? 56 : ageMode.minTapTarget,
               label: l10n.playRetry,
               icon: Icons.refresh_rounded,
               onPressed: session.retry,

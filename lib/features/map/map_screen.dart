@@ -597,8 +597,8 @@ class _MapScreenState extends ConsumerState<MapScreen>
                 ),
                 MapShelf(
                   mode: ageMode,
-                  // Unknown age mode: no button that only one mode has.
-                  showPlay: mode == AgeMode.junior,
+                  // Unknown age mode: not yet, so the shelf does not jump.
+                  showPlay: mode != null,
                   animal: settingsAsync.value?.animal,
                   loading: map == null && !failed,
                   onContinue: map?.currentLessonId == null ? null : _continue,

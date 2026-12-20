@@ -156,11 +156,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'play',
             builder: (context, state) =>
-                const JuniorOnly(child: OpponentsScreen()),
+                const SettingsReady(child: OpponentsScreen()),
             routes: [
               GoRoute(
                 path: ':${AppRoutes.opponentIdParam}',
-                builder: (context, state) => JuniorOnly(
+                builder: (context, state) => SettingsReady(
                   child: GameScreen(
                     opponentId:
                         state.pathParameters[AppRoutes.opponentIdParam] ?? '',

@@ -110,15 +110,22 @@ void main() {
     expect(find.text('Your turn!'), findsOneWidget);
   });
 
-  testWidgets('toddler mode has no full game', (tester) async {
+  testWidgets('3–5 mode plays full games, with no words', (tester) async {
     await boot(tester, mode: AgeMode.toddler);
-    expect(
-      find.bySemanticsLabel('Play against a forest friend'),
-      findsNothing,
-    );
-    await go(tester, AppRoutes.playAgainst('bear'));
-    expect(find.byType(MapScreen), findsOneWidget);
-    expect(find.byType(GameScreen), findsNothing);
+    await tester.tap(find.bySemanticsLabel('Play against a forest friend'));
+    await advance(tester, 1);
+    expect(find.byType(OpponentsScreen), findsOneWidget);
+    expect(voice.keys.last, OpponentsScreen.chooseKey);
+    expect(find.text('Hedgehog'), findsNothing);
+    expect(find.text('Who do you want to play with?'), findsNothing);
+    await tester.tap(find.bySemanticsLabel(RegExp('^Hedgehog')));
+    await advance(tester, 1);
+    expect(find.byType(GameScreen), findsOneWidget);
+    expect(voice.keys.last, ForestOpponent.hedgehog.introKey);
+    expect(find.text('Your turn!'), findsNothing);
+    expect(find.bySemanticsLabel('Hedgehog. Your turn!'), findsOneWidget);
+    final undo = tester.getSize(find.byTooltip('Take the move back'));
+    expect(undo.width, greaterThanOrEqualTo(64));
   });
 
   testWidgets('without premium only the Hedgehog plays', (tester) async {

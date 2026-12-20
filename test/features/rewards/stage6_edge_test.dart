@@ -614,7 +614,7 @@ void main() {
             for (final e in find.byType(MapButton).evaluate())
               tester.getRect(find.byElementPredicate((x) => x == e)),
           ];
-          expect(buttons, hasLength(mode == AgeMode.toddler ? 4 : 5));
+          expect(buttons, hasLength(5));
           for (final (i, a) in buttons.indexed) {
             expect((Offset.zero & size).expandToInclude(a), Offset.zero & size);
             for (final b in buttons.skip(i + 1)) {
