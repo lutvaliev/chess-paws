@@ -36,6 +36,16 @@ CustomPainter? chapterSymbol(String chapterId) => switch (chapterId) {
   _ => null,
 };
 
+/// How far down [chapterSymbol] moves, as a part of the emblem's size, so it
+/// stands on the stone: the pictures end at different heights of their box.
+double _symbolDrop(String chapterId) => switch (chapterId) {
+  'values' => 0.17,
+  'checkmate' => 0.10,
+  'draw' => 0.09,
+  'check' || 'special' => 0.07,
+  _ => 0,
+};
+
 /// The chapter emblem / lesson hero: the chapter's animal (Sun team) on a
 /// light stone disc, or a mini 3×3 checker in a wooden frame. Asleep: slow
 /// breathing (none with reduced motion) and three drawn "z" strokes.
@@ -96,6 +106,7 @@ class _ChapterEmblemState extends State<ChapterEmblem>
     final animal = chapterAnimal(widget.chapterId);
     final symbol = chapterSymbol(widget.chapterId);
     final s = widget.size;
+    final drop = _symbolDrop(widget.chapterId);
     final figure = switch ((animal, symbol)) {
       (final PieceType animal, _) => CustomPaint(
         painter: AnimalPiecePainter(
@@ -115,8 +126,8 @@ class _ChapterEmblemState extends State<ChapterEmblem>
             Positioned(
               left: s * 0.14,
               right: s * 0.14,
-              top: s * 0.06,
-              bottom: s * 0.22,
+              top: s * (0.06 + drop),
+              bottom: s * (0.22 - drop),
               child: AnimatedBuilder(
                 animation: _breath,
                 builder: (context, child) => Transform.scale(

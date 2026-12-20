@@ -8,8 +8,8 @@ const double bubbleLineHeight = 1.25;
 const double bubbleMinFontSize = 12;
 
 /// The largest font size from [largest] down to [bubbleMinFontSize] at which
-/// [text] fits in [width] × [height]. [style]: the one it is shown in, with
-/// its font.
+/// [text] fits in [width] × [height] without breaking a word. [style]: the
+/// one it is shown in, with its font.
 double fitBubbleFont(
   String text,
   TextScaler scaler, {
@@ -27,7 +27,7 @@ double fitBubbleFont(
       textDirection: TextDirection.ltr,
       textScaler: scaler,
     )..layout(maxWidth: width);
-    final fits = painter.height <= height;
+    final fits = painter.height <= height && painter.minIntrinsicWidth <= width;
     painter.dispose();
     if (fits) return size;
   }

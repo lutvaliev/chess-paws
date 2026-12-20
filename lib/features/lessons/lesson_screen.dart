@@ -322,17 +322,22 @@ class _LessonLayout extends StatelessWidget {
         : const SizedBox.shrink();
 
     final uhuSize = tablet ? (toddler ? 128.0 : 96.0) : (toddler ? 96.0 : 64.0);
-    // Junior: the row fits a 3-line subtitle (lesson.md §3.2). Fixed for the
-    // whole lesson so the board never jumps; longer lines shrink the font.
-    final bubbleHeight = toddler
+    // Junior: the row fits a 3-line subtitle (lesson.md §3.2). Fixed for all
+    // tasks so the board never jumps; longer lines shrink the font. The intro
+    // has no board and the longest lines: its bubble may grow down to 5.
+    double heightForLines(int lines) => toddler
         ? uhuSize + 4
         : math.max(
             uhuSize + 4,
             SpeechBubble.heightFor(
-              3,
+              lines,
               MediaQuery.textScalerOf(context).clamp(maxScaleFactor: 1.5),
             ),
           );
+    final bubbleHeight = heightForLines(3);
+    final tallestBubble = s.phase == LessonPhase.intro
+        ? heightForLines(5)
+        : bubbleHeight;
     final position = s.position;
     final zone = switch (s.phase) {
       LessonPhase.intro => IntroView(
@@ -424,15 +429,25 @@ class _LessonLayout extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     child: SizedBox(
-                      height: bubbleHeight + 4,
+                      height: tallestBubble + 4,
                       child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          uhu(uhuSize),
+                          SizedBox(
+                            height: bubbleHeight + 4,
+                            child: Center(child: uhu(uhuSize)),
+                          ),
                           const SizedBox(width: 4),
                           Expanded(
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: bubbleWidget(bubbleHeight),
+                            child: ConstrainedBox(
+                              constraints: BoxConstraints(
+                                minHeight: bubbleHeight + 4,
+                              ),
+                              child: Align(
+                                alignment: Alignment.centerLeft,
+                                heightFactor: 1,
+                                child: bubbleWidget(tallestBubble),
+                              ),
                             ),
                           ),
                         ],

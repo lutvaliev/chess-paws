@@ -73,7 +73,8 @@ Semantics: `lessonProgress` ("Task 2 of 4").
   current line's text, 18 pt, #3A2E2A on #FFFDF5 (≈ 13:1), radius 16, tail pointing to Uhu, max 3
   lines. Text appears when the line starts; stays until the next line or 4 s after it ends (then
   fades to 0 over 300 ms, Uhu row keeps its height so the board never jumps). Respects text scaling up
-  to 1.5×; beyond 3 lines the bubble scrolls. Subtitles off → bubble hidden except for the no-voice path.
+  to 1.5×; longer lines get a smaller font (never below 12 pt, no word is broken), then the bubble scrolls.
+  The intro has no board yet, so its bubble may grow down to 5 lines. Subtitles off → bubble hidden except for the no-voice path.
 - **Toddler: never any text** — not in the bubble, not on buttons, not on the reward screen.
 
 ## 4. Intro
