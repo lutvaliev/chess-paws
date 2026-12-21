@@ -7,10 +7,17 @@ import 'package:flutter/material.dart';
 /// Opened from the data screen, so it stands behind the parental gate.
 /// Holds no links: the contact address is plain text.
 class PrivacyScreen extends StatelessWidget {
-  const PrivacyScreen({this.contactEmail = kContactEmail, super.key});
+  const PrivacyScreen({
+    this.developerName = kDeveloperName,
+    this.contactEmail = kContactEmail,
+    this.effectiveDate = kPrivacyEffectiveDate,
+    super.key,
+  });
 
-  /// Left out while empty.
+  // The contact section is left out unless all three are set.
+  final String developerName;
   final String contactEmail;
+  final String effectiveDate;
 
   @override
   Widget build(BuildContext context) {
@@ -27,8 +34,13 @@ class PrivacyScreen extends StatelessWidget {
       ),
       (l10n.privacyChildrenTitle, l10n.privacyChildrenText),
       (l10n.privacyChangesTitle, l10n.privacyChangesText),
-      if (contactEmail.isNotEmpty)
-        (l10n.privacyContactTitle, l10n.privacyContactText(contactEmail)),
+      if (developerName.isNotEmpty &&
+          contactEmail.isNotEmpty &&
+          effectiveDate.isNotEmpty)
+        (
+          l10n.privacyContactTitle,
+          l10n.privacyContactText(developerName, contactEmail, effectiveDate),
+        ),
     ];
     return ZoneScaffold(
       title: l10n.privacyTitle,

@@ -11,7 +11,16 @@ const bool kShowPlayground = kDebugMode;
 /// `true`, no paywall, price or premium lock is ever shown.
 const bool kUnlockAll = true;
 
-/// Privacy contact shown to parents on the in-app privacy page. Empty until
-/// the owner fills it in before release; while empty, the contact section is
-/// left out. Shown as plain text only: never a link.
+// The owner fills in these three before release (`dart run
+// tools/release_check.dart` fails while one is empty). They are shown to
+// parents on the in-app privacy page as plain text, never as a link; while
+// any is empty, the contact section is left out.
+
+/// Developer name (person or company) on the privacy page.
+const String kDeveloperName = '';
+
+/// Privacy contact address on the privacy page.
 const String kContactEmail = '';
+
+/// The date the privacy policy takes effect, as parents should read it.
+const String kPrivacyEffectiveDate = '';

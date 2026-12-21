@@ -54,7 +54,10 @@ void main() {
           expect(textProblems(tester), isEmpty, reason: heading);
         }
         // No address set yet: no contact section.
-        expect(kContactEmail, isEmpty);
+        expect(
+          [kDeveloperName, kContactEmail, kPrivacyEffectiveDate],
+          contains(isEmpty),
+        );
         expect(find.text(l10n.privacyContactTitle), findsNothing);
 
         // Back to the data screen.
@@ -75,11 +78,43 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('the contact shows when an address is set, as text only', (
+  testWidgets('the contact needs the name, the address and the date', (
+    tester,
+  ) async {
+    for (final (name, email, date) in [
+      ('', 'owl@example.com', '1 March 2027'),
+      ('Forest Games', '', '1 March 2027'),
+      ('Forest Games', 'owl@example.com', ''),
+    ]) {
+      await tester.pumpWidget(
+        _page(
+          PrivacyScreen(
+            developerName: name,
+            contactEmail: email,
+            effectiveDate: date,
+          ),
+        ),
+      );
+      await tester.scrollUntilVisible(
+        find.text(en.privacyChangesTitle),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(find.text(en.privacyContactTitle), findsNothing);
+    }
+  });
+
+  testWidgets('the contact shows when all are set, as text only', (
     tester,
   ) async {
     await tester.pumpWidget(
-      _page(const PrivacyScreen(contactEmail: 'owl@example.com')),
+      _page(
+        const PrivacyScreen(
+          developerName: 'Forest Games',
+          contactEmail: 'owl@example.com',
+          effectiveDate: '1 March 2027',
+        ),
+      ),
     );
     await tester.scrollUntilVisible(
       find.text(en.privacyContactTitle),
@@ -87,7 +122,13 @@ void main() {
       scrollable: find.byType(Scrollable).last,
     );
     expect(
-      find.text(en.privacyContactText('owl@example.com')),
+      find.text(
+        en.privacyContactText(
+          'Forest Games',
+          'owl@example.com',
+          '1 March 2027',
+        ),
+      ),
       findsOneWidget,
     );
     expect(

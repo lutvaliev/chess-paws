@@ -233,7 +233,7 @@ class SectionBackgroundPainter extends CustomPainter {
       size,
       frame,
       metrics,
-      pathPoints,
+      List.unmodifiable(pathPoints),
       brook: brook,
     );
     // The random draws before the plants are always the same for a key, so

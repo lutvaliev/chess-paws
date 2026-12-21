@@ -20,7 +20,7 @@ class IdleBounce extends StatefulWidget {
     this.enabled = true,
     this.kick = 0,
     super.key,
-  });
+  }) : assert(hop > Duration.zero, 'A hop needs a duration.');
 
   final Widget child;
   final double amplitude;
@@ -74,7 +74,11 @@ class _IdleBounceState extends State<IdleBounce> with TickerProviderStateMixin {
   }
 
   void _sync() {
-    if (widget.enabled && !_reduced && !debugDisableIdleLoops) {
+    // A zero hop (asserted against) would divide by zero: stay still.
+    if (widget.enabled &&
+        widget.hop > Duration.zero &&
+        !_reduced &&
+        !debugDisableIdleLoops) {
       if (!_looping) {
         _looping = true;
         // Starts [phase] into the cycle of hop + rest.

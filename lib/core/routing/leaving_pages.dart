@@ -39,27 +39,14 @@ final leavingPagesProvider = Provider<LeavingPages>((ref) {
 });
 
 /// Takes no taps while a page above is leaving.
-class CalmAfterLeaving extends ConsumerStatefulWidget {
+class CalmAfterLeaving extends ConsumerWidget {
   const CalmAfterLeaving({required this.child, super.key});
 
   final Widget child;
 
   @override
-  ConsumerState<CalmAfterLeaving> createState() => _CalmAfterLeavingState();
-}
-
-class _CalmAfterLeavingState extends ConsumerState<CalmAfterLeaving> {
-  late final LeavingPages _pages;
-
-  @override
-  void initState() {
-    super.initState();
-    _pages = ref.read(leavingPagesProvider);
-  }
-
-  @override
-  Widget build(BuildContext context) =>
-      _Gate(pages: _pages, child: widget.child);
+  Widget build(BuildContext context, WidgetRef ref) =>
+      _Gate(pages: ref.watch(leavingPagesProvider), child: child);
 }
 
 class _Gate extends SingleChildRenderObjectWidget {

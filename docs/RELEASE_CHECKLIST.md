@@ -22,6 +22,7 @@ Release facts: bundle id / application id **`com.chesspaws.app`** on both platfo
 - [ ] **[D]** First Android build: target **Android 16, API 36** (required for new apps and updates from 31 Aug 2026). Check `flutter.targetSdkVersion` gives 36, otherwise set it. Compile Stage 7 native parts never built yet: `MainActivity.kt` (recents cover, offline TTS), backup rules, `values-v28`.
 - [ ] **[D]** **Release blocker:** after the first Android release build, inspect the **merged release manifest**: no INTERNET permission, no AD_ID, no extra exported components (`http` comes in as a transitive dependency of `audioplayers`). The Play Data safety form waits for this.
 - [ ] **[D]** Release build as **Android App Bundle (.aab)**; iOS archive uploaded to App Store Connect.
+- [ ] **[D]** Before every store build: `dart run tools/release_check.dart` passes (developer name, contact email and effective date filled in `lib/core/config/flags.dart`; `kShowPlayground = kDebugMode`; `kUnlockAll` as this release needs). Not part of `tools/ci.sh`.
 - [ ] **[D]** Before the push to main: `tools/ci.sh` green (`flutter analyze`, `flutter test`, coverage, lesson validation).
 
 ## 3. Signing (keep secrets out of git)
