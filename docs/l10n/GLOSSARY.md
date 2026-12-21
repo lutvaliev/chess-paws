@@ -239,6 +239,8 @@ Bedtime copy for the child never says: time is up, enough, no more, you must, ni
     **reklam identifikatoru**, **verilənlər bazası** (database).
 42. **istəyə görə abunəlik** for "optional subscription" and **valideyndən razılıq** for "a parent's consent".
 43. **bilərəkdən şəxsi məlumat toplamırıq** for "we do not knowingly collect personal information".
+44. **Məlumatların qorunması üzrə səlahiyyətli orqan** for "your data protection authority", and
+    **Bu səhifə {date} tarixindən qüvvədədir** for "This page is in effect from {date}".
 
 ## 7. Screen reader / UI notes (Stage 3)
 
