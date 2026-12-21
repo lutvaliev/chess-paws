@@ -8,6 +8,7 @@ import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/audio/sfx.dart';
 import 'package:chess_paws/core/board/chess_board.dart';
 import 'package:chess_paws/core/board/widgets/turn_badge.dart';
+import 'package:chess_paws/core/routing/leaving_pages.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/features/map/map_screen.dart';
 import 'package:chess_paws/features/playground/playground_controllers.dart';
@@ -331,6 +332,8 @@ void main() {
       await tester.tap(find.byTooltip('Home').last);
       await tester.pumpAndSettle();
       expect(find.byType(MapScreen), findsOneWidget);
+      // The short pause after leaving a page must end before the test does.
+      await tester.pump(LeavingPages.shortest);
     });
 
     testWidgets('mate: top-bar Home still works under the card', (
@@ -344,6 +347,8 @@ void main() {
       await tester.tap(find.byTooltip('Home').first);
       await tester.pumpAndSettle();
       expect(find.byType(MapScreen), findsOneWidget);
+      // The short pause after leaving a page must end before the test does.
+      await tester.pump(LeavingPages.shortest);
     });
 
     testWidgets('mate with normal motion: confetti ends, card stays', (
@@ -455,6 +460,8 @@ void main() {
         await drag.up();
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
+        // The short pause after leaving a page must end before the test does.
+        await tester.pump(LeavingPages.shortest);
       },
     );
 
