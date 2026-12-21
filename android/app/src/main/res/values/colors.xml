@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The app icon's background, also behind the launch owl (D-032). -->
+    <color name="brand_green">#195B50</color>
+</resources>

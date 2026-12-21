@@ -269,7 +269,7 @@ placeholder) and `tools/check_assets.dart` checks them.
 
 ### 3.5 App icon (platform files, not in the manifest; proposed doc key `app.icon`) — **MVP-F**
 
-Owner's choice (D-029): Uhu over a checkerboard, as below.
+**Done (D-032):** the owner drew the final icon, Uhu with glasses and a checkered bow tie on `#195B50` (`tools/app_icon/uhu.svg`); `tools/app_icon/make_icons.sh` generates every platform file. The prompt below was the earlier concept (D-029) and is kept for reference only.
 
 ```
 App icon, no text: Uhu's round face (cream face disc, big eyes, orange beak, russet ear tufts) peeking

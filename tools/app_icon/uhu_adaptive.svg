@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <title>Chess Paws — Uhu</title>
+  <rect width="128" height="128" fill="#195b50"/><g transform="translate(21.574 23.074) scale(0.6629)">
+  <path fill="#ac552c" d="M23 44Q14 32 15 15Q35 17 45 27Q64 21 83 27Q93 17 113 15Q114 32 105 44C123 81 101 110 64 110S5 81 23 44"/>
+  <path fill="#f5aa50" d="M24 42Q18 33 17 18Q33 20 44 30Q64 24 84 30Q95 20 111 18Q110 33 104 42C96 35 78 34 64 49C50 34 32 35 24 42"/>
+  <path fill="#ffdf91" d="M23 64C17 87 39 101 64 101S111 87 105 64Z"/>
+  <path fill="#ffbf58" d="M52 34L64 39L76 34L64 46Z"/>
+  <g fill="#fff6d9" stroke="#212e31" stroke-width="5">
+    <circle cx="40" cy="61" r="23"/><circle cx="88" cy="61" r="23"/>
+  </g>
+  <g fill="#212e31">
+    <circle cx="44" cy="61" r="10"/><circle cx="84" cy="61" r="10"/>
+  </g>
+  <g fill="#fff"><circle cx="47" cy="57" r="3.5"/><circle cx="87" cy="57" r="3.5"/></g>
+  <path fill="#da5e28" d="M55 74Q64 64 73 74L64 87Z"/>
+  <path fill="#ffab34" d="M55 74Q64 64 73 74H55"/>
+  <path fill="#fff4d4" stroke="#173f36" stroke-width="3" stroke-linejoin="round" d="M64 101L45 93Q40 92 40 97V113Q40 118 45 117L64 109L83 117Q88 118 88 113V97Q88 92 83 93Z"/>
+  <path fill="#235847" d="M41 105H52V97L42 93ZM52 105H64V109L52 114ZM64 105H76V97L64 101ZM76 105H87V116L76 113Z"/>
+  <rect x="58" y="98" width="12" height="14" rx="4" fill="#ffbe46" stroke="#173f36" stroke-width="2"/>
+
+</g></svg>

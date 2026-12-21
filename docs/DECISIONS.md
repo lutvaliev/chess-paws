@@ -267,3 +267,10 @@ The project is versioned with git and hosted in a **private** GitHub repository 
 - **No words in 3–5:** the opponent list shows faces and strength paws only; the game shows the opponent's face (it grows while thinking), no name or "your turn" text. Screen readers still hear the name and the state. Uhu's voice lines are the same as in 6–10.
 - **Tap targets:** every button on these screens is 64 pt in 3–5. The board squares cannot be: a full board on a phone has squares of about 37 pt (320 pt wide phone) to 46 pt, a known exception to CLAUDE.md §3.5 that the owner chose with the 8×8 board. Tap and drag both work; promotion is automatic (Fox), as on all 3–5 boards.
 - **Unchanged:** strength levels, unlimited take-back and hints, the star for a win, unfinished games kept per opponent (shared by both modes).
+
+## D-032 App icon and launch screen (owner, 2026-12-21)
+
+- **Owner's decision**, replacing the icon concept of D-029 and ASSET_PROMPTS §3.5: the app icon is the owner's drawing of Uhu with round glasses and a checkered bow tie on forest green `#195B50` (`tools/app_icon/uhu.svg`).
+- **One source, generated files:** `tools/app_icon/make_icons.sh` (macOS: Quick Look draws the SVG, ImageMagick resizes) writes every iOS icon size, the iOS launch image, the Android legacy icons, the Android adaptive foreground (`uhu_adaptive.svg`: the same owl inside the 66 dp safe zone), the Android launch owl and `docs/store/play_icon_512.png`. All PNGs are opaque. To change the icon, edit the SVGs and run the script again.
+- **Launch screen:** Uhu on the same green on both platforms (iOS storyboard; Android `launch_background` and, from Android 12, the system splash with the adaptive foreground). The map follows directly.
+- **Not done:** no Android 13 monochrome (themed) icon layer; Android then shows the normal icon.
