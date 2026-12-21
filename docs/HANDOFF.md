@@ -1,8 +1,22 @@
-# Handoff: after Stage 7, next is Stage 10
+# Handoff: Stages 0–7, 10 and 11 built; next is release
 
 Short notes for the developer who takes over. Rules: `CLAUDE.md`. What to build: `docs/PROJECT_BRIEF.md` (§9, stages). Why things are as they are: `docs/DECISIONS.md`.
 
 ## Where we are
+
+Stages 0–7, 10 and 11 are built; 8 (subscription) and 9 (cloud) are postponed (D-028). The app ships v1 fully free (`kUnlockAll = true`). Since Stage 10: children of 3–5 play full games too (D-031).
+
+**Stage 11 (polish)** added:
+
+- App icon and launch screen from the owner's Uhu (D-032). Change them only through `tools/app_icon/*.svg` and `tools/app_icon/make_icons.sh` (macOS).
+- Accessibility and performance fixes: lists ignore taps while a page above them closes (`CalmAfterLeaving` on map, hub, opponents, album, wardrobe, daily), large-text layout of the opponents list, 48 pt drawn buttons, cached map layout and forest plants, an idle bounce that rests on a timer. Text size caps stay (D-033).
+- A Privacy page in the parent zone (behind the gate, no links), az/ru/en.
+- `docs/PRIVACY_POLICY_DRAFT.md`, `docs/ONLINE_ROADMAP.md`, `docs/RELEASE_CHECKLIST.md` (who does what before the stores), `docs/l10n/VOICE_SAMPLE.md` (comparing voice services).
+- `dart run tools/release_check.dart` must pass before a store build: it fails until the owner gives `kDeveloperName`, `kContactEmail` and `kPrivacyEffectiveDate` in `lib/core/config/flags.dart`.
+
+Next: the owner's items in `docs/RELEASE_CHECKLIST.md` (accounts, voice recordings, contact data, native-speaker check), the first Android build, TestFlight on real phones.
+
+### Earlier stages
 
 Stages 0–7 are built. Stage 7 (D-027) added the parent zone behind the gate, the child profile with an optional nickname, progress, sound switches, the daily time limit with the bedtime screen, stored unfinished games and "Delete all data".
 
@@ -22,7 +36,7 @@ Stages 0–7 are built. Stage 7 (D-027) added the parent zone behind the gate, t
 - Generated localizations are not committed. `app_database.g.dart` is.
 - Only iOS builds have been verified; there was no Android SDK on the build machine.
 
-## Next: Stage 10 (skip 8 and 9)
+## Stage 10 notes (built and merged)
 
 The owner changed the order (D-028): **go straight to Stage 10. Do not start Stage 8 (subscription) or Stage 9 (cloud).** `kUnlockAll` stays `true`.
 
