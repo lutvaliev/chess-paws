@@ -35,7 +35,7 @@ Stages 0–7 are built. Stage 7 (D-027) added the parent zone behind the gate, t
 - `flutter pub get`, `flutter gen-l10n`, then run the app. `tools/ci.sh` runs every check and must be green before a push to `main`.
 - Generated localizations are not committed. `app_database.g.dart` is.
 - Android: JDK 17 (Temurin arm64) in `~/Library/Java/JavaVirtualMachines/`, SDK in `~/Library/Android/sdk` (platform 36, build-tools 36, NDK 28.2.13676358; Gradle adds platform 35, build-tools 35 and CMake 3.22.1 itself). Both are set with `flutter config --android-sdk / --jdk-dir`. The Mac's Homebrew runs under Rosetta, so do not install the JDK from it.
-- `flutter build apk --debug` and `--release` both build (2026-12-21). The app has not been run on Android yet. The release build is still signed with the debug key; Google Play needs an upload key first.
+- `flutter build apk --debug` and `--release` both build (2026-12-21). Emulator: AVD `chess_paws_pixel` (Pixel 8, Android 16 / API 36, Google Play image, arm64); start it with `~/Library/Android/sdk/emulator/emulator -avd chess_paws_pixel`. There the debug APK starts and onboarding works up to the animal choice, with no Flutter errors in logcat. The release build is still signed with the debug key; Google Play needs an upload key first.
 
 ## Stage 10 notes (built and merged)
 
@@ -85,6 +85,6 @@ Every new database table must be covered by "Delete all data"; a test fails if o
 - The map ignores taps while a page above it is closing (`lib/core/routing/leaving_pages.dart`), so a double tap does not open something else. Other lists, such as the mini-games hub, do not have this yet: wrap them in `CalmAfterLeaving`. A cancelled back swipe and the reduced-motion case have no test.
 - The last QA fixes were looked at on an iPhone 17 simulator: a counting level, double tap on Map, the wardrobe in both modes. Only tests cover small phones and the voice after leaving with two buttons pressed at once.
 - Golden images differ by machine. On the MacBook that built chapter 4 (macOS 14.6, Flutter 3.41.3), 11 goldens fail by 0.01–0.33 % on a clean `main` too. `album_junior.png`, `album_nickname_junior.png` and `stickers.png` were made there for the new sticker. Run `flutter test --update-goldens` again on the usual machine if those three show small differences.
-- Stage 7 on Android compiles (`MainActivity.kt`, the backup rules, `values-v28`), but has not been tried on a device: the recents cover, the TTS voice, backups.
+- Stage 7 on Android compiles (`MainActivity.kt`, the backup rules, `values-v28`). On the emulator: the recents picture is blank once the app is in the background (the live tile right after opening recents still shows the screen, which is normal), and TTS uses an offline voice (`en-us-x-tpf-local`, embedded). Not tried: backups, TalkBack, Android below 13, a real phone.
 - Stage 7 on a real phone: VoiceOver / TalkBack on bedtime and in the parent zone, the app-switcher cover, the nickname with az and ru keyboards.
 - Azerbaijani words of Stage 7 for a native speaker: `docs/l10n/GLOSSARY.md`, items 32–38.
