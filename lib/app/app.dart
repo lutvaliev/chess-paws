@@ -21,6 +21,9 @@ class ChessPawsApp extends ConsumerWidget {
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
+      // The current screen survives the system ending the process (see
+      // routerRestorationScopeId); a restart inside the app starts fresh.
+      restorationScopeId: appRestorationScopeId,
       theme: buildAppTheme(),
       routerConfig: ref.watch(routerProvider),
       locale: ref.watch(appLocaleProvider),

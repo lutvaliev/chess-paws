@@ -14,7 +14,7 @@ Stages 0–7, 10 and 11 are built; 8 (subscription) and 9 (cloud) are postponed 
 - `docs/PRIVACY_POLICY_DRAFT.md`, `docs/ONLINE_ROADMAP.md`, `docs/RELEASE_CHECKLIST.md` (who does what before the stores), `docs/l10n/VOICE_SAMPLE.md` (comparing voice services).
 - `dart run tools/release_check.dart` must pass before a store build: it fails until the owner gives `kDeveloperName`, `kContactEmail` and `kPrivacyEffectiveDate` in `lib/core/config/flags.dart`.
 
-Next: the owner's items in `docs/RELEASE_CHECKLIST.md` (accounts, voice recordings, contact data, native-speaker check), an Android run on a real phone or emulator, TestFlight on real phones.
+Next: see **Plan for the next session** below.
 
 ### Earlier stages
 
@@ -28,6 +28,28 @@ Stages 0–7 are built. Stage 7 (D-027) added the parent zone behind the gate, t
 | Screens | `lib/features/rewards/`, `lib/features/daily/` |
 | Parent zone, time limit, bedtime | `docs/ux/parent_zone.md` |
 | Their code | `lib/features/parent_zone/`, `lib/features/bedtime/`, `lib/data/screen_time/`, `lib/data/erase/`, `lib/app/app_root.dart`, database schema v4 |
+
+## Android emulator run (2026-12-21/22)
+
+A full pass on the Android 16 emulator (`chess_paws_pixel`, release APK). Scripts that played every lesson from its JSON solution are not in the repo; the run is described here.
+
+- **Release manifest:** no `INTERNET`, no `AD_ID`; exported only the launcher activity and androidx `ProfileInstallReceiver` (guarded by the system `DUMP` permission). Ready for the Play Data safety form.
+- **Passed:** onboarding with system Back on every step (state kept; Back on welcome and map leaves the app); 3–5 mode has no text and 64 dp labelled targets; all 19 toddler and all 38 junior lessons (3 stars, gentle hints, sparkle after two mistakes, chapter stickers, castling, en passant, promotion picker, the Hedgehog game lesson); all 6 mini-games at level 1 (junior), Back mid-level records nothing; the Bear answers in 3–4 s, hint and take-back work, an unfinished game survives a kill; costume and board survive a kill 0.3 s after the choice; daily quest; the gate (short press and wrong number refused, locks again after the background); 15-minute limit → bedtime, Back or restart cannot pass it; nickname with ru and az Gboard layouts (ə kept, 12-letter cap); "Delete all data" → first launch; font scale 2.0 without clipping; Auto Backup with the local transport: only the database (~60 KB) when encrypted, rejected when not, progress back after reinstall.
+- **Voice:** no offline ru or az voice by default → picture hints, as designed. Google TTS has no Azerbaijani voice at all: az needs the recorded actor (D-029). The Russian pack (~46 MB) was installed on the emulator afterwards.
+- **Fixed:** the screen after process death (D-034).
+- **Not done:** TalkBack, Android 11 / 320 dp, mini-games in 3–5 mode, stalemate and promotion in a game against an opponent (covered by lessons). Sandbox and two-player games exist only in debug builds (`kShowPlayground = kDebugMode`).
+- **To look at:** while the game-over dialog is open, the board cells under it stay in the accessibility tree (seen with `uiautomator`); TalkBack may reach them. The open-source licences page is Flutter's own page (other style, "Powered by Flutter").
+
+## Plan for the next session
+
+In this order; ask the owner before each new stage (CLAUDE.md §7).
+
+1. **TalkBack on the emulator** (Settings → Accessibility, or `adb shell settings put secure enabled_accessibility_services com.google.android.marvin.talkback/com.google.android.marvin.talkback.TalkBackService`): map, lesson, game, game-over dialog, parent zone, bedtime. If the board under the game-over dialog is reachable, block it (`BlockSemantics` / a modal barrier) and add a semantics test.
+2. **Android 11 emulator** (image `system-images;android-30;google_apis;arm64-v8a`; its download may not have finished, check `sdkmanager --list_installed`): a 320 dp wide phone, the 8×8 board in 3–5 mode, the recents cover on the pre-Android-13 path (`FLAG_SECURE`).
+3. **Mini-games in 3–5 mode** on the emulator, one level each, and leaving mid-level.
+4. **Optional polish (owner's call):** the licences page in the app's style; one line in `docs/PRIVACY_POLICY_DRAFT.md` and the in-app Privacy page (az, ru, en) that the system may keep which screen was open after closing the app in the background (no personal data, D-034).
+5. **Release prep, the owner's part** (`docs/RELEASE_CHECKLIST.md`): `kDeveloperName`, `kContactEmail`, `kPrivacyEffectiveDate` so `dart run tools/release_check.dart` passes; a Google Play upload key (the release APK is still signed with the debug key); the Data safety form (the manifest above is the input); voice recordings (az actor, ru/en TTS); the native speaker's check of the az glossary.
+6. **Real phones:** voice and sound by ear, haptics, an old slow device, phone-to-phone transfer, TestFlight.
 
 ## Setup
 
@@ -81,10 +103,10 @@ Every new database table must be covered by "Delete all data"; a test fails if o
 
 - Azerbaijani words for a native speaker: `docs/l10n/GLOSSARY.md`, items 24–31, and the lines `uhu.daily.hint.side_hop_j`, `uhu.daily.intro.side_hop_j` and `uhu.sticker.fox.hint`.
 - No recorded voice yet: the app uses the device's voice, or pictures when there is none.
-- Needs a real phone: VoiceOver / TalkBack, voice and sound, haptics, map scrolling on an old device, an app kill right after choosing a costume.
+- Needs a real phone: VoiceOver / TalkBack, voice and sound, haptics, map scrolling on an old device. (A kill right after choosing a costume was checked on the emulator.)
 - The map ignores taps while a page above it is closing (`lib/core/routing/leaving_pages.dart`), so a double tap does not open something else. Other lists, such as the mini-games hub, do not have this yet: wrap them in `CalmAfterLeaving`. A cancelled back swipe and the reduced-motion case have no test.
 - The last QA fixes were looked at on an iPhone 17 simulator: a counting level, double tap on Map, the wardrobe in both modes. Only tests cover small phones and the voice after leaving with two buttons pressed at once.
 - Golden images differ by machine. On the MacBook that built chapter 4 (macOS 14.6, Flutter 3.41.3), 11 goldens fail by 0.01–0.33 % on a clean `main` too. `album_junior.png`, `album_nickname_junior.png` and `stickers.png` were made there for the new sticker. Run `flutter test --update-goldens` again on the usual machine if those three show small differences.
-- Stage 7 on Android compiles (`MainActivity.kt`, the backup rules, `values-v28`). On the emulator: the recents picture is blank once the app is in the background (the live tile right after opening recents still shows the screen, which is normal), and TTS uses an offline voice (`en-us-x-tpf-local`, embedded). Not tried: backups, TalkBack, Android below 13, a real phone.
+- Stage 7 on Android compiles (`MainActivity.kt`, the backup rules, `values-v28`). On the emulator: the recents picture is blank once the app is in the background (the live tile right after opening recents still shows the screen, which is normal), and TTS uses an offline voice (`en-us-x-tpf-local`, embedded). Backups were checked on 2026-12-21 (see the Android emulator run). Not tried: TalkBack, Android below 13, a real phone.
 - Stage 7 on a real phone: VoiceOver / TalkBack on bedtime and in the parent zone, the app-switcher cover, the nickname with az and ru keyboards.
 - Azerbaijani words of Stage 7 for a native speaker: `docs/l10n/GLOSSARY.md`, items 32–38.

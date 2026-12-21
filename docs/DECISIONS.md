@@ -280,3 +280,12 @@ The project is versioned with git and hosted in a **private** GitHub repository 
 - **Owner's decision:** the text in Uhu's bubble keeps growing only up to 1.5× (`UhuBubble.scalerOf`), the map glade labels and mini-game text only up to 1.3×, even when the phone asks for larger text. Everything else follows the system setting up to 2×.
 - **Why:** these texts sit on pictures and boards with fixed room; larger text breaks the layout. Uhu reads every bubble aloud, and in the 3–5 mode there is no text at all, so the voice, not the size, carries the meaning.
 - **Known gap:** WCAG 1.4.4 asks for 200 %; this is a deliberate exception for these three places. Revisit if real users with low vision report problems.
+
+## D-034 The current screen survives process death (owner, 2026-12-22)
+
+- **Found on the Android emulator (2026-12-21):** when the system ended the app in the background, it reopened on the map.
+- **Owner's decision:** route-level restoration. The system keeps the current go_router location and hands it back, so the child returns to the same screen. State inside a screen is not restored: a lesson starts again at its first task, a mini-level from its start (lessons last 2–3 minutes; restoring the task index was not worth the cost). Unfinished games still come back from the database.
+- **How:** `restorationScopeId` on `MaterialApp.router` and `GoRouter` (`lib/app/app.dart`, `lib/app/router.dart`), restoration ids on the custom pages, and on iOS `restorationIdentifier` on the `FlutterViewController` in `Main.storyboard`. Nothing is stored by the app itself; a normal launch from the icon opens the map as before.
+- **Parent zone:** never restored. The first route a router resolves is the only one that can come from saved state; if it is under `/grown-ups`, the map opens instead (the gate is never restored open either way). Enter the zone with `go`, never `push`, or a restored pushed page would skip that check. Bedtime still wins over a restored route.
+- **Checked:** 25 widget tests (`test/app/screen_restoration_test.dart`, `screen_restoration_edge_test.dart`); Android 16 emulator (`adb shell am kill` while in the background, then recents: lesson back, zone → map, normal start → map); iPhone 17 simulator (SIGKILL in the background: lesson back).
+- **Known:** a restored child screen skips the welcome if setup was undone while the process was dead. Only the debug menu can undo setup; "Delete all data" restarts in-process and lands on the welcome.

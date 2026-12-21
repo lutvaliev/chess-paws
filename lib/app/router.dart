@@ -43,16 +43,39 @@ bool isChildScreen(String path) =>
     path != AppRoutes.bedtime &&
     !path.startsWith(AppRoutes.grownUps);
 
+/// Restoration id of the router's navigator. Together with
+/// [appRestorationScopeId] on the app, the system keeps the current location
+/// when it ends the process in the background, and hands it back when the
+/// child returns: the same screen opens again, from its start (no state
+/// inside a screen is restored). A normal launch gets no saved state and
+/// opens `initialLocation`. Nothing is restored from `extra`.
+const routerRestorationScopeId = 'router';
+
+/// Restoration id of the whole app (`MaterialApp.restorationScopeId`).
+const appRestorationScopeId = 'app';
+
 /// The app router. While the daily limit is reached every way to a child
 /// screen ends at bedtime, also at app start (docs/ux/parent_zone.md §10).
 final routerProvider = Provider<GoRouter>((ref) {
   // Unknown settings (database unreadable) open the map, not the setup.
   final firstLaunch = !(ref.read(bootSettingsProvider)?.onboarded ?? true);
+  // Only the first location a router resolves can come from the system's
+  // saved state (see [routerRestorationScopeId]).
+  var firstResolution = true;
   final router = GoRouter(
     initialLocation: firstLaunch ? AppRoutes.welcome : AppRoutes.map,
+    restorationScopeId: routerRestorationScopeId,
     observers: [ref.read(leavingPagesProvider)],
     redirect: (context, state) {
       final path = state.uri.path;
+      final first = firstResolution;
+      firstResolution = false;
+      // The parent zone is never restored: a launch that would begin in it
+      // (only a restored one can) opens the map. go_router runs this
+      // redirect again for the map, so bedtime still wins. This checks the
+      // base location only: enter the zone with `go`, never `push`, or a
+      // restored pushed page would skip this check.
+      if (first && path.startsWith(AppRoutes.grownUps)) return AppRoutes.map;
       final reached = ref.read(screenTimeProvider).limitReached;
       if (path == AppRoutes.bedtime) return reached ? null : AppRoutes.map;
       return reached && isChildScreen(path) ? AppRoutes.bedtime : null;
@@ -92,8 +115,11 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: AppRoutes.map,
-        pageBuilder: (context, state) =>
-            _MapPage(key: state.pageKey, child: const _MapPlace()),
+        pageBuilder: (context, state) => _MapPage(
+          key: state.pageKey,
+          restorationId: state.pageKey.value,
+          child: const _MapPlace(),
+        ),
         // Nested under the map so "back" (also Android back) returns there.
         routes: [
           GoRoute(
@@ -256,7 +282,7 @@ class _MapPlace extends ConsumerWidget {
 /// Fades in (after bedtime and the first launch); pages above it move as
 /// usual.
 class _MapPage extends MaterialPage<void> {
-  const _MapPage({required super.child, super.key});
+  const _MapPage({required super.child, super.key, super.restorationId});
 
   @override
   Route<void> createRoute(BuildContext context) => _MapRoute(
@@ -309,6 +335,7 @@ CustomTransitionPage<void> _fadePage(
   final duration = MediaQuery.disableAnimationsOf(context) ? reducedTime : time;
   return CustomTransitionPage(
     key: state.pageKey,
+    restorationId: state.pageKey.value,
     transitionDuration: duration,
     reverseTransitionDuration: duration,
     transitionsBuilder: (context, animation, _, child) =>
