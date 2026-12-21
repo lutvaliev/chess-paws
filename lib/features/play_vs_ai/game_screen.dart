@@ -601,7 +601,7 @@ class _StatusRow extends StatelessWidget {
           Expanded(
             child: Semantics(
               liveRegion: true,
-              label: '$name. $status',
+              label: status.isEmpty ? name : '$name. $status',
               excludeSemantics: true,
               child: toddler
                   ? taken
@@ -643,12 +643,21 @@ class _StatusRow extends StatelessWidget {
 
 /// The pieces of the other team that [side] has taken in [game], strongest
 /// first (Fox, Bears, Elephants, Ponies, Bunnies).
+///
+/// Describing a move checks it is legal, so the result is kept per game:
+/// [Game] is immutable and a new one comes with every move, so the screen
+/// does this work once per move, not on every rebuild.
 @visibleForTesting
-List<Piece> takenBy(Game game, Side side) => [
-  for (final (i, move) in game.moves.indexed)
-    if (game.positions[i].sideToMove == side)
-      ?game.positions[i].describe(move).capturedPiece,
-]..sort((a, b) => b.type.index.compareTo(a.type.index));
+List<Piece> takenBy(Game game, Side side) =>
+    (_takenCache[game] ??= {})[side] ??= List<Piece>.unmodifiable(
+      <Piece>[
+        for (final (i, move) in game.moves.indexed)
+          if (game.positions[i].sideToMove == side)
+            ?game.positions[i].describe(move).capturedPiece,
+      ]..sort((a, b) => b.type.index.compareTo(a.type.index)),
+    );
+
+final _takenCache = Expando<Map<Side, List<Piece>>>('takenBy');
 
 /// The opponent's "basket": a soft tray with the taken pieces, side by
 /// side; they overlap only when too many to fit. Empty at the start,

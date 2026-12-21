@@ -284,8 +284,6 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
       if (!widget.glowSquares.every(old.glowSquares.contains)) {
         _cue(BoardFeedback.glowAppeared);
       }
-      if (old.ageMode != widget.ageMode ||
-          old.position.size != widget.position.size) {}
     } finally {
       _deferHostCalls = false;
     }
