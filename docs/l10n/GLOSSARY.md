@@ -232,6 +232,13 @@ Bedtime copy for the child never says: time is up, enough, no more, you must, ni
     **ayarlar** (settings; alternative "parametrlər").
 38. **Uhu heyvanları yatızdırır** for "Uhu puts the animals to sleep" (alternative "yatırır"), and
     **Həmişə açıqdır** / **sönülü olanda** for a voice that is on / off.
+39. Privacy page (parents, Stage 11): **Məxfilik** for "Privacy" (title and data-screen row) and
+    **Uşaqların məxfiliyi** for "Children's privacy".
+40. **nitq mühərriki** for the device's "speech engine" (alternatives: "nitq sintezatoru", "mətni səsləndirmə").
+41. **məkan** for location in the permissions list (as in iOS "Məkan xidmətləri"), and **cihaz identifikatoru**,
+    **reklam identifikatoru**, **verilənlər bazası** (database).
+42. **istəyə görə abunəlik** for "optional subscription" and **valideyndən razılıq** for "a parent's consent".
+43. **bilərəkdən şəxsi məlumat toplamırıq** for "we do not knowingly collect personal information".
 
 ## 7. Screen reader / UI notes (Stage 3)
 

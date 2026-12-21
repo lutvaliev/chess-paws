@@ -92,7 +92,7 @@ is one button. With a nickname the profile card's screen-reader label starts wit
 - Loading: cards appear at once with their titles, second lines fill in. No spinner.
 - Second line cannot be read: it is left out. The card still opens.
 
-**Not shown until they work** (D-027): subscription, restore, sign-in, privacy policy, support, music. No
+**Not shown until they work** (D-027): subscription, restore, sign-in, support links, music. The privacy policy is shown since Stage 11 as an in-app page (§8), without links. No
 "coming soon" rows.
 
 ## 4. Progress
@@ -285,8 +285,9 @@ Above the choices whenever a limit is set; also at the top of the zone home when
 
 1. `dataAbout`, 17 pt w600: what is stored and where. It must stay true: results with times, days and play time,
    settings, nickname; on this device and possibly in the family's own device backup; no account, no advertising.
-2. Row card `dataLicenses` → Flutter's license page in app colors, with its own back arrow. Addresses in license texts are not links.
-3. 24 pt lower, alone: button `dataDelete`, `bubble` fill, 2 pt border and text #9B2F23, trash icon. At least 56 pt high.
+2. Row card `dataPrivacy` (Stage 11) → the Privacy page (`privacy_screen.dart`): the parents' version of `docs/PRIVACY_POLICY_DRAFT.md`, sectioned headings marked as headers for screen readers, plain text only, no links. The contact section appears only when `kContactEmail` is set. It opens in the zone's own navigator, so it stays behind the gate.
+3. Row card `dataLicenses` → Flutter's license page in app colors, with its own back arrow. Addresses in license texts are not links.
+4. 24 pt lower, alone: button `dataDelete`, `bubble` fill, 2 pt border and text #9B2F23, trash icon. At least 56 pt high.
 
 **Delete, step by step**
 
