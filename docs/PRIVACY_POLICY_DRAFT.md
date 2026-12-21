@@ -4,6 +4,8 @@
 
 **Developer:** [DEVELOPER NAME] · **Contact:** [CONTACT EMAIL] · **Effective date:** [EFFECTIVE DATE]
 
+**Where to find this policy:** in the app, on a page in the Parent zone (behind the parental gate), in Azerbaijani, Russian and English; the same text is published at [PRIVACY POLICY URL].
+
 ## In short
 
 Chess Paws is a chess app for children aged 3–10. It works fully offline. **We do not collect, receive or share any data about your child or you.** Everything the app remembers stays on your device.
@@ -26,28 +28,29 @@ The app keeps a small local database on the device (`chess_paws.sqlite`). It con
 - **Settings:** sound effects on/off, voice on/off, subtitles on/off, and the optional daily screen-time limit.
 - **Screen time:** seconds of play per calendar day, for at most the 7 most recent days with play, plus extra minutes a grown-up allowed on a day. Older days are deleted automatically.
 - **Unfinished games:** at most one unfinished game against each computer opponent, stored as the list of moves, so the child can continue later.
+- A few **first-launch flags** (for example, whether the welcome was shown).
 
 We do not store a birth date, a real name, a photo, a voice recording, a location or any device identifier. This data never leaves the device through the app; we have no server.
 
 ## Voice
 
-Uhu the owl speaks using **pre-recorded audio files** built into the app. Where a recording is missing, the app uses **the text-to-speech engine already installed on the device**:
+Uhu the owl speaks using **pre-recorded audio files** built into the app. Where a recording is missing, the app uses the device's text-to-speech:
 
-- On Android the app only picks voices that work without a network connection and asks the engine for on-device synthesis; if no such voice exists, Uhu stays silent and the app shows a picture hint instead.
-- On iOS the app uses Apple's built-in speech voices on the device.
+- **Android:** the speech engine is part of your device (it may come from Google or from the phone's manufacturer). The app picks only voices that work without a network connection and asks for on-device speech; if there is none, Uhu stays silent and a picture hint is shown.
+- **iPhone / iPad:** the speech voices installed on the device.
 
-Only Uhu's fixed lines are spoken. The child's nickname is never passed to the speech engine.
+The speech engine receives only Uhu's fixed lines, never the child's nickname.
 
 ## Backups
 
-Your device's own backup may include the app's database (and so the nickname):
+Your device's own backup may include the app's data (and so the nickname):
 
-- **iPhone / iPad:** the normal iCloud or computer backup of your device, controlled by you in the device settings.
-- **Android 12 and newer:** cloud backup only when it is end-to-end encrypted, and direct phone-to-phone transfer.
-- **Android 9–11:** backup only when it is encrypted with your device secret, or a direct phone-to-phone transfer.
+- **iPhone / iPad:** the normal iCloud or computer backup of your device, controlled by you in the device settings. It includes the app's data (the database) except temporary files and caches.
+- **Android 12 and newer:** only the database, and only to an end-to-end encrypted cloud backup or by direct phone-to-phone transfer.
+- **Android 9–11:** only the database, and only when the backup is encrypted with your device secret, or by direct phone-to-phone transfer.
 - **Android 8.1 and older:** no backup at all.
 
-Only the database is included; nothing else from the app. These backups belong to your Apple or Google account; we cannot see them.
+These backups belong to your Apple or Google account; we cannot see them.
 
 ## Deleting data
 
@@ -55,11 +58,13 @@ In the **Parent zone** (behind the parental gate) choose **Delete all data** and
 
 ## Children's privacy (COPPA, GDPR-K)
 
-Chess Paws is made for children. We do not knowingly collect personal information from anyone, child or adult, so no parental consent for data collection is needed. Settings, the nickname, the screen-time limit and data deletion are only reachable behind a parental gate. The app follows the Apple App Store Kids Category and Google Play Families policies, the US Children's Online Privacy Protection Act (COPPA) and the GDPR rules for children (GDPR-K). Because we hold no data, there is nothing for us to access, correct, export or delete on our side; all of it is on your device and in your control.
+Chess Paws is made for children. We do not knowingly collect personal information from anyone, child or adult, so no parental consent for data collection is needed. Settings, the nickname, the screen-time limit and data deletion are only reachable behind a parental gate. The app is designed to follow the Apple App Store Kids Category and Google Play Families policies, the US Children's Online Privacy Protection Act (COPPA) and the GDPR rules for children (GDPR-K).
+
+**GDPR:** the controller is [DEVELOPER NAME] ([CONTACT EMAIL]). The developer processes no personal data: everything stays on your device, so no legal basis for processing by the developer is needed, and there is nothing on our side to access, correct, export or delete. You have the right to complain to your data protection supervisory authority.
 
 ## Future changes
 
-Later versions may add an optional **subscription** (bought by a grown-up through the App Store or Google Play, behind the parental gate) and an optional **cloud sign-in for parents** to keep progress across devices. Neither exists in this version. Before any such feature is released we will update this policy, say exactly what data is involved, and update the store privacy forms. The effective date above will change with every update.
+Later versions may add an optional **subscription** (bought by a grown-up through the App Store or Google Play, behind the parental gate) and an optional **cloud sign-in for parents** to keep progress across devices. Neither exists in this version. Before any such feature is released we will update this policy, say exactly what data is involved, update the store privacy forms, and **ask for a parent's verifiable consent before any new data is collected**. The effective date above will change with every update.
 
 ## Contact
 
@@ -69,9 +74,9 @@ Questions about privacy: [CONTACT EMAIL] · [DEVELOPER NAME], [POSTAL ADDRESS, i
 
 ### Open questions for the owner
 
-1. **Placeholders:** developer name (person or company), contact email, effective date, and whether a postal address is needed (EU/DSA trader status, some app stores).
-2. **iOS speech:** the code uses `AVSpeechSynthesizer` with the device's installed voices. Apple documents this as on-device, but the app does not check it per voice the way the Android code does. The wording "on the device" relies on Apple's documentation, not on our code.
+1. **Placeholders:** developer name (person or company), contact email, effective date, privacy policy URL, and whether a postal address is needed (EU/DSA trader status, some app stores).
+2. **iOS speech:** the code uses `AVSpeechSynthesizer` with the device's installed voices. Apple documents this as on-device, but the app does not check it per voice the way the Android code does.
 3. **Android release build has not been compiled yet** (no Android SDK on the build machine). The main manifest has no INTERNET permission (only the debug/profile manifests do, for Flutter tooling), but the *merged* release manifest must be checked after the first build to confirm that no plugin adds a network or other permission.
 4. **Purchases:** "no purchases in this version" holds only while `kUnlockAll = true` (`lib/core/config/flags.dart`) and no purchase code ships (Stage 8 postponed, D-028).
-5. **Privacy policy link inside the app:** not shown yet (D-027: "no addresses yet"). Apple expects it to be reachable in the app as well; it must go behind the parental gate once the URL exists.
+5. **In-app policy page:** being added in Stage 11 (parent zone, behind the gate); the "Where to find" line is true only once it ships.
 6. **Legal review:** this draft is not legal advice; a short check by a lawyer familiar with COPPA/GDPR is recommended before launch.

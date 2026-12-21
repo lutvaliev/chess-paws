@@ -13,14 +13,14 @@ Release facts: bundle id / application id **`com.chesspaws.app`** on both platfo
 - [ ] **[O]** Fill `[DEVELOPER NAME]`, `[CONTACT EMAIL]`, `[EFFECTIVE DATE]` in `docs/PRIVACY_POLICY_DRAFT.md`; ideally a short legal review.
 - [ ] **[O+D]** Host the privacy policy at a **public URL** (e.g. GitHub Pages, a simple site, Notion public page). **[D]** prepares the page.
 - [ ] **[O]** Support URL (can be a page with the support email).
-- [ ] **[D]** Add privacy policy and support links to the parent zone, **behind the parental gate** (D-027 left them out until the addresses exist).
+- [ ] **[D]** *(in progress, Stage 11)* Privacy policy as an **in-app page** in the parent zone, behind the parental gate, in az/ru/en. No external links in v1.
 
 ## 2. Builds
 
-- [ ] **[D]** iOS: build with **Xcode 26 / iOS 26 SDK** (this machine: Xcode 26.3). Check deployment target (now 13.0), app icon from the Uhu SVG, launch screen, portrait only, `PrivacyInfo.xcprivacy` included in the Runner target.
+- [ ] **[D]** iOS: build with **Xcode 26 / iOS 26 SDK** (this machine: Xcode 26.3). Set `ITSAppUsesNonExemptEncryption = false` in `Info.plist` (Stage 11, done). Check deployment target (now 13.0), app icon from the Uhu SVG, launch screen, portrait only, `PrivacyInfo.xcprivacy` included in the Runner target.
 - [ ] **[O]** Install the **Android SDK / Android Studio** on this machine (it has never built Android).
 - [ ] **[D]** First Android build: target **Android 16, API 36** (required for new apps and updates from 31 Aug 2026). Check `flutter.targetSdkVersion` gives 36, otherwise set it. Compile Stage 7 native parts never built yet: `MainActivity.kt` (recents cover, offline TTS), backup rules, `values-v28`.
-- [ ] **[D]** Inspect the **merged release manifest**: no INTERNET, no AD_ID, no other permissions added by plugins.
+- [ ] **[D]** **Release blocker:** after the first Android release build, inspect the **merged release manifest**: no INTERNET permission, no AD_ID, no extra exported components (`http` comes in as a transitive dependency of `audioplayers`). The Play Data safety form waits for this.
 - [ ] **[D]** Release build as **Android App Bundle (.aab)**; iOS archive uploaded to App Store Connect.
 - [ ] **[D]** Before the push to main: `tools/ci.sh` green (`flutter analyze`, `flutter test`, coverage, lesson validation).
 
@@ -36,15 +36,17 @@ Release facts: bundle id / application id **`com.chesspaws.app`** on both platfo
 **App Store Connect**
 - [ ] **[O]** Create the app record: name, primary language, bundle id, SKU.
 - [ ] **[O+D]** **App Privacy:** "**Data Not Collected**" (true for v1; see privacy draft).
-- [ ] **[O]** Category **Kids**, choose **one age band** (Apple offers 5 & under, 6–8, 9–11; the app spans 3–10 — pick the main audience).
-- [ ] **[O+D]** Age rating questionnaire (no violence, no user content, no web access, no purchases).
-- [ ] **[O]** Privacy policy URL, support URL, copyright, contact for App Review; review notes explaining the parental gate (how to pass it).
+- [ ] **[O]** Category **Kids**, one age band: **recommended 6–8** ("5 and under" would hide it from the main audience); say "ages 3–10" in the description.
+- [ ] **[O+D]** Age rating questionnaire (2025 version): no violence, no user content, no web access, no purchases; age assurance / parental-controls questions → none. Expected rating **4+**.
+- [ ] **[O]** Privacy policy URL, support URL, copyright, contact for App Review.
+- [ ] **[O+D]** App Review note: how the parental gate works and how to pass it; v1 has **no external links and no purchases**.
 
 **Google Play Console**
-- [ ] **[O+D]** **Target audience and content:** ages **5 & under, 6–8, 9–12** → app joins the **Families** program; accept the Families policy declaration.
-- [ ] **[O+D]** **Data safety:** no data collected, no data shared; no ads (Ads declaration: "No").
+- [ ] **[O+D]** **Target audience and content:** ages **5 & under, 6–8, 9–12** → all under 13, so the **Families policy applies in full**; accept the declaration. Any SDK must be Families-certified (v1 has none that collect data).
+- [ ] **[O+D]** **Data safety:** no data collected, no data shared (correct: data stays on the device); no ads (Ads declaration: "No"). Fill in only after the manifest check in §2.
 - [ ] **[O+D]** **Content rating (IARC)** questionnaire.
 - [ ] **[O]** App access (all content available, parental gate explained), privacy policy URL, contact email, category (Education or Puzzle/Board).
+- [ ] **[O]** If shipped in the **UK**: the Age Appropriate Design Code applies; the design (offline, no data, no nudges) already meets it in spirit.
 
 ## 5. Store listing (az / ru / en)
 

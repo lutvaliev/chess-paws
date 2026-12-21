@@ -4,17 +4,17 @@ Version 1.0 is fully offline (no server, no accounts, no network permission in t
 
 ## Principles for every online feature
 
-1. **The grown-up turns it on.** Every online entry point (buy, sign in, invite a friend) sits behind the parental gate. Before Stage 8 the gate needs a harder task than "a number in words", which a reading child can solve (D-027).
+1. **The grown-up turns it on.** Every online entry point (buy, sign in, invite a friend) sits behind the parental gate. The current gate ("a number in words") is fine only for settings and in-app pages; before any external link, `mailto:` or purchase the gate needs a harder task (e.g. a multiplication or putting digits in order), because a reading child can solve the current one (D-027).
 2. **The child never types to another person.** No free-text chat, no usernames chosen by the child, no profile pictures, no voice. Only pre-set emoji reactions (PROJECT_BRIEF).
 3. **Data minimization.** The server stores only what the feature needs. The child's nickname stays on the device (D-027) and is never uploaded. No birth date, no location, no device or advertising IDs.
-4. **No third-party analytics, ads or tracking SDKs**, ever, including in crash reporting. If crash reports are wanted later: opt-in by the parent, no identifiers, a vendor that signs a data processing agreement.
+4. **No third-party analytics, ads or tracking SDKs**, ever. Crash reporting is first-party only (App Store Connect crashes, Play Console vitals); third-party crash SDKs are effectively barred in the Kids Category.
 5. **Offline stays complete.** Online features add convenience; nothing a child already has is locked behind the network.
 6. **Policy first.** Privacy policy and store forms are updated and reviewed *before* the release that adds the feature (see table below).
 
 ## Stage 8 — Subscription
 
 - **What:** monthly/yearly subscription with a trial (PROJECT_BRIEF §4). The child only sees a padlock and Uhu says "ask a grown-up"; the paywall opens behind the gate.
-- **How:** StoreKit / Google Play Billing through `in_app_purchase` (first-party, no extra data processor). RevenueCat is possible but is a third-party processor: check its Kids Category stance, sign a DPA, and list it in the policy. All access goes through `EntitlementService`; set `kUnlockAll = false`.
+- **How:** StoreKit / Google Play Billing through `in_app_purchase` only (first-party, no extra data processor). RevenueCat only as a last resort: Apple guidelines 1.3 and 5.1.4 bar Kids apps from sending device data to third parties. All access goes through `EntitlementService`; set `kUnlockAll = false`.
 - **Data:** none of ours. Apple/Google handle payment; the app only reads the entitlement status on the device. Receipt validation, if any, without user identifiers.
 - **No dark patterns:** no countdowns, no "last chance", clear price and renewal terms, a working "Restore purchases", cancellation explained.
 
@@ -29,7 +29,7 @@ Version 1.0 is fully offline (no server, no accounts, no network permission in t
 
 ## Later — Online play with friends (not planned yet)
 
-- **Matching only with friends** by an **invite code created by a parent** and given to another parent outside the app. No public lobby, no random opponents, no friend search.
+- **Matching only with friends** by an **invite code created by a parent** and given to another parent outside the app. Codes are high-entropy, single-use and expire quickly; **both parents approve** the link. No public lobby, no random opponents, no friend search.
 - **Identity in a game:** the chosen forest animal only. No names, no nicknames.
 - **Communication:** a fixed set of emoji reactions (e.g. 👍 😀 🤔 🎉). No text, no voice, no images.
 - **Moderation:** with no free content, moderation is limited to blocking: a parent can remove a friend link at any time; abusive patterns (spamming invites) are rate-limited server-side.
@@ -41,7 +41,7 @@ Version 1.0 is fully offline (no server, no accounts, no network permission in t
 | Feature | Privacy policy | Apple App Privacy | Google Data safety | Other |
 |---|---|---|---|---|
 | Subscription | Purchases via Apple/Google; RevenueCat named if used | Purchase history only if we receive it | "Purchase history" if collected | Kids: purchases behind gate; Families: Play Billing only |
-| Cloud sync | Parent account (email or Apple/Google ID), progress data, region, retention, deletion | "Contact info" + "Other user content", linked to user, not tracking | Same categories, encrypted in transit, deletion request available | Account deletion inside the app (Apple 5.1.1(v)); add INTERNET permission |
+| Cloud sync | Parent account (email or Apple/Google ID), progress data, region, retention, deletion | "Contact info: Email", "Identifiers: User ID", "Other user content"; linked to user, not tracking | "Personal info: Email", "App activity"; encrypted in transit, deletion available | Account deletion inside the app (Apple 5.1.1(v)); Sign in with Apple mandatory if Google sign-in is offered (4.8); add INTERNET permission |
 | Online play | Invite codes, game moves, emoji reactions, friend links | "Gameplay content" / "Other" | "App activity" | COPPA verifiable parental consent; review Families "social features" rules |
 
 Each step also needs a `security-privacy-reviewer` pass and a new decision entry in `docs/DECISIONS.md`.
