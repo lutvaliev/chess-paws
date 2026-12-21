@@ -14,7 +14,7 @@ Stages 0–7, 10 and 11 are built; 8 (subscription) and 9 (cloud) are postponed 
 - `docs/PRIVACY_POLICY_DRAFT.md`, `docs/ONLINE_ROADMAP.md`, `docs/RELEASE_CHECKLIST.md` (who does what before the stores), `docs/l10n/VOICE_SAMPLE.md` (comparing voice services).
 - `dart run tools/release_check.dart` must pass before a store build: it fails until the owner gives `kDeveloperName`, `kContactEmail` and `kPrivacyEffectiveDate` in `lib/core/config/flags.dart`.
 
-Next: the owner's items in `docs/RELEASE_CHECKLIST.md` (accounts, voice recordings, contact data, native-speaker check), the first Android build, TestFlight on real phones.
+Next: the owner's items in `docs/RELEASE_CHECKLIST.md` (accounts, voice recordings, contact data, native-speaker check), an Android run on a real phone or emulator, TestFlight on real phones.
 
 ### Earlier stages
 
@@ -34,7 +34,8 @@ Stages 0–7 are built. Stage 7 (D-027) added the parent zone behind the gate, t
 - Flutter **3.41.3** / Dart 3.11.1. Do not upgrade alone: `pubspec.lock` and the golden images belong to this version (D-022).
 - `flutter pub get`, `flutter gen-l10n`, then run the app. `tools/ci.sh` runs every check and must be green before a push to `main`.
 - Generated localizations are not committed. `app_database.g.dart` is.
-- Only iOS builds have been verified; there was no Android SDK on the build machine.
+- Android: JDK 17 (Temurin arm64) in `~/Library/Java/JavaVirtualMachines/`, SDK in `~/Library/Android/sdk` (platform 36, build-tools 36, NDK 28.2.13676358; Gradle adds platform 35, build-tools 35 and CMake 3.22.1 itself). Both are set with `flutter config --android-sdk / --jdk-dir`. The Mac's Homebrew runs under Rosetta, so do not install the JDK from it.
+- `flutter build apk --debug` and `--release` both build (2026-12-21). The app has not been run on Android yet. The release build is still signed with the debug key; Google Play needs an upload key first.
 
 ## Stage 10 notes (built and merged)
 
@@ -84,6 +85,6 @@ Every new database table must be covered by "Delete all data"; a test fails if o
 - The map ignores taps while a page above it is closing (`lib/core/routing/leaving_pages.dart`), so a double tap does not open something else. Other lists, such as the mini-games hub, do not have this yet: wrap them in `CalmAfterLeaving`. A cancelled back swipe and the reduced-motion case have no test.
 - The last QA fixes were looked at on an iPhone 17 simulator: a counting level, double tap on Map, the wardrobe in both modes. Only tests cover small phones and the voice after leaving with two buttons pressed at once.
 - Golden images differ by machine. On the MacBook that built chapter 4 (macOS 14.6, Flutter 3.41.3), 11 goldens fail by 0.01–0.33 % on a clean `main` too. `album_junior.png`, `album_nickname_junior.png` and `stickers.png` were made there for the new sticker. Run `flutter test --update-goldens` again on the usual machine if those three show small differences.
-- Stage 7 on Android has never been compiled: `MainActivity.kt` (recents picture), the backup rules and `values-v28`.
+- Stage 7 on Android compiles (`MainActivity.kt`, the backup rules, `values-v28`), but has not been tried on a device: the recents cover, the TTS voice, backups.
 - Stage 7 on a real phone: VoiceOver / TalkBack on bedtime and in the parent zone, the app-switcher cover, the nickname with az and ru keyboards.
 - Azerbaijani words of Stage 7 for a native speaker: `docs/l10n/GLOSSARY.md`, items 32–38.
