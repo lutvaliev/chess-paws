@@ -68,6 +68,10 @@ class _MapScreenState extends ConsumerState<MapScreen>
   // What the child saw when the map was last covered (null: cold start).
   MapSnapshot? _seen;
   LessonMap? _shown;
+
+  // The layout of [_laidOut]: built again only when the map changes.
+  LessonMap? _laidOut;
+  MapLayout? _layout;
   var _covered = false;
   var _arrivalPending = true;
   var _arrivalGen = 0;
@@ -524,7 +528,10 @@ class _MapScreenState extends ConsumerState<MapScreen>
         _arrivalPending = true;
       }
       _shown = map;
-      layout = MapLayout.build(map, MapMetrics.forMode(map.mode));
+      final built = identical(_laidOut, map) ? _layout : null;
+      layout = built ?? MapLayout.build(map, MapMetrics.forMode(map.mode));
+      _laidOut = map;
+      _layout = layout;
       _scheduleArrival(map, layout);
       body = _MapList(
         layout: layout,

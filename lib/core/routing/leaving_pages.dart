@@ -58,12 +58,6 @@ class _CalmAfterLeavingState extends ConsumerState<CalmAfterLeaving> {
   }
 
   @override
-  void dispose() {
-    _pages.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) =>
       _Gate(pages: _pages, child: widget.child);
 }

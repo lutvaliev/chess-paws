@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:chess_paws/core/routing/app_routes.dart';
+import 'package:chess_paws/core/routing/leaving_pages.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/utils/calendar_day.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
@@ -112,41 +113,43 @@ class _DailyScreenState extends ConsumerState<DailyScreen> {
       _idle?.cancel();
       unawaited(_enter(++_visit));
     });
-    return PopScope(
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop) {
-          _visit++;
-          _idle?.cancel();
-          _voice.stop();
-        }
-      },
-      child: Scaffold(
-        backgroundColor: ForestPalette.cream,
-        body: SafeArea(
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 720),
-              child: switch (quest.value) {
-                final DailyQuest today => Listener(
-                  behavior: HitTestBehavior.translucent,
-                  onPointerDown: (_) => _idle?.cancel(),
-                  child: _intro(today, mode),
-                ),
-                null when quest.hasValue || quest.hasError => OopsView(
-                  mode: mode,
-                  onMap: () => _leaveTo(AppRoutes.map),
-                ),
-                null => Column(
-                  children: [
-                    BoardTopBar(
-                      ageMode: mode,
-                      onHome: () => _leaveTo(AppRoutes.map),
-                      onRepeat: () {},
-                    ),
-                    const Expanded(child: WaitingUhu()),
-                  ],
-                ),
-              },
+    return CalmAfterLeaving(
+      child: PopScope(
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop) {
+            _visit++;
+            _idle?.cancel();
+            _voice.stop();
+          }
+        },
+        child: Scaffold(
+          backgroundColor: ForestPalette.cream,
+          body: SafeArea(
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 720),
+                child: switch (quest.value) {
+                  final DailyQuest today => Listener(
+                    behavior: HitTestBehavior.translucent,
+                    onPointerDown: (_) => _idle?.cancel(),
+                    child: _intro(today, mode),
+                  ),
+                  null when quest.hasValue || quest.hasError => OopsView(
+                    mode: mode,
+                    onMap: () => _leaveTo(AppRoutes.map),
+                  ),
+                  null => Column(
+                    children: [
+                      BoardTopBar(
+                        ageMode: mode,
+                        onHome: () => _leaveTo(AppRoutes.map),
+                        onRepeat: () {},
+                      ),
+                      const Expanded(child: WaitingUhu()),
+                    ],
+                  ),
+                },
+              ),
             ),
           ),
         ),

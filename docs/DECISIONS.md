@@ -274,3 +274,9 @@ The project is versioned with git and hosted in a **private** GitHub repository 
 - **One source, generated files:** `tools/app_icon/make_icons.sh` (macOS: Quick Look draws the SVG, ImageMagick resizes) writes every iOS icon size, the iOS launch image, the Android legacy icons, the Android adaptive foreground (`uhu_adaptive.svg`: the same owl inside the 66 dp safe zone), the Android launch owl and `docs/store/play_icon_512.png`. All PNGs are opaque. To change the icon, edit the SVGs and run the script again.
 - **Launch screen:** Uhu on the same green on both platforms (iOS storyboard; Android `launch_background` and, from Android 12, the system splash with the adaptive foreground). The map follows directly.
 - **Not done:** no Android 13 monochrome (themed) icon layer; Android then shows the normal icon.
+
+## D-033 Text size caps stay (owner, 2026-12-21)
+
+- **Owner's decision:** the text in Uhu's bubble keeps growing only up to 1.5× (`UhuBubble.scalerOf`), the map glade labels and mini-game text only up to 1.3×, even when the phone asks for larger text. Everything else follows the system setting up to 2×.
+- **Why:** these texts sit on pictures and boards with fixed room; larger text breaks the layout. Uhu reads every bubble aloud, and in the 3–5 mode there is no text at all, so the voice, not the size, carries the meaning.
+- **Known gap:** WCAG 1.4.4 asks for 200 %; this is a deliberate exception for these three places. Revisit if real users with low vision report problems.

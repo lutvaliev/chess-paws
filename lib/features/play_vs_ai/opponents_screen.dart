@@ -5,6 +5,7 @@ import 'package:chess_paws/core/audio/sfx_service.dart';
 import 'package:chess_paws/core/board/board_decoration_kind.dart';
 import 'package:chess_paws/core/board/widgets/board_decoration.dart';
 import 'package:chess_paws/core/routing/app_routes.dart';
+import 'package:chess_paws/core/routing/leaving_pages.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/core/widgets/board_top_bar.dart';
@@ -72,66 +73,93 @@ class _OpponentsScreenState extends ConsumerState<OpponentsScreen> {
     final entitlements = ref.watch(entitlementServiceProvider);
     final mode = playAgeMode(ref);
     final toddler = mode == AgeMode.toddler;
-    return PopScope(
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop) _voice.stop();
-      },
-      child: Scaffold(
-        backgroundColor: ForestPalette.cream,
-        body: SafeArea(
-          child: Column(
-            children: [
-              BoardTopBar(
-                ageMode: mode,
-                onHome: () {
-                  _voice.stop();
-                  context.go(AppRoutes.map);
-                },
-                onRepeat: _greet,
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
-                child: Row(
-                  children: [
-                    const UhuView(size: 72),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: toddler
-                          ? const SizedBox.shrink()
-                          : Text(
-                              l10n.playChoose,
-                              style: Theme.of(context).textTheme.titleLarge
-                                  ?.copyWith(
-                                    color: ForestPalette.ink,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                            ),
-                    ),
-                  ],
+    return CalmAfterLeaving(
+      child: PopScope(
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop) _voice.stop();
+        },
+        child: Scaffold(
+          backgroundColor: ForestPalette.cream,
+          body: SafeArea(
+            child: Column(
+              children: [
+                BoardTopBar(
+                  ageMode: mode,
+                  onHome: () {
+                    _voice.stop();
+                    context.go(AppRoutes.map);
+                  },
+                  onRepeat: _greet,
                 ),
-              ),
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-                  children: [
-                    for (final opponent in ForestOpponent.values)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: _OpponentCard(
-                          opponent: opponent,
-                          beaten: progress.containsKey(opponent.progressId),
-                          showName: !toddler,
-                          locked: !entitlements.canAccess(opponent.tier),
-                          onTap: () => _open(opponent),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+                  child: _ChooseTitle(
+                    title: toddler ? null : l10n.playChoose,
+                    stacked: _largeText(context),
+                  ),
+                ),
+                Expanded(
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
+                    children: [
+                      for (final opponent in ForestOpponent.values)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: _OpponentCard(
+                            opponent: opponent,
+                            beaten: progress.containsKey(opponent.progressId),
+                            showName: !toddler,
+                            locked: !entitlements.canAccess(opponent.tier),
+                            onTap: () => _open(opponent),
+                          ),
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Large text (above 130 %) leaves no room beside Uhu on a small phone.
+bool _largeText(BuildContext context) =>
+    MediaQuery.textScalerOf(context).scale(10) > 13;
+
+/// Uhu and the question; with large text the question goes under Uhu.
+class _ChooseTitle extends StatelessWidget {
+  const _ChooseTitle({required this.title, required this.stacked});
+
+  /// None in the 3–5 mode.
+  final String? title;
+  final bool stacked;
+
+  @override
+  Widget build(BuildContext context) {
+    final text = title == null
+        ? null
+        : Text(
+            title!,
+            style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              color: ForestPalette.ink,
+              fontWeight: FontWeight.w700,
+            ),
+          );
+    if (stacked && text != null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [const UhuView(size: 72), const SizedBox(height: 8), text],
+      );
+    }
+    return Row(
+      children: [
+        const UhuView(size: 72),
+        const SizedBox(width: 12),
+        Expanded(child: text ?? const SizedBox.shrink()),
+      ],
     );
   }
 }
@@ -185,20 +213,29 @@ class _OpponentCard extends StatelessWidget {
             padding: const EdgeInsets.all(12),
             child: Row(
               children: [
-                OpponentFace(id: opponent.name, size: 80),
+                OpponentFace(
+                  id: opponent.name,
+                  size: _largeText(context) ? 64 : 80,
+                ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (showName) ...[
-                        Text(
-                          name,
-                          style: Theme.of(context).textTheme.titleLarge
-                              ?.copyWith(
-                                color: ForestPalette.ink,
-                                fontWeight: FontWeight.w700,
-                              ),
+                        // A name is one word: smaller rather than broken.
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: AlignmentDirectional.centerStart,
+                          child: Text(
+                            name,
+                            maxLines: 1,
+                            style: Theme.of(context).textTheme.titleLarge
+                                ?.copyWith(
+                                  color: ForestPalette.ink,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                          ),
                         ),
                         const SizedBox(height: 4),
                       ],

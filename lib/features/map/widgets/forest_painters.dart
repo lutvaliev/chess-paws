@@ -121,6 +121,46 @@ void _paintTrail(Canvas canvas, Rect area, Path trail, double width) {
 /// A scenery sprite placed on a section canvas.
 typedef _Plant = ({ForestSprite sprite, Offset at, double scale, bool flip});
 
+/// What decides where the plants of a section grow.
+@immutable
+final class _PlantsKey {
+  const _PlantsKey(
+    this.seed,
+    this.size,
+    this.frame,
+    this.metrics,
+    this.points, {
+    required this.brook,
+  });
+
+  final int seed;
+  final Size size;
+  final SectionFrame frame;
+  final MapMetrics metrics;
+  final bool brook;
+  final List<Offset> points;
+
+  @override
+  bool operator ==(Object other) =>
+      other is _PlantsKey &&
+      other.seed == seed &&
+      other.size == size &&
+      other.frame == frame &&
+      identical(other.metrics, metrics) &&
+      other.brook == brook &&
+      listEquals(other.points, points);
+
+  @override
+  int get hashCode => Object.hash(
+    seed,
+    size,
+    frame,
+    identityHashCode(metrics),
+    brook,
+    Object.hashAll(points),
+  );
+}
+
 /// Background of one map section: meadow, brook, trail, glade clearing and
 /// plants (map.md §4). Static: repaints only when the frame changes.
 class SectionBackgroundPainter extends CustomPainter {
@@ -139,6 +179,11 @@ class SectionBackgroundPainter extends CustomPainter {
 
   /// A brook with a bridge runs between the glade and the first stone.
   final bool brook;
+
+  /// Placed plants of recently painted sections: placing them takes about a
+  /// thousand tries per section, too slow for every paint while scrolling.
+  static final _placed = <_PlantsKey, List<_Plant>>{};
+  static const _placedMax = 48;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -183,7 +228,23 @@ class SectionBackgroundPainter extends CustomPainter {
         angle: math.atan2(bridge.vector.dy, bridge.vector.dx) + math.pi / 2,
       );
     }
-    for (final plant in _plants(size, rnd, trail, glade, bridge?.position)) {
+    final key = _PlantsKey(
+      seed,
+      size,
+      frame,
+      metrics,
+      pathPoints,
+      brook: brook,
+    );
+    // The random draws before the plants are always the same for a key, so
+    // a cached placement is the one this paint would make.
+    var plants = _placed.remove(key);
+    plants ??= List.unmodifiable(
+      _plants(size, rnd, trail, glade, bridge?.position),
+    );
+    _placed[key] = plants; // Most recent last.
+    if (_placed.length > _placedMax) _placed.remove(_placed.keys.first);
+    for (final plant in plants) {
       plant.sprite.paint(
         canvas,
         plant.at,

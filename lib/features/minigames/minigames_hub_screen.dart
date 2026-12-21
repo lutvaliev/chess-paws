@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:chess_paws/core/board/board_decoration_kind.dart';
 import 'package:chess_paws/core/board/widgets/board_decoration.dart';
 import 'package:chess_paws/core/routing/app_routes.dart';
+import 'package:chess_paws/core/routing/leaving_pages.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/core/widgets/board_top_bar.dart';
@@ -45,11 +46,13 @@ class _MinigamesHubScreenState extends ConsumerState<MinigamesHubScreen> {
   }
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    onPopInvokedWithResult: (didPop, _) {
-      if (didPop) _voice.stop();
-    },
-    child: _content(context),
+  Widget build(BuildContext context) => CalmAfterLeaving(
+    child: PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) _voice.stop();
+      },
+      child: _content(context),
+    ),
   );
 
   Widget _content(BuildContext context) {

@@ -367,6 +367,28 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a quick tap after leaving a game opens nothing', (
+    tester,
+  ) async {
+    await boot(tester);
+    await go(tester, AppRoutes.play);
+    await go(tester, AppRoutes.playAgainst('bear'));
+    expect(find.byType(GameScreen), findsOneWidget);
+    // The second tap of a double tap on "back" lands on the list below.
+    container.read(routerProvider).pop();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.byType(GameScreen), findsNothing);
+    await tester.tap(find.text('Hedgehog'), warnIfMissed: false);
+    await advance(tester, 1);
+    expect(find.byType(GameScreen), findsNothing);
+    expect(find.byType(OpponentsScreen), findsOneWidget);
+    // Once the pause is over the list answers again.
+    await tester.tap(find.text('Hedgehog'));
+    await advance(tester, 1);
+    expect(find.byType(GameScreen), findsOneWidget);
+  });
+
   test('takenBy: what each side took, strongest first', () {
     final game = Game.fromUci(Position.initial(), [
       'e2e4',

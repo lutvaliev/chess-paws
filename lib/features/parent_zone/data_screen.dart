@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/wide_button.dart';
 import 'package:chess_paws/features/parent_zone/data_deletion.dart';
+import 'package:chess_paws/features/parent_zone/privacy_screen.dart';
 import 'package:chess_paws/features/parent_zone/widgets/delete_dialog.dart';
 import 'package:chess_paws/features/parent_zone/widgets/zone_row_card.dart';
 import 'package:chess_paws/features/parent_zone/widgets/zone_scaffold.dart';
@@ -45,6 +46,18 @@ class _DataScreenState extends ConsumerState<DataScreen> {
         children: [
           Text(l10n.dataAbout, style: zoneText),
           const SizedBox(height: 20),
+          ZoneRowCard(
+            key: const ValueKey('data-privacy'),
+            icon: const Icon(Icons.privacy_tip_rounded),
+            title: l10n.dataPrivacy,
+            // The zone's own navigator: a closed gate removes the page.
+            onTap: () => unawaited(
+              Navigator.of(context).push<void>(
+                MaterialPageRoute(builder: (_) => const PrivacyScreen()),
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
           ZoneRowCard(
             key: const ValueKey('data-licenses'),
             icon: const Icon(Icons.description_rounded),

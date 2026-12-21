@@ -27,8 +27,11 @@ ThemeData buildAppTheme() {
     materialTapTargetSize: MaterialTapTargetSize.padded,
     visualDensity: VisualDensity.comfortable,
     extensions: const [ChessPawsColors.glade],
+    // Buttons keep the standard density: "comfortable" draws a 48 pt button
+    // only 44 pt tall.
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(
+        visualDensity: VisualDensity.standard,
         minimumSize: minButton,
         shape: roundedShape,
         padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 14),
@@ -40,7 +43,17 @@ ThemeData buildAppTheme() {
       ),
     ),
     iconButtonTheme: IconButtonThemeData(
-      style: IconButton.styleFrom(minimumSize: minButton, shape: roundedShape),
+      style: IconButton.styleFrom(
+        visualDensity: VisualDensity.standard,
+        minimumSize: minButton,
+        shape: roundedShape,
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        visualDensity: VisualDensity.standard,
+        minimumSize: minButton,
+      ),
     ),
   );
 }

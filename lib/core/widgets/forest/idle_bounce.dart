@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:chess_paws/core/widgets/forest/motion.dart';
@@ -39,14 +40,21 @@ class IdleBounce extends StatefulWidget {
 }
 
 class _IdleBounceState extends State<IdleBounce> with TickerProviderStateMixin {
-  late final AnimationController _loop = AnimationController(
-    vsync: this,
-    duration: widget.hop + widget.rest,
-  );
+  // Only the hop ticks; the rest between hops is a timer, so a still child
+  // is not rebuilt every frame.
+  late final AnimationController _hop =
+      AnimationController(vsync: this, duration: widget.hop)
+        ..addStatusListener((status) {
+          if (status == AnimationStatus.completed && _looping) {
+            _restFor(widget.rest);
+          }
+        });
   late final AnimationController _kick = AnimationController(
     vsync: this,
     duration: widget.hop,
   );
+  Timer? _rest;
+  var _looping = false;
   var _reduced = false;
 
   @override
@@ -67,12 +75,23 @@ class _IdleBounceState extends State<IdleBounce> with TickerProviderStateMixin {
 
   void _sync() {
     if (widget.enabled && !_reduced && !debugDisableIdleLoops) {
-      if (!_loop.isAnimating) {
-        _loop.value = widget.phase.clamp(0, 1);
-        _loop.repeat().ignore();
+      if (!_looping) {
+        _looping = true;
+        // Starts [phase] into the cycle of hop + rest.
+        final cycle = widget.hop + widget.rest;
+        final at = cycle * widget.phase.clamp(0, 1).toDouble();
+        if (at < widget.hop) {
+          _hop
+              .forward(from: at.inMicroseconds / widget.hop.inMicroseconds)
+              .ignore();
+        } else {
+          _restFor(cycle - at);
+        }
       }
     } else {
-      _loop
+      _looping = false;
+      _rest?.cancel();
+      _hop
         ..stop()
         ..value = 0;
       _kick
@@ -81,23 +100,30 @@ class _IdleBounceState extends State<IdleBounce> with TickerProviderStateMixin {
     }
   }
 
+  void _restFor(Duration rest) {
+    _rest?.cancel();
+    _rest = Timer(rest, () {
+      if (mounted && _looping) _hop.forward(from: 0).ignore();
+    });
+  }
+
   @override
   void dispose() {
-    _loop.dispose();
+    _looping = false;
+    _rest?.cancel();
+    _hop.dispose();
     _kick.dispose();
     super.dispose();
   }
 
-  double get _hopFraction =>
-      widget.hop.inMicroseconds / (widget.hop + widget.rest).inMicroseconds;
-
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-      animation: Listenable.merge([_loop, _kick]),
+      animation: Listenable.merge([_hop, _kick]),
       builder: (context, child) {
-        final t = _loop.value / _hopFraction;
-        final loopY = t < 1 ? math.sin(math.pi * t) * widget.amplitude : 0.0;
+        final loopY = _hop.isAnimating
+            ? math.sin(math.pi * _hop.value) * widget.amplitude
+            : 0.0;
         final kickY = _kick.isAnimating
             ? math.sin(math.pi * _kick.value) * widget.kickAmplitude
             : 0.0;

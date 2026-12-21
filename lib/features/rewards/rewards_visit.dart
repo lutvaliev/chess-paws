@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:chess_paws/core/routing/app_routes.dart';
+import 'package:chess_paws/core/routing/leaving_pages.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/voice/voice_providers.dart';
 import 'package:chess_paws/core/widgets/board_top_bar.dart';
@@ -130,46 +131,48 @@ mixin RewardsVisit<T extends ConsumerStatefulWidget> on ConsumerState<T> {
     final live = ref.watch(rewardOverviewProvider).value;
     final stickers = (tab == RewardsTab.album ? shown : live)?.stickers;
     final clothes = tab == RewardsTab.wardrobe ? shown : live;
-    return PopScope(
-      onPopInvokedWithResult: (didPop, _) {
-        if (didPop) voice.stop();
-      },
-      child: Scaffold(
-        backgroundColor: ForestPalette.cream,
-        body: SafeArea(
-          bottom: false,
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 720),
-              child: _failed
-                  ? OopsView(mode: mode, onMap: () => leaveTo(AppRoutes.map))
-                  : Column(
-                      children: [
-                        BoardTopBar(
-                          ageMode: mode,
-                          onHome: () => leaveTo(AppRoutes.map),
-                          onRepeat: repeat,
-                          center: RewardTabs(
-                            mode: mode,
-                            chosen: tab,
-                            albumNew: stickers?.any(_isFresh) ?? false,
-                            wardrobeNew:
-                                clothes != null &&
-                                (clothes.costumes.any(_isFresh) ||
-                                    clothes.themes.any(_isFresh)),
-                            onChosen: (tab) => leaveTo(switch (tab) {
-                              RewardsTab.album => AppRoutes.album,
-                              RewardsTab.wardrobe => AppRoutes.wardrobe,
-                            }),
+    return CalmAfterLeaving(
+      child: PopScope(
+        onPopInvokedWithResult: (didPop, _) {
+          if (didPop) voice.stop();
+        },
+        child: Scaffold(
+          backgroundColor: ForestPalette.cream,
+          body: SafeArea(
+            bottom: false,
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 720),
+                child: _failed
+                    ? OopsView(mode: mode, onMap: () => leaveTo(AppRoutes.map))
+                    : Column(
+                        children: [
+                          BoardTopBar(
+                            ageMode: mode,
+                            onHome: () => leaveTo(AppRoutes.map),
+                            onRepeat: repeat,
+                            center: RewardTabs(
+                              mode: mode,
+                              chosen: tab,
+                              albumNew: stickers?.any(_isFresh) ?? false,
+                              wardrobeNew:
+                                  clothes != null &&
+                                  (clothes.costumes.any(_isFresh) ||
+                                      clothes.themes.any(_isFresh)),
+                              onChosen: (tab) => leaveTo(switch (tab) {
+                                RewardsTab.album => AppRoutes.album,
+                                RewardsTab.wardrobe => AppRoutes.wardrobe,
+                              }),
+                            ),
                           ),
-                        ),
-                        Expanded(
-                          child: shown == null
-                              ? const WaitingUhu()
-                              : buildContent(context, shown, mode),
-                        ),
-                      ],
-                    ),
+                          Expanded(
+                            child: shown == null
+                                ? const WaitingUhu()
+                                : buildContent(context, shown, mode),
+                          ),
+                        ],
+                      ),
+              ),
             ),
           ),
         ),
