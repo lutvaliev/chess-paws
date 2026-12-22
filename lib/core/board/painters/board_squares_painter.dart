@@ -60,7 +60,9 @@ class BoardCoordinatesPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    // A painter gets no text style from the theme.
     final style = TextStyle(
+      fontFamily: 'Nunito',
       color: colors.coordinate,
       fontSize: fontSize,
       fontWeight: FontWeight.bold,

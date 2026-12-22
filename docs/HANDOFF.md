@@ -59,6 +59,12 @@ Emulator AVD `chess_paws_small_a11` (Android 11 / API 30, 640×1136 at 320 dpi =
 - **Log:** no crash and no Dart error. Two lines `EGL Error: Success (12288)` at every start come from Flutter's graphics setup and are harmless.
 - **As decided (D-027):** below Android 13 the recents list shows the app's last screen, the parent zone and the nickname too. The app does not use `FLAG_SECURE`, as it would also forbid screenshots.
 
+## Store materials (2026-12-22)
+
+Everything is described in `docs/store/README.md`: listing texts (en, ru, az), the App Review note, screenshots and banner (`tools/store_screenshots/make.sh`, output not in git), the public privacy page (`dart run tools/privacy_page.dart`). The screenshot tool runs the app on the test fakes; it is outside `test/`, so CI does not run it. Fixed on the way: the board's coordinates now use Nunito like all other text, and with "reduce motion" the current map stone shows its yellow ring (the stone was painted over it).
+
+**Before publishing:** the texts and the review note promise Uhu's voice, and there are no recordings yet; phones have no Azerbaijani voice. See `docs/store/README.md`.
+
 ## Plan for the next session
 
 In this order; ask the owner before each new stage (CLAUDE.md §7).

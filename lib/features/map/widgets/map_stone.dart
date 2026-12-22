@@ -143,6 +143,8 @@ class _MapStoneState extends State<MapStone> with TickerProviderStateMixin {
     }
     if (reduced && bouncing) {
       stone = DecoratedBox(
+        // The stone fills the whole box and would hide a ring behind it.
+        position: DecorationPosition.foreground,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(

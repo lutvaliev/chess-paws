@@ -10,17 +10,17 @@ Release facts: bundle id / application id **`com.chesspaws.app`** on both platfo
   - **New personal account:** before production you must run a **closed test with at least 12 testers opted in for 14 days in a row**, then apply for production access.
   - **Organisation account:** no 12×14 rule, but a **D-U-N-S number** is required.
 - [ ] **[O]** Decide the developer name shown in the stores (person or company) and a support email.
-- [ ] **[O]** Fill `[DEVELOPER NAME]`, `[CONTACT EMAIL]`, `[EFFECTIVE DATE]` in `docs/PRIVACY_POLICY_DRAFT.md`; ideally a short legal review.
-- [ ] **[O+D]** Host the privacy policy at a **public URL** (e.g. GitHub Pages, a simple site, Notion public page). **[D]** prepares the page.
+- [ ] **[O]** Fill `[DEVELOPER NAME]`, `[CONTACT EMAIL]`, `[EFFECTIVE DATE]` in `docs/PRIVACY_POLICY_DRAFT.md` and, for the app and the public page, `kDeveloperName`, `kContactEmail`, `kPrivacyEffectiveDate` in `lib/core/config/flags.dart`; ideally a short legal review.
+- [ ] **[O+D]** Host the privacy policy at a **public URL** (e.g. GitHub Pages, a simple site). The page is ready: `docs/store/privacy/index.html`, written by `dart run tools/privacy_page.dart` from the in-app text; write it again once the name, address and date are set.
 - [ ] **[O]** Support URL (can be a page with the support email).
-- [ ] **[D]** *(in progress, Stage 11)* Privacy policy as an **in-app page** in the parent zone, behind the parental gate, in az/ru/en. No external links in v1.
+- [x] **[D]** Privacy policy as an **in-app page** in the parent zone, behind the parental gate, in az/ru/en. No external links in v1.
 
 ## 2. Builds
 
 - [ ] **[D]** iOS: build with **Xcode 26 / iOS 26 SDK** (this machine: Xcode 26.3). Set `ITSAppUsesNonExemptEncryption = false` in `Info.plist` (Stage 11, done). Check deployment target (now 13.0), app icon from the Uhu SVG, launch screen, portrait only, `PrivacyInfo.xcprivacy` included in the Runner target.
-- [ ] **[O]** Install the **Android SDK / Android Studio** on this machine (it has never built Android).
-- [ ] **[D]** First Android build: target **Android 16, API 36** (required for new apps and updates from 31 Aug 2026). Check `flutter.targetSdkVersion` gives 36, otherwise set it. Compile Stage 7 native parts never built yet: `MainActivity.kt` (recents cover, offline TTS), backup rules, `values-v28`.
-- [ ] **[D]** **Release blocker:** after the first Android release build, inspect the **merged release manifest**: no INTERNET permission, no AD_ID, no extra exported components (`http` comes in as a transitive dependency of `audioplayers`). The Play Data safety form waits for this.
+- [x] **[O]** Install the **Android SDK / Android Studio** on this machine.
+- [x] **[D]** First Android build (2026-12-21): target **Android 16, API 36** (required for new apps and updates from 31 Aug 2026). Check `flutter.targetSdkVersion` gives 36, otherwise set it. Compile Stage 7 native parts never built yet: `MainActivity.kt` (recents cover, offline TTS), backup rules, `values-v28`.
+- [x] **[D]** **Release blocker** (checked 2026-12-21, repeat after adding or updating a plugin): inspect the **merged release manifest**: no INTERNET permission, no AD_ID, no extra exported components (`http` comes in as a transitive dependency of `audioplayers`). The Play Data safety form waits for this.
 - [ ] **[D]** Release build as **Android App Bundle (.aab)**; iOS archive uploaded to App Store Connect.
 - [ ] **[D]** Before every store build: `dart run tools/release_check.dart` passes (developer name, contact email and effective date filled in `lib/core/config/flags.dart`; `kShowPlayground = kDebugMode`; `kUnlockAll` as this release needs). Not part of `tools/ci.sh`.
 - [ ] **[D]** Before the push to main: `tools/ci.sh` green (`flutter analyze`, `flutter test`, coverage, lesson validation).
@@ -40,7 +40,7 @@ Release facts: bundle id / application id **`com.chesspaws.app`** on both platfo
 - [ ] **[O]** Category **Kids**, one age band: **recommended 6–8** ("5 and under" would hide it from the main audience); say "ages 3–10" in the description.
 - [ ] **[O+D]** Age rating questionnaire (2025 version): no violence, no user content, no web access, no purchases; age assurance / parental-controls questions → none. Expected rating **4+**.
 - [ ] **[O]** Privacy policy URL, support URL, copyright, contact for App Review.
-- [ ] **[O+D]** App Review note: how the parental gate works and how to pass it; v1 has **no external links and no purchases**.
+- [ ] **[O+D]** App Review note (draft in `docs/store/README.md`): how the parental gate works and how to pass it; v1 has **no external links and no purchases**.
 
 **Google Play Console**
 - [ ] **[O+D]** **Target audience and content:** ages **5 & under, 6–8, 9–12** → all under 13, so the **Families policy applies in full**; accept the declaration. Any SDK must be Families-certified (v1 has none that collect data).
@@ -51,9 +51,9 @@ Release facts: bundle id / application id **`com.chesspaws.app`** on both platfo
 
 ## 5. Store listing (az / ru / en)
 
-- [ ] **[D]** Write listing texts in az, ru, en: app name (≤ 30 chars), Apple subtitle (≤ 30), Play short description (≤ 80), full description, Apple keywords (≤ 100 chars); no claims like "#1", no pressure.
+- [x] **[D]** Listing texts in az, ru, en (`docs/store/listing/`; the App Store takes no az): app name (≤ 30 chars), Apple subtitle (≤ 30), Play short description (≤ 80), full description, Apple keywords (≤ 100 chars); no claims like "#1", no pressure.
 - [ ] **[O]** Native-speaker check of the az listing.
-- [ ] **[D]** Screenshots for each required size: iPhone 6.9″ (and 6.5″ if asked), iPad 13″ (app supports tablets), Android phone + 7″/10″ tablet; feature graphic 1024×500 for Play. Per language if possible. No child data, no real names.
+- [x] **[D]** Screenshots and banner (`tools/store_screenshots/make.sh`; draw again for the final build, sizes in `docs/store/README.md`): iPhone 6.9″ (and 6.5″ if asked), iPad 13″ (app supports tablets), Android phone + 7″/10″ tablet; feature graphic 1024×500 for Play. Per language if possible. No child data, no real names.
 - [ ] **[O]** Optional: app preview video (Apple) / promo video (Play).
 
 ## 6. Content and language readiness

@@ -4,7 +4,7 @@
 
 **Developer:** [DEVELOPER NAME] · **Contact:** [CONTACT EMAIL] · **Effective date:** [EFFECTIVE DATE]
 
-**Where to find this policy:** in the app, on a page in the Parent zone (behind the parental gate), in Azerbaijani, Russian and English; the same text is published at [PRIVACY POLICY URL].
+**Where to find this policy:** in the app, on a page in the Parent zone (behind the parental gate), in Azerbaijani, Russian and English; the in-app text is also published at [PRIVACY POLICY URL] (`docs/store/privacy/index.html`). This longer draft is for the legal check; neither may contradict the other.
 
 ## In short
 
