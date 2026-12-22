@@ -9,13 +9,13 @@ import 'package:chess_paws/core/widgets/forest/star_shape.dart';
 import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
 import 'package:chess_paws/core/widgets/setup_choices.dart';
 import 'package:chess_paws/core/widgets/waiting_uhu.dart';
-import 'package:chess_paws/core/widgets/wide_button.dart';
 import 'package:chess_paws/data/content/content_repository.dart';
 import 'package:chess_paws/data/content/minigame_repository.dart';
 import 'package:chess_paws/data/progress/progress_repository.dart';
 import 'package:chess_paws/data/progress/progress_summary.dart';
 import 'package:chess_paws/data/screen_time/screen_time.dart';
 import 'package:chess_paws/features/parent_zone/duration_text.dart';
+import 'package:chess_paws/features/parent_zone/widgets/zone_load_error.dart';
 import 'package:chess_paws/features/parent_zone/widgets/zone_scaffold.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -38,7 +38,7 @@ class ProgressScreen extends ConsumerWidget {
     if (progress != null && week != null && lines.hasValue) {
       content = _Progress(progress: progress, days: week, lines: lines.value!);
     } else if (summary.hasError || days.hasError) {
-      content = _LoadError(
+      content = ZoneLoadError(
         onRetry: () => ref
           ..invalidate(contentCatalogProvider)
           ..invalidate(minigameContentProvider)
@@ -52,40 +52,6 @@ class ProgressScreen extends ConsumerWidget {
       );
     }
     return ZoneScaffold(title: l10n.zoneProgress, child: content);
-  }
-}
-
-class _LoadError extends StatelessWidget {
-  const _LoadError({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    return Column(
-      children: [
-        const SizedBox(height: 24),
-        const UhuView(size: 96),
-        const SizedBox(height: 16),
-        Semantics(
-          liveRegion: true,
-          child: Text(
-            l10n.zoneLoadError,
-            textAlign: TextAlign.center,
-            style: zoneText,
-          ),
-        ),
-        const SizedBox(height: 20),
-        WideButton(
-          key: const ValueKey('progress-retry'),
-          text: l10n.retryButtonLabel,
-          icon: const Icon(Icons.refresh_rounded, size: 28),
-          fullTextScale: true,
-          onPressed: onRetry,
-        ),
-      ],
-    );
   }
 }
 

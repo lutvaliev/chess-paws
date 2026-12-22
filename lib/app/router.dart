@@ -48,7 +48,8 @@ bool isChildScreen(String path) =>
 /// when it ends the process in the background, and hands it back when the
 /// child returns: the same screen opens again, from its start (no state
 /// inside a screen is restored). A normal launch gets no saved state and
-/// opens `initialLocation`. Nothing is restored from `extra`.
+/// opens `initialLocation`. No release route
+/// uses `extra`, which go_router would keep too.
 const routerRestorationScopeId = 'router';
 
 /// Restoration id of the whole app (`MaterialApp.restorationScopeId`).

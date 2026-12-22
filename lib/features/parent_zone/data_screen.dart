@@ -1,8 +1,8 @@
 import 'dart:async';
 
-import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/wide_button.dart';
 import 'package:chess_paws/features/parent_zone/data_deletion.dart';
+import 'package:chess_paws/features/parent_zone/licenses_screen.dart';
 import 'package:chess_paws/features/parent_zone/privacy_screen.dart';
 import 'package:chess_paws/features/parent_zone/widgets/delete_dialog.dart';
 import 'package:chess_paws/features/parent_zone/widgets/zone_row_card.dart';
@@ -65,7 +65,7 @@ class _DataScreenState extends ConsumerState<DataScreen> {
             // The zone's own navigator: a closed gate removes the page.
             onTap: () => unawaited(
               Navigator.of(context).push<void>(
-                MaterialPageRoute(builder: (_) => const _Licenses()),
+                MaterialPageRoute(builder: (_) => const LicensesScreen()),
               ),
             ),
           ),
@@ -85,23 +85,4 @@ class _DataScreenState extends ConsumerState<DataScreen> {
       ),
     );
   }
-}
-
-/// Flutter's license page in the app's colors. Its texts hold no links.
-class _Licenses extends StatelessWidget {
-  const _Licenses();
-
-  @override
-  Widget build(BuildContext context) => Theme(
-    data: Theme.of(context).copyWith(
-      cardColor: ForestPalette.cream,
-      appBarTheme: const AppBarTheme(
-        backgroundColor: ForestPalette.cream,
-        foregroundColor: ForestPalette.ink,
-        surfaceTintColor: Colors.transparent,
-        scrolledUnderElevation: 0,
-      ),
-    ),
-    child: LicensePage(applicationName: AppLocalizations.of(context).appTitle),
-  );
 }

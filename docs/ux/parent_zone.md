@@ -286,7 +286,7 @@ Above the choices whenever a limit is set; also at the top of the zone home when
 1. `dataAbout`, 17 pt w600: what is stored and where. It must stay true: results with times, days and play time,
    settings, nickname; on this device and possibly in the family's own device backup; no account, no advertising.
 2. Row card `dataPrivacy` (Stage 11) → the Privacy page (`privacy_screen.dart`): the parents' version of `docs/PRIVACY_POLICY_DRAFT.md`, sectioned headings marked as headers for screen readers, plain text only, no links. The contact section appears only when `kContactEmail` is set. It opens in the zone's own navigator, so it stays behind the gate.
-3. Row card `dataLicenses` → Flutter's license page in app colors, with its own back arrow. Addresses in license texts are not links.
+3. Row card `dataLicenses` → the licenses page (`licenses_screen.dart`): one row card without an icon per package (name, number of licenses), in alphabetical order; a tap opens the package's license texts, 15 pt, a line between two licenses. The usual zone frame with a back arrow on both. Long names go on in the next line after `_` and `-`. If loading fails: `zoneLoadError` and `retryButtonLabel`. Addresses in license texts are not links. Both pages open in the zone's own navigator, behind the gate.
 4. 24 pt lower, alone: button `dataDelete`, `bubble` fill, 2 pt border and text #9B2F23, trash icon. At least 56 pt high.
 
 **Delete, step by step**

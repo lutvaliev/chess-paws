@@ -24,6 +24,7 @@ import 'package:chess_paws/features/minigames/minigame_screen.dart';
 import 'package:chess_paws/features/minigames/minigames_hub_screen.dart';
 import 'package:chess_paws/features/onboarding/onboarding_screen.dart';
 import 'package:chess_paws/features/parent_zone/grown_ups_screen.dart';
+import 'package:chess_paws/features/parent_zone/licenses_screen.dart';
 import 'package:chess_paws/features/play_vs_ai/forest_opponent.dart';
 import 'package:chess_paws/features/rewards/album_screen.dart';
 import 'package:chess_paws/features/rewards/sticker_screen.dart';
@@ -288,12 +289,12 @@ void main() {
     await go(tester, AppRoutes.grownUpsData);
     await gate.tap('data-licenses');
     await advance(tester, 1);
-    expect(find.byType(LicensePage), findsOneWidget);
+    expect(find.byType(LicensesScreen), findsOneWidget);
 
     await killAndRestore(tester);
     expect(location(tester), AppRoutes.map);
     expect(find.byType(MapScreen), findsOneWidget);
-    expect(find.byType(LicensePage, skipOffstage: false), findsNothing);
+    expect(find.byType(LicensesScreen, skipOffstage: false), findsNothing);
     expect(find.byType(GrownUpsScreen, skipOffstage: false), findsNothing);
 
     // The zone opens again behind its gate, not already open.

@@ -38,7 +38,7 @@ A full pass on the Android 16 emulator (`chess_paws_pixel`, release APK). Script
 - **Voice:** no offline ru or az voice by default → picture hints, as designed. Google TTS has no Azerbaijani voice at all: az needs the recorded actor (D-029). The Russian pack (~46 MB) was installed on the emulator afterwards.
 - **Fixed:** the screen after process death (D-034).
 - **Not done:** stalemate in a game against an opponent (covered by lessons). Sandbox and two-player games exist only in debug builds (`kShowPlayground = kDebugMode`).
-- **To look at:** the open-source licences page is Flutter's own page (other style, "Powered by Flutter").
+- **Fixed (2026-12-22):** the open-source licences page is now in the app's style (`licenses_screen.dart`, lazy lists: 182 packages, up to 559 licenses in one). The Privacy page and the policy draft say that the device may remember the open screen (D-034).
 
 ## TalkBack run (2026-12-22)
 
@@ -63,9 +63,8 @@ Emulator AVD `chess_paws_small_a11` (Android 11 / API 30, 640×1136 at 320 dpi =
 
 In this order; ask the owner before each new stage (CLAUDE.md §7).
 
-1. **Optional polish (owner's call):** the licences page in the app's style; one line in `docs/PRIVACY_POLICY_DRAFT.md` and the in-app Privacy page (az, ru, en) that the system may keep which screen was open after closing the app in the background (no personal data, D-034).
-2. **Release prep, the owner's part** (`docs/RELEASE_CHECKLIST.md`): `kDeveloperName`, `kContactEmail`, `kPrivacyEffectiveDate` so `dart run tools/release_check.dart` passes; a Google Play upload key (the release APK is still signed with the debug key); the Data safety form (the manifest above is the input); voice recordings (az actor, ru/en TTS); the native speaker's check of the az glossary.
-3. **Real phones:** VoiceOver / TalkBack by ear, voice and sound by ear, haptics, an old slow device, phone-to-phone transfer, TestFlight.
+1. **Release prep, the owner's part** (`docs/RELEASE_CHECKLIST.md`): `kDeveloperName`, `kContactEmail`, `kPrivacyEffectiveDate` so `dart run tools/release_check.dart` passes; a Google Play upload key (the release APK is still signed with the debug key); the Data safety form (the manifest above is the input); voice recordings (az actor, ru/en TTS); the native speaker's check of the az glossary.
+2. **Real phones:** VoiceOver / TalkBack by ear, voice and sound by ear, haptics, an old slow device, phone-to-phone transfer, TestFlight.
 
 ## Setup
 

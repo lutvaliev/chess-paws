@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:chess_paws/core/audio/sfx.dart';
 import 'package:chess_paws/core/audio/sfx_service.dart';
 import 'package:chess_paws/core/haptics/haptics_service.dart';
@@ -10,15 +12,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 /// One button that opens a screen of the zone (docs/ux/parent_zone.md §3).
 class ZoneRowCard extends ConsumerWidget {
   const ZoneRowCard({
-    required this.icon,
     required this.title,
     required this.onTap,
+    this.icon,
     this.detail,
     this.label,
     super.key,
   });
 
-  final Widget icon;
+  final Widget? icon;
   final String title;
 
   /// Second line; left out while it is unknown.
@@ -31,25 +33,28 @@ class ZoneRowCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final detail = this.detail;
+    final icon = this.icon;
     void tap() {
       ref.read(sfxServiceProvider).play(Sfx.uiTap);
       ref.read(hapticsServiceProvider).play(Haptic.light);
       onTap();
     }
 
-    final tile = Container(
-      width: 48,
-      height: 48,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: ForestPalette.sage,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: IconTheme(
-        data: const IconThemeData(size: 26, color: ForestPalette.ink),
-        child: icon,
-      ),
-    );
+    final tile = icon == null
+        ? null
+        : Container(
+            width: 48,
+            height: 48,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: ForestPalette.sage,
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: IconTheme(
+              data: const IconThemeData(size: 26, color: ForestPalette.ink),
+              child: icon,
+            ),
+          );
     const chevron = Icon(
       Icons.chevron_right_rounded,
       size: 24,
@@ -83,17 +88,19 @@ class ZoneRowCard extends ConsumerWidget {
               padding: const EdgeInsets.all(12),
               child: LayoutBuilder(
                 builder: (context, c) {
-                  final room = c.maxWidth - 48 - 12 - 8 - 24;
-                  final fits =
-                      longestWordWidth(context, title, zoneTitle) <= room &&
-                      (detail == null ||
-                          longestWordWidth(context, detail, zoneSmallText) <=
-                              room);
+                  final room =
+                      c.maxWidth - (tile == null ? 0 : 48 + 12) - 8 - 24;
+                  final longest = math.max(
+                    longestWordWidth(context, title, zoneTitle),
+                    detail == null
+                        ? 0.0
+                        : longestWordWidth(context, detail, zoneSmallText),
+                  );
+                  final fits = longest <= room;
                   if (fits) {
                     return Row(
                       children: [
-                        tile,
-                        const SizedBox(width: 12),
+                        if (tile != null) ...[tile, const SizedBox(width: 12)],
                         Expanded(child: words),
                         const SizedBox(width: 8),
                         chevron,
@@ -103,14 +110,24 @@ class ZoneRowCard extends ConsumerWidget {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(children: [tile, const Spacer(), chevron]),
-                      const SizedBox(height: 8),
-                      // Only a long nickname in very large text.
-                      if (longestWordWidth(context, title, zoneTitle) >
-                          c.maxWidth)
-                        FittedBox(fit: BoxFit.scaleDown, child: words)
+                      if (tile != null) ...[
+                        Row(children: [tile, const Spacer(), chevron]),
+                        const SizedBox(height: 8),
+                      ],
+                      // Very large text: wrapped as far as it goes, then
+                      // smaller.
+                      if (longest > c.maxWidth)
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: SizedBox(width: longest, child: words),
+                        )
                       else
                         words,
+                      if (tile == null)
+                        const Align(
+                          alignment: Alignment.centerRight,
+                          child: chevron,
+                        ),
                     ],
                   );
                 },

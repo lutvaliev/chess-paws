@@ -241,6 +241,8 @@ Bedtime copy for the child never says: time is up, enough, no more, you must, ni
 43. **bilərəkdən şəxsi məlumat toplamırıq** for "we do not knowingly collect personal information".
 44. **Məlumatların qorunması üzrə səlahiyyətli orqan** for "your data protection authority", and
     **Bu səhifə {date} tarixindən qüvvədədir** for "This page is in effect from {date}".
+45. **hansı ekranın açıq olduğunu yadda saxlaya bilər** for "may remember which screen was open", and
+    **son tətbiqlər siyahısı** for "the list of recent apps" (privacy page).
 
 ## 7. Screen reader / UI notes (Stage 3)
 

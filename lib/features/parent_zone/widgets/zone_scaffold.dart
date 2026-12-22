@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:chess_paws/core/audio/sfx.dart';
 import 'package:chess_paws/core/audio/sfx_service.dart';
 import 'package:chess_paws/core/haptics/haptics_service.dart';
@@ -30,11 +32,22 @@ const zoneTitle = TextStyle(
 class ZoneScaffold extends ConsumerWidget {
   const ZoneScaffold({
     required this.title,
-    required this.child,
+    required Widget this.child,
     this.onHome,
     this.centered = false,
     super.key,
-  });
+  }) : itemCount = 0,
+       itemBuilder = null;
+
+  /// For long content: builds only the items on the screen.
+  const ZoneScaffold.list({
+    required this.title,
+    required this.itemCount,
+    required NullableIndexedWidgetBuilder this.itemBuilder,
+    super.key,
+  }) : child = null,
+       onHome = null,
+       centered = false;
 
   final String title;
 
@@ -43,7 +56,9 @@ class ZoneScaffold extends ConsumerWidget {
 
   /// Short content stands in the middle.
   final bool centered;
-  final Widget child;
+  final Widget? child;
+  final int itemCount;
+  final NullableIndexedWidgetBuilder? itemBuilder;
 
   static const double _maxWidth = 460;
 
@@ -106,19 +121,34 @@ class ZoneScaffold extends ConsumerWidget {
                 },
               ),
             ),
-            Expanded(
-              child: Align(
-                alignment: centered ? Alignment.center : Alignment.topCenter,
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: _maxWidth),
-                    child: SizedBox(width: double.infinity, child: child),
-                  ),
-                ),
-              ),
-            ),
+            Expanded(child: _content()),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _content() {
+    final itemBuilder = this.itemBuilder;
+    if (itemBuilder != null) {
+      return LayoutBuilder(
+        builder: (context, c) {
+          final side = math.max(20, (c.maxWidth - _maxWidth) / 2).toDouble();
+          return ListView.builder(
+            padding: EdgeInsets.fromLTRB(side, 8, side, 24),
+            itemCount: itemCount,
+            itemBuilder: itemBuilder,
+          );
+        },
+      );
+    }
+    return Align(
+      alignment: centered ? Alignment.center : Alignment.topCenter,
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: _maxWidth),
+          child: SizedBox(width: double.infinity, child: child),
         ),
       ),
     );

@@ -341,12 +341,13 @@ class AnimalChoice extends StatelessWidget {
   }
 }
 
-/// Width of the longest word of [text] as shown in [context].
+/// Width of the longest word of [text] as shown in [context]. A zero-width
+/// space parts words too.
 double longestWordWidth(BuildContext context, String text, TextStyle style) {
   final full = DefaultTextStyle.of(context).style.merge(style);
   final scaler = MediaQuery.textScalerOf(context);
   var longest = 0.0;
-  for (final word in text.split(' ')) {
+  for (final word in text.split(RegExp('[ \u200B]'))) {
     final painter = TextPainter(
       text: TextSpan(text: word, style: full),
       textDirection: TextDirection.ltr,

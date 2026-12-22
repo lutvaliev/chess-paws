@@ -1,6 +1,6 @@
 # Chess Paws — Privacy Policy (DRAFT)
 
-> Draft for the App Store, Google Play and parents. Replace the placeholders, have it read by someone who knows the law where you publish, then host it at a public URL (see `docs/RELEASE_CHECKLIST.md`). Every statement below was checked against the code on branch `stage-11-polish` (2026-12-21). If the app changes, update this page first.
+> Draft for the App Store, Google Play and parents. Replace the placeholders, have it read by someone who knows the law where you publish, then host it at a public URL (see `docs/RELEASE_CHECKLIST.md`). Every statement below was checked against the code on 2026-12-21; those on the open screen, the list of recent apps and the nickname behind the gate on 2026-12-22. If the app changes, update this page first.
 
 **Developer:** [DEVELOPER NAME] · **Contact:** [CONTACT EMAIL] · **Effective date:** [EFFECTIVE DATE]
 
@@ -32,6 +32,10 @@ The app keeps a small local database on the device (`chess_paws.sqlite`). It con
 
 We do not store a birth date, a real name, a photo, a voice recording, a location or any device identifier. This data never leaves the device through the app; we have no server.
 
+**The open screen:** when you leave the app, the device's system (Android, iOS) may also remember which screen was open, to bring your child back to it. This record holds no personal data, and the app never returns to the Parent zone this way.
+
+**The list of recent apps:** on Android 12 and earlier it may show a picture of the app's last screen, which can include the Parent zone or the nickname. The device makes this picture; we never receive it. On Android 13 and newer, and on iPhone and iPad, the app hides it.
+
 ## Voice
 
 Uhu the owl speaks using **pre-recorded audio files** built into the app. Where a recording is missing, the app uses the device's text-to-speech:
@@ -58,7 +62,7 @@ In the **Parent zone** (behind the parental gate) choose **Delete all data** and
 
 ## Children's privacy (COPPA, GDPR-K)
 
-Chess Paws is made for children. We do not knowingly collect personal information from anyone, child or adult, so no parental consent for data collection is needed. Settings, the nickname, the screen-time limit and data deletion are only reachable behind a parental gate. The app is designed to follow the Apple App Store Kids Category and Google Play Families policies, the US Children's Online Privacy Protection Act (COPPA) and the GDPR rules for children (GDPR-K).
+Chess Paws is made for children. We do not knowingly collect personal information from anyone, child or adult, so no parental consent for data collection is needed. Settings, entering or changing the nickname, the screen-time limit and data deletion are only reachable behind a parental gate. The app is designed to follow the Apple App Store Kids Category and Google Play Families policies, the US Children's Online Privacy Protection Act (COPPA) and the GDPR rules for children (GDPR-K).
 
 **GDPR:** the controller is [DEVELOPER NAME] ([CONTACT EMAIL]). The developer processes no personal data: everything stays on your device, so no legal basis for processing by the developer is needed, and there is nothing on our side to access, correct, export or delete. You have the right to complain to your data protection supervisory authority.
 
@@ -76,7 +80,7 @@ Questions about privacy: [CONTACT EMAIL] · [DEVELOPER NAME], [POSTAL ADDRESS, i
 
 1. **Placeholders:** developer name (person or company), contact email, effective date, privacy policy URL, and whether a postal address is needed (EU/DSA trader status, some app stores).
 2. **iOS speech:** the code uses `AVSpeechSynthesizer` with the device's installed voices. Apple documents this as on-device, but the app does not check it per voice the way the Android code does.
-3. **Android release build has not been compiled yet** (no Android SDK on the build machine). The main manifest has no INTERNET permission (only the debug/profile manifests do, for Flutter tooling), but the *merged* release manifest must be checked after the first build to confirm that no plugin adds a network or other permission.
+3. **Android release build:** done. The merged release manifest was checked on 2026-12-21 (`docs/HANDOFF.md`): no INTERNET permission, no advertising ID. Check it again whenever a plugin is added or updated.
 4. **Purchases:** "no purchases in this version" holds only while `kUnlockAll = true` (`lib/core/config/flags.dart`) and no purchase code ships (Stage 8 postponed, D-028).
-5. **In-app policy page:** being added in Stage 11 (parent zone, behind the gate); the "Where to find" line is true only once it ships.
+5. **In-app policy page:** built (parent zone, behind the gate). It is a shorter version of this text; the public page must not contradict it.
 6. **Legal review:** this draft is not legal advice; a short check by a lawyer familiar with COPPA/GDPR is recommended before launch.
