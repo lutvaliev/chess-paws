@@ -398,39 +398,44 @@ class _GameViewState extends ConsumerState<_GameView> {
                       // The opponent sits right above the board, and the
                       // two stay together in the middle: no gap between.
                       Positioned.fill(
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            _StatusRow(
-                              opponent: widget.opponent,
-                              session: _session,
-                              ageMode: mode,
-                            ),
-                            Flexible(
-                              child: AspectRatio(
-                                aspectRatio: 1,
-                                child: Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                  ),
-                                  child: BoardThemeScope(
-                                    themeId: ref.watch(boardThemeProvider),
-                                    child: ChessBoard(
-                                      ageMode: mode,
-                                      position: game.position,
-                                      lastMove: _session.lastMove,
-                                      interactiveSides: InteractiveSides.sun,
-                                      showCoordinates: true,
-                                      glowSquares: {?hint?.from, ?hint?.to},
-                                      enabled: _session.canMove,
-                                      onMove: _session.play,
-                                      onMoveAnimationEnd: _moveEnded,
+                        // Behind the game-end card a screen reader finds
+                        // nothing: neither the squares nor the opponent.
+                        child: ExcludeSemantics(
+                          excluding: outcome != null,
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              _StatusRow(
+                                opponent: widget.opponent,
+                                session: _session,
+                                ageMode: mode,
+                              ),
+                              Flexible(
+                                child: AspectRatio(
+                                  aspectRatio: 1,
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 8,
+                                    ),
+                                    child: BoardThemeScope(
+                                      themeId: ref.watch(boardThemeProvider),
+                                      child: ChessBoard(
+                                        ageMode: mode,
+                                        position: game.position,
+                                        lastMove: _session.lastMove,
+                                        interactiveSides: InteractiveSides.sun,
+                                        showCoordinates: true,
+                                        glowSquares: {?hint?.from, ?hint?.to},
+                                        enabled: _session.canMove,
+                                        onMove: _session.play,
+                                        onMoveAnimationEnd: _moveEnded,
+                                      ),
                                     ),
                                   ),
                                 ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                       if (outcome != null)

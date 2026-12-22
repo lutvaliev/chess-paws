@@ -67,42 +67,46 @@ class FullGameScreen extends ConsumerWidget {
               child: Stack(
                 children: [
                   Positioned.fill(
-                    child: AnimatedSwitcher(
-                      duration: Duration(milliseconds: reduce ? 0 : 300),
-                      // The outgoing board keeps fading out but takes no
-                      // input: a finger still on it cannot make a move.
-                      layoutBuilder: (current, previous) => Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          for (final child in previous)
-                            BoardInputGate(
-                              key: child.key,
-                              enabled: false,
-                              child: IgnorePointer(child: child),
-                            ),
-                          if (current != null)
-                            BoardInputGate(
-                              key: current.key,
-                              enabled: true,
-                              child: IgnorePointer(
-                                ignoring: false,
-                                child: current,
+                    // Nothing for a screen reader behind the game-end card.
+                    child: ExcludeSemantics(
+                      excluding: outcome != null,
+                      child: AnimatedSwitcher(
+                        duration: Duration(milliseconds: reduce ? 0 : 300),
+                        // The outgoing board keeps fading out but takes no
+                        // input: a finger still on it cannot make a move.
+                        layoutBuilder: (current, previous) => Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            for (final child in previous)
+                              BoardInputGate(
+                                key: child.key,
+                                enabled: false,
+                                child: IgnorePointer(child: child),
                               ),
-                            ),
-                        ],
-                      ),
-                      child: BoardThemeScope(
-                        key: ValueKey(state.orientation),
-                        themeId: ref.watch(boardThemeProvider),
-                        child: ChessBoard(
-                          position: game.position,
-                          lastMove: state.lastMove,
-                          orientation: state.orientation,
-                          ageMode: ageMode,
-                          showCoordinates: settings.showCoordinates,
-                          enabled: outcome == null,
-                          onMove: controller.play,
-                          onNotYourTurn: (_) => controller.bounceTurnBadge(),
+                            if (current != null)
+                              BoardInputGate(
+                                key: current.key,
+                                enabled: true,
+                                child: IgnorePointer(
+                                  ignoring: false,
+                                  child: current,
+                                ),
+                              ),
+                          ],
+                        ),
+                        child: BoardThemeScope(
+                          key: ValueKey(state.orientation),
+                          themeId: ref.watch(boardThemeProvider),
+                          child: ChessBoard(
+                            position: game.position,
+                            lastMove: state.lastMove,
+                            orientation: state.orientation,
+                            ageMode: ageMode,
+                            showCoordinates: settings.showCoordinates,
+                            enabled: outcome == null,
+                            onMove: controller.play,
+                            onNotYourTurn: (_) => controller.bounceTurnBadge(),
+                          ),
                         ),
                       ),
                     ),

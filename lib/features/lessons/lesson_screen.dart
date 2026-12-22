@@ -300,9 +300,20 @@ class _LessonLayout extends StatelessWidget {
     final pointing = bubble != null && bubble.silent && bubble.visible;
     final reward = s.phase == LessonPhase.reward;
     final next = launch.after.nextLessonId;
-    final liveText = bubble?.line.kind == VoiceLineKind.instruction
+    // Instructions always, other lines when they are shown (lesson.md §11).
+    final liveText =
+        showBubble || bubble?.line.kind == VoiceLineKind.instruction
         ? bubble?.line.text
         : null;
+    // Uhu's words for a screen reader, on the place of [child] even when no
+    // bubble is shown: a node of zero size would never reach it.
+    Widget said({required Widget child}) => Semantics(
+      container: liveText != null,
+      explicitChildNodes: liveText != null,
+      liveRegion: liveText != null,
+      label: liveText == null ? null : l10n.lessonUhuSays(liveText),
+      child: child,
+    );
 
     Widget uhu(double size) => UhuView(
       size: size,
@@ -374,15 +385,17 @@ class _LessonLayout extends StatelessWidget {
         // Same side margin as the lesson bubble row (12 + bubble inset).
         uhu: (size) => Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              uhu(size),
-              if (showBubble) ...[
-                const SizedBox(width: 4),
-                Flexible(child: bubbleWidget(math.max(size, bubbleHeight))),
+          child: said(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                uhu(size),
+                if (showBubble) ...[
+                  const SizedBox(width: 4),
+                  Flexible(child: bubbleWidget(math.max(size, bubbleHeight))),
+                ],
               ],
-            ],
+            ),
           ),
         ),
         news: rewardCards(c.news),
@@ -439,26 +452,22 @@ class _LessonLayout extends StatelessWidget {
                           ),
                           const SizedBox(width: 4),
                           Expanded(
-                            child: ConstrainedBox(
-                              constraints: BoxConstraints(
-                                minHeight: bubbleHeight + 4,
-                              ),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                heightFactor: 1,
-                                child: bubbleWidget(tallestBubble),
+                            child: said(
+                              child: ConstrainedBox(
+                                constraints: BoxConstraints(
+                                  minHeight: bubbleHeight + 4,
+                                ),
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  heightFactor: 1,
+                                  child: bubbleWidget(tallestBubble),
+                                ),
                               ),
                             ),
                           ),
                         ],
                       ),
                     ),
-                  ),
-                if (liveText != null)
-                  Semantics(
-                    liveRegion: true,
-                    label: l10n.lessonUhuSays(liveText),
-                    child: const SizedBox.shrink(),
                   ),
                 if (s.carrotsTotal > 0 && !reward)
                   Padding(

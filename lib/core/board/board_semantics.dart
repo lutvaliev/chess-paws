@@ -1,4 +1,5 @@
 import 'package:chess_paws/chess/chess.dart';
+import 'package:chess_paws/core/board/board_decoration_kind.dart';
 import 'package:chess_paws/core/board/board_types.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
@@ -106,4 +107,19 @@ String announceMove(AppLocalizations l10n, MoveInfo info, Position after) {
     return '$main. ${l10n.boardAnnounceCheck(checked)}';
   }
   return main;
+}
+
+/// What a screen reader says about the [kinds] on a square, or `null` when
+/// they mean nothing to it (`ChessBoard.decorationLabels`).
+String? decorationLabel(AppLocalizations l10n, List<DecorationKind> kinds) {
+  final words = [
+    for (final k in kinds)
+      switch (k) {
+        DecorationKind.carrot => l10n.lessonDecorCarrot,
+        DecorationKind.flag => l10n.lessonDecorFlag,
+        DecorationKind.pawprint => l10n.lessonDecorFound,
+        DecorationKind.highlight => null,
+      },
+  ].nonNulls;
+  return words.isEmpty ? null : words.join(', ');
 }

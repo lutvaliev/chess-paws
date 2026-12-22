@@ -179,9 +179,10 @@ class _GameCard extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: 16),
+      // One group for a screen reader; the picture button says the name.
       child: Semantics(
         container: true,
-        label: title,
+        explicitChildNodes: true,
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: ForestPalette.sage,
@@ -214,11 +215,13 @@ class _GameCard extends StatelessWidget {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       if (mode != AgeMode.toddler)
-        Text(
-          title,
-          style: Theme.of(context).textTheme.titleMedium?.copyWith(
-            color: ForestPalette.ink,
-            fontWeight: FontWeight.w700,
+        ExcludeSemantics(
+          child: Text(
+            title,
+            style: Theme.of(context).textTheme.titleMedium?.copyWith(
+              color: ForestPalette.ink,
+              fontWeight: FontWeight.w700,
+            ),
           ),
         ),
       if (mode != AgeMode.toddler) const SizedBox(height: 10),
@@ -231,7 +234,10 @@ class _GameCard extends StatelessWidget {
               index: i + 1,
               level: level,
               mode: mode,
-              label: l10n.minigameLevel(i + 1),
+              label: [
+                l10n.minigameLevel(i + 1),
+                if (level.bestStars case final stars?) l10n.lessonStars(stars),
+              ].join(', '),
               onTap: () {
                 if (level.status == MinigameLevelStatus.locked) {
                   onLocked();
@@ -268,6 +274,8 @@ class _LevelChip extends StatelessWidget {
       button: true,
       enabled: !locked,
       label: label,
+      excludeSemantics: true,
+      onTap: onTap,
       // Its own Material: an Ink would paint on the Scaffold, under the card.
       child: Material(
         color: locked

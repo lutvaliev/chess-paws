@@ -155,24 +155,28 @@ class _ParentalGateState extends ConsumerState<ParentalGate>
             for (final (code, name) in languageNames(
               AppLocalizations.of(context),
             ))
-              Semantics(
-                selected: code == language,
-                child: TextButton(
-                  key: ValueKey('gate-language-$code'),
-                  style: TextButton.styleFrom(
-                    minimumSize: const Size.square(TapTargets.standard),
-                    foregroundColor: ForestPalette.ink,
-                    textStyle: TextStyle(
-                      fontFamily: 'Nunito',
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      decoration: code == language
-                          ? TextDecoration.underline
-                          : null,
+              // Merged: the button is a node of its own and would not say
+              // that its language is the chosen one.
+              MergeSemantics(
+                child: Semantics(
+                  selected: code == language,
+                  child: TextButton(
+                    key: ValueKey('gate-language-$code'),
+                    style: TextButton.styleFrom(
+                      minimumSize: const Size.square(TapTargets.standard),
+                      foregroundColor: ForestPalette.ink,
+                      textStyle: TextStyle(
+                        fontFamily: 'Nunito',
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        decoration: code == language
+                            ? TextDecoration.underline
+                            : null,
+                      ),
                     ),
+                    onPressed: () => widget.onLanguage(code),
+                    child: Text(name),
                   ),
-                  onPressed: () => widget.onLanguage(code),
-                  child: Text(name),
                 ),
               ),
           ],

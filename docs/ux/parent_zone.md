@@ -380,7 +380,7 @@ No costumes and no hats in bed. Team badges stay visible. Builder note: `AnimalP
 ### 9.6 Screen reader
 
 - On opening, focus goes to one heading: `bedtimeSemantics`. In 3–5 mode it is spoken only by the screen reader.
-- Order: heading, ear, grown-ups. The scene is one image without a label; animals are not separate buttons. Uhu's voice and the
+- Order: heading, grown-ups, ear (the bar as on every screen, left to right). The scene is one image without a label; animals are not separate buttons. Uhu's voice and the
   announcement must not overlap: the line starts 1.5 s later when a screen reader is on.
 - A new day: activating any element, or a double tap on the heading, opens the map.
 

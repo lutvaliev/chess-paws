@@ -118,6 +118,7 @@ class _Portrait extends StatelessWidget {
       button: true,
       label: label,
       excludeSemantics: true,
+      onTap: onTap,
       child: InkResponse(
         key: ValueKey('promote-${piece.type.letter}'),
         onTap: onTap,

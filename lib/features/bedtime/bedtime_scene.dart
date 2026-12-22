@@ -224,6 +224,7 @@ class BedtimeScene extends StatelessWidget {
                         behavior: HitTestBehavior.opaque,
                         onTap: onTouch,
                         // Said by the heading of the screen.
+                        excludeFromSemantics: true,
                         child: ExcludeSemantics(
                           child: Container(
                             width: width,

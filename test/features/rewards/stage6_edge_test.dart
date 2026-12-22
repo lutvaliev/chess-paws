@@ -631,8 +631,12 @@ void main() {
       final app = AppHarness(tester);
       await app.boot();
       final labels = [
-        for (final node in tester.semantics.simulatedAccessibilityTraversal())
-          '${node.label}|${node.tooltip}',
+        // Merged nodes (Home) keep the words of their children in this data.
+        for (final data
+            in tester.semantics.simulatedAccessibilityTraversal().map(
+              (node) => node.getSemanticsData(),
+            ))
+          '${data.label}|${data.tooltip}',
       ];
       int at(String text) => labels.indexWhere((l) => l.contains(text));
       final order = [

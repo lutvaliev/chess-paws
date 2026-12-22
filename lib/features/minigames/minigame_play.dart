@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/audio/sfx_service.dart';
+import 'package:chess_paws/core/board/board_semantics.dart';
 import 'package:chess_paws/core/board/chess_board.dart';
 import 'package:chess_paws/core/haptics/haptics_service.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
@@ -196,25 +197,31 @@ class _MinigamePlayState extends ConsumerState<MinigamePlay> {
                 const UhuView(size: 64),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: spoken == null || widget.mode == AgeMode.toddler
+                  child: spoken == null
                       ? const SizedBox(height: 48)
                       : Semantics(
                           liveRegion: true,
                           label: l10n.lessonUhuSays(spoken),
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: ForestPalette.sage,
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                            child: Padding(
-                              padding: const EdgeInsets.all(12),
-                              child: Text(
-                                spoken,
-                                style: Theme.of(context).textTheme.titleMedium
-                                    ?.copyWith(color: ForestPalette.ink),
-                              ),
-                            ),
-                          ),
+                          excludeSemantics: true,
+                          // 3–5: only for a screen reader, no text is shown.
+                          child: widget.mode == AgeMode.toddler
+                              ? const SizedBox(height: 48)
+                              : DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    color: ForestPalette.sage,
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(12),
+                                    child: Text(
+                                      spoken,
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium
+                                          ?.copyWith(color: ForestPalette.ink),
+                                    ),
+                                  ),
+                                ),
                         ),
                 ),
               ],
@@ -255,6 +262,7 @@ class _Board extends ConsumerWidget {
       for (final e in state.decorations.entries)
         e.key: BoardDecoration(kinds: e.value, pawColor: colors.sunScarf),
     };
+    final l10n = AppLocalizations.of(context);
     return BoardThemeScope(
       themeId: ref.watch(boardThemeProvider),
       child: ChessBoard(
@@ -269,6 +277,10 @@ class _Board extends ConsumerWidget {
         showCoordinates: mode == AgeMode.junior,
         glowSquares: state.glowSquares,
         decorations: decorations,
+        decorationLabels: {
+          for (final e in state.decorations.entries)
+            e.key: ?decorationLabel(l10n, e.value),
+        },
         enabled: state.boardEnabled,
         tapMode: state.tapMode,
         onSquareTap: controller.onTap,

@@ -175,6 +175,7 @@ class _PlaygroundCardState extends ConsumerState<_PlaygroundCard> {
       button: true,
       label: widget.label,
       excludeSemantics: true,
+      onTap: _open,
       child: AnimatedScale(
         scale: _pressed && !reduce ? 0.96 : 1,
         duration: const Duration(milliseconds: 100),

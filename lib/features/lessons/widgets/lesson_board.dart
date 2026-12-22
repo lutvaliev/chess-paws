@@ -1,4 +1,5 @@
 import 'package:chess_paws/chess/chess.dart';
+import 'package:chess_paws/core/board/board_semantics.dart';
 import 'package:chess_paws/core/board/chess_board.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/theme/chess_paws_colors.dart';
@@ -53,7 +54,7 @@ class LessonBoard extends ConsumerWidget {
     final labels = <Square, String>{};
     for (final MapEntry(key: square, value: kinds)
         in state.decorations.entries) {
-      final label = _label(l10n, kinds);
+      final label = decorationLabel(l10n, kinds);
       if (label != null) labels[square] = label;
     }
     final interaction = state.interaction;
@@ -93,19 +94,6 @@ class LessonBoard extends ConsumerWidget {
         signals: controller.signals,
       ),
     );
-  }
-
-  static String? _label(AppLocalizations l10n, List<DecorationKind> kinds) {
-    final words = [
-      for (final k in kinds)
-        switch (k) {
-          DecorationKind.carrot => l10n.lessonDecorCarrot,
-          DecorationKind.flag => l10n.lessonDecorFlag,
-          DecorationKind.pawprint => l10n.lessonDecorFound,
-          DecorationKind.highlight => null,
-        },
-    ].nonNulls;
-    return words.isEmpty ? null : words.join(', ');
   }
 }
 

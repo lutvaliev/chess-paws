@@ -43,14 +43,18 @@ class BoardTopBar extends StatelessWidget {
       child: Row(
         children: [
           if (showHome)
-            Semantics(
-              hint: homeHint,
-              child: IconButton.filledTonal(
-                style: style,
-                iconSize: size * 0.55,
-                tooltip: l10n.homeButtonLabel,
-                onPressed: onHome,
-                icon: const Icon(Icons.home_rounded),
+            // Merged: the button is its own semantics node, and the hint alone
+            // would be one more stop for a screen reader.
+            MergeSemantics(
+              child: Semantics(
+                hint: homeHint,
+                child: IconButton.filledTonal(
+                  style: style,
+                  iconSize: size * 0.55,
+                  tooltip: l10n.homeButtonLabel,
+                  onPressed: onHome,
+                  icon: const Icon(Icons.home_rounded),
+                ),
               ),
             )
           else

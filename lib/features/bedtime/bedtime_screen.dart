@@ -187,38 +187,44 @@ class _BedtimeScreenState extends ConsumerState<BedtimeScreen> {
                         ),
                       ),
                       Expanded(
-                        child: BedtimeScene(
-                          mode: mode,
-                          animal: settings.animal ?? ForestAnimal.bunny,
-                          awake: _awake,
-                          title: toddler ? null : l10n.bedtimeTitle,
-                          text: toddler
-                              ? null
-                              : nickname == null
-                              ? l10n.bedtimeSeeYou
-                              : l10n.bedtimeSeeYouName(nickname),
-                          onUhu: _repeat,
-                          onTouch: _touchedScene,
+                        // Has a key too: a node without one between the bar
+                        // and the heading would keep them from being sorted.
+                        child: Semantics(
+                          sortKey: const OrdinalSortKey(2),
+                          container: true,
+                          explicitChildNodes: true,
+                          child: BedtimeScene(
+                            mode: mode,
+                            animal: settings.animal ?? ForestAnimal.bunny,
+                            awake: _awake,
+                            title: toddler ? null : l10n.bedtimeTitle,
+                            text: toddler
+                                ? null
+                                : nickname == null
+                                ? l10n.bedtimeSeeYou
+                                : l10n.bedtimeSeeYouName(nickname),
+                            onUhu: _repeat,
+                            onTouch: _touchedScene,
+                          ),
                         ),
                       ),
                     ],
                   ),
                 ),
               ),
-              // The picture in words, read first.
+              // The picture in words, read first. It lets touches through by
+              // itself; an IgnorePointer would also block its tap action.
               Positioned(
                 left: 0,
                 right: 0,
                 bottom: 0,
                 height: 160,
-                child: IgnorePointer(
-                  child: Semantics(
-                    sortKey: const OrdinalSortKey(0),
-                    header: true,
-                    label: l10n.bedtimeSemantics,
-                    onTap: _endIfOver,
-                    child: const SizedBox.expand(),
-                  ),
+                child: Semantics(
+                  sortKey: const OrdinalSortKey(0),
+                  header: true,
+                  label: l10n.bedtimeSemantics,
+                  onTap: _endIfOver,
+                  child: const SizedBox.expand(),
                 ),
               ),
             ],
