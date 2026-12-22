@@ -24,6 +24,9 @@ class PromotionChooser extends StatelessWidget {
   /// Portrait size; ≥ 72 pt by spec.
   static const double portrait = 72;
 
+  /// Below this screen width the card is packed closer to stay on it.
+  static const double _roomy = 4 * portrait + 3 * 8 + 2 * 12 + 16;
+
   static const List<PieceType> _order = [
     PieceType.queen,
     PieceType.rook,
@@ -34,6 +37,8 @@ class PromotionChooser extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final tight = MediaQuery.sizeOf(context).width < _roomy;
+    final inset = tight ? 6.0 : 12.0;
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -61,7 +66,7 @@ class PromotionChooser extends StatelessWidget {
                 elevation: 6,
                 borderRadius: BorderRadius.circular(24),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 4, 12, 12),
+                  padding: EdgeInsets.fromLTRB(inset, 4, inset, 12),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -80,7 +85,7 @@ class PromotionChooser extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           for (final (i, type) in _order.indexed) ...[
-                            if (i > 0) const SizedBox(width: 8),
+                            if (i > 0) SizedBox(width: tight ? 2 : 8),
                             _Portrait(
                               piece: Piece(side, type),
                               label: animalName(l10n, type),
