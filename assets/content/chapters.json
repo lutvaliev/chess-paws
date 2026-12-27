@@ -276,6 +276,25 @@
           "start_j4"
         ]
       }
+    },
+    {
+      "id": "classic",
+      "order": 14,
+      "ageModes": [
+        "junior"
+      ],
+      "titleVoiceKey": "uhu.map.chapter.classic",
+      "icon": "chapter.classic",
+      "tier": "premium",
+      "unlock": "previousLesson",
+      "lessons": {
+        "junior": [
+          "classic_j1",
+          "classic_j2",
+          "classic_j3",
+          "classic_j4"
+        ]
+      }
     }
   ]
 }

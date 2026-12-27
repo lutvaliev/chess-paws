@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "classic_j4",
+  "chapterId": "classic",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.classic.j4.title",
+  "estimatedMinutes": 10,
+  "type": "game",
+  "intro": [
+    "uhu.lesson.classic.j4.intro",
+    "uhu.lesson.classic.j4.intro_2"
+  ],
+  "game": {
+    "opponent": "hedgehog",
+    "pieces": "classic"
+  },
+  "outro": "uhu.lesson.classic.j4.outro"
+}

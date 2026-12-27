@@ -8,6 +8,7 @@ library;
 
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/board/board_decoration_kind.dart';
+import 'package:chess_paws/core/board/piece_set.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 
 /// Content tier label (D-005). Access is decided by `EntitlementService`.
@@ -105,10 +106,13 @@ final class StarThresholds {
 
 /// The game of a `"type": "game"` lesson (LESSON_SCHEMA §4.1).
 final class LessonGame {
-  const LessonGame({required this.opponent});
+  const LessonGame({required this.opponent, this.pieces});
 
   /// A `ForestOpponent` name, e.g. `hedgehog`.
   final String opponent;
+
+  /// The pieces the game opens with; `null` = as in the child's other games.
+  final PieceSet? pieces;
 }
 
 /// One lesson file.
@@ -184,6 +188,7 @@ final class BoardOptions {
     this.orientation = TaskOrientation.sunAtBottom,
     this.movable,
     this.promotion = PromotionOption.auto,
+    this.pieces = PieceSet.animals,
   });
 
   final CoordinatesOption showCoordinates;
@@ -192,6 +197,9 @@ final class BoardOptions {
   /// Movable pieces at the start; `null` = all of the side to move.
   final Set<Square>? movable;
   final PromotionOption promotion;
+
+  /// How the pieces look; a [WatchStep] can change it.
+  final PieceSet pieces;
 }
 
 /// Authored decoration (`carrot`, `flag`, `highlight`).
@@ -283,11 +291,19 @@ sealed class LessonTask {
 
 /// One step of a demonstration.
 final class WatchStep {
-  const WatchStep({required this.voice, this.move, this.highlight = const []});
+  const WatchStep({
+    required this.voice,
+    this.move,
+    this.highlight = const [],
+    this.pieces,
+  });
 
   final String voice;
   final Move? move;
   final List<Square> highlight;
+
+  /// The pieces turn into this set as the step begins; `null` = no change.
+  final PieceSet? pieces;
 }
 
 final class WatchTask extends LessonTask {

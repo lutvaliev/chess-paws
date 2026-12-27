@@ -65,6 +65,10 @@ class ProfileSettings extends Table {
   /// Id of the board theme; null = the default one (since v3).
   TextColumn get boardTheme => text().nullable()();
 
+  /// Games show real chess pieces instead of the animals (since v5, D-036).
+  BoolColumn get classicPieces =>
+      boolean().withDefault(const Constant(false))();
+
   /// The child's nickname; null = none (since v4, D-027). Shown only: never
   /// logged, never spoken.
   TextColumn get nickname => text().nullable()();
@@ -183,7 +187,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump together with a new step in [migration].
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -218,6 +222,9 @@ class AppDatabase extends _$AppDatabase {
           profileSettings.voice,
           profileSettings.dailyLimitMinutes,
         ]);
+      }
+      if (from < 5) {
+        await _addMissingSettingsColumns(m, [profileSettings.classicPieces]);
       }
     },
     beforeOpen: (details) async {

@@ -95,6 +95,43 @@ assets:
   piece.moon.bunny:
     kind: painted
     status: placeholder
+  # The same pieces as in a real chess set (D-036).
+  piece.sun.king:
+    kind: painted
+    status: placeholder
+  piece.sun.queen:
+    kind: painted
+    status: placeholder
+  piece.sun.rook:
+    kind: painted
+    status: placeholder
+  piece.sun.bishop:
+    kind: painted
+    status: placeholder
+  piece.sun.knight:
+    kind: painted
+    status: placeholder
+  piece.sun.pawn:
+    kind: painted
+    status: placeholder
+  piece.moon.king:
+    kind: painted
+    status: placeholder
+  piece.moon.queen:
+    kind: painted
+    status: placeholder
+  piece.moon.rook:
+    kind: painted
+    status: placeholder
+  piece.moon.bishop:
+    kind: painted
+    status: placeholder
+  piece.moon.knight:
+    kind: painted
+    status: placeholder
+  piece.moon.pawn:
+    kind: painted
+    status: placeholder
 
   # Lesson, map and UI sound effects (docs/ux/lesson.md §12, map.md §11).
   # Placeholders synthesized by tools/gen_placeholder_sfx.dart.
@@ -223,6 +260,9 @@ assets:
   chapter.start:
     kind: painted
     status: placeholder
+  chapter.classic:
+    kind: painted
+    status: placeholder
 
   # Mini-game icons in the hub (minigames.json), drawn in code (D-012).
   minigame.collect_carrots:
@@ -241,6 +281,9 @@ assets:
     kind: painted
     status: placeholder
   minigame.mate_in_one:
+    kind: painted
+    status: placeholder
+  minigame.mate_in_two:
     kind: painted
     status: placeholder
 
@@ -303,6 +346,9 @@ assets:
   sticker.chapter.start:
     kind: painted
     status: placeholder
+  sticker.chapter.classic:
+    kind: painted
+    status: placeholder
   sticker.minigame.collect_carrots:
     kind: painted
     status: placeholder
@@ -319,6 +365,9 @@ assets:
     kind: painted
     status: placeholder
   sticker.minigame.mate_in_one:
+    kind: painted
+    status: placeholder
+  sticker.minigame.mate_in_two:
     kind: painted
     status: placeholder
   sticker.opponent.hedgehog:

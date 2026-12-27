@@ -243,6 +243,50 @@ void main() {
     expect(voice.keys, isEmpty, reason: 'a good step is not narrated');
   });
 
+  test('mate in two: reply after the pause, then Uhu gives the new task', () {
+    final level = _load('mate2_j2') as MateInTwoLevel;
+    final errors = _guarded((async) {
+      final c = make(level, AgeMode.junior);
+      startAndPlay(async, c);
+      voice.said.clear();
+      unawaited(c.onMove(level.solutionMoves.first));
+      async.elapse(const Duration(milliseconds: 300));
+      expect(c.state.opponentThinking, isTrue);
+      expect(c.state.boardEnabled, isFalse);
+      expect(voice.keys, isEmpty);
+      async.elapse(const Duration(milliseconds: 450));
+      expect(c.state.lastMove, level.reply);
+      expect(c.state.boardEnabled, isTrue);
+      expect(voice.keys, [level.finish.instruction]);
+      unawaited(c.onMove(level.solutionMoves.last));
+      async.elapse(const Duration(seconds: 5));
+      expect(c.state.phase, MinigamePhase.reward);
+    });
+    expect(errors, isEmpty);
+    expect(won, [3]);
+    expect(voice.keys, [
+      level.finish.instruction,
+      level.finish.success,
+      level.outro,
+    ]);
+  });
+
+  test('mate in two: leaving before the reply stays quiet', () {
+    final level = _load('mate2_j2') as MateInTwoLevel;
+    final errors = _guarded((async) {
+      final c = make(level, AgeMode.junior);
+      startAndPlay(async, c);
+      voice.said.clear();
+      unawaited(c.onMove(level.solutionMoves.first));
+      c.leave();
+      async.elapse(const Duration(seconds: 3));
+      c.dispose();
+    });
+    expect(errors, isEmpty);
+    expect(voice.keys, isEmpty);
+    expect(won, isEmpty);
+  });
+
   test('leaving after a win stops the praise and skips the outro', () {
     final level = _load('threats_j1') as CountThreatsLevel;
     final errors = _guarded((async) {

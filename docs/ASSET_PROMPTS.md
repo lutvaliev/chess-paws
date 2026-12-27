@@ -24,7 +24,7 @@ Related: `assets/manifest.yaml` · `docs/ux/board.md` §3 · `docs/ux/map.md` §
 | Tag | Meaning |
 |---|---|
 | **MVP-F** | Needed for the **free tier** at launch: chapters 1–3 (`board`, `bunny`, `beaver`), mini-games `collect_carrots` and `hide_lion`, the AI opponent of level 1 (Hedgehog, a full 8×8 game), the daily quest, album, wardrobe, bedtime. Replace these first. |
-| **MVP** | Needed at launch because the content already ships (chapters 4–13, the other four mini-games and three opponents; everything is visible while `kUnlockAll` is true). The painted placeholder may ship for a while if needed. |
+| **MVP** | Needed at launch because the content already ships (chapters 4–13, the other five mini-games and three opponents; everything is visible while `kUnlockAll` is true). The painted placeholder may ship for a while if needed. |
 | **Later** | Polish after launch, or a feature that does not exist yet (music, opponent voices, Rive animation). |
 | **new key** | Not in `assets/manifest.yaml` yet; the proposed key is given. The builder adds it (and the code that reads it) when the art arrives. |
 
@@ -146,6 +146,14 @@ picture per piece covers every board state today (board.md §6). Extra poses:
 
 Asleep prompt: `Same character, same pose and colors, eyes closed as gentle downward arcs, peaceful smile, slow-breathing calm. No nightcap, no pillow, no "Zzz" letters.` (The "z" strokes are drawn by code.)
 
+### 2.1a Real chess pieces (manifest `piece.sun.king` … `piece.moon.pawn`, 12) — MVP
+
+For the chapter `classic` and the switch in games (D-036); today painted by `classic_shapes.dart`, which is fine for
+launch. King, queen, rook, bishop, knight, pawn in the usual Staunton shapes: no faces, no costumes. Prompt:
+`A classic Staunton chess <piece>, front view (the knight in profile facing left), simple rounded flat shapes, thick outline #3A2E2A, wide round base.`
+Sun: ivory white #FFFAEC with the gold sun badge low on the body. Moon: near-black violet #3B3354 with lighter rings
+#A79CD6 and the crescent badge.
+
 ### 2.2 Uhu the owl — guide (**new keys**, today painted by `UhuPainter` in `lib/core/widgets/forest/uhu_art.dart`)
 
 ```
@@ -202,7 +210,7 @@ map. Every section must start and end in meadow #C9DC9C so sections join invisib
 | Proposed key | What | Prompt | Tag |
 |---|---|---|---|
 | `map.background` | tileable meadow strip, 1080 × 480, top and bottom edges exactly #C9DC9C | `Top-down soft meadow, light green with gentle lighter sunny patches #DFE9B4 and shady patches #B0CB85, pale wavy contour lines, no objects, seamless vertically.` | MVP |
-| `map.glade.<chapterId>` (13: `board` `bunny` `beaver` `elephant` `fox` `pony` `lion` `values` `check` `checkmate` `special` `draw` `start`) | the chapter's clearing, 1080 × 480, centre kept empty for the emblem (128 pt) | `An oval sunny forest clearing seen from above at a gentle angle, warm sunlight pool #FFF5C5 fading out to meadow at all edges, a few flowers at the rim, nothing in the middle.` + chapter flavour below | glades `board`, `bunny`, `beaver` **MVP-F**; others MVP |
+| `map.glade.<chapterId>` (14: `board` `bunny` `beaver` `elephant` `fox` `pony` `lion` `values` `check` `checkmate` `special` `draw` `start` `classic`) | the chapter's clearing, 1080 × 480, centre kept empty for the emblem (128 pt) | `An oval sunny forest clearing seen from above at a gentle angle, warm sunlight pool #FFF5C5 fading out to meadow at all edges, a few flowers at the rim, nothing in the middle.` + chapter flavour below | glades `board`, `bunny`, `beaver` **MVP-F**; others MVP |
 | `map.tree.broadleaf`, `map.tree.fir`, `map.tree.shrub`, `map.tree.flowers`, `map.tree.grass` | single sprites, base at the bottom | `A round fluffy broadleaf tree / a soft rounded fir / a round bush / a cluster of pink, yellow and lilac flowers / a tuft of grass, front view, trunk #8A5A35, leaves #5E9C4A and #7DB55B.` | MVP |
 | `map.bridge` | small plank bridge over the brook | `A tiny wooden plank bridge, five rounded planks, seen from above at a slight angle.` | MVP |
 | `map.stone`, `map.stone.sleeping` | lesson stepping stone, 96 pt | `A round flat stepping stone #F3EBCB, outline #6B5A48, soft top highlight.` / `the same stone smaller, muted #B9C2A8, a cushion of moss #8DB46A on top, no outline.` | MVP (the painted one is fine for launch) |
@@ -214,9 +222,10 @@ picnic blanket at the rim; `bunny` — carrot patch; `beaver` — little log pil
 with water drops; `fox` — tall grass with orange flowers; `pony` — a tiny wooden fence to jump; `lion` — a sunny
 flat rock; `values` — a basket of carrots; `check` — a round wooden shield leaning on a tree; `checkmate` — a
 flower crown on a stump; `special` — a small log cabin; `draw` — two paw prints side by side, one gold, one
-violet; `start` — a long wooden bench with twelve little cushions.
+violet; `start` — a long wooden bench with twelve little cushions; `classic` — an open
+wooden chess box.
 
-### 3.2 Chapter emblems (manifest `chapter.<id>`, 13)
+### 3.2 Chapter emblems (manifest `chapter.<id>`, 14)
 
 Shown on the glade (128 / 112 pt), as the lesson hero and inside the chapter sticker. Animal chapters reuse the
 **Sun** idle piece standing on a light stone disc, so the emblem art is the disc + scene, and topic chapters need
@@ -238,6 +247,7 @@ uses `piece.sun.<animal>.asleep`; symbols just get the code-drawn "z" strokes).
 | `chapter.special` | `A cosy little log house with a round door` (castling: "the Lion hides in the Beaver's house"). | MVP |
 | `chapter.draw` | `Two paw prints side by side, one golden with a sun mark, one violet with a crescent mark` (both teams). | MVP |
 | `chapter.start` | `A mini board seen from above with two rows of tiny gold and violet animal heads at the bottom and top.` | MVP |
+| `chapter.classic` | `A classic ivory-white chess knight (Staunton style) with a small gold sun on its base.` | MVP |
 
 ### 3.3 Bedtime scene (**new key** `scene.bedtime`) — **MVP-F**
 
@@ -255,7 +265,7 @@ to sleep on` — **MVP-F**. Animals use `piece.sun.<animal>.asleep`, never costu
 
 ### 3.4 Mini-game pictures (`minigame.<id>`, named in `assets/content/minigames.json` `icon`)
 
-Used on game cards and inside `sticker.minigame.<id>`. The six keys are in the manifest (kind `painted`,
+Used on game cards and inside `sticker.minigame.<id>`. The seven keys are in the manifest (kind `painted`,
 placeholder) and `tools/check_assets.dart` checks them.
 
 | Key | Prompt | Tag |
@@ -266,6 +276,7 @@ placeholder) and `tools/check_assets.dart` checks them.
 | `minigame.where_can_go` | `The Sun pony on a mini board with glowing yellow dots on the squares it can jump to.` | MVP |
 | `minigame.count_threats` | `One square with a soft yellow ring and three small curved arrows pointing to it from different sides.` | MVP |
 | `minigame.mate_in_one` | `A small gold crown above a mini board with one sparkling square.` | MVP |
+| `minigame.mate_in_two` | `Two small gold crowns above a mini board with two sparkling squares.` | MVP |
 
 ### 3.5 App icon (platform files, not in the manifest; proposed doc key `app.icon`) — **MVP-F**
 
@@ -300,7 +311,7 @@ A launcher-icon generator package is a new dev dependency: check its license and
 | `deco.pawprint` | stamped "found" square | `A simple paw print: four oval toes and a round pad, flat #C9A86A, no outline.` | **MVP-F** |
 | `deco.highlight` | soft tint over a street/path | keep painted: a flat translucent tint must stay distinct from the hint glow (no pulse, no sparkles) | — (stays `painted`) |
 
-### 4.2 Stickers (`sticker.<kind>.<id>`, 41)
+### 4.2 Stickers (`sticker.<kind>.<id>`, 43)
 
 The frame, field color, "new" star and the undiscovered silhouette are drawn by code (rewards.md §7.1). The art
 file is the **subject (+ scenery)** on a transparent background, so the code can flatten its alpha into the
@@ -310,7 +321,7 @@ silhouette #6F8468. Keep one connected, readable silhouette. Subject box = 72 % 
 |---|---|---|---|
 | `sticker.animal.<bunny\|beaver\|lion\|elephant\|pony\|fox>` | 6 | `The Sun <animal>, no costume, waving hello, two small flowers at its feet.` | bunny, beaver, lion, elephant, pony **MVP-F** (earnable in free content); fox MVP |
 | `sticker.chapter.<chapterId>` | 13 | `The chapter emblem (§3.2) on its stone, a small fir on the left and a round tree on the right behind it.` | `board`, `bunny`, `beaver` **MVP-F**; others MVP |
-| `sticker.minigame.<id>` | 6 | the mini-game picture of §3.4 without a background tile | `collect_carrots`, `hide_lion` **MVP-F**; others MVP |
+| `sticker.minigame.<id>` | 7 | the mini-game picture of §3.4 without a background tile | `collect_carrots`, `hide_lion` **MVP-F**; others MVP |
 | `sticker.opponent.<id>` | 4 | the opponent portrait of §2.3, waving | `hedgehog` **MVP-F**; others MVP |
 | `sticker.leaf.leaf_1` … `leaf_12` | 12 | golden leaves; exact shapes and fills in rewards.md §7.3 (birch, oak, maple, clover, willow, aspen, rowan, fern, linden, water lily, chestnut, ginkgo). Draw as **SVG** from those coordinates; prompt for a reference: `A single <plant> leaf in warm gold <fill>, midrib and stem #8A5A1E, thick ink outline #243E30.` | **MVP-F** (daily quest is free) |
 
@@ -460,20 +471,20 @@ dart run tools/voice_lines.dart missing     # lists keys without a recording
 dart run tools/voice_lines.dart missing --strict az   # with --strict missing ones fail too; files that match no key always fail
 ```
 
-Key groups (1054 keys in total, all `uhu.*`):
+Key groups (1130 keys in total, all `uhu.*`):
 
 | Prefix | Lines | Content |
 |---|---|---|
-| `uhu.lesson.<chapter>.*` | 624 | board 74, bunny 59, beaver 69, elephant 64, fox 54, pony 52, lion 57, values 43, check 35, checkmate 28, special 31, draw 20, start 38 |
-| `uhu.minigame.*` | 189 | carrots 36, hide 36, battle 36, where 36, threats 18, mate 18, titles 6, common 2, hub 1 |
-| `uhu.sticker.*` | 106 | names, facts and hints of the 41 stickers |
+| `uhu.lesson.<chapter>.*` | 676 | board 74, bunny 59, beaver 69, elephant 64, fox 54, pony 52, lion 57, values 43, check 35, checkmate 28, special 31, draw 20, start 41, classic 49 |
+| `uhu.minigame.*` | 204 | carrots 36, hide 36, battle 36, where 36, threats 18, mate in one 23, mate in two 9, titles 7, common 2, hub 1 |
+| `uhu.sticker.*` | 111 | names, facts and hints of the 43 stickers |
 | `uhu.daily.*` | 47 | quest welcome, intros, hints, outros |
 | `uhu.common.*` | 27 | praise, try again, hints, carrot, oops, watch |
-| `uhu.map.*` | 21 | greetings, next, chapter titles, locked, idle |
+| `uhu.map.*` | 22 | greetings, next, chapter titles, locked, idle |
 | `uhu.rewards.*` | 10 | album, wardrobe, new rewards |
-| `uhu.board.*` | 6 | turns, check, promotion, game end |
+| `uhu.board.*` | 7 | turns, check (animals and real pieces), promotion, game end |
 | `uhu.costume.*` | 6 | five names + hint |
-| `uhu.play.*` | 6 | choose, hint, four opponent intros |
+| `uhu.play.*` | 8 | choose, hint, four opponent intros, animals or real pieces |
 | `uhu.theme.*` | 4 | three names + hint |
 | `uhu.bedtime.*` | 3 | bedtime lines |
 | `uhu.onboarding.*` | 3 | first launch |
@@ -507,19 +518,20 @@ package license with security review before adding it.
 
 | Group | Keys in manifest | New keys proposed | MVP-F |
 |---|---|---|---|
-| Pieces | 12 | 6 (`piece.sun.<animal>.asleep`) | all 18 |
+| Pieces (animals) | 12 | 6 (`piece.sun.<animal>.asleep`) | all 18 |
+| Pieces (real chess) | 12 | — | — |
 | Uhu + stump | 0 | 10 (`character.uhu.*` ×9, `map.stump`) | 8 |
 | Opponents | 4 | (Later: think / happy) | hedgehog |
-| Chapters | 13 | — | 3 |
-| Map | 0 | `map.background`, `map.glade.*` ×13, `map.tree.*` ×5, `map.bridge`, `map.stone` ×2, `map.bushes.sleeping`, `map.top_cap` = 24 | 3 glades |
+| Chapters | 14 | — | 3 |
+| Map | 0 | `map.background`, `map.glade.*` ×14, `map.tree.*` ×5, `map.bridge`, `map.stone` ×2, `map.bushes.sleeping`, `map.top_cap` = 25 | 3 glades |
 | Bedtime | 0 | 2 (`scene.bedtime`, `scene.bedtime.blanket`) | 2 |
-| Mini-game pictures | 6 | — | 2 |
+| Mini-game pictures | 7 | — | 2 |
 | App icon | — | 1 (`app.icon`, platform files) | 1 |
 | Decorations | 4 | — | 3 (highlight stays painted) |
-| Stickers | 41 | — | 23 |
+| Stickers | 43 | — | 23 |
 | Costumes / themes / reward glyphs | 5 / 3 / 4 | — | 5 / 0 / 4 |
 | Sound effects | 26 | 4 music (Later) | 26 |
-| Voice | 1054 lines (not manifest keys) | opponent and animal lines (Later) | see §6.3 |
+| Voice | 1130 lines (not manifest keys) | opponent and animal lines (Later) | see §6.3 |
 
 Before calling a swap done: the file is in `assets/`, the manifest entry has `kind`, `path`, `status: final`;
 `dart run tools/check_assets.dart` passes; pieces are still named correctly at 40 pt on all three board themes and

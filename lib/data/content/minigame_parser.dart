@@ -70,7 +70,9 @@ MinigameLevel parseMinigameLevel(String json, {required String source}) {
   }
   final toddler = modes.contains(AgeMode.toddler);
   if (toddler &&
-      (type == MinigameType.countThreats || type == MinigameType.mateInOne)) {
+      (type == MinigameType.countThreats ||
+          type == MinigameType.mateInOne ||
+          type == MinigameType.mateInTwo)) {
     l.fail('type', '${type.name} is junior-only');
   }
   final intro = [
@@ -158,6 +160,18 @@ MinigameLevel parseMinigameLevel(String json, {required String source}) {
       solution: solution,
     ),
     MinigameType.mateInOne => _mateInOne(
+      l,
+      id: id,
+      gameId: gameId,
+      modes: modes,
+      intro: intro,
+      position: position,
+      voice: voice,
+      stars: stars,
+      outro: outro,
+      solution: solution,
+    ),
+    MinigameType.mateInTwo => _mateInTwo(
       l,
       id: id,
       gameId: gameId,
@@ -447,6 +461,62 @@ MateInOneLevel _mateInOne(
     solution: solution,
     solutionMoves: [move],
     alternativeSolutions: List.unmodifiable(alts),
+  );
+}
+
+MateInTwoLevel _mateInTwo(
+  JsonFields l, {
+  required String id,
+  required String gameId,
+  required Set<AgeMode> modes,
+  required List<String> intro,
+  required Position position,
+  required TaskVoice voice,
+  required StarThresholds stars,
+  required String outro,
+  required List<String> solution,
+}) {
+  if (solution.length != 2) {
+    l.fail('solution', 'mateInTwo needs exactly two UCI moves');
+  }
+  final script = [
+    for (final (i, v) in l.list('opponentScript').indexed)
+      v.string('opponentScript[$i]'),
+  ];
+  if (script.length != 1) {
+    l.fail('opponentScript', 'mateInTwo needs exactly one UCI reply');
+  }
+  final moves = _parseUciList(solution, 'solution');
+  final reply = _parseUciList(script, 'opponentScript').single;
+  if (!position.isLegal(moves.first)) {
+    l.fail('solution', '${solution.first} is illegal');
+  }
+  if (!position.forcesMate(moves.first, within: 2)) {
+    l.fail('solution', '${solution.first} does not force mate in two');
+  }
+  final afterFirst = position.play(moves.first);
+  if (!afterFirst.isLegal(reply)) {
+    l.fail('opponentScript', '${script.single} is illegal');
+  }
+  final afterReply = afterFirst.play(reply);
+  if (!afterReply.isLegal(moves.last) ||
+      !afterReply.play(moves.last).isCheckmate) {
+    l.fail('solution', '${solution.last} does not mate');
+  }
+  return MateInTwoLevel(
+    id: id,
+    gameId: gameId,
+    ageModes: modes,
+    titleVoiceKey: l.voiceKey('titleVoiceKey'),
+    intro: intro,
+    position: position,
+    voice: voice,
+    stars: stars,
+    outro: outro,
+    solution: solution,
+    finish: _parseVoice(l.obj('finish')),
+    solutionMoves: moves,
+    reply: reply,
   );
 }
 

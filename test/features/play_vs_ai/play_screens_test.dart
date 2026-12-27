@@ -15,6 +15,7 @@ import 'package:chess_paws/features/map/map_screen.dart';
 import 'package:chess_paws/features/play_vs_ai/forest_opponent.dart';
 import 'package:chess_paws/features/play_vs_ai/game_screen.dart';
 import 'package:chess_paws/features/play_vs_ai/opponents_screen.dart';
+import 'package:chess_paws/features/play_vs_ai/piece_set_switch.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -442,4 +443,173 @@ void main() {
       );
     }
   }
+
+  group('real chess pieces (D-036)', () {
+    Finder toClassic() => find.bySemanticsLabel('Show real chess pieces');
+    Finder toAnimals() => find.bySemanticsLabel('Show the animals');
+
+    PieceSet shown(WidgetTester tester) =>
+        PieceSetScope.of(tester.element(find.byType(ChessBoard)));
+
+    Future<PieceSet> saved() async =>
+        (await container
+                .read(settingsRepositoryProvider)
+                .load(kDefaultProfileId))
+            .pieces;
+
+    testWidgets('the switch changes the board, speaks and is kept', (
+      tester,
+    ) async {
+      await boot(tester);
+      await go(tester, AppRoutes.playAgainst('hedgehog'));
+      expect(shown(tester), PieceSet.animals);
+      expect(tester.getSize(toClassic()).height, greaterThanOrEqualTo(48));
+
+      await tester.tap(toClassic());
+      await advance(tester, 1);
+      expect(shown(tester), PieceSet.classic);
+      expect(find.bySemanticsLabel('a1, Sun rook'), findsOneWidget);
+      expect(voice.keys.last, 'uhu.play.pieces.classic');
+      expect(await saved(), PieceSet.classic);
+
+      // The next game opens the same way, and back again.
+      await go(tester, AppRoutes.playAgainst('wolf'));
+      expect(shown(tester), PieceSet.classic);
+      await tester.tap(toAnimals());
+      await advance(tester, 1);
+      expect(shown(tester), PieceSet.animals);
+      expect(voice.keys.last, 'uhu.play.pieces.animals');
+      expect(await saved(), PieceSet.animals);
+    });
+
+    testWidgets('switching in the middle of a game keeps the game', (
+      tester,
+    ) async {
+      await boot(tester, replies: ['e7e5']);
+      await go(tester, AppRoutes.playAgainst('hedgehog'));
+      await play(tester, 'e2e4');
+      final position = board(tester).position;
+      await tester.tap(toClassic());
+      await advance(tester, 1);
+      expect(board(tester).position, position);
+      expect(board(tester).enabled, isTrue);
+    });
+
+    testWidgets('in check Uhu names the king, not the Lion', (tester) async {
+      await boot(tester, replies: ['e7e5', 'd8h4']);
+      await go(tester, AppRoutes.playAgainst('hedgehog'));
+      await tester.tap(toClassic());
+      await play(tester, 'f2f4');
+      await play(tester, 'a2a3');
+      expect(voice.keys.last, 'uhu.board.check.classic');
+      voice.said.clear();
+      await tester.tap(find.byTooltip('Listen again'));
+      await advance(tester, 0.5);
+      expect(voice.keys, ['uhu.board.check.classic']);
+    });
+
+    testWidgets('3–5: no switch, animals even if the setting is on', (
+      tester,
+    ) async {
+      await boot(tester, mode: AgeMode.toddler);
+      await container
+          .read(settingsRepositoryProvider)
+          .setPieces(kDefaultProfileId, PieceSet.classic);
+      await go(tester, AppRoutes.playAgainst('hedgehog'));
+      expect(shown(tester), PieceSet.animals);
+      expect(find.byType(PieceSetSwitch), findsNothing);
+    });
+
+    testWidgets('the game lesson opens with real pieces and does not change '
+        'the other games', (tester) async {
+      await boot(tester);
+      final catalog = await container.read(contentCatalogProvider.future);
+      await container
+          .read(progressRepositoryProvider)
+          .completeAll(
+            kDefaultProfileId,
+            catalog
+                .lessonSequence(AgeMode.junior)
+                .takeWhile((id) => id != 'classic_j4'),
+          );
+      await go(tester, AppRoutes.lesson('classic_j4'));
+      expect(shown(tester), PieceSet.classic);
+      expect(voice.keys, contains('uhu.lesson.classic.j4.intro'));
+      expect(await saved(), PieceSet.animals);
+      await go(tester, AppRoutes.playAgainst('hedgehog'));
+      expect(shown(tester), PieceSet.animals);
+    });
+
+    testWidgets('Repeat does not talk about a look that is gone', (
+      tester,
+    ) async {
+      await boot(tester);
+      final catalog = await container.read(contentCatalogProvider.future);
+      await container
+          .read(progressRepositoryProvider)
+          .completeAll(
+            kDefaultProfileId,
+            catalog
+                .lessonSequence(AgeMode.junior)
+                .takeWhile((id) => id != 'classic_j4'),
+          );
+      await go(tester, AppRoutes.lesson('classic_j4'));
+      Future<List<String>> repeat() async {
+        voice.said.clear();
+        await tester.tap(find.byTooltip('Listen again'));
+        await advance(tester, 0.5);
+        return voice.keys;
+      }
+
+      expect(await repeat(), contains('uhu.lesson.classic.j4.intro'));
+      await tester.tap(toAnimals());
+      await advance(tester, 1);
+      expect(await repeat(), [ForestOpponent.hedgehog.introKey]);
+    });
+
+    testWidgets('the switch after the end does not interrupt the praise', (
+      tester,
+    ) async {
+      await boot(tester, replies: ['e7e5', 'b8c6', 'g8f6']);
+      await go(tester, AppRoutes.playAgainst('hedgehog'));
+      for (final m in ['e2e4', 'd1h5', 'f1c4', 'h5f7']) {
+        await play(tester, m);
+      }
+      expect(find.byType(GameEndOverlay), findsOneWidget);
+      voice.said.clear();
+      await tester.tap(toClassic());
+      await advance(tester, 1);
+      expect(shown(tester), PieceSet.classic);
+      expect(voice.keys, isNot(contains('uhu.play.pieces.classic')));
+    });
+
+    for (final (name, size) in [
+      ('', const Size(402, 874)),
+      ('_small', const Size(320, 568)),
+    ]) {
+      testWidgets('goldens: a game with real pieces$name', (tester) async {
+        await boot(
+          tester,
+          locale: const Locale('ru'),
+          replies: ['d7d5', 'd8d5', 'd5a2'],
+        );
+        tester.view.physicalSize = size * 3;
+        tester.view.devicePixelRatio = 3;
+        await go(tester, AppRoutes.playAgainst('hedgehog'));
+        for (final uci in ['e2e4', 'e4d5', 'b1c3']) {
+          await play(tester, uci);
+        }
+        await tester.tap(find.byType(PieceSetSwitch));
+        await advance(tester, 1);
+        // The restart question makes the bottom row its widest.
+        await tester.tap(find.byIcon(Icons.replay_rounded));
+        await advance(tester, 0.5);
+        expect(tester.takeException(), isNull);
+        await expectLater(
+          find.byType(GameScreen),
+          matchesGoldenFile('goldens/game_classic$name.png'),
+        );
+      });
+    }
+  });
 }

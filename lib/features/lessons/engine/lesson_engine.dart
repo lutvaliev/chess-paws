@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/board/board_decoration_kind.dart';
+import 'package:chess_paws/core/board/piece_set.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/voice/voice_service.dart';
 import 'package:chess_paws/data/content/content_models.dart';
@@ -195,6 +196,7 @@ class LessonEngine {
   Set<Square> _glow = const {};
   Set<Square> _decoCarrots = const {};
   List<Square> _highlights = const [];
+  PieceSet _pieces = PieceSet.animals;
   Square? _demoCursor;
   TapTaskRuntime? _tap;
   MoveTaskRuntime? _move;
@@ -439,6 +441,7 @@ class LessonEngine {
         if (d.kind == DecorationKind.carrot) ...d.squares,
     };
     _highlights = const [];
+    _pieces = task.board.pieces;
     _demoCursor = null;
     _stepMistakes = 0;
     _encourageIndex = 0;
@@ -498,6 +501,7 @@ class LessonEngine {
   Future<void> _runDemo(WatchTask task, int gen) async {
     for (final step in task.steps) {
       _highlights = step.highlight;
+      _pieces = step.pieces ?? _pieces;
       _emit();
       await _voice.say([step.voice], remember: false);
       if (gen != _gen) return;
@@ -802,6 +806,7 @@ class LessonEngine {
       showCoordinates: _coordinates(task),
       orientation: task?.board.orientation ?? TaskOrientation.sunAtBottom,
       promotion: task?.board.promotion ?? PromotionOption.auto,
+      pieces: _pieces,
       playVisible: _phase == LessonPhase.intro && _playVisible,
       carrotsTotal: task is CollectCarrotsTask ? task.carrots.length : 0,
       carrotsCollected: task is CollectCarrotsTask && _move != null

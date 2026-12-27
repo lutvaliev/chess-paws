@@ -65,6 +65,16 @@ Everything is described in `docs/store/README.md`: listing texts (en, ru, az), t
 
 **Before publishing:** the texts and the review note promise Uhu's voice, and there are no recordings yet; phones have no Azerbaijani voice. See `docs/store/README.md`.
 
+## Mate in two (2026-12-27)
+
+Branch `mate-in-two`, D-035: the mini-game `mate_in_two` (six levels), levels 4–8 of `mate_in_one`, exact mate checks in `lib/chess/src/mate.dart`, a new sticker. Level 1 was played on the iPad Air simulator with misses, hint, reply and reward. The new Azerbaijani lines need the native speaker's check (GLOSSARY item 46). `docs/screenshots/minigames.png` in the README still shows the older list.
+
+## The bridge to real chess (2026-12-27)
+
+Same branch, D-036: chapter 14 `classic` (`classic_j1`–`classic_j4`), classic pieces (`lib/core/board/piece_set.dart`, `painters/classic_shapes.dart`), the switch in 6–10 games (`piece_set_switch.dart`), database schema v5. New optional lesson fields: `board.pieces`, `steps[].pieces`, `game.pieces` (LESSON_SCHEMA). The new Azerbaijani lines need the native speaker's check (GLOSSARY §2a, item 47).
+
+Still missing from the brief: a switch for board coordinates in the settings, music.
+
 ## Plan for the next session
 
 In this order; ask the owner before each new stage (CLAUDE.md §7).
@@ -86,7 +96,7 @@ The owner changed the order (D-028): **go straight to Stage 10. Do not start Sta
 
 What Stage 10 contains (brief §3.1, §5, §6, §9):
 
-1. **The chapters, 1–13, are all built.** Ages 3–5 get a subset of chapters 1–8 on small boards; chapters 9–13 are 6–10 only (brief §3.1). Chapter 13 ends with a real game against the Hedgehog (`start_j4`, a game lesson; owner's choice).
+1. **The chapters, 1–14, are all built.** Ages 3–5 get a subset of chapters 1–8 on small boards; chapters 9–14 are 6–10 only (brief §3.1). Chapter 13 ends with a real game against the Hedgehog (`start_j4`, a game lesson; owner's choice), chapter 14 is the bridge to real pieces (D-036).
 2. **`docs/ASSET_PROMPTS.md` is written** (branch `cursor/stage-10-asset-prompts-5581`): style prefix and palette, prompts for every manifest key plus proposed new keys (Uhu poses, map pieces, bedtime scene, sleeping pieces, app icon), sound briefs, Uhu's voice per language, each item tagged MVP-F (free tier), MVP or Later. Owner's decisions (D-029): a human voice actor for az, TTS for ru and en; the app icon is Uhu over a checkerboard. Its §9 still lists questions for the flutter-developer: piece/costume layering and how much of a sticker a final file replaces. Mini-game icons are now manifest keys and the asset check covers them.
 3. **Voice-line export in `tools/` is built** (branch `cursor/stage-10-asset-tools-5581`): `dart run tools/voice_lines.dart export` writes `build/voice_lines.csv` (key, az, ru, en, notes, recorded per language); `dart run tools/voice_lines.dart missing [--strict] [az] [ru] [en]` lists keys without a recording and fails on recordings whose name matches no key (D-008).
 4. **Asset check in `tools/` is built:** `dart run tools/check_assets.dart` fails when a manifest file is missing or content uses a key the manifest lacks, warns about unused files and counts placeholders per kind. `test/tools/tools_test.dart` runs the same check on the shipped assets.

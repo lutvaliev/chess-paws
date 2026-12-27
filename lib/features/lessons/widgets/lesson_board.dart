@@ -65,33 +65,36 @@ class LessonBoard extends ConsumerWidget {
         : ref.watch(boardThemeProvider);
     return BoardThemeScope(
       themeId: themeId,
-      child: ChessBoard(
-        position: position,
-        lastMove: state.lastMove,
-        orientation: state.orientation == TaskOrientation.moonAtBottom
-            ? BoardOrientation.moonAtBottom
-            : BoardOrientation.sunAtBottom,
-        interactiveSides: interaction == BoardInteraction.move
-            ? (position.sideToMove == Side.white
-                  ? InteractiveSides.sun
-                  : InteractiveSides.moon)
-            : InteractiveSides.none,
-        ageMode: mode,
-        showCoordinates: state.showCoordinates,
-        glowSquares: state.glowSquares,
-        decorations: decorations,
-        decorationLabels: labels,
-        promotionPolicy: promotion == null ? null : FixedPromotion(promotion),
-        enabled: state.boardEnabled,
-        tapMode: interaction == BoardInteraction.tap,
-        onSquareTap: controller.onSquareTap,
-        onMove: controller.onMove,
-        onIllegalAttempt: controller.onIllegalAttempt,
-        onPieceHasNoMoves: controller.onPieceHasNoMoves,
-        onMoveAnimationEnd: controller.onMoveAnimationEnd,
-        acceptMove: state.acceptMove,
-        movableSquares: state.movableSquares,
-        signals: controller.signals,
+      child: PieceSetScope(
+        pieces: state.pieces,
+        child: ChessBoard(
+          position: position,
+          lastMove: state.lastMove,
+          orientation: state.orientation == TaskOrientation.moonAtBottom
+              ? BoardOrientation.moonAtBottom
+              : BoardOrientation.sunAtBottom,
+          interactiveSides: interaction == BoardInteraction.move
+              ? (position.sideToMove == Side.white
+                    ? InteractiveSides.sun
+                    : InteractiveSides.moon)
+              : InteractiveSides.none,
+          ageMode: mode,
+          showCoordinates: state.showCoordinates,
+          glowSquares: state.glowSquares,
+          decorations: decorations,
+          decorationLabels: labels,
+          promotionPolicy: promotion == null ? null : FixedPromotion(promotion),
+          enabled: state.boardEnabled,
+          tapMode: interaction == BoardInteraction.tap,
+          onSquareTap: controller.onSquareTap,
+          onMove: controller.onMove,
+          onIllegalAttempt: controller.onIllegalAttempt,
+          onPieceHasNoMoves: controller.onPieceHasNoMoves,
+          onMoveAnimationEnd: controller.onMoveAnimationEnd,
+          acceptMove: state.acceptMove,
+          movableSquares: state.movableSquares,
+          signals: controller.signals,
+        ),
       ),
     );
   }

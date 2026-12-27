@@ -6,6 +6,7 @@ import 'package:chess_paws/core/board/board_geometry.dart';
 import 'package:chess_paws/core/board/costume.dart';
 import 'package:chess_paws/core/board/painters/animal_piece_painter.dart';
 import 'package:chess_paws/core/board/painters/board_squares_painter.dart';
+import 'package:chess_paws/core/board/piece_set_scope.dart';
 import 'package:chess_paws/core/board/widgets/piece_visual.dart';
 import 'package:chess_paws/core/theme/chess_paws_colors.dart';
 import 'package:flutter/widgets.dart';
@@ -59,6 +60,7 @@ class _CaptureGhostState extends State<CaptureGhost>
     final s = widget.squareSize;
     final colors = ChessPawsColors.of(context);
     final costume = CostumeScope.of(context);
+    final pieces = PieceSetScope.of(context);
     return Positioned(
       left: widget.topLeft.dx,
       top: widget.topLeft.dy,
@@ -75,6 +77,7 @@ class _CaptureGhostState extends State<CaptureGhost>
                 piece: widget.piece,
                 colors: colors,
                 costume: costume,
+                pieces: pieces,
               ),
             );
             if (widget.reduceMotion) {

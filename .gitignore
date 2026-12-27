@@ -45,3 +45,6 @@ android/gradlew.bat
 android/gradle/wrapper/gradle-wrapper.jar
 **/GeneratedPluginRegistrant.java
 test/**/failures/
+
+# Flutter tool crash reports (contain local paths)
+flutter_*.log

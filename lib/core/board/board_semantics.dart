@@ -1,6 +1,7 @@
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/board/board_decoration_kind.dart';
 import 'package:chess_paws/core/board/board_types.dart';
+import 'package:chess_paws/core/board/piece_set.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/foundation.dart';
 
@@ -17,6 +18,19 @@ String animalName(AppLocalizations l10n, PieceType type) => switch (type) {
   PieceType.knight => l10n.piecePony,
   PieceType.pawn => l10n.pieceBunny,
 };
+
+/// Localized name of a piece in [pieces]: "Beaver" or "rook".
+String pieceName(AppLocalizations l10n, PieceType type, PieceSet pieces) =>
+    pieces == PieceSet.animals
+    ? animalName(l10n, type)
+    : switch (type) {
+        PieceType.king => l10n.pieceKing,
+        PieceType.queen => l10n.pieceQueen,
+        PieceType.rook => l10n.pieceRook,
+        PieceType.bishop => l10n.pieceBishop,
+        PieceType.knight => l10n.pieceKnight,
+        PieceType.pawn => l10n.piecePawn,
+      };
 
 /// What a screen reader says about one square (§9).
 @immutable
@@ -51,6 +65,7 @@ SquareSemantics describeSquare({
   required bool lastMove,
   required bool movable,
   bool tapMode = false,
+  PieceSet pieces = PieceSet.animals,
   List<String> extras = const [],
 }) {
   final label = piece == null
@@ -58,7 +73,7 @@ SquareSemantics describeSquare({
       : l10n.boardSquareOccupied(
           square.name,
           teamId(piece.side),
-          animalId(piece.type),
+          pieceId(piece.type, pieces),
         );
   final hints = [
     if (selected) l10n.boardHintSelected,
@@ -81,30 +96,36 @@ SquareSemantics describeSquare({
 }
 
 /// Live-region announcement after [info] was played, resulting in [after].
-String announceMove(AppLocalizations l10n, MoveInfo info, Position after) {
+String announceMove(
+  AppLocalizations l10n,
+  MoveInfo info,
+  Position after, {
+  PieceSet pieces = PieceSet.animals,
+}) {
+  String id(PieceType type) => pieceId(type, pieces);
   final team = teamId(info.piece.side);
   final String main;
   if (info.isCastling) {
     main = l10n.boardAnnounceCastle(team);
   } else if (info.isPromotion) {
-    main = l10n.boardAnnouncePromote(animalId(info.move.promotion!));
+    main = l10n.boardAnnouncePromote(id(info.move.promotion!));
   } else if (info.isCapture) {
     main = l10n.boardAnnounceCapture(
       team,
-      animalId(info.piece.type),
-      animalId(info.capturedPiece!.type),
+      id(info.piece.type),
+      id(info.capturedPiece!.type),
       info.move.to.name,
     );
   } else {
     main = l10n.boardAnnounceMove(
       team,
-      animalId(info.piece.type),
+      id(info.piece.type),
       info.move.to.name,
     );
   }
   if (info.givesCheck) {
     final checked = teamId(info.piece.side.opposite);
-    return '$main. ${l10n.boardAnnounceCheck(checked)}';
+    return '$main. ${l10n.boardAnnounceCheck(checked, id(PieceType.king))}';
   }
   return main;
 }

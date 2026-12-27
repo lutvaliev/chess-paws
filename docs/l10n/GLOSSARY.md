@@ -43,6 +43,22 @@ Russian agreement: Солнечный/Лунный + Лев, Бобёр, Сло�
 Azerbaijani: team + animal is an izafet ("Günəş Şiri" = the Sun's Lion). "Fil balası" already carries
 the possessive suffix, so it stays "Günəş Fil balası" (no double suffix).
 
+## 2a. Real chess pieces (chapter `classic` and the switch in games, D-036)
+
+Ordinary words, so lowercase inside a sentence; the team stays capitalized in screen-reader text
+("Солнечная ладья") and lowercase in voice lines ("солнечных коней"). Used only while the board shows real pieces.
+
+| Animal | en | ru (nom / acc / instr) | gender ru | az (base / with team / acc / dat) |
+|---|---|---|---|---|
+| Lion | king | король / короля / королём | m | şah / Günəş şahı / şahı / şaha |
+| Fox | queen | ферзь / ферзя / ферзём | m | vəzir / Günəş vəziri / vəziri / vəzirə |
+| Beaver | rook | ладья / ладью / ладьёй | f | top / Günəş topu / topu / topa |
+| Little elephant | bishop | слон / слона / слоном | m | fil / Günəş fili / fili / filə |
+| Pony | knight | конь / коня / конём | m | at / Günəş atı / atı / ata |
+| Bunny | pawn | пешка / пешку / пешкой | f | piyada / Günəş piyadası / piyadanı / piyadaya |
+
+The cross on the king is a "little plus" (плюсик, üstəgəl): a word for the shape only.
+
 ## 3. Board and game words
 
 | Concept | en | ru | az | Notes |
@@ -243,6 +259,12 @@ Bedtime copy for the child never says: time is up, enough, no more, you must, ni
     **Bu səhifə {date} tarixindən qüvvədədir** for "This page is in effect from {date}".
 45. **hansı ekranın açıq olduğunu yadda saxlaya bilər** for "may remember which screen was open", and
     **son tətbiqlər siyahısı** for "the list of recent apps" (privacy page).
+46. Mate puzzles: **cığırı qoruyur** ("guards a path"), **Şirinin yeri dardır** ("the Lion is squeezed in"),
+    **küncdən çıxarmaq** ("to lure out of the corner") and **iki gedişə qalib gəl** ("win in two moves").
+47. Real chess (chapter 14): **üstəgəl** for the plus-shaped cross on the king, **kürəciklər** for the balls on the
+    queen's crown, **sivri papaq** for the bishop's hat, **Fil eynilə Fil balası kimi gedir** ("the bishop
+    moves just like the Little elephant"), **Ay şahı şah altındadır** ("the Moon king is in check"), and
+    **Günəş üçün oynayırsan** ("you play for the Sun").
 
 ## 7. Screen reader / UI notes (Stage 3)
 

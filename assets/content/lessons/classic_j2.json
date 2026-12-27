@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "id": "classic_j2",
+  "chapterId": "classic",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.classic.j2.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.classic.j2.intro"
+  ],
+  "tasks": [
+    {
+      "id": "meet",
+      "type": "watch",
+      "position": {
+        "placement": "5/5/1KQP1/5/5",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.classic.j2.meet_1",
+          "highlight": [
+            "b3",
+            "c3",
+            "d3"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.classic.j2.meet_2",
+          "pieces": "classic",
+          "highlight": [
+            "b3"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.classic.j2.meet_3",
+          "highlight": [
+            "c3"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.classic.j2.meet_4",
+          "highlight": [
+            "d3"
+          ]
+        }
+      ],
+      "solution": []
+    },
+    {
+      "id": "find_king",
+      "type": "tapSquares",
+      "position": {
+        "placement": "5/1Q3/3K1/1P3/5",
+        "sideToMove": "white"
+      },
+      "board": {
+        "pieces": "classic"
+      },
+      "targets": [
+        "d3"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.classic.j2.find_king",
+        "hint": "uhu.lesson.classic.j2.find_king_hint"
+      },
+      "solution": [
+        "d3"
+      ]
+    },
+    {
+      "id": "find_queen",
+      "type": "tapSquares",
+      "position": {
+        "placement": "1k3/5/3q1/1p3/5",
+        "sideToMove": "white"
+      },
+      "board": {
+        "pieces": "classic"
+      },
+      "targets": [
+        "d3"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.classic.j2.find_queen",
+        "hint": "uhu.lesson.classic.j2.find_queen_hint"
+      },
+      "solution": [
+        "d3"
+      ]
+    },
+    {
+      "id": "queen_flag",
+      "type": "reachSquare",
+      "position": {
+        "placement": "5/5/5/5/1Q3",
+        "sideToMove": "white"
+      },
+      "board": {
+        "pieces": "classic"
+      },
+      "piece": "b1",
+      "target": "e4",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.classic.j2.queen_flag",
+        "hint": "uhu.lesson.classic.j2.queen_flag_hint"
+      },
+      "solution": [
+        "b1e4"
+      ]
+    },
+    {
+      "id": "pawn_take",
+      "type": "capture",
+      "position": {
+        "placement": "5/5/1n1r1/2P2/5",
+        "sideToMove": "white"
+      },
+      "board": {
+        "pieces": "classic"
+      },
+      "targets": [
+        "d3"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.classic.j2.pawn_take",
+        "hint": "uhu.lesson.classic.j2.pawn_take_hint"
+      },
+      "solution": [
+        "c2d3"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.classic.j2.outro"
+}

@@ -11,6 +11,7 @@ import 'package:chess_paws/core/board/costume.dart';
 import 'package:chess_paws/core/board/painters/animal_piece_painter.dart';
 import 'package:chess_paws/core/board/painters/board_squares_painter.dart';
 import 'package:chess_paws/core/board/piece_identity.dart';
+import 'package:chess_paws/core/board/piece_set_scope.dart';
 import 'package:chess_paws/core/board/widgets/board_overlays.dart';
 import 'package:chess_paws/core/board/widgets/piece_sprite.dart';
 import 'package:chess_paws/core/board/widgets/piece_visual.dart';
@@ -31,6 +32,7 @@ export 'package:chess_paws/core/board/board_signals.dart';
 export 'package:chess_paws/core/board/board_theme_scope.dart';
 export 'package:chess_paws/core/board/board_types.dart';
 export 'package:chess_paws/core/board/costume.dart';
+export 'package:chess_paws/core/board/piece_set_scope.dart';
 export 'package:chess_paws/core/board/widgets/board_decoration.dart';
 
 /// The shared chess board (D-014, spec: docs/ux/board.md).
@@ -210,6 +212,8 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
   final List<VoidCallback> _deferred = [];
 
   bool get _reduceMotion => MediaQuery.disableAnimationsOf(context);
+
+  PieceSet get _pieces => PieceSetScope.of(context);
 
   PromotionPolicy get _policy =>
       widget.promotionPolicy ?? PromotionPolicy.forAge(widget.ageMode);
@@ -595,7 +599,12 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
       });
     if (reduce) signalEnd();
     _announce(
-      announceMove(AppLocalizations.of(context), info, widget.position),
+      announceMove(
+        AppLocalizations.of(context),
+        info,
+        widget.position,
+        pieces: _pieces,
+      ),
     );
   }
 
@@ -973,6 +982,7 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
     if (piece == null) return const SizedBox.shrink();
     final colors = ChessPawsColors.of(context);
     final costume = CostumeScope.of(context);
+    final pieces = _pieces;
     const scale = 1.3;
     return ValueListenableBuilder<Offset?>(
       key: const ValueKey('drag-layer'),
@@ -992,6 +1002,7 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
                 colors: colors,
                 lift: 1,
                 costume: costume,
+                pieces: pieces,
               ),
             ),
           ),
@@ -1017,6 +1028,7 @@ class _ChessBoardState extends ConsumerState<ChessBoard>
         () {
           final info = describeSquare(
             l10n: l10n,
+            pieces: _pieces,
             square: square,
             piece: position.pieceAt(square),
             selected: square == selected,

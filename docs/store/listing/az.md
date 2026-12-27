@@ -32,8 +32,8 @@ Dovşancıq şahmatdakı piyada kimi irəli hoppanır. Qunduz şahmatdakı top k
 • 6–10 yaş: qısa mətnlər və mat, qalaqurma və pat da daxil olmaqla bütün qaydalar.
 
 TƏTBİQDƏ NƏ VAR
-• 13 fəsildə 57 qısa dərs (3–5 yaş üçün 19, 6–10 yaş üçün 38): ilk xanadan ilk əsl oyuna qədər
-• 6 mini-oyun (4-ü 3–5 yaş üçün də var): yerkökü yığmaq, Şiri gizlətmək, dovşancıqların döyüşü və başqaları
+• 14 fəsildə 61 qısa dərs (3–5 yaş üçün 19, 6–10 yaş üçün 42): ilk xanadan klassik fiqurlarla oyuna qədər
+• 7 mini-oyun (4-ü 3–5 yaş üçün də var): yerkökü yığmaq, Şiri gizlətmək, dovşancıqların döyüşü və başqaları
 • Əsl oyunlar üçün 4 meşə rəqibi: mehriban Kirpidən tutmuş güclü Ayıya qədər
 • Hər gün üçün kiçik tapşırıq
 • Stikerlər, heyvanlar üçün geyimlər və yeni taxtalar: uşaq bunların hamısını oynayaraq qazanır

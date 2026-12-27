@@ -174,6 +174,8 @@ class MinigameController extends ChangeNotifier {
     final key = _state.spokenKey;
     if (key != null && (result.softLost || result.cue == MinigameCue.miss)) {
       await _say(key, kind: VoiceLineKind.feedback);
+    } else if (key != null && result.newTask) {
+      await _say(key);
     }
   }
 

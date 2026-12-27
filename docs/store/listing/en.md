@@ -45,8 +45,8 @@ TWO AGE MODES
 • Ages 6–10: short texts and the full rules, up to checkmate, castling and stalemate.
 
 WHAT IS INSIDE
-• 57 short lessons in 13 chapters (19 for ages 3–5, 38 for ages 6–10), from the first square to the first real game
-• 6 mini-games (4 of them for ages 3–5 too): collect the carrots, hide the Lion, Bunny battle and more
+• 61 short lessons in 14 chapters (19 for ages 3–5, 42 for ages 6–10), from the first square to a game with classic chess pieces
+• 7 mini-games (4 of them for ages 3–5 too): collect the carrots, hide the Lion, Bunny battle and more
 • 4 forest friends to play full games with, from the easygoing Hedgehog to the strong Bear
 • A small quest every day
 • Stickers, costumes for the animals and new boards, all earned by playing

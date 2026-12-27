@@ -1,5 +1,7 @@
+import 'dart:convert';
 import 'dart:io';
 
+import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/voice/voice_lines.dart';
 import 'package:chess_paws/data/content/minigame_models.dart';
@@ -113,6 +115,84 @@ void main() {
         expectSolvable(level);
       });
     }
+  });
+
+  group('mate puzzles', () {
+    test('mate in one: exactly one mating move', () {
+      for (final l in levels.values.whereType<MateInOneLevel>()) {
+        final mates = l.position.matingMoves(within: 1);
+        expect([for (final m in mates) m.uci], l.solution, reason: l.id);
+      }
+    });
+
+    test('mate in two: no faster mate and exactly one first move', () {
+      final puzzles = levels.values.whereType<MateInTwoLevel>();
+      expect(puzzles, hasLength(6));
+      for (final l in puzzles) {
+        expect(l.position.matingMoves(within: 1), isEmpty, reason: l.id);
+        expect(
+          l.position.matingMoves(within: 2),
+          [l.solutionMoves.first],
+          reason: l.id,
+        );
+      }
+    });
+
+    test('mate in two: one mating move after every reply', () {
+      for (final l in levels.values.whereType<MateInTwoLevel>()) {
+        final after = l.position.play(l.solutionMoves.first);
+        for (final reply in after.legalMoves) {
+          expect(
+            after.play(reply).matingMoves(within: 1),
+            hasLength(1),
+            reason: '${l.id} ${reply.uci}',
+          );
+        }
+      }
+    });
+
+    test('the parser turns down a broken mate in two', () {
+      final json =
+          jsonDecode(
+                File(
+                  '$_contentDir/minigames/mate2_j2.json',
+                ).readAsStringSync(),
+              )
+              as Map<String, Object?>;
+      void rejects(Map<String, Object?> change) => expect(
+        () => parseMinigameLevel(
+          jsonEncode({...json, ...change}),
+          source: 'broken.json',
+        ),
+        throwsA(isA<ContentException>()),
+        reason: '$change',
+      );
+      rejects({
+        'solution': ['e2e8'],
+      });
+      rejects({
+        'solution': ['e2e7', 'e1e8'],
+      });
+      rejects({
+        'solution': ['e2e8', 'e1e7'],
+      });
+      rejects({'opponentScript': <String>[]});
+      rejects({
+        'opponentScript': ['g8f8'],
+      });
+      rejects({
+        'ageModes': ['toddler'],
+      });
+      rejects({'finish': null});
+    });
+
+    test('no position is used twice', () {
+      final seen = <String>{};
+      for (final l in levels.values) {
+        if (l is! MateInOneLevel && l is! MateInTwoLevel) continue;
+        expect(seen.add(l.position.toFen()), isTrue, reason: l.id);
+      }
+    });
   });
 
   test('toddler boards stay within 5×5', () {

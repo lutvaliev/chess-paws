@@ -9,6 +9,8 @@
 /// * `RuleSet` — castling / en passant / pawn double step switches (D-004).
 /// * `ComputerPlayer` / `AiLevel` — the computer opponent and hints, built
 ///   on `MoveSearch` (alpha-beta, node-limited, deterministic).
+/// * `ForcedMate` — exact "mate within n moves" checks on a `Position`, for
+///   puzzles.
 /// * `MoveInfo` — what a move does (`Position.describe`), for the board UI.
 ///
 /// One-sided lessons and mini-games use `Position.playKeepingTurn` (the same

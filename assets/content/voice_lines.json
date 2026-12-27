@@ -26,6 +26,12 @@
       "az": "Vay! Şir təhlükədədir. Gəl ona kömək edək!",
       "notes": "board.md: check. Soft 'in danger' wording (glossary), surprised not scary. Both age modes; toddler-safe (max 10 words)."
     },
+    "uhu.board.check.classic": {
+      "en": "Oh! The king is in danger. Let's help him!",
+      "ru": "Ой! Королю грозит опасность. Давай ему поможем!",
+      "az": "Vay! Şah təhlükədədir. Gəl ona kömək edək!",
+      "notes": "As uhu.board.check, when the board shows real chess pieces. junior (6-10): short, friendly; also shown as a caption."
+    },
     "uhu.board.game_end.draw": {
       "en": "Nobody won. Both teams played so well!",
       "ru": "Ничья! Обе команды сыграли здорово!",
@@ -2132,6 +2138,300 @@
       "az": "Günəş Şiri aşağıdakı sıranı qoruyur. Yuxarı cığırda şah elan et.",
       "notes": "Hint after the 1st miss. Gentle, gives a clue, not the answer. junior (6-10): short, friendly; also shown as a caption."
     },
+    "uhu.lesson.classic.j1.find_rook": {
+      "en": "Where is the rook? Tap it.",
+      "ru": "Где ладья? Нажми на неё.",
+      "az": "Top haradadır? Ona toxun.",
+      "notes": "Instruction of the task. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j1.find_rook_hint": {
+      "en": "It looks like a tower.",
+      "ru": "Она похожа на башню.",
+      "az": "O, qalaya oxşayır.",
+      "notes": "Hint after the first miss. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j1.intro": {
+      "en": "You know all the animals. In a real chess set, the pieces look different.",
+      "ru": "Ты знаешь всех зверят. А в настоящих шахматах фигуры выглядят иначе.",
+      "az": "Sən bütün heyvanları tanıyırsan. Əsl şahmatda isə fiqurlar başqa cür görünür.",
+      "notes": "Lesson intro: the bridge from the animals to a real chess set. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j1.intro_2": {
+      "en": "But they move in just the same way!",
+      "ru": "Но ходят они точно так же!",
+      "az": "Amma onlar eyni cür gedir!",
+      "notes": "Second intro line. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j1.knight_flag": {
+      "en": "The knight jumps like the Pony. Take it to the flag.",
+      "ru": "Конь прыгает как Пони. Проведи его к флажку.",
+      "az": "At Poni kimi tullanır. Onu bayrağa apar.",
+      "notes": "Instruction of the task. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j1.knight_flag_hint": {
+      "en": "Two squares straight, then one to the side.",
+      "ru": "Две клетки прямо, потом одна вбок.",
+      "az": "İki xana düz, sonra bir xana yana.",
+      "notes": "Hint after the first miss. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j1.meet_1": {
+      "en": "Here are the Beaver, the Little elephant and the Pony. Watch!",
+      "ru": "Вот Бобёр, Слонёнок и Пони. Смотри!",
+      "az": "Budur, Qunduz, Fil balası və Poni. Bax!",
+      "notes": "Demo step, just before the animals change. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j1.meet_2": {
+      "en": "The Beaver turned into a rook! It looks like a tower.",
+      "ru": "Бобёр превратился в ладью! Она похожа на башню.",
+      "az": "Qunduz topa çevrildi! O, qalaya oxşayır.",
+      "notes": "Demo step, while the animals on the board turn into real chess pieces. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j1.meet_3": {
+      "en": "The Little elephant turned into a bishop. It has a pointed hat.",
+      "ru": "Слонёнок превратился в слона. У него острая шапочка.",
+      "az": "Fil balası filə çevrildi. Onun sivri papağı var.",
+      "notes": "Demo step, while the animals on the board turn into real chess pieces. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j1.meet_4": {
+      "en": "And the Pony turned into a knight. Can you see the mane?",
+      "ru": "А Пони превратился в коня. Видишь гриву?",
+      "az": "Poni isə ata çevrildi. Yalını görürsən?",
+      "notes": "Demo step, while the animals on the board turn into real chess pieces. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j1.outro": {
+      "en": "A new look, but the same old friends!",
+      "ru": "Вид новый, а друзья те же самые!",
+      "az": "Görünüş yenidir, dostlar isə həmin dostlardır!",
+      "notes": "Goodbye line at the end of the lesson. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j1.rook_flag": {
+      "en": "The rook moves like the Beaver. Take it to the flag.",
+      "ru": "Ладья ходит как Бобёр. Проведи её к флажку.",
+      "az": "Top Qunduz kimi gedir. Onu bayrağa apar.",
+      "notes": "Instruction of the task. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j1.rook_flag_hint": {
+      "en": "The rook goes straight: along a street or a path.",
+      "ru": "Ладья ходит прямо: по улице или по тропинке.",
+      "az": "Top düz gedir: küçə və ya cığır ilə.",
+      "notes": "Hint after the first miss. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j1.title": {
+      "en": "Rook, bishop, knight",
+      "ru": "Ладья, слон и конь",
+      "az": "Top, fil və at",
+      "notes": "Lesson title. Real chess names (glossary §2a), lowercase in a sentence. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j1.where_bishop": {
+      "en": "The bishop moves like the Little elephant. Tap every square it can go to.",
+      "ru": "Слон ходит как Слонёнок. Нажми на все клетки, куда он может пойти.",
+      "az": "Fil eynilə Fil balası kimi gedir. Onun gedə biləcəyi bütün xanalara toxun.",
+      "notes": "Instruction of the task. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j1.where_bishop_hint": {
+      "en": "The bishop moves only diagonally.",
+      "ru": "Слон ходит только по диагонали.",
+      "az": "Fil yalnız çəpinə gedir.",
+      "notes": "Hint after the first miss. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j2.find_king": {
+      "en": "Where is the king? Tap it.",
+      "ru": "Где король? Нажми на него.",
+      "az": "Şah haradadır? Ona toxun.",
+      "notes": "Instruction of the task. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j2.find_king_hint": {
+      "en": "The king has a little plus on the crown.",
+      "ru": "У короля на короне плюсик.",
+      "az": "Şahın tacında balaca üstəgəl var.",
+      "notes": "Hint after the first miss. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j2.find_queen": {
+      "en": "Now find the Moon queen.",
+      "ru": "А теперь найди лунного ферзя.",
+      "az": "İndi isə Ay vəzirini tap.",
+      "notes": "Instruction of the task. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j2.find_queen_hint": {
+      "en": "The queen has little balls on the crown.",
+      "ru": "У ферзя на короне шарики.",
+      "az": "Vəzirin tacında kürəciklər var.",
+      "notes": "Hint after the first miss. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j2.intro": {
+      "en": "The Lion, the Fox and the Bunny are left. What will they turn into?",
+      "ru": "Остались Лев, Лиса и Зайчонок. Кем они станут?",
+      "az": "Şir, Tülkü və Dovşancıq qaldı. Görəsən, onlar nəyə çevriləcək?",
+      "notes": "Lesson intro. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j2.meet_1": {
+      "en": "Here are the Lion, the Fox and the Bunny. Watch!",
+      "ru": "Вот Лев, Лиса и Зайчонок. Смотри!",
+      "az": "Budur, Şir, Tülkü və Dovşancıq. Bax!",
+      "notes": "Demo step, just before the animals change. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j2.meet_2": {
+      "en": "The Lion turned into a king. There is a little plus on the crown.",
+      "ru": "Лев превратился в короля. У него на короне плюсик.",
+      "az": "Şir şaha çevrildi. Onun tacında balaca üstəgəl var.",
+      "notes": "Demo step, while the animals on the board turn into real chess pieces. junior (6-10): short, friendly; also shown as a caption. The cross on the king is called a plus on purpose: a neutral word for a shape."
+    },
+    "uhu.lesson.classic.j2.meet_3": {
+      "en": "The Fox turned into a queen. There are little balls on the crown.",
+      "ru": "Лиса превратилась в ферзя. У него на короне шарики.",
+      "az": "Tülkü vəzirə çevrildi. Onun tacında kürəciklər var.",
+      "notes": "Demo step, while the animals on the board turn into real chess pieces. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j2.meet_4": {
+      "en": "And the Bunny turned into a pawn. It is the smallest one.",
+      "ru": "А Зайчонок превратился в пешку. Она самая маленькая.",
+      "az": "Dovşancıq isə piyadaya çevrildi. O, ən balacasıdır.",
+      "notes": "Demo step, while the animals on the board turn into real chess pieces. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j2.outro": {
+      "en": "Now you know the names of all the pieces!",
+      "ru": "Теперь ты знаешь имена всех фигур!",
+      "az": "İndi sən bütün fiqurların adını bilirsən!",
+      "notes": "Goodbye line at the end of the lesson. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j2.pawn_take": {
+      "en": "The pawn takes diagonally, like the Bunny. Take the rook!",
+      "ru": "Пешка берёт наискосок, как Зайчонок. Возьми ладью!",
+      "az": "Piyada Dovşancıq kimi çəpinə götürür. Topu götür!",
+      "notes": "Instruction of the task. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j2.pawn_take_hint": {
+      "en": "The rook looks like a tower. It is one square forward and to the side.",
+      "ru": "Ладья похожа на башню. Она на одну клетку вперёд и вбок.",
+      "az": "Top qalaya oxşayır. O, bir xana irəlidə və yandadır.",
+      "notes": "Hint after the first miss. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j2.queen_flag": {
+      "en": "The queen moves like the Fox. Take it to the flag in one move.",
+      "ru": "Ферзь ходит как Лиса. Проведи его к флажку за один ход.",
+      "az": "Vəzir Tülkü kimi gedir. Onu bir gedişdə bayrağa apar.",
+      "notes": "Instruction of the task. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j2.queen_flag_hint": {
+      "en": "The flag is on one of the queen's diagonals.",
+      "ru": "Флажок на одной из диагоналей ферзя.",
+      "az": "Bayraq vəzirin çəp xətlərindən birindədir.",
+      "notes": "Hint after the first miss. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j2.title": {
+      "en": "King, queen, pawn",
+      "ru": "Король, ферзь и пешка",
+      "az": "Şah, vəzir və piyada",
+      "notes": "Lesson title. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j3.find_knights": {
+      "en": "Tap both Sun knights.",
+      "ru": "Нажми на обоих солнечных коней.",
+      "az": "Hər iki Günəş atına toxun.",
+      "notes": "Instruction of the task. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j3.find_knights_hint": {
+      "en": "The knights stand next to the rooks.",
+      "ru": "Кони стоят рядом с ладьями.",
+      "az": "Atlar topların yanında durur.",
+      "notes": "Hint after the first miss. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j3.intro": {
+      "en": "Real pieces stand in the same places as the animals.",
+      "ru": "Настоящие фигуры стоят на тех же местах, что и зверята.",
+      "az": "Əsl fiqurlar heyvanların durduğu yerlərdə durur.",
+      "notes": "Lesson intro. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j3.moon_queen": {
+      "en": "The Moon queen went for a walk. Tap the square where it stands at the start.",
+      "ru": "Лунный ферзь ушёл погулять. Нажми на клетку, где он стоит в начале.",
+      "az": "Ay vəziri gəzməyə gedib. Başlanğıcda durduğu xanaya toxun.",
+      "notes": "Instruction of the task. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j3.moon_queen_hint": {
+      "en": "It stands next to the Moon king.",
+      "ru": "Он стоит рядом с лунным королём.",
+      "az": "O, Ay şahının yanında durur.",
+      "notes": "Hint after the first miss. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j3.outro": {
+      "en": "Now you can play with any chess set!",
+      "ru": "Теперь ты можешь играть любыми шахматами!",
+      "az": "İndi sən istənilən şahmatla oynaya bilərsən!",
+      "notes": "Goodbye line at the end of the lesson. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j3.setup_1": {
+      "en": "All the animals are in their places. Watch!",
+      "ru": "Все зверята на своих местах. Смотри!",
+      "az": "Bütün heyvanlar öz yerindədir. Bax!",
+      "notes": "Demo step, just before the animals change. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j3.setup_2": {
+      "en": "The pawns stand in front.",
+      "ru": "Впереди стоят пешки.",
+      "az": "Qabaqda piyadalar durur.",
+      "notes": "Demo step, while the animals on the board turn into real chess pieces. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j3.setup_3": {
+      "en": "Rooks in the corners, knights next to them, then bishops.",
+      "ru": "В углах ладьи, рядом кони, потом слоны.",
+      "az": "Künclərdə toplar, yanlarında atlar, sonra fillər.",
+      "notes": "Demo step, while the animals on the board turn into real chess pieces. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j3.setup_4": {
+      "en": "And in the middle, the queen and the king.",
+      "ru": "А посередине ферзь и король.",
+      "az": "Ortada isə vəzir və şah.",
+      "notes": "Demo step, while the animals on the board turn into real chess pieces. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j3.setup_5": {
+      "en": "Sun pieces are white and Moon pieces are black. White always starts!",
+      "ru": "Солнечные фигуры белые, а лунные чёрные. Белые всегда начинают!",
+      "az": "Günəş fiqurları ağ, Ay fiqurları qaradır. Həmişə ağlar başlayır!",
+      "notes": "Demo step, while the animals on the board turn into real chess pieces. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j3.take_bishop": {
+      "en": "Take the Moon bishop with your knight.",
+      "ru": "Возьми лунного слона своим конём.",
+      "az": "Öz atınla Ay filini götür.",
+      "notes": "Instruction of the task. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j3.take_bishop_hint": {
+      "en": "The bishop has a pointed hat.",
+      "ru": "У слона острая шапочка.",
+      "az": "Filin sivri papağı var.",
+      "notes": "Hint after the first miss. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j3.title": {
+      "en": "All the pieces together",
+      "ru": "Все фигуры вместе",
+      "az": "Bütün fiqurlar birlikdə",
+      "notes": "Lesson title. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j4.intro": {
+      "en": "Play the Hedgehog with real pieces! You play for the Sun.",
+      "ru": "Сыграй с Ёжиком настоящими фигурами! Ты играешь за Солнце.",
+      "az": "Kirpi ilə əsl fiqurlarla oyna! Sən Günəş üçün oynayırsan.",
+      "notes": "Said when the game starts, also Repeat. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j4.intro_2": {
+      "en": "The button at the top brings the animals back.",
+      "ru": "А кнопка наверху вернёт зверят.",
+      "az": "Yuxarıdakı düymə heyvanları qaytarır.",
+      "notes": "Said after the intro: the switch between animals and real pieces. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j4.outro": {
+      "en": "A whole game with real pieces! The animals are proud of you.",
+      "ru": "Партия настоящими фигурами! Зверята гордятся тобой.",
+      "az": "Əsl fiqurlarla bütöv oyun! Heyvanlar səninlə fəxr edir.",
+      "notes": "After the game ends, any result. Never mentions losing. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.lesson.classic.j4.title": {
+      "en": "A game with real pieces",
+      "ru": "Партия настоящими фигурами",
+      "az": "Əsl fiqurlarla oyun",
+      "notes": "Game lesson: a whole game against the Hedgehog with real chess pieces. Lesson title. junior (6-10): short, friendly; also shown as a caption."
+    },
     "uhu.lesson.draw.j1.beaver_mate": {
       "en": "Now with the Beaver. Checkmate, not stalemate!",
       "ru": "А теперь Бобром. Мат, а не пат!",
@@ -4029,9 +4329,9 @@
       "notes": "Lesson title on the map clearing/lesson card. junior (6-10): short, friendly; also shown as a caption."
     },
     "uhu.lesson.start.j4.intro": {
-      "en": "A real game with the Hedgehog! You play the Sun animals.",
+      "en": "A real game with the Hedgehog! You play for the Sun.",
       "ru": "Настоящая партия с Ёжиком! Ты играешь за Солнце.",
-      "az": "Kirpi ilə əsl oyun! Sən Günəş heyvanları ilə oynayırsan.",
+      "az": "Kirpi ilə əsl oyun! Sən Günəş üçün oynayırsan.",
       "notes": "Said when the game of the game lesson starts, instead of uhu.play.hedgehog.intro; also Repeat. junior (6-10): short, friendly; also shown as a caption."
     },
     "uhu.lesson.start.j4.outro": {
@@ -4345,6 +4645,12 @@
       "ru": "Мат!",
       "az": "Mat!",
       "notes": "Chapter 10 title (checkmate = the Lion cannot escape, see glossary)."
+    },
+    "uhu.map.chapter.classic": {
+      "en": "Real chess",
+      "ru": "Настоящие шахматы",
+      "az": "Əsl şahmat",
+      "notes": "Chapter 14 title: from the animals to a real chess set."
     },
     "uhu.map.chapter.draw": {
       "en": "Stalemate and draw",
@@ -5228,11 +5534,101 @@
       "az": "Gəl oynayaq!",
       "notes": "Mate in one, level J3 (6-10 junior). Level name read in the hub. Short and inviting."
     },
+    "uhu.minigame.mate.j4.hint": {
+      "en": "The two Beavers can win together.",
+      "ru": "Два Бобра победят вместе.",
+      "az": "İki Qunduz birlikdə qalib gələr.",
+      "notes": "Mate in one, level J4 (6-10 junior). After a wrong move. Gentle clue, never the answer, never scolding."
+    },
+    "uhu.minigame.mate.j5.hint": {
+      "en": "Bring the Fox close. The Sun Lion guards her.",
+      "ru": "Подведи Лису поближе. Солнечный Лев её защитит.",
+      "az": "Tülkünü yaxına gətir. Günəş Şiri onu qoruyur.",
+      "notes": "Mate in one, level J5 (6-10 junior). After a wrong move. Gentle clue, never the answer, never scolding."
+    },
+    "uhu.minigame.mate.j6.hint": {
+      "en": "The Moon Lion is squeezed in. Who can jump?",
+      "ru": "Лунному Льву тесно. А кто умеет прыгать?",
+      "az": "Ay Şirinin yeri dardır. Bəs kim tullana bilir?",
+      "notes": "Mate in one, level J6 (6-10 junior). After a wrong move. Gentle clue, never the answer, never scolding."
+    },
+    "uhu.minigame.mate.j7.hint": {
+      "en": "The Pony guards the Beaver. Bring the Beaver close!",
+      "ru": "Пони защищает Бобра. Подведи Бобра поближе!",
+      "az": "Poni Qunduzu qoruyur. Qunduzu yaxına gətir!",
+      "notes": "Mate in one, level J7 (6-10 junior). After a wrong move. Gentle clue, never the answer, never scolding."
+    },
+    "uhu.minigame.mate.j8.hint": {
+      "en": "The Fox and the Little elephant look at the same Bunny.",
+      "ru": "Лиса и Слонёнок смотрят на одного Зайчонка.",
+      "az": "Tülkü və Fil balası eyni Dovşancığa baxır.",
+      "notes": "Mate in one, level J8 (6-10 junior). After a wrong move. Gentle clue, never the answer, never scolding."
+    },
     "uhu.minigame.mate_in_one.title": {
       "en": "Mate in one move!",
       "ru": "Мат в один ход!",
       "az": "Bir gedişdə mat!",
       "notes": "Hub card title of the Mate in one game (6-10 only)."
+    },
+    "uhu.minigame.mate_in_two.title": {
+      "en": "Mate in two moves!",
+      "ru": "Мат в два хода!",
+      "az": "İki gedişdə mat!",
+      "notes": "Hub card title of the Mate in two game (6-10 only). Also the sticker's name."
+    },
+    "uhu.minigame.mate_two.finish": {
+      "en": "Now the last move: checkmate!",
+      "ru": "А теперь последний ход: мат!",
+      "az": "İndi sonuncu gediş: mat!",
+      "notes": "Mate in two, every level (6-10 junior). Said after the Moon animals replied; the child now gives checkmate. Encouraging."
+    },
+    "uhu.minigame.mate_two.instruction": {
+      "en": "Find the first of your two moves!",
+      "ru": "Найди первый из двух ходов!",
+      "az": "İki gedişdən birincisini tap!",
+      "notes": "Mate in two, every level (6-10 junior). Task line for the first move. Clear, calm."
+    },
+    "uhu.minigame.mate_two.intro": {
+      "en": "Two moves to win! The Moon animals move in between.",
+      "ru": "Два хода до победы! Между ними ходят лунные зверята.",
+      "az": "Qələbəyə iki gediş qalıb! Arada Ay heyvanları gedir.",
+      "notes": "Mate in two, every level (6-10 junior). Level start, before play. Warm and playful."
+    },
+    "uhu.minigame.mate_two.j1.hint": {
+      "en": "One Beaver guards a path. Let the other one help!",
+      "ru": "Один Бобёр стережёт тропинку. Пусть второй поможет!",
+      "az": "Bir Qunduz cığırı qoruyur. Qoy o biri kömək etsin!",
+      "notes": "Mate in two, level J1 (6-10 junior), first move. After a wrong move. Gentle clue, never the answer, never scolding."
+    },
+    "uhu.minigame.mate_two.j2.hint": {
+      "en": "Be brave! One Beaver goes first, the other one finishes.",
+      "ru": "Смелее! Один Бобёр идёт первым, второй завершает.",
+      "az": "Cəsarətli ol! Bir Qunduz birinci gedir, o biri tamamlayır.",
+      "notes": "Mate in two, level J2 (6-10 junior), first move. After a wrong move. Gentle clue, never the answer, never scolding."
+    },
+    "uhu.minigame.mate_two.j3.hint": {
+      "en": "No check yet. Let the Sun Lion help!",
+      "ru": "Шах пока не нужен. Пусть Солнечный Лев поможет!",
+      "az": "Hələ şah lazım deyil. Qoy Günəş Şiri kömək etsin!",
+      "notes": "Mate in two, level J3 (6-10 junior), first move. After a wrong move. Gentle clue, never the answer, never scolding."
+    },
+    "uhu.minigame.mate_two.j4.hint": {
+      "en": "The Fox can lure the Moon Lion out of the corner.",
+      "ru": "Лиса может выманить Лунного Льва из уголка.",
+      "az": "Tülkü Ay Şirini küncdən çıxara bilər.",
+      "notes": "Mate in two, level J4 (6-10 junior), first move. After a wrong move. Gentle clue, never the answer, never scolding."
+    },
+    "uhu.minigame.mate_two.j5.hint": {
+      "en": "The Fox lures the Beaver to the Lion. Then the Pony jumps!",
+      "ru": "Лиса заманит Бобра ко Льву. А потом Пони прыгнет!",
+      "az": "Tülkü Qunduzu Şirin yanına çəkər. Sonra Poni tullanar!",
+      "notes": "Mate in two, level J5 (6-10 junior), first move. After a wrong move. Gentle clue, never the answer, never scolding."
+    },
+    "uhu.minigame.mate_two.j6.hint": {
+      "en": "The Fox can open the way for the Little elephants.",
+      "ru": "Лиса может открыть дорогу Слонятам.",
+      "az": "Tülkü Fil balalarına yol aça bilər.",
+      "notes": "Mate in two, level J6 (6-10 junior), first move. After a wrong move. Gentle clue, never the answer, never scolding."
     },
     "uhu.minigame.threats.j1.hint": {
       "en": "Check each Sun animal one by one.",
@@ -5612,6 +6008,18 @@
       "az": "Parlayan xanalara bax!",
       "notes": "A hint is shown: the piece's square and its target glow."
     },
+    "uhu.play.pieces.animals": {
+      "en": "The animals are back!",
+      "ru": "Зверята вернулись!",
+      "az": "Heyvanlar qayıtdı!",
+      "notes": "Game, the child switched back to the animals. junior (6-10): short, friendly; also shown as a caption."
+    },
+    "uhu.play.pieces.classic": {
+      "en": "Now we play with real pieces!",
+      "ru": "Теперь играем настоящими фигурами!",
+      "az": "İndi əsl fiqurlarla oynayırıq!",
+      "notes": "Game, the child switched to real chess pieces. junior (6-10): short, friendly; also shown as a caption."
+    },
     "uhu.play.wolf.intro": {
       "en": "Wolf is clever. Look at the whole board!",
       "ru": "Волк хитрый. Смотри на всю доску!",
@@ -5844,6 +6252,24 @@
       "en": "Golden crown",
       "ru": "Золотая корона",
       "az": "Qızıl tac",
+      "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_classic.fact": {
+      "en": "Chess pieces have looked like this for over a century.",
+      "ru": "Шахматные фигуры выглядят так уже больше ста лет.",
+      "az": "Şahmat fiqurları yüz ildən çoxdur ki, belə görünür.",
+      "notes": "Sticker detail, spoken after the name. True: the Staunton pattern is from 1849. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_classic.hint": {
+      "en": "Play every stone on the Real chess glade!",
+      "ru": "Поиграй на всех камешках полянки «Настоящие шахматы»!",
+      "az": "«Əsl şahmat» talasındakı bütün daşlarda oyna!",
+      "notes": "Album, tap on an undiscovered sticker. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.chapter_classic.name": {
+      "en": "Real pieces",
+      "ru": "Настоящие фигуры",
+      "az": "Əsl fiqurlar",
       "notes": "Sticker name (album, new reward). Both age modes; toddler-safe (max 10 words)."
     },
     "uhu.sticker.chapter_draw.fact": {
@@ -6084,6 +6510,18 @@
       "en": "Find the winning move in every game!",
       "ru": "Найди победный ход во всех играх!",
       "az": "Bütün oyunlarda qələbə gedişini tap!",
+      "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.game_mate_in_two.fact": {
+      "en": "Good players also think about the other team's move.",
+      "ru": "Хорошие игроки думают и о ходе соперника.",
+      "az": "Yaxşı oyunçular rəqibin gedişini də düşünür.",
+      "notes": "Sticker detail, spoken after the name. A true, kind little fact. Both age modes; toddler-safe (max 10 words)."
+    },
+    "uhu.sticker.game_mate_in_two.hint": {
+      "en": "Win in two moves in every game!",
+      "ru": "Победи в два хода во всех играх!",
+      "az": "Bütün oyunlarda iki gedişə qalib gəl!",
       "notes": "Album, tap on an undiscovered sticker. Says how to find it, never what is missed. Both age modes; toddler-safe (max 10 words)."
     },
     "uhu.sticker.game_where_can_go.fact": {

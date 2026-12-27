@@ -10,6 +10,7 @@ import 'dart:convert';
 
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/board/board_decoration_kind.dart';
+import 'package:chess_paws/core/board/piece_set.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/data/content/content_models.dart';
 import 'package:chess_paws/data/play/forest_opponent.dart';
@@ -155,7 +156,12 @@ Lesson _parseGameLesson(
     tasks: const [],
     stars: const StarThresholds(threeMaxHintPoints: 0, twoMaxHintPoints: 0),
     outro: l.voiceKey('outro'),
-    game: LessonGame(opponent: opponent),
+    game: LessonGame(
+      opponent: opponent,
+      pieces: game.has('pieces')
+          ? game.enumValue('pieces', PieceSet.values)
+          : null,
+    ),
   );
 }
 
@@ -239,6 +245,9 @@ LessonTask _parseTask(_Obj t) {
                       h.square('highlight[$j]', size),
                   ]
                 : const [],
+            pieces: s.has('pieces')
+                ? s.enumValue('pieces', PieceSet.values)
+                : null,
           ),
         );
       }
@@ -403,6 +412,9 @@ BoardOptions _parseBoardOptions(_Obj b, BoardSize size) => BoardOptions(
   promotion: b.has('promotion')
       ? b.enumValue('promotion', PromotionOption.values)
       : PromotionOption.auto,
+  pieces: b.has('pieces')
+      ? b.enumValue('pieces', PieceSet.values)
+      : PieceSet.animals,
 );
 
 TaskVoice _parseVoice(_Obj v) => TaskVoice(

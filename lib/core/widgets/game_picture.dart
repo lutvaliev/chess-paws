@@ -26,6 +26,7 @@ class GamePicture extends StatelessWidget {
     'where_can_go',
     'count_threats',
     'mate_in_one',
+    'mate_in_two',
   };
 
   final String gameId;
@@ -62,6 +63,16 @@ class GamePicture extends StatelessWidget {
       'mate_in_one' => (
         _piece(Side.black, PieceType.king, big),
         StarSlot(size: size * 0.36, earned: true),
+      ),
+      'mate_in_two' => (
+        _piece(Side.black, PieceType.king, big),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            StarSlot(size: size * 0.32, earned: true),
+            StarSlot(size: size * 0.32, earned: true),
+          ],
+        ),
       ),
       _ => null,
     };

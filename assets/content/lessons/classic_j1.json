@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "id": "classic_j1",
+  "chapterId": "classic",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.classic.j1.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.classic.j1.intro",
+    "uhu.lesson.classic.j1.intro_2"
+  ],
+  "tasks": [
+    {
+      "id": "meet",
+      "type": "watch",
+      "position": {
+        "placement": "5/5/1RBN1/5/5",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.classic.j1.meet_1",
+          "highlight": [
+            "b3",
+            "c3",
+            "d3"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.classic.j1.meet_2",
+          "pieces": "classic",
+          "highlight": [
+            "b3"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.classic.j1.meet_3",
+          "highlight": [
+            "c3"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.classic.j1.meet_4",
+          "highlight": [
+            "d3"
+          ]
+        }
+      ],
+      "solution": []
+    },
+    {
+      "id": "find_rook",
+      "type": "tapSquares",
+      "position": {
+        "placement": "5/1N3/3R1/5/1B3",
+        "sideToMove": "white"
+      },
+      "board": {
+        "pieces": "classic"
+      },
+      "targets": [
+        "d3"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.classic.j1.find_rook",
+        "hint": "uhu.lesson.classic.j1.find_rook_hint"
+      },
+      "solution": [
+        "d3"
+      ]
+    },
+    {
+      "id": "rook_flag",
+      "type": "reachSquare",
+      "position": {
+        "placement": "5/5/5/5/R4",
+        "sideToMove": "white"
+      },
+      "board": {
+        "pieces": "classic"
+      },
+      "piece": "a1",
+      "target": "d4",
+      "acceptPolicy": "keepsSolvable",
+      "voice": {
+        "instruction": "uhu.lesson.classic.j1.rook_flag",
+        "hint": "uhu.lesson.classic.j1.rook_flag_hint"
+      },
+      "solution": [
+        "a1a4",
+        "a4d4"
+      ]
+    },
+    {
+      "id": "knight_flag",
+      "type": "reachSquare",
+      "position": {
+        "placement": "5/5/5/5/1N3",
+        "sideToMove": "white"
+      },
+      "board": {
+        "pieces": "classic"
+      },
+      "piece": "b1",
+      "target": "c3",
+      "acceptPolicy": "solution",
+      "voice": {
+        "instruction": "uhu.lesson.classic.j1.knight_flag",
+        "hint": "uhu.lesson.classic.j1.knight_flag_hint"
+      },
+      "solution": [
+        "b1c3"
+      ]
+    },
+    {
+      "id": "where_bishop",
+      "type": "whereCanGo",
+      "position": {
+        "placement": "5/5/5/1B3/5",
+        "sideToMove": "white"
+      },
+      "board": {
+        "pieces": "classic"
+      },
+      "piece": "b2",
+      "voice": {
+        "instruction": "uhu.lesson.classic.j1.where_bishop",
+        "hint": "uhu.lesson.classic.j1.where_bishop_hint"
+      },
+      "solution": [
+        "a1",
+        "c3",
+        "d4",
+        "e5",
+        "a3",
+        "c1"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.classic.j1.outro"
+}

@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "mate2_j3",
+  "gameId": "mate_in_two",
+  "type": "mateInTwo",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.minigame.mate.j1.title",
+  "intro": [
+    "uhu.minigame.mate_two.intro"
+  ],
+  "voice": {
+    "instruction": "uhu.minigame.mate_two.instruction",
+    "hint": "uhu.minigame.mate_two.j3.hint"
+  },
+  "finish": {
+    "instruction": "uhu.minigame.mate_two.finish",
+    "hint": "uhu.minigame.mate.j1.hint",
+    "success": "uhu.minigame.mate.j1.success"
+  },
+  "stars": {
+    "threeMaxHintPoints": 2,
+    "twoMaxHintPoints": 5
+  },
+  "outro": "uhu.minigame.mate.j1.outro",
+  "position": {
+    "placement": "7k/8/5K2/8/8/8/8/6R1",
+    "sideToMove": "white"
+  },
+  "solution": [
+    "f6f7",
+    "g1h1"
+  ],
+  "opponentScript": [
+    "h8h7"
+  ]
+}

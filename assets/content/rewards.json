@@ -493,6 +493,30 @@
       }
     },
     {
+      "id": "chapter_classic",
+      "ageModes": [
+        "junior"
+      ],
+      "art": {
+        "kind": "chapter",
+        "id": "classic"
+      },
+      "nameVoiceKey": "uhu.sticker.chapter_classic.name",
+      "factVoiceKey": "uhu.sticker.chapter_classic.fact",
+      "hintVoiceKey": "uhu.sticker.chapter_classic.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "junior": [
+            "classic_j1",
+            "classic_j2",
+            "classic_j3",
+            "classic_j4"
+          ]
+        }
+      }
+    },
+    {
       "id": "game_collect_carrots",
       "ageModes": [
         "toddler",
@@ -649,7 +673,38 @@
           "junior": [
             "mate_j1",
             "mate_j2",
-            "mate_j3"
+            "mate_j3",
+            "mate_j4",
+            "mate_j5",
+            "mate_j6",
+            "mate_j7",
+            "mate_j8"
+          ]
+        }
+      }
+    },
+    {
+      "id": "game_mate_in_two",
+      "ageModes": [
+        "junior"
+      ],
+      "art": {
+        "kind": "minigame",
+        "id": "mate_in_two"
+      },
+      "nameVoiceKey": "uhu.minigame.mate_in_two.title",
+      "factVoiceKey": "uhu.sticker.game_mate_in_two.fact",
+      "hintVoiceKey": "uhu.sticker.game_mate_in_two.hint",
+      "rule": {
+        "type": "completed",
+        "lists": {
+          "junior": [
+            "mate2_j1",
+            "mate2_j2",
+            "mate2_j3",
+            "mate2_j4",
+            "mate2_j5",
+            "mate2_j6"
           ]
         }
       }

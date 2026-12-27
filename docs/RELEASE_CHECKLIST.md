@@ -60,7 +60,7 @@ Release facts: bundle id / application id **`com.chesspaws.app`** on both platfo
 
 - [ ] **[O]** **Voice recordings:** none exist yet; the app falls back to the device voice (or pictures if none). Choose services/actor using `docs/l10n/VOICE_SAMPLE.md` (D-029: az by a human actor, ru/en TTS with a commercial licence for a kids' app). Decide: ship v1 with recordings, or with device voice.
 - [ ] **[D]** When files arrive: put them under `assets/audio/{az,ru,en}/{key}.m4a`, run `tools/voice_lines.dart` to list what is missing.
-- [ ] **[O]** **Native Azerbaijani speaker review:** `docs/l10n/GLOSSARY.md` items 24–38 and the lines `uhu.daily.hint.side_hop_j`, `uhu.daily.intro.side_hop_j`, `uhu.sticker.fox.hint`.
+- [ ] **[O]** **Native Azerbaijani speaker review:** `docs/l10n/GLOSSARY.md` items 24–47 and the lines `uhu.daily.hint.side_hop_j`, `uhu.daily.intro.side_hop_j`, `uhu.sticker.fox.hint`.
 - [ ] **[D]** Final `security-privacy-reviewer`, `code-reviewer`, `qa-engineer` passes on the release branch.
 
 ## 7. Testing on real phones

@@ -163,7 +163,7 @@ would cover the path). Shown only when `kShowPlayground` (= `kDebugMode`); compi
 
 ## 9. Performance
 
-Target 60 fps on mid devices with ~13 chapters × up to 8 lessons (~100 stones).
+Target 60 fps on mid devices with ~14 chapters × up to 8 lessons (~100 stones).
 - Lazy, reversed `ListView.builder`/slivers with one item per chapter section (glade + its stones);
   section heights are computed from data so scroll-to-current needs no layout of off-screen items.
 - Each section: `RepaintBoundary`; background (meadow, path, trees, glade) in one painter with

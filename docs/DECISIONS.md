@@ -289,3 +289,19 @@ The project is versioned with git and hosted in a **private** GitHub repository 
 - **Parent zone:** never restored. The first route a router resolves is the only one that can come from saved state; if it is under `/grown-ups`, the map opens instead (the gate is never restored open either way). Enter the zone with `go`, never `push`, or a restored pushed page would skip that check. Bedtime still wins over a restored route.
 - **Checked:** 25 widget tests (`test/app/screen_restoration_test.dart`, `screen_restoration_edge_test.dart`); Android 16 emulator (`adb shell am kill` while in the background, then recents: lesson back, zone → map, normal start → map); iPhone 17 simulator (SIGKILL in the background: lesson back).
 - **Known:** a restored child screen skips the welcome if setup was undone while the process was dead. Only the debug menu can undo setup; "Delete all data" restarts in-process and lands on the welcome.
+
+## D-035 Mate in two (2026-12-27)
+
+- **New mini-game** `mate_in_two` (6–10 only, six levels), as PROJECT_BRIEF §2 asks, and five more levels of `mate_in_one` (eight now). A new sticker, `game_mate_in_two`; the `game_mate_in_one` sticker now needs all eight levels, as its hint says "in every game". Stickers are computed from progress, so on test installs with only the first three levels done it is locked again; the app is not published yet, so no child loses one.
+- **Exact judging:** `Position.forcesMate` in `lib/chess/` looks at every reply. The computer player's search is limited by visited positions and could be wrong, so it is not used here. A child who finds another correct first move is right too.
+- **No failure state:** a first move that does not force mate bounces back like a wrong move elsewhere, so the child never plays on in a puzzle that cannot be won.
+- **Visible hint in 6–10:** after two misses in a step the animal to move lights up, never the target square. Other junior mini-games have no glow (D-018); two moves are hard enough to need more than a spoken clue.
+
+## D-036 The bridge to real chess pieces (owner, 2026-12-27)
+
+- **Why:** the animals teach the rules, but neither their shapes nor their names help a child in front of a real chess set (the worry behind D-030). The owner chose a bridge; the animals themselves stay as they are.
+- **Chapter 14, `classic`** (6–10 only, after the first game): three lessons in which the animals turn into king, queen, rook, bishop, knight and pawn on the board, and a game against the Hedgehog with real pieces. The Sun pieces are white and the Moon pieces black, and Uhu says so; both keep their badge, so the teams never differ by color alone.
+- **A switch in games:** the Pony and the knight at the top of every 6–10 game. It can be used at any moment, also in the middle of a game, and is kept per profile (`classic_pieces`, database schema v5, default off). It is open from the start, not a reward: a child who already knows real chess needs it on the first day. A game lesson can open with one look without changing the stored choice.
+- **Only games follow the switch.** Lessons, mini-games and daily quests always show what Uhu names in them. 3–5 has no switch and always plays with the animals.
+- **Names follow the look:** screen reader labels, move announcements and the promotion question say "rook" when a rook is shown, and Uhu's check line names the king.
+- **How:** `PieceSet` + `PieceSetScope` around a board, as with costumes and board themes. Shapes are painted (`classic_shapes.dart`). Real pieces wear no costumes.

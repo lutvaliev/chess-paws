@@ -298,7 +298,7 @@ an error in the content test. In release it draws a `neutralPaw` paw and never c
 |---|---|---|---|---|
 | `animal` | `bunny` `beaver` `elephant` `fox` `pony` `lion` (`ForestAnimal` names) | #FFF1CC | the Sun piece, no costume, full 72 box | 2 `ForestSprite.flowers` at (20, 84) and (80, 84), 14 high |
 | `chapter` | a chapter id from `chapters.json` (`board` `bunny` `beaver` …) | #DFE9B4 | `ChapterEmblem`, 64, centred at (50, 54) | `fir` at (22, 62), `broadleaf` at (80, 62), 34 high, behind |
-| `minigame` | a game id from `minigames.json`: `collect_carrots` `hide_lion` `bunny_battle` `where_can_go` `count_threats` `mate_in_one` | #DCEAF2 | `GamePicture` without its own background tile, 72 | none |
+| `minigame` | a game id from `minigames.json`: `collect_carrots` `hide_lion` `bunny_battle` `where_can_go` `count_threats` `mate_in_one` `mate_in_two` | #DCEAF2 | `GamePicture` without its own background tile, 72 | none |
 | `opponent` | `hedgehog` `badger` `wolf` `bear` | #F3E2D5 | `OpponentFace`, 66, centred | none |
 | `leaf` | `leaf_1` … `leaf_12` (names in `docs/content/REWARDS_SCHEMA.md`) | #FBE9C0 | §7.3 | none |
 

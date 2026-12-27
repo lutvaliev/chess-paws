@@ -3,8 +3,10 @@ import 'dart:math' as math;
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/board/costume.dart';
 import 'package:chess_paws/core/board/painters/animal_shapes.dart';
+import 'package:chess_paws/core/board/painters/classic_shapes.dart';
 import 'package:chess_paws/core/board/painters/costume_painter.dart';
 import 'package:chess_paws/core/board/painters/team_badge_painter.dart';
+import 'package:chess_paws/core/board/piece_set.dart';
 import 'package:chess_paws/core/theme/chess_paws_colors.dart';
 import 'package:flutter/widgets.dart';
 
@@ -34,8 +36,8 @@ PiecePalette piecePalette(
         crown: colors.sunBadge,
       );
 
-/// Vector placeholder of an animal piece (D-012), drawn in a 100-unit box
-/// scaled to the square.
+/// Vector placeholder of a piece (D-012), drawn in a 100-unit box scaled to
+/// the square: an animal, or a real chess piece ([PieceSet.classic]).
 class AnimalPiecePainter extends CustomPainter {
   const AnimalPiecePainter({
     required this.piece,
@@ -45,6 +47,7 @@ class AnimalPiecePainter extends CustomPainter {
     this.outline,
     this.costume,
     this.asleep = false,
+    this.pieces = PieceSet.animals,
   });
 
   final Piece piece;
@@ -59,11 +62,13 @@ class AnimalPiecePainter extends CustomPainter {
   /// Replaces the outline color, e.g. on a dark background.
   final Color? outline;
 
-  /// Worn by Sun pieces only; ignored for Moon.
+  /// Worn by Sun animals only; ignored for Moon and for classic pieces.
   final Costume? costume;
 
   /// Closed eyes (bedtime screen).
   final bool asleep;
+
+  final PieceSet pieces;
 
   /// Eye glints are omitted below this square size (§3.2).
   static const double glintMinSize = 44;
@@ -72,9 +77,14 @@ class AnimalPiecePainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final side = size.shortestSide;
     if (side <= 0) return;
-    final worn = piece.side == Side.white ? costume : null;
-    final palette = piecePalette(colors, piece.side, costume: worn);
-    final shape = animalShape(piece.type, palette);
+    final classic = pieces == PieceSet.classic;
+    final worn = piece.side == Side.white && !classic ? costume : null;
+    final shape = classic
+        ? classicShape(piece)
+        : animalShape(
+            piece.type,
+            piecePalette(colors, piece.side, costume: worn),
+          );
     final outlineColor =
         outline ??
         Color.lerp(
@@ -199,7 +209,8 @@ class AnimalPiecePainter extends CustomPainter {
       old.outlineFlash != outlineFlash ||
       old.outline != outline ||
       old.asleep != asleep ||
-      old.costume != costume;
+      old.costume != costume ||
+      old.pieces != pieces;
 }
 
 /// A static animal piece (menus, game-end card, stickers). It ignores the
@@ -212,6 +223,7 @@ class AnimalPiece extends StatelessWidget {
     this.costume,
     this.asleep = false,
     this.outline,
+    this.pieces = PieceSet.animals,
     super.key,
   });
 
@@ -222,6 +234,10 @@ class AnimalPiece extends StatelessWidget {
 
   /// Replaces the usual outline color.
   final Color? outline;
+
+  /// Like the costume, not taken from a scope: most of these pictures are
+  /// about the animal itself.
+  final PieceSet pieces;
 
   @override
   Widget build(BuildContext context) {
@@ -234,6 +250,7 @@ class AnimalPiece extends StatelessWidget {
           costume: costume,
           asleep: asleep,
           outline: outline,
+          pieces: pieces,
         ),
       ),
     );

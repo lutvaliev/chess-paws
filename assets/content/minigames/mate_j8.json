@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "mate_j8",
+  "gameId": "mate_in_one",
+  "type": "mateInOne",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.minigame.mate.j1.title",
+  "intro": [
+    "uhu.minigame.mate.j1.intro"
+  ],
+  "voice": {
+    "instruction": "uhu.minigame.mate.j1.instruction",
+    "hint": "uhu.minigame.mate.j8.hint",
+    "success": "uhu.minigame.mate.j1.success"
+  },
+  "stars": {
+    "threeMaxHintPoints": 1,
+    "twoMaxHintPoints": 3
+  },
+  "outro": "uhu.minigame.mate.j1.outro",
+  "position": {
+    "placement": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR",
+    "sideToMove": "white",
+    "castling": "KQkq"
+  },
+  "solution": [
+    "h5f7"
+  ]
+}

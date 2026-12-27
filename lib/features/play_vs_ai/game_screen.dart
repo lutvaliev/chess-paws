@@ -26,6 +26,7 @@ import 'package:chess_paws/data/rewards/reward_reveal.dart';
 import 'package:chess_paws/data/rewards/rewards_repository.dart';
 import 'package:chess_paws/data/screen_time/activity_limit.dart';
 import 'package:chess_paws/features/play_vs_ai/forest_opponent.dart';
+import 'package:chess_paws/features/play_vs_ai/piece_set_switch.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -192,6 +193,7 @@ class _GameView extends ConsumerStatefulWidget {
 class _GameViewState extends ConsumerState<_GameView> {
   static const _hintKey = 'uhu.play.hint';
   static const _checkKey = 'uhu.board.check';
+  static const _checkClassicKey = 'uhu.board.check.classic';
   static const _winKey = 'uhu.board.game_end.win';
   static const _drawKey = 'uhu.board.game_end.draw';
 
@@ -206,6 +208,9 @@ class _GameViewState extends ConsumerState<_GameView> {
   /// The limit was reached before the game ended: no new game is offered.
   var _homeOnly = false;
 
+  /// What the switch or the lesson has chosen here; `null` = the setting.
+  PieceSet? _chosenPieces;
+
   /// What the win on the screen has earned.
   List<Reward> _news = const [];
 
@@ -217,6 +222,7 @@ class _GameViewState extends ConsumerState<_GameView> {
       hintSource: ref.read(hintSourceProvider),
       game: widget.game,
     )..addListener(_onSession);
+    _chosenPieces = widget.lesson?.game?.pieces;
     _seen = _session.game;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) _introduce();
@@ -224,8 +230,49 @@ class _GameViewState extends ConsumerState<_GameView> {
   }
 
   void _introduce() => unawaited(
-    _voice.say(widget.lesson?.intro ?? [widget.opponent.introKey]),
+    _voice.say(
+      _lessonLookGone
+          ? [widget.opponent.introKey]
+          : widget.lesson?.intro ?? [widget.opponent.introKey],
+    ),
   );
+
+  /// 3–5 always plays with the animals (D-036).
+  PieceSet _pieces(StoredSettings? settings) =>
+      settings?.ageMode == AgeMode.toddler
+      ? PieceSet.animals
+      : _chosenPieces ?? settings?.pieces ?? PieceSet.animals;
+
+  /// The child has switched away from the look the lesson's intro is about.
+  bool get _lessonLookGone {
+    final taught = widget.lesson?.game?.pieces;
+    return taught != null && taught != _chosenPieces;
+  }
+
+  String get _check =>
+      _pieces(ref.read(storedSettingsProvider).value) == PieceSet.classic
+      ? _checkClassicKey
+      : _checkKey;
+
+  void _switchPieces(PieceSet pieces) {
+    setState(() => _chosenPieces = pieces);
+    ref.read(sfxServiceProvider).play(Sfx.select);
+    ref.read(hapticsServiceProvider).play(Haptic.selection);
+    // After the end it must not cut off the praise and the rewards.
+    if (!_session.game.isOver) _feedback('uhu.play.pieces.${pieces.name}');
+    unawaited(_savePieces(pieces));
+  }
+
+  Future<void> _savePieces(PieceSet pieces) async {
+    try {
+      await ref
+          .read(settingsRepositoryProvider)
+          .setPieces(kDefaultProfileId, pieces);
+    } on Object catch (e) {
+      // This game keeps the choice; only the next one will not know it.
+      debugPrint('Game: saving the piece set failed: ${e.runtimeType}');
+    }
+  }
 
   /// Said after the end of the game.
   List<String> get _outro => [?widget.lesson?.outro];
@@ -268,7 +315,7 @@ class _GameViewState extends ConsumerState<_GameView> {
       );
     } else if (game.position.isCheck &&
         game.position.sideToMove == _session.childSide) {
-      _feedback(_checkKey);
+      _feedback(_check);
     }
   }
 
@@ -323,7 +370,7 @@ class _GameViewState extends ConsumerState<_GameView> {
     } else if (_session.hint != null) {
       _feedback(_hintKey);
     } else if (_session.canMove) {
-      _session.game.position.isCheck ? _feedback(_checkKey) : _introduce();
+      _session.game.position.isCheck ? _feedback(_check) : _introduce();
     }
   }
 
@@ -370,6 +417,7 @@ class _GameViewState extends ConsumerState<_GameView> {
     final game = _session.game;
     final outcome = game.outcome;
     final hint = _session.hint;
+    final pieces = _pieces(ref.watch(storedSettingsProvider).value);
     return PopScope(
       // A game lesson came from the map, not from the opponent list.
       canPop: widget.lesson == null,
@@ -391,69 +439,81 @@ class _GameViewState extends ConsumerState<_GameView> {
                   ageMode: mode,
                   onHome: _leave,
                   onRepeat: _repeat,
+                  center: toddler
+                      ? null
+                      : Center(
+                          child: PieceSetSwitch(
+                            pieces: pieces,
+                            onChanged: _switchPieces,
+                          ),
+                        ),
                 ),
                 Expanded(
-                  child: Stack(
-                    children: [
-                      // The opponent sits right above the board, and the
-                      // two stay together in the middle: no gap between.
-                      Positioned.fill(
-                        // Behind the game-end card a screen reader finds
-                        // nothing: neither the squares nor the opponent.
-                        child: ExcludeSemantics(
-                          excluding: outcome != null,
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              _StatusRow(
-                                opponent: widget.opponent,
-                                session: _session,
-                                ageMode: mode,
-                              ),
-                              Flexible(
-                                child: AspectRatio(
-                                  aspectRatio: 1,
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 8,
-                                    ),
-                                    child: BoardThemeScope(
-                                      themeId: ref.watch(boardThemeProvider),
-                                      child: ChessBoard(
-                                        ageMode: mode,
-                                        position: game.position,
-                                        lastMove: _session.lastMove,
-                                        interactiveSides: InteractiveSides.sun,
-                                        showCoordinates: true,
-                                        glowSquares: {?hint?.from, ?hint?.to},
-                                        enabled: _session.canMove,
-                                        onMove: _session.play,
-                                        onMoveAnimationEnd: _moveEnded,
+                  child: PieceSetScope(
+                    pieces: pieces,
+                    child: Stack(
+                      children: [
+                        // The opponent sits right above the board, and the
+                        // two stay together in the middle: no gap between.
+                        Positioned.fill(
+                          // Behind the game-end card a screen reader finds
+                          // nothing: neither the squares nor the opponent.
+                          child: ExcludeSemantics(
+                            excluding: outcome != null,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                _StatusRow(
+                                  opponent: widget.opponent,
+                                  session: _session,
+                                  ageMode: mode,
+                                ),
+                                Flexible(
+                                  child: AspectRatio(
+                                    aspectRatio: 1,
+                                    child: Padding(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                      ),
+                                      child: BoardThemeScope(
+                                        themeId: ref.watch(boardThemeProvider),
+                                        child: ChessBoard(
+                                          ageMode: mode,
+                                          position: game.position,
+                                          lastMove: _session.lastMove,
+                                          interactiveSides:
+                                              InteractiveSides.sun,
+                                          showCoordinates: true,
+                                          glowSquares: {?hint?.from, ?hint?.to},
+                                          enabled: _session.canMove,
+                                          onMove: _session.play,
+                                          onMoveAnimationEnd: _moveEnded,
+                                        ),
                                       ),
                                     ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                      if (outcome != null)
-                        Positioned.fill(
-                          child: GameEndOverlay(
-                            outcome: outcome,
-                            ageMode: mode,
-                            onRestart: _homeOnly ? null : _restart,
-                            onHome: _leave,
-                            rewards: _news.isEmpty
-                                ? null
-                                : RewardStrip(
-                                    cards: rewardCards(_news),
-                                    cardSize: 80,
-                                  ),
+                        if (outcome != null)
+                          Positioned.fill(
+                            child: GameEndOverlay(
+                              outcome: outcome,
+                              ageMode: mode,
+                              onRestart: _homeOnly ? null : _restart,
+                              onHome: _leave,
+                              rewards: _news.isEmpty
+                                  ? null
+                                  : RewardStrip(
+                                      cards: rewardCards(_news),
+                                      cardSize: 80,
+                                    ),
+                            ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                 ),
                 // With only the house offered, nothing else is left to press.
@@ -647,7 +707,7 @@ class _StatusRow extends StatelessWidget {
 }
 
 /// The pieces of the other team that [side] has taken in [game], strongest
-/// first (Fox, Bears, Elephants, Ponies, Bunnies).
+/// first (Fox, Beavers, Elephants, Ponies, Bunnies).
 ///
 /// Describing a move checks it is legal, so the result is kept per game:
 /// [Game] is immutable and a new one comes with every move, so the screen
@@ -698,7 +758,11 @@ class _Taken extends StatelessWidget {
                 Positioned(
                   left: step * i,
                   top: (box.maxHeight - piece) / 2,
-                  child: AnimalPiece(piece: taken, size: piece),
+                  child: AnimalPiece(
+                    piece: taken,
+                    size: piece,
+                    pieces: PieceSetScope.of(context),
+                  ),
                 ),
             ],
           );

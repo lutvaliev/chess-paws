@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/board/board_decoration_kind.dart';
 import 'package:chess_paws/core/board/painters/animal_piece_painter.dart';
+import 'package:chess_paws/core/board/piece_set.dart';
 import 'package:chess_paws/core/board/widgets/board_decoration.dart';
 import 'package:chess_paws/core/theme/chess_paws_colors.dart';
 import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
@@ -33,6 +34,11 @@ CustomPainter? chapterSymbol(String chapterId) => switch (chapterId) {
   'special' => const _HousePainter(),
   'draw' => const _TwoPawsPainter(),
   'start' => const _SetupPainter(),
+  'classic' => const AnimalPiecePainter(
+    piece: Piece.whiteKnight,
+    colors: ChessPawsColors.glade,
+    pieces: PieceSet.classic,
+  ),
   _ => null,
 };
 

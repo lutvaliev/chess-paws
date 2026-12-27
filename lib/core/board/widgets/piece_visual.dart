@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/board/costume.dart';
 import 'package:chess_paws/core/board/painters/animal_piece_painter.dart';
+import 'package:chess_paws/core/board/piece_set_scope.dart';
 import 'package:chess_paws/core/theme/chess_paws_colors.dart';
 import 'package:flutter/widgets.dart';
 
@@ -41,7 +42,8 @@ class EffectRequest {
 }
 
 /// Draws one piece with lift, effects, outline flash and the promotion
-/// transformation. Reduced motion replaces movement with outline flashes
+/// transformation, and fades from one [PieceSet] to the other when the scope
+/// changes. Reduced motion replaces movement with outline flashes
 /// and crossfades (docs/ux/board.md §6).
 class PieceVisual extends StatefulWidget {
   const PieceVisual({
@@ -84,8 +86,26 @@ class _PieceVisualState extends State<PieceVisual>
     vsync: this,
     value: 1,
   );
+  late final AnimationController _setFade = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 400),
+    value: 1,
+  );
+
+  /// The set in the scope; `null` before the first build.
+  PieceSet? _pieces;
   PieceEffect? _runningEffect;
   int _flashCount = 1;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final pieces = PieceSetScope.of(context);
+    if (_pieces != null && _pieces != pieces) {
+      unawaited(_setFade.forward(from: 0));
+    }
+    _pieces = pieces;
+  }
 
   @override
   void didUpdateWidget(PieceVisual old) {
@@ -144,6 +164,7 @@ class _PieceVisualState extends State<PieceVisual>
     _fx.dispose();
     _flash.dispose();
     _morph.dispose();
+    _setFade.dispose();
     super.dispose();
   }
 
@@ -198,14 +219,15 @@ class _PieceVisualState extends State<PieceVisual>
   Widget build(BuildContext context) {
     final colors = ChessPawsColors.of(context);
     final costume = CostumeScope.of(context);
+    final pieces = PieceSetScope.of(context);
     final s = widget.squareSize;
     return AnimatedBuilder(
-      animation: Listenable.merge([_lift, _fx, _flash, _morph]),
+      animation: Listenable.merge([_lift, _fx, _flash, _morph, _setFade]),
       builder: (context, _) {
         final lift = widget.reduceMotion
             ? 0.0
             : Curves.easeOutBack.transform(_lift.value);
-        Widget paint(Piece piece) => CustomPaint(
+        Widget paintAs(Piece piece, PieceSet pieces) => CustomPaint(
           size: Size.square(s),
           painter: AnimalPiecePainter(
             piece: piece,
@@ -213,8 +235,26 @@ class _PieceVisualState extends State<PieceVisual>
             lift: lift.clamp(0, 1),
             outlineFlash: _flashValue,
             costume: costume,
+            pieces: pieces,
           ),
         );
+        // The old look fades only near the end, so the square never shows
+        // through both.
+        final fade = _setFade.value;
+        Widget paint(Piece piece) => fade >= 1
+            ? paintAs(piece, pieces)
+            : Stack(
+                children: [
+                  Opacity(
+                    opacity: (2 - 2 * fade).clamp(0, 1),
+                    child: paintAs(piece, pieces.other),
+                  ),
+                  Opacity(
+                    opacity: (2 * fade).clamp(0, 1),
+                    child: paintAs(piece, pieces),
+                  ),
+                ],
+              );
 
         var body = paint(widget.piece);
         final morphFrom = widget.morphFrom;

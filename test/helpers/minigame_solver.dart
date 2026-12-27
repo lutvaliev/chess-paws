@@ -46,5 +46,12 @@ void expectSolvable(MinigameLevel level) {
       expect(session.onCount(answer).won, isTrue);
     case MateInOneLevel(:final solutionMoves):
       expect(session.onMove(solutionMoves.first).won, isTrue);
+    case MateInTwoLevel(:final solutionMoves, :final reply):
+      final first = session.onMove(solutionMoves.first);
+      expect(first.cue, isNot(MinigameCue.miss), reason: level.id);
+      expect(first.won, isFalse, reason: level.id);
+      expect(session.pickOpponentMove(), reply, reason: level.id);
+      session.applyOpponentMove(reply);
+      expect(session.onMove(solutionMoves.last).won, isTrue, reason: level.id);
   }
 }

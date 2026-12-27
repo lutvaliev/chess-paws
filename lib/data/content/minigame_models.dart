@@ -15,7 +15,8 @@ enum MinigameType {
   bunnyBattle,
   whereCanGo,
   countThreats,
-  mateInOne
+  mateInOne,
+  mateInTwo
   ;
 
   /// Whether the child moves pieces (vs taps / picks a number).
@@ -23,7 +24,8 @@ enum MinigameType {
       this == collectCarrots ||
       this == hideLion ||
       this == bunnyBattle ||
-      this == mateInOne;
+      this == mateInOne ||
+      this == mateInTwo;
 
   /// Whether the board is in tap mode.
   bool get isTapGame => this == whereCanGo;
@@ -273,4 +275,37 @@ final class MateInOneLevel extends MinigameLevel {
 
   @override
   MinigameType get type => MinigameType.mateInOne;
+}
+
+final class MateInTwoLevel extends MinigameLevel {
+  const MateInTwoLevel({
+    required super.id,
+    required super.gameId,
+    required super.ageModes,
+    required super.titleVoiceKey,
+    required super.intro,
+    required super.position,
+    required super.voice,
+    required super.stars,
+    required super.outro,
+    required super.solution,
+    required this.finish,
+    required this.solutionMoves,
+    required this.reply,
+  });
+
+  /// Uhu's lines for the second move; [voice] is for the first one.
+  final TaskVoice finish;
+
+  /// The first move and the mating move after [reply].
+  final List<Move> solutionMoves;
+
+  /// The opponent's answer to the authored first move.
+  final Move reply;
+
+  @override
+  MinigameType get type => MinigameType.mateInTwo;
+
+  @override
+  Set<String> get voiceKeys => {...super.voiceKeys, ...finish.keys};
 }

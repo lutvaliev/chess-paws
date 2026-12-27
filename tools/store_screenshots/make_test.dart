@@ -142,9 +142,9 @@ final _scenes = [
   _Scene(
     '4_minigames',
     const {
-      'en': 'Six mini-games',
-      'ru': 'Шесть мини-игр',
-      'az': 'Altı mini-oyun',
+      'en': 'Seven mini-games',
+      'ru': 'Семь мини-игр',
+      'az': 'Yeddi mini-oyun',
     },
     (app) async {
       await app.go(AppRoutes.minigames, wait: 2);

@@ -125,7 +125,7 @@ ids are mode-specific).
 ### 4.1 Game lessons (`"type": "game"`)
 
 A whole game against a forest opponent instead of tasks: the last step of the `start` chapter
-(`start_j4`, the Hedgehog).
+(`start_j4`, the Hedgehog) and of `classic` (`classic_j4`, the Hedgehog with real chess pieces).
 
 ```json
 {
@@ -144,6 +144,8 @@ A whole game against a forest opponent instead of tasks: the last step of the `s
 
 - `game.opponent` (required) is a `ForestOpponent` name: `hedgehog`, `badger`, `wolf` or `bear`. In a
   free chapter it must be a free opponent (only the Hedgehog).
+- `game.pieces` (optional): `animals` or `classic`, the look the game opens with (D-036). Without it the game
+  looks like the child's other games. The child can still switch.
 - Junior only: younger children have mini-games instead of whole games (PROJECT_BRIEF §3.3).
 - `tasks` and `reward` are not allowed. `estimatedMinutes` may be 1–15.
 - On the map it is a stone like any other and follows the same unlock rules. Opening it goes to
@@ -207,6 +209,7 @@ boards a Sun Bunny on rank 1 is fine.
 | `orientation` | `"sunAtBottom"\|"moonAtBottom"` | `sunAtBottom` | |
 | `movable` | square[] | all pieces of the side to move | → `ChessBoard.movableSquares`. Other own pieces are frozen (touch → friendly wiggle, never a mistake). The set follows the piece as it moves (engine replaces `from` with `to` after each accepted move) |
 | `promotion` | `"auto"\|"fox"\|"beaver"\|"elephant"\|"pony"` | `auto` | `auto` = `PromotionPolicy.forAge` (toddler: Fox; junior: the child picks). A promoting move in a solution must be one the board can make; with `auto` in junior, list every animal as an alternative (chapter 11, `special_j2`) |
+| `pieces` | `"animals"\|"classic"` | `animals` | How the pieces look and what a screen reader calls them (D-036). Lessons never follow the switch in games: the lines name one or the other. Only the chapter `classic` uses `classic` (test) |
 
 Interactivity is derived from the task type: move types → `interactiveSides` = side to move;
 tap types and `watch` → board in **tap mode** (§10) or disabled.
@@ -271,7 +274,7 @@ is reported to the host (needs `onSquareTap`, §10). **Move mode** = normal boar
 
 | Field | Req | Meaning |
 |---|---|---|
-| `steps` | ✓ (1–5) | `{ "voice": key ✓, "move": uci?, "highlight": square[]? }` |
+| `steps` | ✓ (1–5) | `{ "voice": key ✓, "move": uci?, "highlight": square[]?, "pieces": "animals"\|"classic"? }`. `pieces`: as the step begins, the pieces on the board turn into that set and stay so until the task ends |
 | `solution` | ✓ | The step moves in order (test checks legality with `playKeepingTurn`); `[]` if none |
 
 Playback: board `enabled = false`. For each step: show `highlight` (as `highlight` decorations,

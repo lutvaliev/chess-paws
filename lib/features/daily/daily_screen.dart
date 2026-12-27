@@ -344,6 +344,7 @@ class _QuestPanel extends StatelessWidget {
     MinigameType.whereCanGo => 'where_can_go',
     MinigameType.countThreats => 'count_threats',
     MinigameType.mateInOne => 'mate_in_one',
+    MinigameType.mateInTwo => 'mate_in_two',
   };
 
   @override

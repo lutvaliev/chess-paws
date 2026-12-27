@@ -123,7 +123,32 @@
         "junior": [
           "mate_j1",
           "mate_j2",
-          "mate_j3"
+          "mate_j3",
+          "mate_j4",
+          "mate_j5",
+          "mate_j6",
+          "mate_j7",
+          "mate_j8"
+        ]
+      }
+    },
+    {
+      "id": "mate_in_two",
+      "type": "mateInTwo",
+      "ageModes": [
+        "junior"
+      ],
+      "tier": "premium",
+      "titleVoiceKey": "uhu.minigame.mate_in_two.title",
+      "icon": "minigame.mate_in_two",
+      "levels": {
+        "junior": [
+          "mate2_j1",
+          "mate2_j2",
+          "mate2_j3",
+          "mate2_j4",
+          "mate2_j5",
+          "mate2_j6"
         ]
       }
     }

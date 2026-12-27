@@ -4,6 +4,7 @@ import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/assets/asset_manifest.dart';
 import 'package:chess_paws/core/audio/sfx.dart';
 import 'package:chess_paws/core/board/board_types.dart';
+import 'package:chess_paws/core/board/piece_set.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -72,11 +73,13 @@ assets:
       }
     });
 
-    test('all 12 animal pieces are registered', () {
+    test('all pieces of both sets are registered', () {
       for (final side in Side.values) {
         for (final type in PieceType.values) {
-          final key = pieceAssetKey(Piece(side, type));
-          expect(manifest[key], isNotNull, reason: key);
+          for (final pieces in PieceSet.values) {
+            final key = pieceAssetKey(Piece(side, type), pieces);
+            expect(manifest[key], isNotNull, reason: key);
+          }
         }
       }
     });

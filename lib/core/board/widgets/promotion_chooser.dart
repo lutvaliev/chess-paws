@@ -2,12 +2,14 @@ import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/board/board_semantics.dart';
 import 'package:chess_paws/core/board/costume.dart';
 import 'package:chess_paws/core/board/painters/animal_piece_painter.dart';
+import 'package:chess_paws/core/board/piece_set_scope.dart';
 import 'package:chess_paws/core/theme/chess_paws_colors.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
 
 /// Junior-mode promotion chooser (§5.4): dimmed scrim, a rounded card with
-/// 4 big animal portraits in one row (Fox, Beaver, Elephant, Pony). No
+/// 4 big portraits in one row (Fox, Beaver, Elephant, Pony, or the classic
+/// pieces of a `PieceSetScope`). No
 /// text, nothing pre-selected. One tap chooses; tapping the scrim cancels.
 class PromotionChooser extends StatelessWidget {
   const PromotionChooser({
@@ -37,6 +39,7 @@ class PromotionChooser extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final pieces = PieceSetScope.of(context);
     final tight = MediaQuery.sizeOf(context).width < _roomy;
     final inset = tight ? 6.0 : 12.0;
     return Stack(
@@ -60,7 +63,9 @@ class PromotionChooser extends StatelessWidget {
               scopesRoute: true,
               namesRoute: true,
               explicitChildNodes: true,
-              label: l10n.boardPromotionChooser,
+              label: pieces == PieceSet.classic
+                  ? l10n.boardPromotionChooserClassic
+                  : l10n.boardPromotionChooser,
               child: Material(
                 color: Theme.of(context).colorScheme.surface,
                 elevation: 6,
@@ -88,7 +93,7 @@ class PromotionChooser extends StatelessWidget {
                             if (i > 0) SizedBox(width: tight ? 2 : 8),
                             _Portrait(
                               piece: Piece(side, type),
-                              label: animalName(l10n, type),
+                              label: pieceName(l10n, type, pieces),
                               onTap: () => onChoose(type),
                             ),
                           ],
@@ -135,6 +140,7 @@ class _Portrait extends StatelessWidget {
               piece: piece,
               colors: ChessPawsColors.of(context),
               costume: CostumeScope.of(context),
+              pieces: PieceSetScope.of(context),
             ),
           ),
         ),

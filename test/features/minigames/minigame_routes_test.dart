@@ -106,8 +106,10 @@ void main() {
     tester,
   ) async {
     await boot(tester, unlockAll: false);
-    await open(tester, 'battle_j1');
-    expectHub();
+    for (final id in ['battle_j1', 'mate2_j1']) {
+      await open(tester, id);
+      expectHub();
+    }
   });
 
   testWidgets('a junior level in toddler mode goes back to the hub', (

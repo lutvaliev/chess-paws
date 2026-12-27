@@ -4,6 +4,7 @@
 import 'dart:io';
 
 import 'package:chess_paws/chess/chess.dart';
+import 'package:chess_paws/core/board/piece_set.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/voice/voice_lines.dart';
 import 'package:chess_paws/data/content/content_models.dart';
@@ -52,6 +53,29 @@ void main() {
 
   test('every lesson file parses against schema v1', () {
     expect(parseErrors, isEmpty);
+  });
+
+  test('only the chapter of real chess shows real pieces (D-036)', () {
+    final shown = <String>{};
+    for (final l in lessons.values) {
+      final classic =
+          l.game?.pieces == PieceSet.classic ||
+          l.tasks.any(
+            (t) =>
+                t.board.pieces == PieceSet.classic ||
+                t is WatchTask &&
+                    t.steps.any((s) => s.pieces == PieceSet.classic),
+          );
+      if (classic) shown.add(l.id);
+      if (l.chapterId != 'classic') continue;
+      expect(classic, isTrue, reason: l.id);
+      for (final t in l.tasks) {
+        t is WatchTask
+            ? expect(t.steps.first.pieces, isNull, reason: 'animals first')
+            : expect(t.board.pieces, PieceSet.classic, reason: t.id);
+      }
+    }
+    expect(shown, {for (var i = 1; i <= 4; i++) 'classic_j$i'});
   });
 
   group('chapters.json', () {

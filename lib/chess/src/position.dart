@@ -11,6 +11,7 @@ import 'package:chess_paws/chess/src/rules.dart';
 import 'package:chess_paws/chess/src/types.dart';
 
 part 'fen.dart';
+part 'mate.dart';
 part 'perft.dart';
 part 'search.dart';
 

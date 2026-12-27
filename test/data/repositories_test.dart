@@ -1,3 +1,4 @@
+import 'package:chess_paws/core/board/piece_set.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/data/db/app_database.dart';
 import 'package:chess_paws/data/progress/profile.dart';
@@ -121,19 +122,22 @@ void main() {
       expect(row.updatedAt.isAtSameMomentAs(clock), isTrue);
     });
 
-    test('costume and board theme are set and cleared', () async {
+    test('costume, board theme and pieces are set and cleared', () async {
       final r = SettingsRepository(db);
       await r.setAgeMode(kDefaultProfileId, AgeMode.toddler);
       await r.setCostume(kDefaultProfileId, 'scarf');
       await r.setBoardTheme(kDefaultProfileId, 'winter');
+      await r.setPieces(kDefaultProfileId, PieceSet.classic);
       expect(
         await r.load(kDefaultProfileId),
         const StoredSettings(
           ageMode: AgeMode.toddler,
           costumeId: 'scarf',
           boardThemeId: 'winter',
+          pieces: PieceSet.classic,
         ),
       );
+      await r.setPieces(kDefaultProfileId, PieceSet.animals);
       await r.setCostume(kDefaultProfileId, null);
       await r.setBoardTheme(kDefaultProfileId, null);
       expect(
@@ -143,8 +147,8 @@ void main() {
     });
   });
 
-  test('schema version 4 with a migration strategy', () async {
-    expect(db.schemaVersion, 4);
+  test('schema version 5 with a migration strategy', () async {
+    expect(db.schemaVersion, 5);
     expect(db.migration, isA<MigrationStrategy>());
     // Opening runs onCreate + beforeOpen.
     expect(await db.select(db.lessonResults).get(), isEmpty);

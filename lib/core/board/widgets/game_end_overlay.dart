@@ -5,6 +5,7 @@ import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/board/board_types.dart';
 import 'package:chess_paws/core/board/painters/animal_piece_painter.dart';
 import 'package:chess_paws/core/board/painters/team_badge_painter.dart';
+import 'package:chess_paws/core/board/piece_set_scope.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/l10n/generated/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -162,6 +163,7 @@ class _GameEndOverlayState extends State<GameEndOverlay>
             child: AnimalPiece(
               piece: Piece(winner.opposite, PieceType.king),
               size: 64,
+              pieces: PieceSetScope.of(context),
             ),
           ),
         ],

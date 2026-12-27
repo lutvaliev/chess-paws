@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "id": "classic_j3",
+  "chapterId": "classic",
+  "ageModes": [
+    "junior"
+  ],
+  "titleVoiceKey": "uhu.lesson.classic.j3.title",
+  "estimatedMinutes": 3,
+  "intro": [
+    "uhu.lesson.classic.j3.intro"
+  ],
+  "tasks": [
+    {
+      "id": "setup",
+      "type": "watch",
+      "position": {
+        "placement": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
+        "sideToMove": "white"
+      },
+      "steps": [
+        {
+          "voice": "uhu.lesson.classic.j3.setup_1",
+          "highlight": [
+            "a1",
+            "b1",
+            "c1",
+            "d1",
+            "e1",
+            "f1",
+            "g1",
+            "h1",
+            "a2",
+            "b2",
+            "c2",
+            "d2",
+            "e2",
+            "f2",
+            "g2",
+            "h2"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.classic.j3.setup_2",
+          "pieces": "classic",
+          "highlight": [
+            "a2",
+            "b2",
+            "c2",
+            "d2",
+            "e2",
+            "f2",
+            "g2",
+            "h2"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.classic.j3.setup_3",
+          "highlight": [
+            "a1",
+            "h1",
+            "b1",
+            "g1",
+            "c1",
+            "f1"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.classic.j3.setup_4",
+          "highlight": [
+            "d1",
+            "e1"
+          ]
+        },
+        {
+          "voice": "uhu.lesson.classic.j3.setup_5"
+        }
+      ],
+      "solution": []
+    },
+    {
+      "id": "find_knights",
+      "type": "tapSquares",
+      "position": {
+        "placement": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
+        "sideToMove": "white"
+      },
+      "board": {
+        "pieces": "classic"
+      },
+      "targets": [
+        "b1",
+        "g1"
+      ],
+      "mode": "all",
+      "voice": {
+        "instruction": "uhu.lesson.classic.j3.find_knights",
+        "hint": "uhu.lesson.classic.j3.find_knights_hint"
+      },
+      "solution": [
+        "b1",
+        "g1"
+      ]
+    },
+    {
+      "id": "moon_queen",
+      "type": "tapSquares",
+      "position": {
+        "placement": "rnb1kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR",
+        "sideToMove": "white"
+      },
+      "board": {
+        "pieces": "classic"
+      },
+      "targets": [
+        "d8"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.classic.j3.moon_queen",
+        "hint": "uhu.lesson.classic.j3.moon_queen_hint"
+      },
+      "solution": [
+        "d8"
+      ]
+    },
+    {
+      "id": "take_bishop",
+      "type": "capture",
+      "position": {
+        "placement": "5/3b1/r4/2N2/5",
+        "sideToMove": "white"
+      },
+      "board": {
+        "pieces": "classic"
+      },
+      "targets": [
+        "d4"
+      ],
+      "mode": "any",
+      "voice": {
+        "instruction": "uhu.lesson.classic.j3.take_bishop",
+        "hint": "uhu.lesson.classic.j3.take_bishop_hint"
+      },
+      "solution": [
+        "c2d4"
+      ]
+    }
+  ],
+  "reward": {
+    "stars": {
+      "threeMaxHintPoints": 0,
+      "twoMaxHintPoints": 3
+    }
+  },
+  "outro": "uhu.lesson.classic.j3.outro"
+}

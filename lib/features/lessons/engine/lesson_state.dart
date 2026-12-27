@@ -1,5 +1,6 @@
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/board/board_decoration_kind.dart';
+import 'package:chess_paws/core/board/piece_set.dart';
 import 'package:chess_paws/data/content/content_models.dart';
 
 /// Where the lesson is (docs/ux/lesson.md §2).
@@ -67,6 +68,7 @@ final class LessonState {
     this.showCoordinates = false,
     this.orientation = TaskOrientation.sunAtBottom,
     this.promotion = PromotionOption.auto,
+    this.pieces = PieceSet.animals,
     this.playVisible = false,
     this.carrotsTotal = 0,
     this.carrotsCollected = 0,
@@ -113,6 +115,9 @@ final class LessonState {
   final bool showCoordinates;
   final TaskOrientation orientation;
   final PromotionOption promotion;
+
+  /// How the pieces look right now.
+  final PieceSet pieces;
 
   /// Intro: show the Play button.
   final bool playVisible;

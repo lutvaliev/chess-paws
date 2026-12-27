@@ -4,6 +4,7 @@ import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/settings/forest_animal.dart';
 import 'package:chess_paws/core/voice/voice_lines.dart';
+import 'package:chess_paws/core/widgets/game_picture.dart';
 import 'package:chess_paws/data/content/content_parser.dart';
 import 'package:chess_paws/data/content/daily_content.dart';
 import 'package:chess_paws/data/content/minigame_models.dart';
@@ -39,6 +40,29 @@ void main() {
   final chapters = parseChapters(_read('chapters.json'));
   final games = parseMinigameCatalog(_read('minigames.json'));
   final voice = VoiceLines.parse(_read('voice_lines.json'));
+
+  test('a mini-game sticker needs every level of its game', () {
+    for (final g in games.games) {
+      expect(GamePicture.gameIds, contains(g.id));
+      final rule =
+          rewards.stickers.singleWhere((s) => s.id == 'game_${g.id}').rule
+              as CompletedRule;
+      for (final mode in g.ageModes) {
+        expect(rule.lists[mode], g.levelsFor(mode), reason: g.id);
+      }
+    }
+  });
+
+  test('a chapter sticker needs every lesson of its chapter', () {
+    for (final c in chapters.chapters) {
+      final rule =
+          rewards.stickers.singleWhere((s) => s.id == 'chapter_${c.id}').rule
+              as CompletedRule;
+      for (final mode in c.ageModes) {
+        expect(rule.lists[mode], c.lessonsFor(mode), reason: c.id);
+      }
+    }
+  });
 
   /// Every result a child can store in [mode]. Opponents are junior only.
   Set<String> resultIds(AgeMode mode) => {
@@ -206,13 +230,19 @@ void main() {
       );
     });
 
-    test('5. toddlers: boards up to 5×5, no counting, no mate in one', () {
+    test('5. toddlers: boards up to 5×5, no counting, no mates', () {
       for (final l in levels.values.where((l) => l.isToddler)) {
         expect(l.position.size.files, lessThanOrEqualTo(5), reason: l.id);
         expect(l.position.size.ranks, lessThanOrEqualTo(5), reason: l.id);
         expect(
           l.type,
-          isNot(anyOf(MinigameType.countThreats, MinigameType.mateInOne)),
+          isNot(
+            anyOf(
+              MinigameType.countThreats,
+              MinigameType.mateInOne,
+              MinigameType.mateInTwo,
+            ),
+          ),
           reason: l.id,
         );
       }
@@ -239,7 +269,8 @@ void main() {
           case BunnyBattleLevel() ||
               WhereCanGoLevel() ||
               CountThreatsLevel() ||
-              MateInOneLevel():
+              MateInOneLevel() ||
+              MateInTwoLevel():
             break;
         }
       }

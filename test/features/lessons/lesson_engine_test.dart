@@ -2,6 +2,7 @@
 // ignore_for_file: cascade_invocations
 
 import 'package:chess_paws/core/board/board_decoration_kind.dart';
+import 'package:chess_paws/core/board/piece_set.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/voice/voice_service.dart';
 import 'package:chess_paws/features/lessons/engine/lesson_engine.dart';
@@ -658,6 +659,44 @@ void main() {
           ..onSquareTap(sq('c2'));
         h.elapse(const Duration(minutes: 1));
         expect(h.states, hasLength(n));
+      });
+    });
+  });
+
+  group('real chess pieces (D-036)', () {
+    test('a demo step turns the animals; the next task starts afresh', () {
+      fakeAsync((async) {
+        final demo = {
+          'id': 'demo',
+          'type': 'watch',
+          'position': {'placement': '5/5/5/5/R4'},
+          'steps': [
+            {'voice': 'uhu.test.demo_1'},
+            {'voice': 'uhu.test.demo_2', 'pieces': 'classic'},
+            {'voice': 'uhu.test.demo_3'},
+          ],
+          'solution': <String>[],
+        };
+        final classic = fillerTap('classic')..['board'] = {'pieces': 'classic'};
+        final h = Harness(
+          async,
+          testLesson([demo, classic, fillerTap('animals')]),
+        )..startTasks();
+        expect(h.s.pieces, PieceSet.animals);
+        h.ms(1001);
+        expect(h.s.pieces, PieceSet.classic);
+        h.ms(1000);
+        expect(h.s.pieces, PieceSet.classic, reason: 'it stays');
+        h.engine.repeat();
+        expect(h.s.pieces, PieceSet.animals, reason: 'from the start');
+        h.elapse(const Duration(seconds: 5));
+        expect(h.s.taskIndex, 1);
+        expect(h.s.pieces, PieceSet.classic);
+        h.finishInstruction();
+        h.engine.onSquareTap(sq('a1'));
+        h.elapse(const Duration(seconds: 3));
+        expect(h.s.taskIndex, 2);
+        expect(h.s.pieces, PieceSet.animals);
       });
     });
   });

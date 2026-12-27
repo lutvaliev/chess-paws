@@ -89,8 +89,8 @@ assume that daily quests do not add stars; if they do, rewards only arrive earli
 
 ### Star thresholds
 
-The most stars available today: toddler 93 (31 results), junior 180 (56 results, the game lesson included, and 4 opponents).
-A junior who finishes all lessons and mini-games with two stars each has 113 (the game lesson always gives 3).
+The most stars available today: toddler 93 (31 results), junior 225 (71 results, both game lessons included, and 4 opponents).
+A junior who finishes all lessons and mini-games with two stars each has 144 (the two game lessons always give 3).
 
 | Stars | Reward |
 |---|---|
@@ -175,7 +175,7 @@ Level files follow MINIGAME_SCHEMA.md unchanged, with `"gameId": "daily"` (not a
 ### Writing a quest
 
 - An animal whose chapter is not a requirement is introduced by the quest's own intro line.
-- Quests with no requirements do not use `bunnyBattle` (it has no glow), `countThreats` or `mateInOne`.
+- Quests with no requirements do not use `bunnyBattle` (it has no glow), `countThreats`, `mateInOne` or `mateInTwo`.
 - `collectCarrots` has no reset: no legal move may make a carrot unreachable.
 - For toddlers, some carrot must be reachable in one move at every step of the solution:
   the glow can only point at a carrot.
@@ -196,7 +196,7 @@ Daily quests:
 2. `ageModes` equals the level's `ageModes`; every `requires` id is a lesson of that mode.
 3. Each mode has at least 14 quests, at least 4 of them with empty `requires`.
 4. Every level parses, its solution wins, and its position is not used by another level.
-5. Toddler boards are at most 5×5; `countThreats` and `mateInOne` are junior only.
+5. Toddler boards are at most 5×5; `countThreats`, `mateInOne` and `mateInTwo` are junior only.
 6. `mateInOne` has one mating move; `par` is the shortest solution.
 7. `collectCarrots`: from every state the child can reach, all carrots can still be collected;
    for toddlers, some carrot is one move away before every move of the solution.
@@ -327,6 +327,8 @@ uses them: at most 10 words per language, no digits. "Slanted" is the toddler wo
 | `uhu.sticker.game_hide_lion.hint` | Help the Lion hide in every game! |
 | `uhu.sticker.game_mate_in_one.fact` | Checkmate means the Lion has nowhere to hide. |
 | `uhu.sticker.game_mate_in_one.hint` | Find the winning move in every game! |
+| `uhu.sticker.game_mate_in_two.fact` | Good players also think about the other team's move. |
+| `uhu.sticker.game_mate_in_two.hint` | Win in two moves in every game! |
 | `uhu.sticker.game_where_can_go.fact` | Every animal has its own way of walking. |
 | `uhu.sticker.game_where_can_go.hint` | Find where the animals can go in every game! |
 | `uhu.sticker.hedgehog.fact` | A hedgehog can curl up into a prickly ball. |

@@ -78,18 +78,23 @@ final class MinigameStepResult {
     this.cue,
     this.won = false,
     this.softLost = false,
+    this.newTask = false,
   });
 
   final MinigameViewState state;
   final MinigameCue? cue;
   final bool won;
   final bool softLost;
+
+  /// The next step has its own instruction, which Uhu says now.
+  final bool newTask;
 }
 
 /// Factory for the right session from level data.
 ///
 /// Glow after repeated misses is a toddler aid only (D-018), so it is on
-/// only when [mode] is [AgeMode.toddler].
+/// only when [mode] is [AgeMode.toddler]. [MateInTwoSession] has its own
+/// hint for 6–10 (D-035).
 MinigameSession openSession(
   MinigameLevel level, {
   AgeMode mode = AgeMode.junior,
@@ -102,6 +107,7 @@ MinigameSession openSession(
     WhereCanGoLevel() => WhereCanGoSession(level),
     CountThreatsLevel() => CountThreatsSession(level),
     MateInOneLevel() => MateInOneSession(level),
+    MateInTwoLevel() => MateInTwoSession(level),
   };
   return session..glowAfterMisses = mode == AgeMode.toddler;
 }
@@ -140,7 +146,7 @@ abstract class MinigameSession {
   /// Soft-retry after a toddler-friendly "almost" in bunny battle.
   void softReset();
 
-  /// Opponent reply for bunny battle (null if not applicable / not ready).
+  /// Opponent reply for two-sided games (null if not applicable / not ready).
   Move? pickOpponentMove();
   MinigameStepResult applyOpponentMove(Move move);
 
@@ -641,5 +647,122 @@ final class MateInOneSession extends MinigameSession with _SessionBase {
     }
     // Not mate: the move bounces back and counts as a miss.
     return _missed();
+  }
+}
+
+/// Mate in two moves (junior). The first move stays only if mate follows
+/// whatever Moon replies, so the child can never end up in a lost puzzle and
+/// nothing has to be reset.
+final class MateInTwoSession extends MinigameSession with _SessionBase {
+  MateInTwoSession(this.level) : _position = level.position;
+
+  /// Misses in one step before the animal to move lights up. Two moves are
+  /// hard to see: unlike elsewhere in 6–10 there is a visible hint, but it
+  /// shows who moves, never where to (D-035).
+  static const missesBeforeGlow = 2;
+
+  @override
+  final MateInTwoLevel level;
+  Position _position;
+  var _stepMisses = 0;
+  var _thinking = false;
+
+  /// The first move is done.
+  var _finishing = false;
+
+  @override
+  MinigameViewState get state => _view(
+    position: _position,
+    glowSquares: _helper(),
+    childSide: level.position.sideToMove,
+    boardEnabled: !_thinking,
+    opponentThinking: _thinking,
+  );
+
+  Set<Square> _helper() {
+    if (!_glow || _thinking || _phase != MinigamePhase.playing) return const {};
+    // Until a first move is accepted the position is the level's own, so the
+    // authored answer holds and no slow search is needed on every read.
+    if (!_finishing) return {level.solutionMoves.first.from};
+    final mates = _position.matingMoves(within: 1);
+    return mates.isEmpty ? const {} : {mates.first.from};
+  }
+
+  @override
+  MinigameStepResult onMove(Move move) {
+    if (_phase != MinigamePhase.playing || _thinking) {
+      return MinigameStepResult(state: state);
+    }
+    if (!_position.isLegal(move) ||
+        !_position.forcesMate(move, within: _finishing ? 1 : 2)) {
+      return _missed();
+    }
+    final captured = _position.pieceAt(move.to) != null;
+    _position = _position.play(move);
+    _lastMove = move;
+    _moveCount++;
+    _glow = false;
+    _stepMisses = 0;
+    if (_position.isCheckmate) {
+      _spoken = level.finish.success ?? 'uhu.common.praise.1';
+      return MinigameStepResult(
+        state: state,
+        cue: MinigameCue.success,
+        won: true,
+      );
+    }
+    _thinking = true;
+    return MinigameStepResult(
+      state: state,
+      cue: captured ? MinigameCue.capture : MinigameCue.move,
+    );
+  }
+
+  @override
+  MinigameStepResult onIllegal() =>
+      _thinking ? MinigameStepResult(state: state) : _missed();
+
+  @override
+  MinigameStepResult _missed() {
+    _hintPoints++;
+    if (++_stepMisses >= missesBeforeGlow) _glow = true;
+    _spoken =
+        (_finishing ? level.finish : level.voice).hint ??
+        'uhu.common.try_again.1';
+    return MinigameStepResult(state: state, cue: MinigameCue.miss);
+  }
+
+  /// The authored reply; after another good first move, any legal one.
+  @override
+  Move? pickOpponentMove() {
+    if (!_thinking) return null;
+    return _position.isLegal(level.reply)
+        ? level.reply
+        : _position.legalMoves.first;
+  }
+
+  @override
+  MinigameStepResult applyOpponentMove(Move move) {
+    final captured = _position.pieceAt(move.to) != null;
+    _position = _position.play(move);
+    _lastMove = move;
+    _thinking = false;
+    _finishing = true;
+    _spoken = level.finish.instruction;
+    return MinigameStepResult(
+      state: state,
+      cue: captured ? MinigameCue.capture : MinigameCue.move,
+      newTask: true,
+    );
+  }
+
+  @override
+  void softReset() {
+    _position = level.position;
+    _stepMisses = 0;
+    _glow = false;
+    _thinking = false;
+    _finishing = false;
+    super.softReset();
   }
 }

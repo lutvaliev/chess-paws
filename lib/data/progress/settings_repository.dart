@@ -1,3 +1,4 @@
+import 'package:chess_paws/core/board/piece_set.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/core/settings/forest_animal.dart';
 import 'package:chess_paws/data/db/app_database.dart';
@@ -73,6 +74,7 @@ class StoredSettings {
     this.onboarded = false,
     this.costumeId,
     this.boardThemeId,
+    this.pieces = PieceSet.animals,
     this.nickname,
     this.sounds = true,
     this.voice = true,
@@ -88,6 +90,7 @@ class StoredSettings {
     onboarded: row.onboarded,
     costumeId: row.costume,
     boardThemeId: row.boardTheme,
+    pieces: row.classicPieces ? PieceSet.classic : PieceSet.animals,
     nickname: row.nickname,
     sounds: row.sounds,
     voice: row.voice,
@@ -121,6 +124,10 @@ class StoredSettings {
   /// longer exists: screens use `boardThemeProvider` instead.
   final String? boardThemeId;
 
+  /// How the pieces look in 6–10 games (D-036). Lessons and mini-games
+  /// choose for themselves.
+  final PieceSet pieces;
+
   /// The child's nickname, `null` = none. Shown only: never log it and never
   /// pass it to the voice service (D-027).
   final String? nickname;
@@ -146,6 +153,7 @@ class StoredSettings {
       other.onboarded == onboarded &&
       other.costumeId == costumeId &&
       other.boardThemeId == boardThemeId &&
+      other.pieces == pieces &&
       other.nickname == nickname &&
       other.sounds == sounds &&
       other.voice == voice &&
@@ -161,6 +169,7 @@ class StoredSettings {
     onboarded,
     costumeId,
     boardThemeId,
+    pieces,
     nickname,
     sounds,
     voice,
@@ -173,7 +182,7 @@ class StoredSettings {
       'StoredSettings(${ageMode.name}, subtitles: $subtitles, '
       'mapGreeted: $mapGreeted, language: $languageCode, '
       'animal: ${animal?.name}, onboarded: $onboarded, '
-      'costume: $costumeId, theme: $boardThemeId, '
+      'costume: $costumeId, theme: $boardThemeId, pieces: ${pieces.name}, '
       'sounds: $sounds, voice: $voice, limit: $dailyLimitMinutes)';
 }
 
@@ -234,6 +243,12 @@ class SettingsRepository {
   /// Sets the board theme; `null` goes back to the default.
   Future<void> setBoardTheme(String profileId, String? themeId) =>
       _upsert(profileId, ProfileSettingsCompanion(boardTheme: Value(themeId)));
+
+  /// Sets how the pieces look in games.
+  Future<void> setPieces(String profileId, PieceSet pieces) => _upsert(
+    profileId,
+    ProfileSettingsCompanion(classicPieces: Value(pieces == PieceSet.classic)),
+  );
 
   /// Stores [normalizeNickname] of [nickname]; `null` or empty removes it.
   /// Throws a [SettingsSaveException], which never contains the nickname.

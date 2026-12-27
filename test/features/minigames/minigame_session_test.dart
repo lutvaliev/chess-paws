@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:chess_paws/chess/chess.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/data/content/minigame_models.dart';
+import 'package:chess_paws/data/content/minigame_parser.dart';
 import 'package:chess_paws/features/minigames/engine/minigame_session.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -282,6 +285,166 @@ void main() {
       expect(session.hintPoints, 2);
       expect(session.onCount(2).won, isTrue);
       expect(session.starsFor(mode: AgeMode.junior), 2);
+    });
+  });
+
+  group('MateInTwoSession', () {
+    const finish = TaskVoice(
+      instruction: 'uhu.minigame.test.finish',
+      hint: 'uhu.minigame.test.finish_hint',
+      success: 'uhu.minigame.test.finish_success',
+    );
+    // Two first moves work here: f6f7 (authored) and f6g6.
+    MateInTwoLevel puzzle() => MateInTwoLevel(
+      id: 't',
+      gameId: 'mate_in_two',
+      ageModes: const {AgeMode.junior},
+      titleVoiceKey: 'uhu.minigame.test.title',
+      intro: const ['uhu.minigame.test.intro'],
+      position: Position.fromFen('7k/8/5K2/8/8/8/8/R7 w - - 0 1'),
+      voice: voice,
+      stars: stars,
+      outro: 'uhu.minigame.test.outro',
+      solution: const ['f6f7', 'a1h1'],
+      finish: finish,
+      solutionMoves: [Move.fromUci('f6f7'), Move.fromUci('a1h1')],
+      reply: Move.fromUci('h8h7'),
+    );
+    MinigameSession open() => openSession(puzzle())..startPlaying();
+
+    test('first move, reply, mate', () {
+      final session = open();
+      final first = session.onMove(Move.fromUci('f6f7'));
+      expect(first.won, isFalse);
+      expect(first.cue, MinigameCue.move);
+      expect(first.state.opponentThinking, isTrue);
+      expect(first.state.boardEnabled, isFalse);
+
+      final reply = session.applyOpponentMove(session.pickOpponentMove()!);
+      expect(reply.newTask, isTrue);
+      expect(reply.state.lastMove, Move.fromUci('h8h7'));
+      expect(reply.state.spokenKey, finish.instruction);
+      expect(reply.state.boardEnabled, isTrue);
+      expect(reply.state.childSide, Side.white);
+
+      final mate = session.onMove(Move.fromUci('a1h1'));
+      expect(mate.won, isTrue);
+      expect(mate.state.spokenKey, finish.success);
+      expect(session.starsFor(mode: AgeMode.junior), 3);
+    });
+
+    test('another first move that forces mate is accepted too', () {
+      final session = open();
+      expect(session.onMove(Move.fromUci('f6g6')).cue, MinigameCue.move);
+      final reply = session.pickOpponentMove()!;
+      expect(reply, Move.fromUci('h8g8'));
+      session.applyOpponentMove(reply);
+      expect(session.onMove(Move.fromUci('a1a8')).won, isTrue);
+    });
+
+    test('a move that lets the lion go bounces back', () {
+      final session = open();
+      final result = session.onMove(Move.fromUci('a1a8'));
+      expect(result.cue, MinigameCue.miss);
+      expect(result.state.position, puzzle().position);
+      expect(result.state.lastMove, isNull);
+      expect(result.state.spokenKey, voice.hint);
+      expect(session.pickOpponentMove(), isNull);
+    });
+
+    test('a miss in the second step keeps the first move', () {
+      final session = open()..onMove(Move.fromUci('f6f7'));
+      session.applyOpponentMove(session.pickOpponentMove()!);
+      final before = session.state.position;
+      final result = session.onMove(Move.fromUci('a1a2'));
+      expect(result.cue, MinigameCue.miss);
+      expect(result.state.position, before);
+      expect(result.state.spokenKey, finish.hint);
+      expect(session.onMove(Move.fromUci('a1h1')).won, isTrue);
+      expect(session.starsFor(mode: AgeMode.junior), 2);
+    });
+
+    test('two misses in a step light the animal to move, for that step', () {
+      final session = open()..onMove(Move.fromUci('a1a2'));
+      expect(session.state.glowSquares, isEmpty);
+      session.onIllegal();
+      expect(session.state.glowSquares, {Square.tryParse('f6')});
+      session.onMove(Move.fromUci('f6f7'));
+      expect(session.state.glowSquares, isEmpty);
+      session
+        ..applyOpponentMove(session.pickOpponentMove()!)
+        ..onMove(Move.fromUci('a1a2'));
+      expect(session.state.glowSquares, isEmpty);
+      session.onMove(Move.fromUci('a1a2'));
+      expect(session.state.glowSquares, {Square.tryParse('a1')});
+    });
+
+    test('moves are ignored while the opponent thinks', () {
+      final session = open()..onMove(Move.fromUci('f6f7'));
+      final waiting = session.onMove(Move.fromUci('a1h1'));
+      expect(waiting.cue, isNull);
+      expect(session.onIllegal().cue, isNull);
+      expect(session.hintPoints, 0);
+    });
+
+    test('a soft reset starts from the first move', () {
+      final session = open()..onMove(Move.fromUci('f6f7'));
+      session
+        ..applyOpponentMove(session.pickOpponentMove()!)
+        ..softReset();
+      expect(session.state.position, puzzle().position);
+      expect(session.state.spokenKey, voice.instruction);
+      expect(session.onMove(Move.fromUci('f6f7')).cue, MinigameCue.move);
+    });
+  });
+
+  group('real mate-in-two levels', () {
+    MateInTwoLevel load(String id) =>
+        parseMinigameLevel(
+              File('assets/content/minigames/$id.json').readAsStringSync(),
+              source: id,
+            )
+            as MateInTwoLevel;
+
+    test('step 2 takes only checkmate, not a slower forced mate', () {
+      final level = load('mate2_j1');
+      final s = openSession(level)
+        ..startPlaying()
+        ..onMove(level.solutionMoves.first)
+        ..applyOpponentMove(level.reply);
+      final slow = Move.fromUci('g1g2');
+      expect(s.state.position.forcesMate(slow, within: 2), isTrue);
+      expect(s.onMove(slow).cue, MinigameCue.miss);
+    });
+
+    test('captures sound like captures, in both halves of the move', () {
+      final level = load('mate2_j6');
+      final s = openSession(level)..startPlaying();
+      expect(s.onMove(level.solutionMoves.first).cue, MinigameCue.capture);
+      expect(s.applyOpponentMove(level.reply).cue, MinigameCue.capture);
+    });
+
+    test('misses of both steps add up to the stars', () {
+      int stars(int first, int second) {
+        final level = load('mate2_j2');
+        final s = openSession(level)..startPlaying();
+        for (var i = 0; i < first; i++) {
+          s.onIllegal();
+        }
+        s
+          ..onMove(level.solutionMoves.first)
+          ..applyOpponentMove(level.reply);
+        for (var i = 0; i < second; i++) {
+          s.onIllegal();
+        }
+        expect(s.onMove(level.solutionMoves.last).won, isTrue);
+        return s.starsFor(mode: AgeMode.junior);
+      }
+
+      expect(
+        [stars(1, 1), stars(2, 1), stars(2, 3), stars(3, 3)],
+        [3, 2, 2, 1],
+      );
     });
   });
 }

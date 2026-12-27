@@ -72,7 +72,7 @@ The family chooses the mode on first launch and can change it later in the paren
 |---|---|---|
 | Text on screen | none: every instruction is spoken, with a "say it again" button | short text, always with voice |
 | Boards in lessons | 3×3 to 5×5, at most a few pieces | up to 8×8 |
-| Topics | chapters 1–8: the board, each animal, who is worth more | all 13 chapters, up to checkmate, castling, en passant, stalemate |
+| Topics | chapters 1–8: the board, each animal, who is worth more | all 14 chapters, up to checkmate, castling, en passant, stalemate, and the classic chess pieces |
 | Tap targets | at least 64 pt | at least 48 pt |
 | Promotion | automatic (a Fox) | the child picks the animal |
 | Full games | yes, with faces instead of names (D-031) | yes |
@@ -81,7 +81,7 @@ The family chooses the mode on first launch and can change it later in the paren
 
 ### Lessons
 
-**13 chapters, 57 lessons.** Every lesson is built from a few task types: *watch* (Uhu shows), *reach a square*, *take an animal*, *tap every square it can go to*, *collect carrots*. The last lesson is a real game against the Hedgehog.
+**14 chapters, 61 lessons.** Every lesson is built from a few task types: *watch* (Uhu shows), *reach a square*, *take an animal*, *tap every square it can go to*, *collect carrots*. Chapter 13 ends with a real game against the Hedgehog. In chapter 14 every animal turns into its classic chess piece.
 
 | # | Chapter | 3–5 | 6–10 |
 |---|---|:-:|:-:|
@@ -98,6 +98,7 @@ The family chooses the mode on first launch and can change it later in the paren
 | 11 | Special moves (castling, promotion, en passant) | – | 3 |
 | 12 | Stalemate and draw | – | 2 |
 | 13 | The first game | – | 4 |
+| 14 | Real chess: every animal and its classic piece | – | 4 |
 
 Every lesson is checked by a test: its positions are legal, and the child can solve it.
 
@@ -106,7 +107,7 @@ Every lesson is checked by a test: its positions are legal, and the child can so
 <img src="docs/screenshots/minigames.png" width="160" align="right" alt="Mini-games list">
 <img src="docs/screenshots/carrots.png" width="160" align="right" alt="Collect the carrots with the Beaver">
 
-Six games with three levels each:
+Seven games. Each has three levels per age, Mate in one has eight and Mate in two has six:
 
 | Game | What the child does | Ages |
 |---|---|---|
@@ -116,6 +117,7 @@ Six games with three levels each:
 | **Where can it go?** | tap every square an animal can reach | 3–5, 6–10 |
 | **Count the threats** | how many Moon animals attack this square? | 6–10 |
 | **Mate in one** | find the one move that wins | 6–10 |
+| **Mate in two** | find the first move, wait for the answer, then checkmate | 6–10 |
 
 <br clear="right">
 

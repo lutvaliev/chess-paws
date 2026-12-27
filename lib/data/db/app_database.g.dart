@@ -549,6 +549,21 @@ class $ProfileSettingsTable extends ProfileSettings
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _classicPiecesMeta = const VerificationMeta(
+    'classicPieces',
+  );
+  @override
+  late final GeneratedColumn<bool> classicPieces = GeneratedColumn<bool>(
+    'classic_pieces',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("classic_pieces" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _nicknameMeta = const VerificationMeta(
     'nickname',
   );
@@ -619,6 +634,7 @@ class $ProfileSettingsTable extends ProfileSettings
     onboarded,
     costume,
     boardTheme,
+    classicPieces,
     nickname,
     sounds,
     voice,
@@ -682,6 +698,15 @@ class $ProfileSettingsTable extends ProfileSettings
       context.handle(
         _boardThemeMeta,
         boardTheme.isAcceptableOrUnknown(data['board_theme']!, _boardThemeMeta),
+      );
+    }
+    if (data.containsKey('classic_pieces')) {
+      context.handle(
+        _classicPiecesMeta,
+        classicPieces.isAcceptableOrUnknown(
+          data['classic_pieces']!,
+          _classicPiecesMeta,
+        ),
       );
     }
     if (data.containsKey('nickname')) {
@@ -768,6 +793,10 @@ class $ProfileSettingsTable extends ProfileSettings
         DriftSqlType.string,
         data['${effectivePrefix}board_theme'],
       ),
+      classicPieces: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}classic_pieces'],
+      )!,
       nickname: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}nickname'],
@@ -832,6 +861,9 @@ class ProfileSettingsRow extends DataClass
   /// Id of the board theme; null = the default one (since v3).
   final String? boardTheme;
 
+  /// Games show real chess pieces instead of the animals (since v5, D-036).
+  final bool classicPieces;
+
   /// The child's nickname; null = none (since v4, D-027). Shown only: never
   /// logged, never spoken.
   final String? nickname;
@@ -855,6 +887,7 @@ class ProfileSettingsRow extends DataClass
     required this.onboarded,
     this.costume,
     this.boardTheme,
+    required this.classicPieces,
     this.nickname,
     required this.sounds,
     required this.voice,
@@ -887,6 +920,7 @@ class ProfileSettingsRow extends DataClass
     if (!nullToAbsent || boardTheme != null) {
       map['board_theme'] = Variable<String>(boardTheme);
     }
+    map['classic_pieces'] = Variable<bool>(classicPieces);
     if (!nullToAbsent || nickname != null) {
       map['nickname'] = Variable<String>(nickname);
     }
@@ -918,6 +952,7 @@ class ProfileSettingsRow extends DataClass
       boardTheme: boardTheme == null && nullToAbsent
           ? const Value.absent()
           : Value(boardTheme),
+      classicPieces: Value(classicPieces),
       nickname: nickname == null && nullToAbsent
           ? const Value.absent()
           : Value(nickname),
@@ -949,6 +984,7 @@ class ProfileSettingsRow extends DataClass
       onboarded: serializer.fromJson<bool>(json['onboarded']),
       costume: serializer.fromJson<String?>(json['costume']),
       boardTheme: serializer.fromJson<String?>(json['boardTheme']),
+      classicPieces: serializer.fromJson<bool>(json['classicPieces']),
       nickname: serializer.fromJson<String?>(json['nickname']),
       sounds: serializer.fromJson<bool>(json['sounds']),
       voice: serializer.fromJson<bool>(json['voice']),
@@ -973,6 +1009,7 @@ class ProfileSettingsRow extends DataClass
       'onboarded': serializer.toJson<bool>(onboarded),
       'costume': serializer.toJson<String?>(costume),
       'boardTheme': serializer.toJson<String?>(boardTheme),
+      'classicPieces': serializer.toJson<bool>(classicPieces),
       'nickname': serializer.toJson<String?>(nickname),
       'sounds': serializer.toJson<bool>(sounds),
       'voice': serializer.toJson<bool>(voice),
@@ -991,6 +1028,7 @@ class ProfileSettingsRow extends DataClass
     bool? onboarded,
     Value<String?> costume = const Value.absent(),
     Value<String?> boardTheme = const Value.absent(),
+    bool? classicPieces,
     Value<String?> nickname = const Value.absent(),
     bool? sounds,
     bool? voice,
@@ -1006,6 +1044,7 @@ class ProfileSettingsRow extends DataClass
     onboarded: onboarded ?? this.onboarded,
     costume: costume.present ? costume.value : this.costume,
     boardTheme: boardTheme.present ? boardTheme.value : this.boardTheme,
+    classicPieces: classicPieces ?? this.classicPieces,
     nickname: nickname.present ? nickname.value : this.nickname,
     sounds: sounds ?? this.sounds,
     voice: voice ?? this.voice,
@@ -1031,6 +1070,9 @@ class ProfileSettingsRow extends DataClass
       boardTheme: data.boardTheme.present
           ? data.boardTheme.value
           : this.boardTheme,
+      classicPieces: data.classicPieces.present
+          ? data.classicPieces.value
+          : this.classicPieces,
       nickname: data.nickname.present ? data.nickname.value : this.nickname,
       sounds: data.sounds.present ? data.sounds.value : this.sounds,
       voice: data.voice.present ? data.voice.value : this.voice,
@@ -1053,6 +1095,7 @@ class ProfileSettingsRow extends DataClass
           ..write('onboarded: $onboarded, ')
           ..write('costume: $costume, ')
           ..write('boardTheme: $boardTheme, ')
+          ..write('classicPieces: $classicPieces, ')
           ..write('nickname: $nickname, ')
           ..write('sounds: $sounds, ')
           ..write('voice: $voice, ')
@@ -1073,6 +1116,7 @@ class ProfileSettingsRow extends DataClass
     onboarded,
     costume,
     boardTheme,
+    classicPieces,
     nickname,
     sounds,
     voice,
@@ -1092,6 +1136,7 @@ class ProfileSettingsRow extends DataClass
           other.onboarded == this.onboarded &&
           other.costume == this.costume &&
           other.boardTheme == this.boardTheme &&
+          other.classicPieces == this.classicPieces &&
           other.nickname == this.nickname &&
           other.sounds == this.sounds &&
           other.voice == this.voice &&
@@ -1109,6 +1154,7 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
   final Value<bool> onboarded;
   final Value<String?> costume;
   final Value<String?> boardTheme;
+  final Value<bool> classicPieces;
   final Value<String?> nickname;
   final Value<bool> sounds;
   final Value<bool> voice;
@@ -1125,6 +1171,7 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     this.onboarded = const Value.absent(),
     this.costume = const Value.absent(),
     this.boardTheme = const Value.absent(),
+    this.classicPieces = const Value.absent(),
     this.nickname = const Value.absent(),
     this.sounds = const Value.absent(),
     this.voice = const Value.absent(),
@@ -1142,6 +1189,7 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     this.onboarded = const Value.absent(),
     this.costume = const Value.absent(),
     this.boardTheme = const Value.absent(),
+    this.classicPieces = const Value.absent(),
     this.nickname = const Value.absent(),
     this.sounds = const Value.absent(),
     this.voice = const Value.absent(),
@@ -1160,6 +1208,7 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     Expression<bool>? onboarded,
     Expression<String>? costume,
     Expression<String>? boardTheme,
+    Expression<bool>? classicPieces,
     Expression<String>? nickname,
     Expression<bool>? sounds,
     Expression<bool>? voice,
@@ -1177,6 +1226,7 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
       if (onboarded != null) 'onboarded': onboarded,
       if (costume != null) 'costume': costume,
       if (boardTheme != null) 'board_theme': boardTheme,
+      if (classicPieces != null) 'classic_pieces': classicPieces,
       if (nickname != null) 'nickname': nickname,
       if (sounds != null) 'sounds': sounds,
       if (voice != null) 'voice': voice,
@@ -1196,6 +1246,7 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     Value<bool>? onboarded,
     Value<String?>? costume,
     Value<String?>? boardTheme,
+    Value<bool>? classicPieces,
     Value<String?>? nickname,
     Value<bool>? sounds,
     Value<bool>? voice,
@@ -1213,6 +1264,7 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
       onboarded: onboarded ?? this.onboarded,
       costume: costume ?? this.costume,
       boardTheme: boardTheme ?? this.boardTheme,
+      classicPieces: classicPieces ?? this.classicPieces,
       nickname: nickname ?? this.nickname,
       sounds: sounds ?? this.sounds,
       voice: voice ?? this.voice,
@@ -1256,6 +1308,9 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
     if (boardTheme.present) {
       map['board_theme'] = Variable<String>(boardTheme.value);
     }
+    if (classicPieces.present) {
+      map['classic_pieces'] = Variable<bool>(classicPieces.value);
+    }
     if (nickname.present) {
       map['nickname'] = Variable<String>(nickname.value);
     }
@@ -1289,6 +1344,7 @@ class ProfileSettingsCompanion extends UpdateCompanion<ProfileSettingsRow> {
           ..write('onboarded: $onboarded, ')
           ..write('costume: $costume, ')
           ..write('boardTheme: $boardTheme, ')
+          ..write('classicPieces: $classicPieces, ')
           ..write('nickname: $nickname, ')
           ..write('sounds: $sounds, ')
           ..write('voice: $voice, ')
@@ -2965,6 +3021,7 @@ typedef $$ProfileSettingsTableCreateCompanionBuilder =
       Value<bool> onboarded,
       Value<String?> costume,
       Value<String?> boardTheme,
+      Value<bool> classicPieces,
       Value<String?> nickname,
       Value<bool> sounds,
       Value<bool> voice,
@@ -2983,6 +3040,7 @@ typedef $$ProfileSettingsTableUpdateCompanionBuilder =
       Value<bool> onboarded,
       Value<String?> costume,
       Value<String?> boardTheme,
+      Value<bool> classicPieces,
       Value<String?> nickname,
       Value<bool> sounds,
       Value<bool> voice,
@@ -3044,6 +3102,11 @@ class $$ProfileSettingsTableFilterComposer
 
   ColumnFilters<String> get boardTheme => $composableBuilder(
     column: $table.boardTheme,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get classicPieces => $composableBuilder(
+    column: $table.classicPieces,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -3127,6 +3190,11 @@ class $$ProfileSettingsTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<bool> get classicPieces => $composableBuilder(
+    column: $table.classicPieces,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get nickname => $composableBuilder(
     column: $table.nickname,
     builder: (column) => ColumnOrderings(column),
@@ -3195,6 +3263,11 @@ class $$ProfileSettingsTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<bool> get classicPieces => $composableBuilder(
+    column: $table.classicPieces,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<String> get nickname =>
       $composableBuilder(column: $table.nickname, builder: (column) => column);
 
@@ -3259,6 +3332,7 @@ class $$ProfileSettingsTableTableManager
                 Value<bool> onboarded = const Value.absent(),
                 Value<String?> costume = const Value.absent(),
                 Value<String?> boardTheme = const Value.absent(),
+                Value<bool> classicPieces = const Value.absent(),
                 Value<String?> nickname = const Value.absent(),
                 Value<bool> sounds = const Value.absent(),
                 Value<bool> voice = const Value.absent(),
@@ -3275,6 +3349,7 @@ class $$ProfileSettingsTableTableManager
                 onboarded: onboarded,
                 costume: costume,
                 boardTheme: boardTheme,
+                classicPieces: classicPieces,
                 nickname: nickname,
                 sounds: sounds,
                 voice: voice,
@@ -3293,6 +3368,7 @@ class $$ProfileSettingsTableTableManager
                 Value<bool> onboarded = const Value.absent(),
                 Value<String?> costume = const Value.absent(),
                 Value<String?> boardTheme = const Value.absent(),
+                Value<bool> classicPieces = const Value.absent(),
                 Value<String?> nickname = const Value.absent(),
                 Value<bool> sounds = const Value.absent(),
                 Value<bool> voice = const Value.absent(),
@@ -3309,6 +3385,7 @@ class $$ProfileSettingsTableTableManager
                 onboarded: onboarded,
                 costume: costume,
                 boardTheme: boardTheme,
+                classicPieces: classicPieces,
                 nickname: nickname,
                 sounds: sounds,
                 voice: voice,

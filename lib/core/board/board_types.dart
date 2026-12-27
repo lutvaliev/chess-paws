@@ -1,4 +1,5 @@
 import 'package:chess_paws/chess/chess.dart';
+import 'package:chess_paws/core/board/piece_set.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:flutter/foundation.dart';
 
@@ -82,6 +83,13 @@ String animalId(PieceType type) => switch (type) {
   PieceType.pawn => 'bunny',
 };
 
-/// Manifest key of a piece's art, e.g. `piece.sun.fox`.
-String pieceAssetKey(Piece piece) =>
-    'piece.${teamId(piece.side)}.${animalId(piece.type)}';
+/// Id of a piece in ICU `select` messages as [pieces] names it: `beaver` or
+/// `rook`.
+String pieceId(PieceType type, PieceSet pieces) => switch (pieces) {
+  PieceSet.animals => animalId(type),
+  PieceSet.classic => type.name,
+};
+
+/// Manifest key of a piece's art, e.g. `piece.sun.fox` or `piece.sun.queen`.
+String pieceAssetKey(Piece piece, [PieceSet pieces = PieceSet.animals]) =>
+    'piece.${teamId(piece.side)}.${pieceId(piece.type, pieces)}';

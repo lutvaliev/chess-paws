@@ -115,6 +115,12 @@ void main() {
             }
           case MateInOneLevel(:final solutionMoves):
             widget().onMove!(solutionMoves.first);
+          case MateInTwoLevel(:final solutionMoves):
+            for (final move in solutionMoves) {
+              widget().onMove!(move);
+              // The opponent answers after 0.7 s.
+              await app.advance(1);
+            }
           case WhereCanGoLevel():
             for (final square in level.solution) {
               await tester.tapAt(

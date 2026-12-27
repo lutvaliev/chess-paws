@@ -47,7 +47,7 @@ Mini-games are **data**. Adding a level = adding a JSON file and listing its id 
 | Field | Meaning |
 |---|---|
 | `id` | Game id (unique) |
-| `type` | Engine: `collectCarrots` · `hideLion` · `bunnyBattle` · `whereCanGo` · `countThreats` · `mateInOne` |
+| `type` | Engine: `collectCarrots` · `hideLion` · `bunnyBattle` · `whereCanGo` · `countThreats` · `mateInOne` · `mateInTwo` |
 | `ageModes` | Modes that show this game |
 | `tier` | `free` / `premium` (access via `EntitlementService`, D-005) |
 | `titleVoiceKey` | Hub title (spoken; caption in junior) |
@@ -144,10 +144,21 @@ chapters). First level always unlocked. Progress keys are level ids via
 - `solution`: UCI of the mating move(s); `alternativeSolutions` optional.
 - Win: after `play(move)`, `position.isCheckmate`.
 
+### 4.7 `mateInTwo` (junior only, D-035)
+- `solution`: exactly two UCI moves, the first move and the mating move.
+- `opponentScript`: exactly one UCI move, the reply between them.
+- `finish`: a voice object like `voice`, for the second move (`voice` is for the first).
+- Judged by the rules, not by `solution`: a first move stays if mate follows **every** reply
+  (`Position.forcesMate`), any mating move wins. Other moves bounce back and count as a miss;
+  the first move is never lost.
+- After two misses in one step the animal to move lights up (not the square to go to).
+- Content rules (tested): no mate in one, exactly one first move that works, one mating move after
+  every reply, no position used twice among the mate puzzles.
+
 ## 5. Stars and hints
 
 Same hint-point idea as lessons: miss / illegal → +1 hint point; glow after 2
-misses (toddler only). Toddler completion always awards 3 stars. Junior uses
+misses (toddler only, except `mateInTwo`, §4.7). Toddler completion always awards 3 stars. Junior uses
 `stars.threeMaxHintPoints` / `twoMaxHintPoints`; finishing collect/hide over
 `par` adds one hint point, as in lessons (silent over-par, D-018).
 
@@ -165,6 +176,6 @@ completed. A deep link to any other level redirects to the hub.
 
 - Every level file parses and is listed exactly once.
 - Solvability test: each level can be won by playing `solution`
-  (and opponent script for `bunnyBattle`).
+  (and opponent script for `bunnyBattle` and `mateInTwo`).
 - Every voice key exists in `voice_lines.json` (az/ru/en).
-- Toddler boards ≤ 5×5; `countThreats` / `mateInOne` are junior-only.
+- Toddler boards ≤ 5×5; `countThreats` / `mateInOne` / `mateInTwo` are junior-only.

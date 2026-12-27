@@ -1,3 +1,4 @@
+import 'package:chess_paws/core/board/piece_set.dart';
 import 'package:chess_paws/core/settings/age_mode.dart';
 import 'package:chess_paws/data/db/app_database.dart';
 import 'package:chess_paws/data/progress/profile.dart';
@@ -11,6 +12,7 @@ import 'package:sqlite3/sqlite3.dart';
 const _v2Columns = ['language_code', 'animal', 'onboarded'];
 const _v3Columns = ['costume', 'board_theme'];
 const _v4Columns = ['nickname', 'sounds', 'voice', 'daily_limit_minutes'];
+const _v5Columns = ['classic_pieces'];
 const _v3Tables = ['daily_quests', 'seen_rewards'];
 const _v4Tables = ['screen_time_days', 'saved_games'];
 
@@ -19,53 +21,65 @@ void main() {
     (
       'v1',
       1,
-      [..._v2Columns, ..._v3Columns, ..._v4Columns],
+      [..._v2Columns, ..._v3Columns, ..._v4Columns, ..._v5Columns],
       [..._v3Tables, ..._v4Tables],
     ),
     (
       'v1 interrupted after the first v2 column',
       1,
-      ['animal', 'onboarded', ..._v3Columns, ..._v4Columns],
+      ['animal', 'onboarded', ..._v3Columns, ..._v4Columns, ..._v5Columns],
       [..._v3Tables, ..._v4Tables],
     ),
     (
       'v1 interrupted between the steps',
       1,
-      [..._v3Columns, ..._v4Columns],
+      [..._v3Columns, ..._v4Columns, ..._v5Columns],
       [..._v3Tables, ..._v4Tables],
     ),
-    ('v1 interrupted before the v4 step', 1, _v4Columns, _v4Tables),
+    (
+      'v1 interrupted before the v4 step',
+      1,
+      [..._v4Columns, ..._v5Columns],
+      _v4Tables,
+    ),
     (
       'v2',
       2,
-      [..._v3Columns, ..._v4Columns],
+      [..._v3Columns, ..._v4Columns, ..._v5Columns],
       [..._v3Tables, ..._v4Tables],
     ),
     (
       'v2 interrupted after the first table',
       2,
-      [..._v3Columns, ..._v4Columns],
+      [..._v3Columns, ..._v4Columns, ..._v5Columns],
       ['seen_rewards', ..._v4Tables],
     ),
     (
       'v2 interrupted after the first column',
       2,
-      ['board_theme', ..._v4Columns],
+      ['board_theme', ..._v4Columns, ..._v5Columns],
       _v4Tables,
     ),
     ('v2 interrupted at the very end', 2, const <String>[], const <String>[]),
-    ('v3', 3, _v4Columns, _v4Tables),
-    ('v3 interrupted after the first table', 3, _v4Columns, ['saved_games']),
+    ('v3', 3, [..._v4Columns, ..._v5Columns], _v4Tables),
+    (
+      'v3 interrupted after the first table',
+      3,
+      [..._v4Columns, ..._v5Columns],
+      ['saved_games'],
+    ),
     (
       'v3 interrupted after the first column',
       3,
-      ['sounds', 'voice', 'daily_limit_minutes'],
+      ['sounds', 'voice', 'daily_limit_minutes', ..._v5Columns],
       const <String>[],
     ),
     ('v3 interrupted at the very end', 3, const <String>[], const <String>[]),
+    ('v4', 4, _v5Columns, const <String>[]),
+    ('v4 interrupted at the very end', 4, const <String>[], const <String>[]),
   ]) {
     test(
-      '$name → v4 keeps stars and settings',
+      '$name → v5 keeps stars and settings',
       () => _migrate(version, columns, tables),
     );
   }
@@ -118,9 +132,10 @@ Future<void> _migrate(
   expect(settings.sounds, isTrue);
   expect(settings.voice, isTrue);
   expect(settings.dailyLimitMinutes, isNull);
+  expect(settings.pieces, PieceSet.animals);
   final progress = await ProgressRepository(db).load(kDefaultProfileId);
   expect(progress['board_t1']!.bestStars, 3);
-  expect(raw.select('PRAGMA user_version').single.values.single, 4);
+  expect(raw.select('PRAGMA user_version').single.values.single, 5);
 
   await repo.setLanguage(kDefaultProfileId, 'ru');
   await repo.setCostume(kDefaultProfileId, 'scarf');
@@ -129,6 +144,7 @@ Future<void> _migrate(
   await repo.setSounds(kDefaultProfileId, enabled: false);
   await repo.setVoice(kDefaultProfileId, enabled: false);
   await repo.setDailyLimit(kDefaultProfileId, 30);
+  await repo.setPieces(kDefaultProfileId, PieceSet.classic);
   final changed = await repo.load(kDefaultProfileId);
   expect(changed.languageCode, 'ru');
   expect(changed.costumeId, 'scarf');
@@ -137,6 +153,7 @@ Future<void> _migrate(
   expect(changed.sounds, isFalse);
   expect(changed.voice, isFalse);
   expect(changed.dailyLimitMinutes, 30);
+  expect(changed.pieces, PieceSet.classic);
   expect(await db.select(db.dailyQuests).get(), isEmpty);
   expect(await db.select(db.seenRewards).get(), isEmpty);
   expect(await db.select(db.savedGames).get(), isEmpty);

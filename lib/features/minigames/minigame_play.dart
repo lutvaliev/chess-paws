@@ -215,6 +215,7 @@ class _MinigamePlayState extends ConsumerState<MinigamePlay> {
                                     padding: const EdgeInsets.all(12),
                                     child: Text(
                                       spoken,
+                                      textScaler: UhuBubble.scalerOf(context),
                                       style: Theme.of(context)
                                           .textTheme
                                           .titleMedium
