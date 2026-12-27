@@ -73,7 +73,11 @@ Branch `mate-in-two`, D-035: the mini-game `mate_in_two` (six levels), levels 4�
 
 Same branch, D-036: chapter 14 `classic` (`classic_j1`–`classic_j4`), classic pieces (`lib/core/board/piece_set.dart`, `painters/classic_shapes.dart`), the switch in 6–10 games (`piece_set_switch.dart`), database schema v5. New optional lesson fields: `board.pieces`, `steps[].pieces`, `game.pieces` (LESSON_SCHEMA). The new Azerbaijani lines need the native speaker's check (GLOSSARY §2a, item 47).
 
-Still missing from the brief: a switch for board coordinates in the settings, music.
+Pushed to main as 40542c2.
+
+The switch for letters and numbers on the board (D-037) is in the grown-ups' Settings, database schema v6.
+
+Still missing from the brief: music with its own switch.
 
 ## Plan for the next session
 

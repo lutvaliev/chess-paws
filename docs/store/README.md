@@ -35,7 +35,7 @@ Sizes checked on 2026-12-22 against [Apple](https://developer.apple.com/help/app
 ```
 Chess Paws teaches chess to children aged 3–10. It works fully offline: there is no account, no server, no ads, no analytics, no in-app purchase and no external link.
 
-Parental gate: tap the button with the grown-up and child at the top of the map. Hold the round button for 3 seconds, then type the number that is written in words (for example "fifty-two" = 52). After three wrong numbers the gate rests for 30 seconds. Behind it are the child's progress, profile, language and sound, the daily time limit, the privacy page and data deletion.
+Parental gate: tap the button with the grown-up and child at the top of the map. Hold the round button for 3 seconds, then type the number that is written in words (for example "fifty-two" = 52). After three wrong numbers the gate rests for 30 seconds. Behind it are the child's progress, profile, settings (language, sound, board), the daily time limit, the privacy page and data deletion.
 
 On first launch choose a language and an age mode. Ages 3–5 shows no text: every instruction is spoken, and the ear button repeats it; without a voice on the device a picture hint is shown instead. Ages 6–10 shows short texts.
 

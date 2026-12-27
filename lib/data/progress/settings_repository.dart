@@ -75,6 +75,7 @@ class StoredSettings {
     this.costumeId,
     this.boardThemeId,
     this.pieces = PieceSet.animals,
+    this.coordinates = true,
     this.nickname,
     this.sounds = true,
     this.voice = true,
@@ -91,6 +92,7 @@ class StoredSettings {
     costumeId: row.costume,
     boardThemeId: row.boardTheme,
     pieces: row.classicPieces ? PieceSet.classic : PieceSet.animals,
+    coordinates: row.coordinates,
     nickname: row.nickname,
     sounds: row.sounds,
     voice: row.voice,
@@ -128,6 +130,10 @@ class StoredSettings {
   /// choose for themselves.
   final PieceSet pieces;
 
+  /// Letters and numbers on the board edge in 6–10 games, mini-games and
+  /// daily quests (D-037). Lessons choose for themselves.
+  final bool coordinates;
+
   /// The child's nickname, `null` = none. Shown only: never log it and never
   /// pass it to the voice service (D-027).
   final String? nickname;
@@ -154,6 +160,7 @@ class StoredSettings {
       other.costumeId == costumeId &&
       other.boardThemeId == boardThemeId &&
       other.pieces == pieces &&
+      other.coordinates == coordinates &&
       other.nickname == nickname &&
       other.sounds == sounds &&
       other.voice == voice &&
@@ -170,6 +177,7 @@ class StoredSettings {
     costumeId,
     boardThemeId,
     pieces,
+    coordinates,
     nickname,
     sounds,
     voice,
@@ -183,6 +191,7 @@ class StoredSettings {
       'mapGreeted: $mapGreeted, language: $languageCode, '
       'animal: ${animal?.name}, onboarded: $onboarded, '
       'costume: $costumeId, theme: $boardThemeId, pieces: ${pieces.name}, '
+      'coordinates: $coordinates, '
       'sounds: $sounds, voice: $voice, limit: $dailyLimitMinutes)';
 }
 
@@ -249,6 +258,10 @@ class SettingsRepository {
     profileId,
     ProfileSettingsCompanion(classicPieces: Value(pieces == PieceSet.classic)),
   );
+
+  /// Shows or hides the letters and numbers on the board edge.
+  Future<void> setCoordinates(String profileId, {required bool enabled}) =>
+      _upsert(profileId, ProfileSettingsCompanion(coordinates: Value(enabled)));
 
   /// Stores [normalizeNickname] of [nickname]; `null` or empty removes it.
   /// Throws a [SettingsSaveException], which never contains the nickname.

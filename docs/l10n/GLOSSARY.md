@@ -67,6 +67,7 @@ The cross on the king is a "little plus" (плюсик, üstəgəl): a word for 
 | Square | square | клетка | xana | az locative/dative: e4 xanasında / e4 xanasına |
 | File ("street") | street | улица | küçə | Vertical line a–h. Kids' metaphor, lessons only |
 | Rank ("path") | path | тропинка | cığır | Horizontal line 1–8. Also used for "lost path" (404) |
+| Board labels a–h, 1–8 | letters and numbers | буквы и цифры | hərflər və rəqəmlər | Settings switch (D-037). Never "coordinates" for families |
 | Piece value | carrots | морковки | yerkökü | "The Fox is worth 9 carrots". Use ICU plural, see §5 |
 | Move (noun) | move | ход | gediş | |
 | Move (verb, child) | go / move | идти / пойти | getmək | "Bura get" = Move here |
@@ -265,6 +266,8 @@ Bedtime copy for the child never says: time is up, enough, no more, you must, ni
     queen's crown, **sivri papaq** for the bishop's hat, **Fil eynilə Fil balası kimi gedir** ("the bishop
     moves just like the Little elephant"), **Ay şahı şah altındadır** ("the Moon king is in check"), and
     **Günəş üçün oynayırsan** ("you play for the Sun").
+48. Settings, the board switch (`settingsBoard`, `settingsCoordinates`, `settingsCoordinatesHelp`): do **hərflər və
+    rəqəmlər** and the help line read naturally to a parent?
 
 ## 7. Screen reader / UI notes (Stage 3)
 

@@ -147,8 +147,21 @@ void main() {
     });
   });
 
-  test('schema version 5 with a migration strategy', () async {
-    expect(db.schemaVersion, 5);
+  test('board letters are on until switched off, per profile', () async {
+    final r = SettingsRepository(db);
+    expect((await r.load(kDefaultProfileId)).coordinates, isTrue);
+    await r.setCoordinates(kDefaultProfileId, enabled: false);
+    expect(
+      await r.load(kDefaultProfileId),
+      const StoredSettings(coordinates: false),
+    );
+    expect((await r.load('another')).coordinates, isTrue);
+    await r.setCoordinates(kDefaultProfileId, enabled: true);
+    expect(await r.load(kDefaultProfileId), StoredSettings.defaults);
+  });
+
+  test('schema version 6 with a migration strategy', () async {
+    expect(db.schemaVersion, 6);
     expect(db.migration, isA<MigrationStrategy>());
     // Opening runs onCreate + beforeOpen.
     expect(await db.select(db.lessonResults).get(), isEmpty);

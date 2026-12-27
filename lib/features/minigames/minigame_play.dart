@@ -15,6 +15,7 @@ import 'package:chess_paws/core/widgets/forest/forest_palette.dart';
 import 'package:chess_paws/core/widgets/forest/uhu_view.dart';
 import 'package:chess_paws/core/widgets/uhu_bubble.dart';
 import 'package:chess_paws/data/content/minigame_models.dart';
+import 'package:chess_paws/data/progress/settings_repository.dart';
 import 'package:chess_paws/data/rewards/rewards_repository.dart';
 import 'package:chess_paws/data/screen_time/activity_limit.dart';
 import 'package:chess_paws/features/minigames/engine/minigame_session.dart';
@@ -275,7 +276,9 @@ class _Board extends ConsumerWidget {
                   : InteractiveSides.moon)
             : InteractiveSides.none,
         ageMode: mode,
-        showCoordinates: mode == AgeMode.junior,
+        showCoordinates: ref.watch(
+          currentSettingsProvider.select((s) => s.coordinates),
+        ),
         glowSquares: state.glowSquares,
         decorations: decorations,
         decorationLabels: {

@@ -25,7 +25,7 @@ The app keeps a small local database on the device (`chess_paws.sqlite`). It con
 - **Profile:** an optional nickname (entered by a grown-up behind the parental gate; shown on screen only, never spoken aloud), the chosen animal, the age mode (3–5 or 6–10) and the app language.
 - **Progress:** completed lessons and mini-game levels with their best stars and the number of attempts, completed daily quests, and which stickers and rewards the child has already seen.
 - **Choices:** the costume and board theme the child picked, and whether games show animals or classic chess pieces.
-- **Settings:** sound effects on/off, voice on/off, subtitles on/off, and the optional daily screen-time limit.
+- **Settings:** sound effects on/off, voice on/off, subtitles on/off, letters and numbers on the board on/off, and the optional daily screen-time limit.
 - **Screen time:** seconds of play per calendar day, for at most the 7 most recent days with play, plus extra minutes a grown-up allowed on a day. Older days are deleted automatically.
 - **Unfinished games:** at most one unfinished game against each computer opponent, stored as the list of moves, so the child can continue later.
 - A few **first-launch flags** (for example, whether the welcome was shown).

@@ -21,7 +21,7 @@ one new thing: the bedtime screen, which is a kind end of the day and never a pu
 | `/grown-ups` | Gate, then zone home | house → map | map |
 | `/grown-ups/progress` | Progress (§4) | back arrow → zone home | zone home |
 | `/grown-ups/profile` | Child profile (§5) | back arrow → zone home | zone home |
-| `/grown-ups/settings` | Language and sound (§6) | back arrow → zone home | zone home |
+| `/grown-ups/settings` | Settings (§6) | back arrow → zone home | zone home |
 | `/grown-ups/time` | Time limit (§7) | back arrow → zone home | zone home |
 | `/grown-ups/data` | Data and licenses (§8) | back arrow → zone home | zone home |
 | `/bedtime` | Bedtime (§9) | none, its place stays empty | leaves the app |
@@ -79,7 +79,7 @@ today: house 64 pt, `grownUpsTitle`, empty space of equal width on the right. No
 |---|---|---|---|
 | Progress | `insights` | `zoneProgress` | `zoneProgressDetail`: levels completed and time today; nothing played: `progressEmptyShort` |
 | Child profile | the child's animal, 40 pt (none: `face`) | nickname, or `zoneProfile` | age mode, e.g. "Ages 6–10" |
-| Language and sound | `translate` | `zoneSettings` | the language's own name |
+| Settings | `translate` | `zoneSettings` | the language's own name |
 | Time limit | `bedtime` | `zoneTime` | `zoneTimeDetail`, `timeNoLimit`, or `timeLifted` |
 | Data and licenses | `shield` | `zoneData` | none |
 
@@ -223,7 +223,7 @@ Order: nickname, animal, age mode. Headings are `ChoiceHeading`.
 - If saving fails, the mark goes back to the saved choice and `zoneSaveError` appears above the first
   heading (`liveRegion`) until the next successful change.
 
-## 6. Language and sound
+## 6. Settings (language, sound, board)
 
 1. `setupLanguage` heading, `LanguageChoice`. The whole zone changes at once.
    If voice is on, Uhu says a sample: `uhu.common.praise.5` in the new language. If that line turns out not to be
@@ -236,7 +236,10 @@ Order: nickname, animal, age mode. Headings are `ChoiceHeading`.
 | Uhu's voice, 6–10 | `settingsVoice` + `settingsVoiceHelp` | Uhu says `uhu.common.praise.5` | the current line stops |
 | Uhu's voice, **3–5** | `settingsVoice` + `settingsVoiceToddler` | **no switch**: the word `settingsAlwaysOn` with a check icon stands in its place | — |
 
-- Why no switch in 3–5: there is no text in that mode, so without the voice the child would have no instructions at
+3. **6–10 only** (D-037): `settingsBoard` heading and one switch row in its own card, `settingsCoordinates` +
+   `settingsCoordinatesHelp`. On by default. `uiTap` + light haptic both ways.
+
+- Why no voice switch in 3–5: there is no text in that mode, so without the voice the child would have no instructions at
   all. The row says so in one sentence. A grey switch would look broken and is harder to read.
 - If voice was off in 6–10 and the mode becomes 3–5, the voice is on. The stored choice stays and applies again
   in 6–10.
@@ -504,7 +507,10 @@ Adults are addressed formally (ru "вы", az "siz"), the child informally. Numbe
 | `zoneProgress` | Progress | card and screen title |
 | `zoneProgressDetail` | {levels, plural, =1{1 level} other{{levels} levels}} · today {time} | card, second line; {time} is one of the `time…` values |
 | `zoneProfile` | Child profile | card and screen title |
-| `zoneSettings` | Language and sound | card and screen title |
+| `zoneSettings` | Settings | card and screen title |
+| `settingsBoard` | Board | heading, 6–10 only |
+| `settingsCoordinates` | Letters and numbers | switch |
+| `settingsCoordinatesHelp` | On the edge of the board in games, mini-games and daily quests. Lessons show them when needed. | second line of the switch |
 | `zoneTime` | Time limit | card and screen title |
 | `zoneTimeDetail` | {minutes} minutes a day | card, second line when a limit is set |
 | `zoneData` | Data and licenses | card and screen title |
@@ -594,7 +600,7 @@ To avoid in every language: "time is up", "enough", "no more", "you must", "tomo
 |---|---|---|
 | Create a profile, with a nickname | nickname only in the zone | D-027: entered behind the gate |
 | Save buttons | saved at once | nothing to forget |
-| Reduced motion, haptics, coordinates, music rows | left out | device setting / one sound setting / no music yet |
+| Reduced motion, haptics, music rows | left out | device setting / one sound setting / no music yet |
 | "Straight moves: Confident" | no skill labels | stars and completions do not prove a skill |
 | End of play time: button "Goodnight, Uhu" | no button, a grown-ups entrance | §9.2 |
 

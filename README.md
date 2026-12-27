@@ -155,7 +155,7 @@ Behind a **parental gate**: hold a button for 3 seconds, then type a number writ
 
 - **Progress:** levels completed, stars, topics to practise, play time today and for the last 7 days. The child is never compared with other children.
 - **Child profile:** an optional nickname (only shown, never spoken), favourite animal, age mode.
-- **Language and sound:** az / ru / en, sound effects and Uhu's voice.
+- **Settings:** language (az / ru / en), sound effects, Uhu's voice, letters and numbers on the board (6–10).
 - **Daily time limit:** 15–60 minutes. When it runs out, Uhu kindly puts the animals to sleep, with no countdown and no warning to the child. A grown-up can add time.
 - **Data and licenses:** what is stored, the **Privacy** page, open-source licenses and **Delete all data**.
 

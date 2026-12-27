@@ -69,6 +69,9 @@ class ProfileSettings extends Table {
   BoolColumn get classicPieces =>
       boolean().withDefault(const Constant(false))();
 
+  /// Letters and numbers on the board edge, 6–10 (since v6, D-037).
+  BoolColumn get coordinates => boolean().withDefault(const Constant(true))();
+
   /// The child's nickname; null = none (since v4, D-027). Shown only: never
   /// logged, never spoken.
   TextColumn get nickname => text().nullable()();
@@ -187,7 +190,7 @@ class AppDatabase extends _$AppDatabase {
 
   /// Bump together with a new step in [migration].
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -225,6 +228,9 @@ class AppDatabase extends _$AppDatabase {
       }
       if (from < 5) {
         await _addMissingSettingsColumns(m, [profileSettings.classicPieces]);
+      }
+      if (from < 6) {
+        await _addMissingSettingsColumns(m, [profileSettings.coordinates]);
       }
     },
     beforeOpen: (details) async {

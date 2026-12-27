@@ -205,7 +205,7 @@ boards a Sun Bunny on rank 1 is fine.
 
 | Field | Type | Default | Meaning |
 |---|---|---|---|
-| `showCoordinates` | `"auto"\|"on"\|"off"` | `"auto"` | `auto` = user setting (junior) / never (toddler). `on` forces coordinates in junior (lessons that name squares). **Toddler mode never shows coordinates**, whatever the value |
+| `showCoordinates` | `"auto"\|"on"\|"off"` | `"auto"` | `auto` = none. The switch in the grown-ups' settings covers games, mini-games and daily quests, not lessons (D-037). `on` forces coordinates in junior (lessons that name squares). **Toddler mode never shows coordinates**, whatever the value |
 | `orientation` | `"sunAtBottom"\|"moonAtBottom"` | `sunAtBottom` | |
 | `movable` | square[] | all pieces of the side to move | → `ChessBoard.movableSquares`. Other own pieces are frozen (touch → friendly wiggle, never a mistake). The set follows the piece as it moves (engine replaces `from` with `to` after each accepted move) |
 | `promotion` | `"auto"\|"fox"\|"beaver"\|"elephant"\|"pony"` | `auto` | `auto` = `PromotionPolicy.forAge` (toddler: Fox; junior: the child picks). A promoting move in a solution must be one the board can make; with `auto` in junior, list every animal as an alternative (chapter 11, `special_j2`) |

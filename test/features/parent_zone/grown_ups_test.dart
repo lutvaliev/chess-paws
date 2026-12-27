@@ -157,7 +157,7 @@ void main() {
     // Language changes at once and is saved.
     await tester.tap(find.byKey(const ValueKey('language-az')));
     await tester.pumpAndSettle();
-    expect(find.text('Dil və səs'), findsOneWidget);
+    expect(find.text('Ayarlar'), findsOneWidget);
     final s = await container
         .read(settingsRepositoryProvider)
         .load(kDefaultProfileId);

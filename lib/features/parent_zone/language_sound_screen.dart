@@ -87,6 +87,15 @@ class _LanguageSoundScreenState extends ConsumerState<LanguageSoundScreen>
     await _sayIn(++_sample);
   }
 
+  Future<void> _switchCoordinates(bool on) async {
+    _tapFeedback();
+    await save(
+      () => ref
+          .read(settingsRepositoryProvider)
+          .setCoordinates(kDefaultProfileId, enabled: on),
+    );
+  }
+
   void _tapFeedback() {
     ref.read(sfxServiceProvider).play(Sfx.uiTap);
     ref.read(hapticsServiceProvider).play(Haptic.light);
@@ -119,46 +128,73 @@ class _LanguageSoundScreenState extends ConsumerState<LanguageSoundScreen>
               ),
             ),
           ChoiceHeading(l10n.settingsSound),
-          Material(
-            color: ForestPalette.bubble,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(18),
-              side: const BorderSide(color: ForestPalette.cardEdge, width: 1.5),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: Column(
+          _SwitchCard(
+            children: [
+              _SwitchRow(
+                key: const ValueKey('switch-sounds'),
+                title: l10n.settingsSounds,
+                help: l10n.settingsSoundsHelp,
+                value: ref.watch(soundsEnabledProvider),
+                onChanged: _switchSounds,
+              ),
+              const Divider(
+                height: 1,
+                thickness: 1,
+                color: ForestPalette.cardEdge,
+              ),
+              _SwitchRow(
+                key: const ValueKey('switch-voice'),
+                title: l10n.settingsVoice,
+                help: toddler
+                    ? l10n.settingsVoiceToddler
+                    : l10n.settingsVoiceHelp,
+                value: toddler || ref.watch(voiceEnabledProvider),
+                onChanged: toddler ? null : _switchVoice,
+              ),
+            ],
+          ),
+          // 3–5 boards never have letters (docs/ux/board.md §3).
+          if (!toddler) ...[
+            ChoiceHeading(l10n.settingsBoard),
+            _SwitchCard(
               children: [
                 _SwitchRow(
-                  key: const ValueKey('switch-sounds'),
-                  title: l10n.settingsSounds,
-                  help: l10n.settingsSoundsHelp,
-                  value: ref.watch(soundsEnabledProvider),
-                  onChanged: _switchSounds,
-                ),
-                const Divider(
-                  height: 1,
-                  thickness: 1,
-                  color: ForestPalette.cardEdge,
-                ),
-                _SwitchRow(
-                  key: const ValueKey('switch-voice'),
-                  title: l10n.settingsVoice,
-                  help: toddler
-                      ? l10n.settingsVoiceToddler
-                      : l10n.settingsVoiceHelp,
-                  value: toddler || ref.watch(voiceEnabledProvider),
-                  onChanged: toddler ? null : _switchVoice,
+                  key: const ValueKey('switch-coordinates'),
+                  title: l10n.settingsCoordinates,
+                  help: l10n.settingsCoordinatesHelp,
+                  value: ref.watch(
+                    currentSettingsProvider.select((s) => s.coordinates),
+                  ),
+                  onChanged: _switchCoordinates,
                 ),
               ],
             ),
-          ),
+          ],
         ],
       ),
     );
   }
 }
 
-/// One sound setting; the whole row is the switch. Without [onChanged] it is
+/// The bubble around a group of switches.
+class _SwitchCard extends StatelessWidget {
+  const _SwitchCard({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: ForestPalette.bubble,
+    shape: RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(18),
+      side: const BorderSide(color: ForestPalette.cardEdge, width: 1.5),
+    ),
+    clipBehavior: Clip.antiAlias,
+    child: Column(children: children),
+  );
+}
+
+/// One setting; the whole row is the switch. Without [onChanged] it is
 /// always on and says so in words.
 class _SwitchRow extends StatelessWidget {
   const _SwitchRow({
@@ -223,6 +259,8 @@ class _SwitchRow extends StatelessWidget {
     void tap() => onChanged(!value);
     return Semantics(
       toggled: value,
+      // Without it VoiceOver calls the switch dimmed.
+      enabled: true,
       label: '$title. $help',
       excludeSemantics: true,
       onTap: tap,

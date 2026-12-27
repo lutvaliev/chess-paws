@@ -305,3 +305,10 @@ The project is versioned with git and hosted in a **private** GitHub repository 
 - **Only games follow the switch.** Lessons, mini-games and daily quests always show what Uhu names in them. 3–5 has no switch and always plays with the animals.
 - **Names follow the look:** screen reader labels, move announcements and the promotion question say "rook" when a rook is shown, and Uhu's check line names the king.
 - **How:** `PieceSet` + `PieceSetScope` around a board, as with costumes and board themes. Shapes are painted (`classic_shapes.dart`). Real pieces wear no costumes.
+
+## D-037 A switch for letters and numbers on the board (owner, 2026-12-27)
+
+- **Where:** parent zone, the former "Language and sound" screen, now called "Settings", under a new heading "Board". 6–10 only: 3–5 boards never have letters, so the row is not shown there.
+- **On by default**, because games and mini-games have always shown them. Kept per profile (`coordinates`, database schema v6). It applies at once to games, mini-games and daily quests.
+- **Lessons do not follow it.** The lessons about square names always show the letters (`showCoordinates: on`); the others stay without, so nothing distracts from their task. The help line under the switch says so.
+- Screen readers always say the square names, whatever the setting.

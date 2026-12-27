@@ -92,7 +92,6 @@ class LessonEngine {
     required void Function(LessonState state) onState,
     required void Function(LessonCue cue) onCue,
     this.isReplay = false,
-    this.coordinatesSetting = false,
     bool Function()? nextLessonAvailable,
     List<String> Function()? rewardLines,
     bool Function()? limitReached,
@@ -129,8 +128,6 @@ class LessonEngine {
   /// The lesson was completed before (toddler: Play shows at once).
   final bool isReplay;
 
-  /// Junior "show coordinates" user setting (`showCoordinates: auto`).
-  final bool coordinatesSetting;
   final LessonTimings timings;
 
   final VoiceService _voice;
@@ -820,14 +817,10 @@ class LessonEngine {
     _onState(_state);
   }
 
-  bool _coordinates(LessonTask? task) {
-    if (_toddler || task == null) return false;
-    return switch (task.board.showCoordinates) {
-      CoordinatesOption.on => true,
-      CoordinatesOption.off => false,
-      CoordinatesOption.auto => coordinatesSetting,
-    };
-  }
+  /// Only where the lesson asks for them: lessons do not follow the switch
+  /// in the settings (D-037).
+  bool _coordinates(LessonTask? task) =>
+      !_toddler && task?.board.showCoordinates == CoordinatesOption.on;
 
   Map<Square, List<DecorationKind>> _decorations(LessonTask task) {
     final map = <Square, List<DecorationKind>>{};

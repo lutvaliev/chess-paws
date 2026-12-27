@@ -483,7 +483,11 @@ class _GameViewState extends ConsumerState<_GameView> {
                                           lastMove: _session.lastMove,
                                           interactiveSides:
                                               InteractiveSides.sun,
-                                          showCoordinates: true,
+                                          showCoordinates: ref.watch(
+                                            currentSettingsProvider.select(
+                                              (s) => s.coordinates,
+                                            ),
+                                          ),
                                           glowSquares: {?hint?.from, ?hint?.to},
                                           enabled: _session.canMove,
                                           onMove: _session.play,

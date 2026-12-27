@@ -89,6 +89,13 @@ void main() {
       for (final name in ['progress', 'profile', 'settings', 'time', 'data']) {
         await app.go('${AppRoutes.grownUps}/$name');
         await golden('zone_$name');
+        if (name == 'settings' && mode == AgeMode.junior) {
+          await tester.ensureVisible(
+            find.byKey(const ValueKey('switch-coordinates')),
+          );
+          await app.advance(0.5);
+          await golden('zone_settings_end');
+        }
       }
       await app.tap('data-delete');
       await app.advance(1);

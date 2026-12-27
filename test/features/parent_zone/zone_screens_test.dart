@@ -233,7 +233,7 @@ void main() {
       expect(stored().languageCode, 'az');
       await app.tap('zone-settings');
       await app.tap('language-ru');
-      expect(find.text('Язык и звук'), findsOneWidget);
+      expect(find.text('Настройки'), findsOneWidget);
       expect(stored().languageCode, 'ru');
     });
   });
@@ -644,6 +644,50 @@ void main() {
       await app.tap('switch-sounds');
       expect(app.feedback.sfx.played, [Sfx.lessonFound]);
       expect(app.feedback.haptics.played, [Haptic.light]);
+    });
+
+    testWidgets('board letters: on at first, the whole row switches', (
+      tester,
+    ) async {
+      await open(tester, at: AppRoutes.grownUpsSettings);
+      bool stored() => app.container.read(currentSettingsProvider).coordinates;
+      expect(stored(), isTrue);
+      await app.tap('switch-coordinates');
+      expect(stored(), isFalse);
+      await app.tap('switch-coordinates');
+      expect(stored(), isTrue);
+    });
+
+    testWidgets('screen readers hear working switches', (tester) async {
+      await open(tester, at: AppRoutes.grownUpsSettings);
+      for (final name in ['sounds', 'voice', 'coordinates']) {
+        final row = key('switch-$name');
+        await tester.ensureVisible(row);
+        await app.advance(0.5);
+        expect(
+          tester.getSemantics(
+            find.descendant(of: row, matching: find.byType(Semantics)).first,
+          ),
+          isSemantics(
+            hasToggledState: true,
+            isToggled: true,
+            hasEnabledState: true,
+            isEnabled: true,
+            hasTapAction: true,
+          ),
+          reason: name,
+        );
+      }
+    });
+
+    testWidgets('3-5: no switch for board letters', (tester) async {
+      await open(
+        tester,
+        at: AppRoutes.grownUpsSettings,
+        mode: AgeMode.toddler,
+      );
+      expect(key('switch-voice'), findsOneWidget);
+      expect(key('switch-coordinates'), findsNothing);
     });
 
     testWidgets('3-5: the voice is always on', (tester) async {

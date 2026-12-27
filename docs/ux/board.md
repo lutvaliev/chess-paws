@@ -25,7 +25,7 @@ Inputs
 - `interactiveSides` — `sun` / `moon` / `both` / `none`. A piece is touchable only if its side is
   interactive **and** it is that side's turn (single-side tasks keep the turn, D-013).
 - `ageMode` — `toddler` (3–5) / `junior` (6–10).
-- `showCoordinates` — junior only; default **off** (setting later in parent zone/settings).
+- `showCoordinates` — junior only; the widget's default is **off**. Games, mini-games and daily quests pass the grown-ups' setting (on by default, D-037).
 - `glowSquares` — squares that get the "try here" glow (host turns it on after 2 mistakes).
 - `decorations` — reserved slot for per-square overlays (carrots, flags) used by later mini-games.
 - `promotionPolicy` — `ask` (junior default) / `autoFox` (toddler default) / fixed piece (lesson data).
@@ -116,7 +116,7 @@ board centred. Horizontal margin 4 pt on phones, 24 pt on tablets. Square size c
 - Typical: 3×3 → 112 pt squares (capped), 5×5 on 375 pt → 73 pt squares.
 
 ### 6–10 mode (junior)
-- Optional coordinates (off by default) are drawn **inside** the edge squares so they cost no width:
+- Optional coordinates (D-037) are drawn **inside** the edge squares so they cost no width:
   rank digits top-left of the left file, file letters bottom-right of the bottom rank, 11 pt bold,
   `coordinate` color, scale with square (not with system text scale beyond 1.3×). Letters a–h and
   digits 1–8 in all languages (international notation). They follow orientation when flipped.
