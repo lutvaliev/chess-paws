@@ -312,3 +312,12 @@ The project is versioned with git and hosted in a **private** GitHub repository 
 - **On by default**, because games and mini-games have always shown them. Kept per profile (`coordinates`, database schema v6). It applies at once to games, mini-games and daily quests.
 - **Lessons do not follow it.** The lessons about square names always show the letters (`showCoordinates: on`); the others stay without, so nothing distracts from their task. The help line under the switch says so.
 - Screen readers always say the square names, whatever the setting.
+
+## D-038 ElevenLabs for the voice lines
+
+- **Owner's request (2026-12-29):** generate the voice lines with ElevenLabs, Azerbaijani included. This replaces the human actor for az of D-029 if the Azerbaijani result is good enough to a native speaker.
+- **How:** `tools/elevenlabs_voice.py` (model `eleven_v3`) makes the files on the developer's Mac; the app ships them and calls no service. Steps: `docs/l10n/ELEVENLABS.md`.
+- **Open:** ElevenLabs' Use Policy (updated 2026-10-09) prohibits apps directed at under-18s without their written approval. Get it before publishing; it also needs a plan with a commercial license (Starter or higher).
+- **English (2026-12-31):** the owner chose Azure `en-US-Tiana:DragonHDFlashLatestNeural`; `tools/azure_voice.py` makes these files. Azerbaijani: the owner liked neither Azure voice.
+
+English voice (2027-01-01): all 1129 lines outside `uhu.playground.*` are in `assets/audio/en/` (24 MB), made with `tools/azure_voice.py`. The owner approved the sound of `uhu.lesson.board.t1.intro`. Not decided: whether the parent zone must say the voice is AI-generated (Azure's transparency note mentions disclosure).
